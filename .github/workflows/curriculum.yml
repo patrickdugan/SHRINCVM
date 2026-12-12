@@ -31,4 +31,32 @@ jobs:
       - name: Transcript integration replay
         run: python -B tools/run_integration.py --check
       - name: Campaign-02 reproducibility archive
-        run: python -B tools/bundle02.py --check
+        run: |
+          python -B tools/bundle02.py --verify research/shrincvm02/bundle/shrincvm02-replay.zip
+          echo 'd3c3f877dbd4e51ab3a05c94d522a7c922db18d141a5609af76c13429f7dd618  research/shrincvm02/bundle/shrincvm02-replay.zip' | sha256sum -c -
+      - name: Campaign-03 authority model and archive
+        run: |
+          node research/shrincvm03/replay.cjs
+          node research/shrincvm03/bundle.cjs --check
+  native03:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Acquire pinned Core 31.1
+        run: |
+          curl --fail --location --max-time 120 -o /tmp/core31.tar.gz https://bitcoincore.org/bin/bitcoin-core-31.1/bitcoin-31.1-x86_64-linux-gnu.tar.gz
+          echo 'b80d9c3e04da78fb6f0569685673418cf686fadba9042d926d13fb87ff503f9e  /tmp/core31.tar.gz' | sha256sum -c -
+          tar -xzf /tmp/core31.tar.gz -C /tmp
+          echo '986e63b3c8770f08d0059820ad3dd085d1ab9e1bea23946c243f858a06888a08  /tmp/bitcoin-31.1/bin/bitcoind' | sha256sum -c -
+      - name: Isolated native controls
+        run: |
+          mkdir -p /tmp/svm03-receipts
+          ulimit -v 2097152
+          timeout 480 node --max-old-space-size=256 research/shrincvm03/native.cjs /tmp/bitcoin-31.1/bin/bitcoind /tmp/svm03-receipts/native.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shrincvm03-native
+          path: /tmp/svm03-receipts/native.json
+          if-no-files-found: warn
