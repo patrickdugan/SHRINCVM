@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "claims": [
+    {
+      "id": "SVM01-REFERENCE",
+      "classification": "executed",
+      "statement": "The pinned upstream verifier accepts five public reference vectors and rejects the recorded substitutions.",
+      "evidence": ["results/reference.json", "fixtures/reference_vectors.json"],
+      "source_ids": ["SHRINCS_SPEC"],
+      "scope": "Balanced depth 2, four stateful leaves and the stateless exhaustion fallback; 63 cases.",
+      "remaining_gate": "Independent implementation comparison and integration with the dispute transcript."
+    },
+    {
+      "id": "SVM01-STATE",
+      "classification": "model-only",
+      "statement": "The modeled journal prevents a second NEW_BURN for a bound leaf while its history and trusted fresh checkpoint are preserved.",
+      "evidence": ["results/authority.json"],
+      "source_ids": ["SHRINCS_STATE"],
+      "scope": "Serialized caller and trusted checkpoint; artifact digests only.",
+      "remaining_gate": "Enforced durability, output storage, signer non-clonability and checkpoint freshness."
+    },
+    {
+      "id": "SVM01-ROLLBACK",
+      "classification": "model-only",
+      "statement": "Restoring both the journal and its checkpoint permits leaf reuse in the recorded negative control.",
+      "evidence": ["results/authority.json"],
+      "source_ids": ["SHRINCS_STATE"],
+      "scope": "Reproduced failure of the freshness premise.",
+      "remaining_gate": "A state-recovery construction with an enforced fresh trust anchor."
+    },
+    {
+      "id": "SVM01-DISPUTE",
+      "classification": "model-only",
+      "statement": "The admitted false trace is rejected when the authorized watcher submits its committed invalid-step witness before the deadline.",
+      "evidence": ["results/dispute.json"],
+      "source_ids": ["BITVM_ORIGINAL"],
+      "scope": "Four-step integer program, assumed authenticated ledger, host verdict.",
+      "remaining_gate": "Real signature admission, actor-owned witnesses, Bitcoin enforcement and liveness."
+    },
+    {
+      "id": "SVM01-ECC-OR",
+      "classification": "model-only",
+      "statement": "An alternative ECC authority branch accepts when PQ authorization is false and ECC authorization is true in the Boolean policy fixture.",
+      "evidence": ["results/dispute.json"],
+      "source_ids": ["BIP341"],
+      "scope": "Boolean policy control; no Bitcoin transaction was executed.",
+      "remaining_gate": "Enumerate and validate every spending route of a concrete transaction graph."
+    },
+    {
+      "id": "SVM01-QUANTUM-40",
+      "classification": "derived",
+      "statement": "At a fixed aggregate qubit budget, simultaneous 40 percent width and depth reductions give 1/(0.6*sqrt(0.6)) elapsed-time gain in the continuous-fleet ideal-search model.",
+      "evidence": ["results/resources.json"],
+      "source_ids": ["ZALKA", "NIST_PQC", "AMY_HASH"],
+      "scope": "Same complete reversible iteration, unchanged logical clock, ideal parallel search.",
+      "remaining_gate": "Concrete forgery predicate, target-specific preprocessing and a fault-tolerant resource schedule."
+    },
+    {
+      "id": "SVM01-PNP",
+      "classification": "derived",
+      "statement": "P=NP implies polynomial witness search for a deterministic polynomial-time classical public verifier with polynomially bounded accepting witnesses.",
+      "evidence": ["../../docs/SECURITY_ASSUMPTIONS.md"],
+      "source_ids": [],
+      "scope": "Prefix-extension proof in the security document; no concrete runtime or formal-kernel verification.",
+      "remaining_gate": "Optional formalization and an explicit encoded-instance cost model."
+    },
+    {
+      "id": "SVM01-QUANTUM-WORLD",
+      "classification": "open",
+      "statement": "An oracle-relative quantum-computable one-way-function result motivates a possible complexity world; a usable Bitcoin replacement requires its own construction.",
+      "evidence": ["../../docs/SECURITY_ASSUMPTIONS.md"],
+      "source_ids": ["KQT_2025"],
+      "scope": "Reading-based theoretical boundary.",
+      "remaining_gate": "Concrete primitive, verifier requirements and a hardware-access model."
+    },
+    {
+      "id": "SVM01-SETTLEMENT",
+      "classification": "open",
+      "statement": "ECC-independent SHRINCVM settlement under Bitcoin consensus remains an open gate.",
+      "evidence": ["results/summary.json"],
+      "source_ids": ["BIP341", "BIP342", "BIP348"],
+      "scope": "No native node, opcode, funded transaction or dispute graph executed.",
+      "remaining_gate": "Modules C07 through C10 and independent review."
+    }
+  ]
+}

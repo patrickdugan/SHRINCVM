@@ -1,0 +1,436 @@
+{
+  "cases": [
+    {
+      "case_id": "stateful_0:valid",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_0:signature_size",
+      "expected": 564,
+      "observed": 564,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_0:message_substitution",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_0:context_substitution",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_0:signature_mutation",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_0:truncation",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_0:append",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_0:public_seed_substitution",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_0:stateless_root_substitution",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_0:stateful_root_substitution",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_0:public_key_length",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_0:context_length",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_1:valid",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_1:signature_size",
+      "expected": 564,
+      "observed": 564,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_1:message_substitution",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_1:context_substitution",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_1:signature_mutation",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_1:truncation",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_1:append",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_1:public_seed_substitution",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_1:stateless_root_substitution",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_1:stateful_root_substitution",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_1:public_key_length",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_1:context_length",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_2:valid",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_2:signature_size",
+      "expected": 564,
+      "observed": 564,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_2:message_substitution",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_2:context_substitution",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_2:signature_mutation",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_2:truncation",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_2:append",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_2:public_seed_substitution",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_2:stateless_root_substitution",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_2:stateful_root_substitution",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_2:public_key_length",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_2:context_length",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_3:valid",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_3:signature_size",
+      "expected": 564,
+      "observed": 564,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_3:message_substitution",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_3:context_substitution",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_3:signature_mutation",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_3:truncation",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_3:append",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_3:public_seed_substitution",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_3:stateless_root_substitution",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_3:stateful_root_substitution",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_3:public_key_length",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_3:context_length",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateless_fallback_4:valid",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "case_id": "stateless_fallback_4:signature_size",
+      "expected": 5777,
+      "observed": 5777,
+      "pass": true
+    },
+    {
+      "case_id": "stateless_fallback_4:message_substitution",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateless_fallback_4:context_substitution",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateless_fallback_4:signature_mutation",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateless_fallback_4:truncation",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateless_fallback_4:append",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateless_fallback_4:public_seed_substitution",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateless_fallback_4:stateless_root_substitution",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateless_fallback_4:stateful_root_substitution",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateless_fallback_4:public_key_length",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateless_fallback_4:context_length",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "stateful_exhaustion_selects_stateless",
+      "expected": null,
+      "observed": null,
+      "pass": true
+    },
+    {
+      "case_id": "oversized_signing_context_rejected",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "case_id": "zero_depth_keygen_rejected",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    }
+  ],
+  "evidence_class": "executed_reference",
+  "open": [
+    "independent implementation cross-check",
+    "protocol transcript integration",
+    "durable non-clonable signing state",
+    "Bitcoin enforcement"
+  ],
+  "public_key_bytes": 48,
+  "schema_version": 1,
+  "scope": "Pinned upstream SHRINCS reference sign/verify and substitutions, balanced depth 2 with four leaves. No protocol or Bitcoin enforcement.",
+  "source": {
+    "commit": "9a04e765197b8699ba694a9e4be7e29d257aae34",
+    "files": {
+      "SHRINCS.md": "f0fdc507249031dbc4888dca322a0ccd83dd3601f6c3c19eec81062d279811aa",
+      "docs/state.md": "ec4e9b518e321501d4a617495002d9d79506846b2ca1d055d81f14033853eca2",
+      "impl/shrincs.py": "37fd6d8a771bafaf73ab1baf4524ca7d17f482d6e8128be27427c14701e13020"
+    },
+    "repository": "https://github.com/SHRINCS/shrincs-bip.git"
+  },
+  "stateful_signature_bytes": 564,
+  "stateless_signature_bytes": 5777,
+  "status": "PASS",
+  "vectors": [
+    {
+      "counter": 0,
+      "kind": "stateful",
+      "signature_bytes": 564,
+      "signature_sha256": "28b325e4b0b3428bdd2643f72c3188950ed95563c21af85204dc5c312588b159"
+    },
+    {
+      "counter": 1,
+      "kind": "stateful",
+      "signature_bytes": 564,
+      "signature_sha256": "1bffdda47592bd94b22e3786c487b3390c4662d9ceb70d9cf87ef666e3b921a9"
+    },
+    {
+      "counter": 2,
+      "kind": "stateful",
+      "signature_bytes": 564,
+      "signature_sha256": "35d1ad0cc283b728fb13330c71fb23654d43f5197a92a68e02b6f12ebd7513e6"
+    },
+    {
+      "counter": 3,
+      "kind": "stateful",
+      "signature_bytes": 564,
+      "signature_sha256": "966f1254b0f11080b3e04de37abf677db14ea708f567f6ee8e4d0318c8fb5a81"
+    },
+    {
+      "counter": 4,
+      "kind": "stateless_fallback",
+      "signature_bytes": 5777,
+      "signature_sha256": "ad2050879934f06cb1e9d383bd91ac06f02f47042ec2f9ac993f32e3cb08f16e"
+    }
+  ]
+}

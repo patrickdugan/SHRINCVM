@@ -1,0 +1,28 @@
+name: SHRINCVM curriculum
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Threat-model unit checks
+        run: python -B -m unittest discover -s tests -v
+      - name: Offline receipt replay
+        run: python -B tools/replay.py --check
+      - name: Pinned reference acquisition
+        run: python -B tools/fetch_reference.py
+      - name: Reference signature replay
+        run: python -B tools/run_reference.py --check
+      - name: Reproducibility archive
+        run: python -B tools/bundle.py --check

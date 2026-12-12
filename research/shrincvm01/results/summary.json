@@ -1,0 +1,34 @@
+{
+  "lanes": {
+    "authority": {
+      "cases": 13,
+      "scope": "Serialized public burn journal with externally trusted checkpoint; signing and durable storage are outside the model.",
+      "status": "PASS"
+    },
+    "dispute": {
+      "cases": 15,
+      "scope": "Finite committed integer trace and assumed authenticated statement ledger; host verdicts have no Bitcoin enforcement.",
+      "status": "PASS"
+    },
+    "resources": {
+      "cases": 6,
+      "scope": "Arithmetic for an ideal common unstructured search oracle; no measured QPU or SHRINCS forgery cost.",
+      "status": "MODEL_ONLY"
+    }
+  },
+  "offline_model_cases": {
+    "passed": 34,
+    "total": 34
+  },
+  "qualification": {
+    "bitcoin_script_executed": false,
+    "durable_rollback_resistant_storage": false,
+    "ecc_independent_settlement": false,
+    "production_qualified": false,
+    "real_signature_bound_to_dispute": false,
+    "upstream_signature_security_theorem_replayed": false
+  },
+  "reference_lane": "Run tools/run_reference.py separately against the pinned source; this command does not replay it.",
+  "schema_version": 1,
+  "status": "PASS_SCOPED_MODELS"
+}
