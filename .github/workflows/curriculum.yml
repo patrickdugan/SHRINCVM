@@ -38,6 +38,16 @@ jobs:
         run: |
           node research/shrincvm03/replay.cjs
           node research/shrincvm03/bundle.cjs --check
+      - name: Imported native receipt and proposed authority replay
+        run: |
+          ulimit -v 2097152
+          timeout 240 python -B research/shrincvm03/review/replay.py --real /tmp/svm04-real.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shrincvm04-reference
+          path: /tmp/svm04-real.json
+          if-no-files-found: warn
   native03:
     runs-on: ubuntu-latest
     timeout-minutes: 10
