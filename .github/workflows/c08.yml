@@ -1,0 +1,35 @@
+name: SHRINCVM C08 circuit preflight
+on:
+  push:
+    branches: ['research/shrincvm-04*']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  c08:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify campaign source archive
+        run: |
+          cd research/shrincvm04
+          sha256sum -c bundle.json.sha256
+          python -B bundle.py
+      - name: Pinned reference acquisition
+        run: python -B tools/fetch_reference.py
+      - name: Replay C07 and regenerate signed vectors
+        run: python -B research/shrincvm03/review/replay.py --real /tmp/svm04-real.json
+      - name: Execute Boolean SHA and reference composition
+        run: |
+          mkdir -p /tmp/svm04-receipts
+          timeout 700 python -B research/shrincvm04/run.py /tmp/svm04-real.json /tmp/svm04-receipts/receipt.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shrincvm04-receipts
+          path: /tmp/svm04-receipts/
+          if-no-files-found: warn
