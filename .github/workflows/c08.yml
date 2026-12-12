@@ -27,6 +27,8 @@ jobs:
         run: |
           mkdir -p /tmp/svm04-receipts
           timeout 700 python -B research/shrincvm04/run.py /tmp/svm04-real.json /tmp/svm04-receipts/receipt.json
+      - name: Compare frozen hosted receipt
+        run: python -B research/shrincvm04/verify_receipt.py /tmp/svm04-receipts/receipt.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
