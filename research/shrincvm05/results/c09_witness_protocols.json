@@ -1,0 +1,184 @@
+{
+  "baseline_commit": "11383d44a9116eea665332e8e474b27823c83363",
+  "bitvm2_chunked_protocol_track": {
+    "dispute_audits": [
+      {
+        "case": "honest_507_chunks",
+        "watcher_disprove": null
+      },
+      {
+        "case": "forged_wots_f",
+        "chunk_id": "WOTS_F_c00_j07",
+        "reason": "WOTS_F_STEP_MISMATCH"
+      },
+      {
+        "case": "forged_fxmss_h0",
+        "chunk_id": "FXMSS_H_0",
+        "reason": "FXMSS_H_PARENT_MISMATCH"
+      },
+      {
+        "case": "valid_sig_false_exec",
+        "chunk_id": "EXEC_STEP_1",
+        "reason": "EXEC_STEP_FRAUD"
+      },
+      {
+        "case": "wots_equivocation",
+        "verified": true
+      }
+    ],
+    "execution_chunks": 6,
+    "shrincs_chunks": 501,
+    "tapscript_leaves_local_vm": [
+      {
+        "forged_accepts": true,
+        "honest_rejects": true,
+        "name": "DISPROVE_SHRINCS_F_l0_c00_j07",
+        "peak_stack": 724,
+        "script_bytes": 265624,
+        "vm_ops": 129655
+      },
+      {
+        "name": "DISPROVE_SHRINCS_H_lv0_l0",
+        "peak_stack": 724,
+        "script_bytes": 271598
+      },
+      {
+        "name": "DISPROVE_SHRINCS_GRIND_SUM_l0",
+        "peak_stack": 724,
+        "script_bytes": 272288
+      },
+      {
+        "name": "DISPROVE_SHRINCS_ROOT",
+        "peak_stack": 73,
+        "script_bytes": 5994
+      },
+      {
+        "name": "DISPROVE_EXEC_STEP_1_MUL_2",
+        "peak_stack": 75,
+        "script_bytes": 6251
+      },
+      {
+        "name": "DISPROVE_EQUIVOCATION_WOTS_F_c00_j07:node_out",
+        "peak_stack": 143,
+        "script_bytes": 11939
+      }
+    ],
+    "taptree_depth_full_stateful": 9,
+    "taptree_depth_stateful_plus_stateless": 12,
+    "total_chunks": 507,
+    "wots_hash_primitive": "OP_SHA256 (32-byte chains, w=16, 128-bit quantum preimage target)"
+  },
+  "bitvm3_garbled_circuit_track": {
+    "cases": [
+      {
+        "circuit": "wots_c_sum240_check",
+        "circuit_digest": "cba32631dd7e09cc433e526417213bb2051bc36a86947a2d7fd547d4a3f76141",
+        "id": "gc_wots_c_sum240_honest",
+        "output_bit": 1,
+        "status": "HONEST_MATCH",
+        "table_bytes": 5056,
+        "tables_sha256": "e1a41ef523347e5bd80664a33223d4991f07d9c5ff79839e09b310fc40902c7c"
+      },
+      {
+        "bad_output_indices": [
+          0
+        ],
+        "circuit": "wots_c_sum240_check",
+        "id": "gc_wots_c_sum240_malformed_garbler",
+        "status": "MALFORMED_TABLE_OR_COMMIT",
+        "tables_sha256": "acc1a35143245b9535a008ed3e7202da35115350a0c77cc58b3433e8f680beab"
+      },
+      {
+        "circuit": "wots_c_sum240_check",
+        "delta_recovered": true,
+        "id": "gc_input_equivocation_recovers_delta",
+        "status": "EQUIVOCATION_SLASH"
+      },
+      {
+        "and_gates": 22828,
+        "circuit": "wots_c_slot_c00_j08",
+        "id": "gc_shrincs_wots_c_f_slot_real",
+        "output_hex": "eb866ca32c9d4b05526f66a152c36880",
+        "status": "HONEST_MATCH",
+        "table_bytes": 730496,
+        "tables_sha256": "8851e77c49a3b2b9996c110df941a324a83aaaff58435ca952a03b239ed9a438"
+      },
+      {
+        "and_gates": 22952,
+        "circuit": "fxmss_merkle_level_0",
+        "id": "gc_shrincs_fxmss_h0_real",
+        "output_hex": "898e0252364256ed189b197f5ca539dd",
+        "status": "HONEST_MATCH",
+        "table_bytes": 734464,
+        "tables_sha256": "6cdce4f8ff125d814c0058116f2284cf5ab3a24beda999071de9575f255005fc"
+      },
+      {
+        "and_gates": 62,
+        "circuit": "exec_step32_mul_2",
+        "id": "gc_exec_step_mul2_detects_fraud",
+        "status": "HONEST_MATCH",
+        "step_valid_bit": 0,
+        "table_bytes": 1984
+      }
+    ],
+    "full_stateful_verifier_derived_garbled_table_bytes": 365915776,
+    "scheme": "Free-XOR + Half-Gates (Zahur-Rosulek-Evans, 128-bit labels, SHA-256 ROM tweak)"
+  },
+  "campaign": "SHRINCVM-05",
+  "evidence_class": "executed",
+  "module": "C09_WITNESS_OWNERSHIP_BITVM3_AND_BITVM2",
+  "source": {
+    "commit": "9a04e765197b8699ba694a9e4be7e29d257aae34",
+    "files": {
+      "SHRINCS.md": "f0fdc507249031dbc4888dca322a0ccd83dd3601f6c3c19eec81062d279811aa",
+      "docs/state.md": "ec4e9b518e321501d4a617495002d9d79506846b2ca1d055d81f14033853eca2",
+      "impl/shrincs.py": "37fd6d8a771bafaf73ab1baf4524ca7d17f482d6e8128be27427c14701e13020"
+    },
+    "repository": "https://github.com/SHRINCS/shrincs-bip.git"
+  },
+  "status": "PASS_C09_DUAL_TRACK_WITNESS_PROTOCOLS",
+  "witness_inventory": [
+    {
+      "artifact": "SHRINCS secret key (82B) & durable leaf counter",
+      "creator": "SHRINCS Signer",
+      "disclosed_to": "Never disclosed; only released 564B/5777B signature leaves signer boundary",
+      "predicate": "shrincs_verify(M, sig, ctx, pk)",
+      "withheld_or_malformed": "No valid claim signature can be forged without breaking SHRINCS"
+    },
+    {
+      "artifact": "SHRINCS stateful signature (564B) & canonical claim M (264B)",
+      "creator": "SHRINCS Signer -> Claimant/Operator",
+      "disclosed_to": "Public on Assert publication (data availability premise)",
+      "predicate": "501 SHRINCS verification + 6 execution chunks (H_msg_sf, H_grind+sum240, 480 WOTS_F, T_sf, 2 FXMSS_H, ROOT_EQ, EXEC)",
+      "withheld_or_malformed": "Watcher disproves the exact lying chunk in 1 Bitcoin Core Tapscript tx"
+    },
+    {
+      "artifact": "BitVM OP_SHA256 WOTS secret seeds (per committed intermediate state)",
+      "creator": "BitVM Operator",
+      "disclosed_to": "Only single-value WOTS chain preimages revealed in Assert witness; complementary preimages remain secret",
+      "predicate": "Tapscript OP_SHA256 WOTS verification + Disprove_EQUIVOCATION if two values signed",
+      "withheld_or_malformed": "Assert tx fails Tapscript WOTS check; equivocation lets Watcher slash immediately"
+    },
+    {
+      "artifact": "BitVM3 Free-XOR global offset delta & unopened wire labels",
+      "creator": "BitVM3 Garbler",
+      "disclosed_to": "Only active input labels L_i^{x_i} disclosed to Evaluator; unopened labels stay private",
+      "predicate": "Half-Gates evaluation + SHA-256 input/output label commitments",
+      "withheld_or_malformed": "Malformed table fails output commitment; dual input opening reveals delta -> slash"
+    },
+    {
+      "artifact": "Presigned Take / Assert committee signatures (BitVM2 stock Core 31.1)",
+      "creator": "1-of-N Setup Committee (deleted after setup ceremony)",
+      "disclosed_to": "Public in Take / Assert transactions",
+      "predicate": "Tapscript OP_CHECKSIG + CSV 10-block relative timelock (stock Core 31.1)",
+      "withheld_or_malformed": "Destination substitution rejected by Core; ECC residual eliminated only under covenant soft fork"
+    },
+    {
+      "artifact": "Terminal Disprove witness (Operator's Assert WOTS openings + Taproot control block)",
+      "creator": "Permissionless Watcher (constructed purely from public Assert tx + contract spec)",
+      "disclosed_to": "Bitcoin Node (on-chain Disprove transaction)",
+      "predicate": "Disprove_<chunk> Tapscript (WOTS OP_SHA256 + u4 SHA-256 compression / sum240 / EXEC_STEP)",
+      "withheld_or_malformed": "If no watcher acts before 10-block CSV timeout, false claim settles to Claimant (liveness assumption)"
+    }
+  ]
+}

@@ -4,10 +4,14 @@ SHRINCVM studies **SHRINCS-based BitVM**: authorization of computation claims wi
 hash-based signatures, a protocol for challenging execution, and the Bitcoin
 spending predicates needed to enforce the outcome.
 
-The twelve-module curriculum now includes a tested host integration between real
-upstream SHRINCS signatures and the bounded dispute protocol. Campaign 02 binds
-the complete canonical transcript before admitting a claim. Its signer exercises
-an exact output cache and recovery against an external current checkpoint.
+The twelve-module curriculum now reaches **SHRINCVM-05 (C08–C11)**: a working
+**SHRINCS-authorized BitVM variant** verified both as a zero-host-shortcut
+Boolean/Half-Gates garbled circuit (`11.43M` AND gates, `349.0 MiB` table) and as
+a chunked BitVM2 Tapscript dispute graph executing **natively on unmodified
+Bitcoin Core 31.1.0 regtest** (`67–69 kvB` standard mempool-accepted 64-round
+Tapscript SHA-256 fraud proofs for SHRINCS `F`, `H`, and `H_grind + sum==240`,
+plus execution-step and WOTS equivocation slashing, with an explicit BIP 341
+key-path residual boundary).
 
 ## Start here
 
@@ -15,13 +19,15 @@ an exact output cache and recovery against an external current checkpoint.
 |---|---|
 | [Curriculum](docs/CURRICULUM.md) | Module order, exercises, evidence and acceptance gates |
 | [Architecture](docs/ARCHITECTURE.md) | Actors, witness ownership and spending authority |
-| [Current goal](research/shrincvm02/GOAL.md) | Frozen SHRINCVM-02 scope and admission policy |
-| [Next goal](research/shrincvm02/NEXT_GOAL.md) | SHRINCVM-03 Bitcoin authority investigation |
+| [SHRINCVM-05 BitVM Spec](research/shrincvm05/SPEC.md) | SHRINCS-BitVM architecture (BitVM2 native Tapscript + BitVM3 Half-Gates) |
+| [SHRINCVM-05 Report](research/shrincvm05/REPORT.md) | Executed C08–C11 evidence, Core 31.1 regtest results and security review |
+| [SHRINCVM-05 Claim Ledger](research/shrincvm05/claims.json) | Machine-readable C08–C11 claim status and open obligations |
 | [Security assumptions](docs/SECURITY_ASSUMPTIONS.md) | Signing state, quantum search and complexity-world boundaries |
 | [Source registry](docs/SOURCES.md) | Primary references with immutable version pins |
-| [Baseline report](research/shrincvm01/REPORT.md) | Executed evidence, limitations and reproduction |
+| [Baseline report](research/shrincvm01/REPORT.md) | Executed C00–C05 evidence, limitations and reproduction |
 | [Integration report](research/shrincvm02/REPORT.md) | Real signed transcripts, recovery results and review |
-| [Claim ledger](research/shrincvm01/claims.json) | Machine-readable claim status and open obligations |
+| [Authority report](research/shrincvm03/review/REPORT.md) | C07 Core 31.1 authority controls and proposed F/A relation |
+| [SHA preflight report](research/shrincvm04/REPORT.md) | C08 Stage 1 Boolean SHA-256 component preflight |
 
 EspressoVM retains its separate architecture and YaRN research. Comparisons with
 that project require their own source pins and measurements. SHRINCVM records its
