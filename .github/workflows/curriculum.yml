@@ -16,13 +16,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Pinned reference acquisition
+        run: python -B tools/fetch_reference.py
       - name: Threat-model unit checks
         run: python -B -m unittest discover -s tests -v
       - name: Offline receipt replay
         run: python -B tools/replay.py --check
-      - name: Pinned reference acquisition
-        run: python -B tools/fetch_reference.py
       - name: Reference signature replay
         run: python -B tools/run_reference.py --check
-      - name: Reproducibility archive
-        run: python -B tools/bundle.py --check
+      - name: Frozen campaign-01 archive
+        run: |
+          python -B tools/bundle.py --verify research/shrincvm01/bundle/shrincvm01-replay.zip
+          python -c "import hashlib; from pathlib import Path; p=Path('research/shrincvm01/bundle/shrincvm01-replay.zip'); assert hashlib.sha256(p.read_bytes()).hexdigest() == 'd840f39764d2c8f81c148b0301a56456b99585d4008c065d317e0b0c475c9888'"
+      - name: Transcript integration replay
+        run: python -B tools/run_integration.py --check
+      - name: Campaign-02 reproducibility archive
+        run: python -B tools/bundle02.py --check

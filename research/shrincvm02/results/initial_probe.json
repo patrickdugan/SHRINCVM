@@ -1,0 +1,39 @@
+{
+  "cause": "P08 used a request already cached under another leaf. The cache rejected the counter mismatch before the leaf-conflict check. The required fresh-request probe is added; the original cache conflict remains as D13.",
+  "counts": {
+    "passed": 73,
+    "signed_primary_vectors": 5,
+    "total": 74
+  },
+  "failed_cases": [
+    {
+      "case_id": "P08",
+      "expected": true,
+      "observed": false,
+      "pass": false,
+      "rejection": "CACHE_REQUEST_MISMATCH"
+    }
+  ],
+  "probe": "initial integration run",
+  "required_matrix": {
+    "ids": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P12"
+    ],
+    "passed": 11,
+    "total": 12
+  },
+  "scope": "Harness fixture selection; both observed paths reject before reference signing.",
+  "source_sha256": "3f4e208def19d7818b07026e77681977d6582b122e0ef697d4b7b21992ddb70e",
+  "status": "DIAGNOSTIC_RETAINED"
+}

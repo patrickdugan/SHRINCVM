@@ -5,6 +5,17 @@ The research follows the route from a signer's approval to a challengeable
 execution claim and then to a Bitcoin spending predicate. Each step needs its own
 evidence.
 
+## Campaign 02 checkpoint
+
+[SHRINCVM-02](../research/shrincvm02/REPORT.md) connects the pinned reference
+verifier to the host admission API. The gate checks independently provisioned
+policy and the real signature before creating the bounded dispute. Its session
+registry belongs to one in-memory instance. The new signer stores exact released
+bytes under a modeled current checkpoint; enforced durability remains open.
+
+The tables below retain the bootstrap decomposition. The current signed format
+is specified in [the frozen transcript contract](../research/shrincvm02/TRANSCRIPT.md).
+
 EspressoVM and its YaRN work have separate architecture and receipts. This
 repository assigns claims to SHRINCVM only when the recorded experiment establishes
 them. Imported comparisons carry their original project, commit and assumptions.
