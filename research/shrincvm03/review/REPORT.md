@@ -19,7 +19,7 @@ The third hosted native run succeeded at [84afdb58](https://github.com/patrickdu
 | 521 / 564 / 5777-byte single element | nonstandard | all TestBlockValidity script failures: Push value size limit exceeded |
 | 564 / 5777 bytes split into chunks | nonstandard | both included |
 
-The last two chunked cases carry dummy bytes and exercise transport only; neither verifies SHRINCS. The native ECC test covers the ECC-only comparator, while the compound candidate's ECC branch is identified by inspection. The receipt has 17 total cases, seven allowed by mempool, seven actual block inclusions and three explicit script-limit block failures (counts overlap).
+The last two chunked cases carry dummy bytes and exercise transport only; neither verifies SHRINCS. The native ECC test covers the ECC-only comparator, while the compound candidate's ECC branch is identified by inspection. The receipt has 17 total cases, six allowed by mempool, seven actual block inclusions and three explicit script-limit block failures (counts overlap).
 
 An independent offline parser and checker ran against the downloaded artifact. It passed **143 checks** covering txid/wtxid recomputation, witness/script hashes, outpoint, amount, vsize, fee, exact case matrix, destination substitutions and locktime. This independently validates structure and consistency of the imported observations. It does not rerun consensus or verify the hosted machine's chain history. Raw funding transactions and mined blocks themselves were not included in the original receipt.
 
