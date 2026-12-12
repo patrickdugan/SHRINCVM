@@ -21,6 +21,18 @@ function wif(){
  const abc="123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
  while(n){s=abc[Number(n%58n)]+s;n/=58n;}return s;
 }
+function p2wshAddress(scriptPubKey) {
+ const hrp="bcrt", program=h(scriptPubKey);
+ if(program.length!==34||program[0]!==0||program[1]!==32)throw Error("not a v0 P2WSH program");
+ const data=[0];let acc=0,bits=0;
+ for(const b of program.subarray(2)){acc=((acc<<8)|b)&8191;bits+=8;while(bits>=5){bits-=5;data.push((acc>>bits)&31);}}
+ if(bits)data.push((acc<<(5-bits))&31);
+ const expanded=[...Array.from(hrp,c=>c.charCodeAt(0)>>5),0,...Array.from(hrp,c=>c.charCodeAt(0)&31)];
+ let chk=1;const gen=[0x3b6a57b2,0x26508e6d,0x1ea119fa,0x3d4233dd,0x2a1462b3];
+ for(const v of [...expanded,...data,0,0,0,0,0,0]){const top=chk>>>25;chk=((chk&0x1ffffff)<<5)^v;for(let i=0;i<5;i++)if((top>>>i)&1)chk^=gen[i];}
+ chk^=1;const alphabet="qpzry9x8gf2tvdw0s3jn54khce6mua7l";
+ return hrp+"1"+[...data,...Array.from({length:6},(_,i)=>(chk>>>(5*(5-i)))&31)].map(v=>alphabet[v]).join("");
+}
 async function freePort(){return new Promise((resolve,reject)=>{const s=net.createServer();s.once("error",reject);s.listen(0,"127.0.0.1",()=>{let p=s.address().port;s.close(()=>resolve(p));});});}
 async function main(){
  const bin=process.argv[2],output=process.argv[3];if(!bin||!output)throw Error("usage: node native.cjs /absolute/bitcoind /path/to/native.json");
@@ -44,8 +56,8 @@ async function main(){
    const dest=(await rpc("getaddressinfo",[addr1],true)).scriptPubKey,alt=(await rpc("getaddressinfo",[addr2],true)).scriptPubKey;
    await rpc("generatetoaddress",[101,miner]);
    async function fund(name){
-      const s=model.scripts[name];const d=await rpc("decodescript",[s.hex]);const address=d.segwit?.address;if(!address)throw Error("decodescript did not return segwit address: "+name);
-      const txid=await rpc("sendtoaddress",[address,0.00102],true);await rpc("generatetoaddress",[1,miner]);const tx=await rpc("getrawtransaction",[txid,true]);const o=tx.vout.find(x=>x.scriptPubKey.hex===s.p2wsh&&Math.round(x.value*1e8)===102000);if(!o)throw Error("funding output missing");
+      const s=model.scripts[name];const address=p2wshAddress(s.p2wsh);const addressCheck=await rpc("validateaddress",[address]);if(!addressCheck.isvalid||addressCheck.scriptPubKey!==s.p2wsh)throw Error("P2WSH address mismatch: "+name);
+      const txid=await rpc("sendtoaddress",[address,0.00102],true);await rpc("generatetoaddress",[1,miner]);const tx=await rpc("getrawtransaction",[txid,true]);const o=tx.vout.find(x=>x.scriptPubKey.hex===s.p2wsh&&Math.round(x.value*1e8)===102000);if(!o)throw Error("funding output missing: "+name+" observed "+JSON.stringify(tx.vout.map(x=>({n:x.n,value:x.value,script:x.scriptPubKey.hex}))));
       return {txid,vout:o.n,script:s.hex,scriptPubKey:s.p2wsh,amount:0.00102};
    }
    async function test(id,tx,u,tryBlock=false){
