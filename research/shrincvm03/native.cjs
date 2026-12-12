@@ -27,7 +27,7 @@ async function main(){
  if(!path.isAbsolute(bin)||sha(fs.readFileSync(bin)).toString("hex")!==input.core_pin.linux_x86_64_bitcoind_sha256)throw Error("Core binary hash mismatch");
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),"svm03-")),port=await freePort();
  const password=crypto.randomBytes(16).toString("hex");
- const flags=["-regtest","-datadir="+dir,"-server=1","-rpcport="+port,"-rpcbind=127.0.0.1","-rpcallowip=127.0.0.1","-rpcuser=svm03","-rpcpassword="+password,"-listen=0","-networkactive=0","-dnsseed=0","-fixedseeds=0","-discover=0","-listenonion=0","-maxconnections=0","-txindex=1","-dbcache=32","-par=1","-printtoconsole=0"];
+ const flags=["-regtest","-datadir="+dir,"-server=1","-rpcport="+port,"-rpcbind=127.0.0.1","-rpcallowip=127.0.0.1","-rpcuser=svm03","-rpcpassword="+password,"-listen=0","-networkactive=0","-dnsseed=0","-fixedseeds=0","-discover=0","-listenonion=0","-maxconnections=0","-txindex=1","-dbcache=32","-fallbackfee=0.0002","-par=1","-printtoconsole=0"];
  const child=cp.spawn(bin,flags,{stdio:"ignore"});let childError=null;child.on("error",e=>{childError=String(e);});
  const rec={campaign:"SHRINCVM-03",version:input.core_pin.version,bitcoind_sha256:input.core_pin.linux_x86_64_bitcoind_sha256,flags:flags.filter(x=>!x.startsWith("-rpcpassword")&&!x.startsWith("-datadir")&&!x.startsWith("-rpcport")),cases:[],status:"INCOMPLETE",native_shrincs_enforcement:false};
  const rpc=async(method,params=[],wallet=false)=>{
@@ -83,8 +83,8 @@ async function main(){
    rec.boundary_note="Block RPC failure is preserved verbatim; a rejected RPC request alone does not classify a consensus rejection. Transport rows contain dummy bytes, not valid SHRINCS signatures.";
    rec.expected_primary_controls=expected;
    const after=await rpc("getnetworkinfo");rec.final_isolation={networkactive:after.networkactive,connections:after.connections};if(after.networkactive||after.connections!==0)throw Error("isolation changed");
-   record();if(!expected)process.exitCode=1;
- }catch(e){rec.error=String(e);rec.status="NATIVE_REPLAY_INCOMPLETE";record();process.exitCode=1;}
+   record();console.log(JSON.stringify({status:rec.status,cases:rec.cases.map(x=>({id:x.id,mempool:x.mempool.allowed,block:x.block})),expected_primary_controls:expected}));if(!expected)process.exitCode=1;
+ }catch(e){rec.error=String(e);rec.status="NATIVE_REPLAY_INCOMPLETE";record();console.error(rec.error);process.exitCode=1;}
  finally{try{await rpc("stop");}catch(e){}for(let i=0;i<20&&child.exitCode===null;i++)await sleep(250);if(child.exitCode===null)child.kill("SIGKILL");fs.rmSync(dir,{recursive:true,force:true});}
 }
 main().catch(e=>{console.error(String(e));process.exitCode=1;});

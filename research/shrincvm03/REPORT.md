@@ -32,3 +32,7 @@ Use a CPU-only isolated environment, at most two workers, a 2 GiB memory budget 
 ## Decision
 
 `BLOCKED_CONSENSUS_AUTHORITY`. The existing comparator's cooperative ECC and delayed bearer paths do not enforce the admitted claim, its economic output, or the challenge decision. This is a scoped authority gap, not an impossibility theorem for all stock-Script designs. Full verifier circuit, transaction-context binding at the consensus boundary, native replay, watcher witness ownership, signer freshness and scheme-level security remain open. No multisig, BIP 448 or EspressoVM architecture work was introduced.
+
+## First hosted native attempt
+
+[Run 48974281229](https://github.com/patrickdugan/SHRINCVM/actions/runs/48974281229) passed the offline replay job, including both previous campaigns and the new archive. The native job verified the archive and executable pins, started Core 31.1 (310100) with networking disabled and zero peers, and then stopped at wallet funding: RPC -6, fee estimation failed because fallbackfee was disabled. Zero native transaction controls completed. The downloaded artifact ZIP SHA-256 is `70110285a8d77bbafbcb5b0f080e5fe402ab0fb2a85049d774fe284115f8105b`; its decoded receipt is preserved as native_initial.json. The runner now enables an explicit 0.0002 BTC/kB fallback fee for synthetic regtest funding and emits errors and per-case summaries to the hosted log. The revised native results need separate inspection; the original failing run remains part of the evidence.
