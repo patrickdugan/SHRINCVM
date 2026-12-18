@@ -1,0 +1,39 @@
+{
+  "baseline_commit": "b038776ed6a3d70688940fc1430e387004becc45",
+  "hosted_artifact_zip_sha256": "995c1734f2336185386ad0739bee274dfa48b2575e921ef2d6ddfeadc34065e1",
+  "hosted_artifact_id": 16623782027,
+  "hosted_run": 48990656126,
+  "public_key": "34d30c392c4efcecedc9ae33f74aef3c3f924ce577a99217dad5092c0fd24ea99aa5315edd4591bed628b78ef0362a33",
+  "vectors": [
+    [
+      0,
+      "9e03475cf408c7955d1a1b984c93d99a91fe0292732c2b3a3dcb340abe60e08b",
+      "bcfad1350782093f65126ccc4b4f979918744ce5b57d8a6d5fc1f4ffb53537ed"
+    ],
+    [
+      1,
+      "5a0716399a483eab43f7da4ac75384dcd3b35699dbc0036039aa229c565d968e",
+      "c7dc7bb77db0a44d70d45427df7802ba2db6a7dd2a00cae84850420457b2fe61"
+    ],
+    [
+      2,
+      "36544815764d32458f44fdd0d1700a447e5dbaa36b1fa2949234e2787df968b2",
+      "7abf6e1efa3222068bfdd9552ff45ceabe37aeffb3158bf86aac9240dbb058a0"
+    ],
+    [
+      3,
+      "a1a48cb14931b7a1b878890c49fe38fc77a168db008c386aa8fb2dbe73ac302d",
+      "e273e3403506bc383e42dbd3549d08418a57b7cf7583bda795ce051872db5d94"
+    ],
+    [
+      4,
+      "9e03475cf408c7955d1a1b984c93d99a91fe0292732c2b3a3dcb340abe60e08b",
+      "a6bdf2544fd1ca3271af9e75750968b296df3d4679f3052aa337fbca3544f67a"
+    ],
+    [
+      5,
+      "2728eabacd1ec108f367667d5153a467119bdd08b8a0a21d03cfea20ca36f52b",
+      "a1683bf6b49ba244e90e462f10eb768c2031072c7d40677dbb31e57bd735ca5c"
+    ]
+  ]
+}
