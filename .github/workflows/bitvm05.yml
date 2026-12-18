@@ -1,0 +1,54 @@
+name: SHRINCVM-05 BitVM end-to-end verification
+on:
+  push:
+    branches: ['research/shrincvm-05*']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  bitvm05_offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pinned SHRINCS reference acquisition
+        run: python -B tools/fetch_reference.py
+      - name: Run C08-C09-Tapscript unit tests
+        run: |
+          python -B -m unittest tests/test_bitvm_bool_verifier.py tests/test_bitvm_c09_protocols.py tests/test_bitvm_tapscript.py -v
+      - name: Verify deterministic C08 and C09 receipts
+        run: python -B research/shrincvm05/run_campaign.py --check
+      - name: Verify SHRINCVM-05 replay bundle
+        run: |
+          python -B tools/bundle05.py --check
+          (cd research/shrincvm05/bundle && sha256sum -c shrincvm05-replay.zip.sha256)
+
+  bitvm05_native_core31:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pinned SHRINCS reference acquisition
+        run: python -B tools/fetch_reference.py
+      - name: Acquire pinned Bitcoin Core 31.1
+        run: |
+          curl --fail --location --max-time 120 -o /tmp/core31.tar.gz https://bitcoincore.org/bin/bitcoin-core-31.1/bitcoin-31.1-x86_64-linux-gnu.tar.gz
+          echo 'b80d9c3e04da78fb6f0569685673418cf686fadba9042d926d13fb87ff503f9e  /tmp/core31.tar.gz' | sha256sum -c -
+          tar -xzf /tmp/core31.tar.gz -C /tmp
+          echo '986e63b3c8770f08d0059820ad3dd085d1ab9e1bea23946c243f858a06888a08  /tmp/bitcoin-31.1/bin/bitcoind' | sha256sum -c -
+      - name: Execute complete SHRINCVM-BitVM graph on isolated Core 31.1 regtest
+        run: |
+          mkdir -p /tmp/svm05-native
+          timeout 480 python -B research/shrincvm05/run_native_core31.py /tmp/bitcoin-31.1/bin/bitcoind /tmp/svm05-native/native_core31_linux.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shrincvm05-native-core31
+          path: /tmp/svm05-native/
+          if-no-files-found: warn

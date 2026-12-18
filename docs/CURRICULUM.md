@@ -39,11 +39,11 @@ security statements require the reductions and threat models in the source ledge
 | SHRINCVM-C04 | Can an observer identify and challenge a false transition? | 03 | Toy computation and dispute model |
 | SHRINCVM-C05 | What do distributed quantum scenarios imply under stated premises? | 00 | Ideal-search calculator |
 | SHRINCVM-C06 | Can a real SHRINCS signature bind the protocol transcript? | 01, 03, 04 | Executed host integration in campaign 02 |
-| SHRINCVM-C07 | Which Bitcoin predicate enforces each spending branch? | 06 | Open |
-| SHRINCVM-C08 | Can a reproducible circuit verify the selected SHRINCS profile? | 01, 06 | Proposed |
-| SHRINCVM-C09 | Can every dispute witness be obtained by its assigned actor? | 04, 07, 08 | Proposed |
-| SHRINCVM-C10 | Does a native checker enforce the full transaction graph? | 07, 09 | Proposed |
-| SHRINCVM-C11 | Which security statement survives independent replay and review? | Relevant preceding gates | Review criteria supplied; release open |
+| SHRINCVM-C07 | Which Bitcoin predicate enforces each spending branch? | 06 | Executed in campaign 03 (`BLOCKED_CONSENSUS_AUTHORITY` on bare comparator; F/A v2 proposed) |
+| SHRINCVM-C08 | Can a reproducible circuit verify the selected SHRINCS profile? | 01, 06 | Executed in campaigns 04–05 (`11,434,868` AND zero-shortcut stateful verifier + Bristol netlists) |
+| SHRINCVM-C09 | Can every dispute witness be obtained by its assigned actor? | 04, 07, 08 | Executed in campaign 05 (BitVM3 Half-Gates + BitVM2 507-chunk `OP_SHA256` WOTS protocol) |
+| SHRINCVM-C10 | Does a native checker enforce the full transaction graph? | 07, 09 | Executed in campaign 05 on pinned Bitcoin Core 31.1 regtest (23/23 checks; explicit BIP 341 boundary) |
+| SHRINCVM-C11 | Which security statement survives independent replay and review? | Relevant preceding gates | Campaign 05 ledger & security review complete; production custody & scheme proofs open |
 
 Modules C05 and the mathematical portion of C11 can proceed while the protocol
 implementation develops. Multisignature aggregation and BIP 448 application work

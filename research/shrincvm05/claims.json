@@ -1,0 +1,76 @@
+{
+  "campaign": "SHRINCVM-05",
+  "baseline_commit": "11383d44a9116eea665332e8e474b27823c83363",
+  "pinned_sources": {
+    "shrincs_bip": "9a04e765197b8699ba694a9e4be7e29d257aae34",
+    "bitcoin_core_version": "31.1.0 (310100)",
+    "bitcoin_core_linux_x86_64_sha256": "986e63b3c8770f08d0059820ad3dd085d1ab9e1bea23946c243f858a06888a08",
+    "bitcoin_core_windows_x86_64_sha256": "f79eeb94e1379986df9f7be4c78c8fc8e18dc9be64a31cbaa8acad249d3db77a"
+  },
+  "claims": [
+    {
+      "id": "SVM05-C08-FULL-BOOLEAN-STATEFUL",
+      "module": "C08",
+      "class": "executed",
+      "statement": "The fixed-schedule balanced depth-2 stateful SHRINCS verifier executes with zero host shortcuts (marker, leaf range, H_msg_sf, H_grind, WOTS+C constant-sum=240, 480 fixed WOTS+C slots with muxes, T_sf, 2-level FXMSS swap muxes/H, sf_root equality) in 11,434,868 AND + 49,713,563 XOR + 620 INV gates (501 SHA-256 blocks using cached pk_seed midstate and 1-AND ripple-carry adders), matching upstream shrincs_verify on all 4 leaves (claim + recovery) and all 16 oblivious adversarial negatives.",
+      "evidence": "research/shrincvm05/results/c08_boolean_verifier.json",
+      "boundary": "Restricted to balanced depth-2 stateful profile (564B sig, 48B PK, fixed 264B claim / 172B recovery message). Stateless fallback (5,777B) is accounted separately as a derived envelope."
+    },
+    {
+      "id": "SVM05-C08-MODULAR-NETLISTS",
+      "module": "C08",
+      "class": "executed",
+      "statement": "Explicit static Bristol-Fashion XOR/AND/INV netlists compile and differentially verify against reference for adder32_ripple (31 AND), sha256_compress_ripple (22,696 AND, 98,976 XOR), wots_c_sum240_check (158 AND), wots_c_slot_c00_j08 (22,828 AND), fxmss_merkle_level_0/1 (22,952 AND), header_and_root_check (142 AND), and exec_step32_mul_2 (62 AND).",
+      "evidence": "research/shrincvm05/results/c08_boolean_verifier.json",
+      "boundary": "Monolithic serialization of the full 501-block netlist is projected from modular exact counts rather than written as a multi-hundred-megabyte text file in Git."
+    },
+    {
+      "id": "SVM05-C08-STATELESS-ENVELOPE",
+      "module": "C08",
+      "class": "derived",
+      "statement": "Under the 1-AND ripple adder and cached pk_seed midstate, the 5,777-byte stateless SLH-DSA fallback SHA-only fixed envelope is 2,872 compression blocks (65,182,912 AND, 284,259,072 XOR; ~1.94 GiB Half-Gates table).",
+      "evidence": "research/shrincvm05/results/c08_boolean_verifier.json",
+      "boundary": "SHA-only fixed-envelope arithmetic; control muxes and full-circuit compilation of the stateless branch remain separate."
+    },
+    {
+      "id": "SVM05-C09-BITVM3-GARBLING",
+      "module": "C09",
+      "class": "executed",
+      "statement": "Actor-isolated Zahur-Rosulek-Evans Free-XOR + Half-Gates garbling and evaluation succeed on real SHRINCS WOTS+C F-slot (730,496 B table), FXMSS Merkle H0 (734,464 B table), WOTS+C sum=240 (5,056 B), and EXEC MUL 2 (1,984 B), while catching malformed garbler tables, invalid input commitments, and input-label equivocation (exact global delta recovery).",
+      "evidence": "research/shrincvm05/results/c09_witness_protocols.json",
+      "boundary": "Full-verifier 365,915,776 B (~349.0 MiB) garbled-table size is derived directly from exact C08 AND count (11,434,868 x 32 B). Cut-and-choose / DV-SNARK garbler-cheating soundness amplification remains outside this single-shot fixture."
+    },
+    {
+      "id": "SVM05-C09-BITVM2-WITNESS-ISOLATION",
+      "module": "C09",
+      "class": "executed",
+      "statement": "The 507-chunk BitVM2-SHRINCS DAG (501 SHRINCS + 6 execution chunks) enforces strict actor separation: a zero-secret Watcher auditing only public Assert data detects forged WOTS+C F links, forged FXMSS H nodes, invalid H_grind counters, mismatched sf_root, faulty computation transitions under a valid SHRINCS signature, and WOTS equivocation.",
+      "evidence": "research/shrincvm05/results/c09_witness_protocols.json",
+      "boundary": "Assumes on-chain / public data availability of the Assert witness and at least one honest Watcher able to confirm a Disprove tx within the 10-block CSV window."
+    },
+    {
+      "id": "SVM05-C10-NATIVE-CORE31-BITVM2",
+      "module": "C10",
+      "class": "executed",
+      "statement": "On unmodified, isolated Bitcoin Core 31.1.0 regtest (23 tx checks across 8 scenarios), every SHRINCVM-BitVM Assert (18,076 vB), Honest Take after 10-block CSV (153 vB), and all 6 permissionless Disprove leaves — including full 64-round pure-Tapscript SHA-256 verification of SHRINCS F (67,146 vB), SHRINCS H (68,944 vB), and SHRINCS H_grind+sum240 (69,143 vB), plus sf_root (1,932 vB), EXEC_STEP MUL 2 (1,999 vB), and WOTS equivocation (3,717 vB) — pass default Bitcoin Core mempool standardness (testmempoolaccept=true, <100 kvB) and mine into blocks, while all 7 negative controls (premature Take, destination substitution, and false Disproves against honest Assert or valid SHRINCS signatures) reject natively.",
+      "evidence": "research/shrincvm05/results/native_core31_receipt.json",
+      "boundary": "Unfunded isolated regtest fixture exercising representative active chunks across all 7 Assert TapTree leaves. Presigned Take/Assert graph linking uses ECC Schnorr under BitVM2's 1-of-N setup assumption; full 507-leaf Assert witness splitting across chained Assert-1/Assert-2 txs is documented for production scaling."
+    },
+    {
+      "id": "SVM05-C10-BIP341-RESIDUAL-BOUNDARY",
+      "module": "C10",
+      "class": "executed",
+      "statement": "Scenario 7 natively demonstrates on Bitcoin Core 31.1 that a BIP 341 P2TR output retains a secp256k1 key-path spending predicate bypassable by a CRQC (111 vB key-path spend bypassing all Tapscript SHRINCS checks).",
+      "evidence": "research/shrincvm05/results/native_core31_receipt.json",
+      "boundary": "Eliminating this final ECC residual and BitVM2 setup presigning requires a keypath-less covenant output class (e.g., OP_CTV / OP_TEMPLATEHASH without an ECC key-path). Crucially, no native OP_CHECKSHRINCS opcode is required once keypath-less covenants exist."
+    },
+    {
+      "id": "SVM05-C11-SIGNER-FRESHNESS-AND-SCHEME-PROOF",
+      "module": "C11",
+      "class": "open",
+      "statement": "Durable hardware/rollback-resistant stateful SHRINCS leaf freshness, formal QROM multi-key security proofs for SHRINCS v0.2.0 draft parameters, economic fee-bumping/censorship bounds, and production custody qualification remain open.",
+      "evidence": "docs/SECURITY_ASSUMPTIONS.md",
+      "boundary": "All keys and transactions in SHRINCVM-05 are public synthetic fixtures with zero custody value."
+    }
+  ]
+}
