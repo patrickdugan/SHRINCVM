@@ -1,0 +1,11 @@
+# Next campaign: SHRINCVM-04 / C08 verifier relation
+
+Read AGENTS.md, SPEC.md, REPORT.md and the original C07 work order. Verify the commit-pinned native-hosted.zip and review-replay.zip and run replay.py. Preserve all earlier receipts. Inspect the optional real-reference receipt before claiming a real signature integration pass.
+
+Freeze two explicit verifier relations: (1) the upstream 48-byte public-key balanced-depth-two fixture with 564-byte stateful signatures, (2) its 5777-byte stateless fallback. Use the actual signed claim and recovery bytes from the real-reference receipt. State the permitted component marker and full parsing semantics. Map source functions to circuit operations and count SHA-256 compression blocks, including domain/address processing, padding and cache assumptions; separate stateful and fallback cost. Compare fixed padded message lengths against the variable message codec; treat unsupported lengths as an explicit restriction. Do not substitute a host acceptance Boolean or externally checked hash for a circuit gate.
+
+Start with a CPU-only, two-worker, 2 GiB memory and 60-minute campaign budget. Produce a tiny executable verifier component and differential vectors against pinned reference; gate heavy compilation on a measured preflight. Record AND/XOR or other circuit counts, peak RAM and exact source pins; keep the circuit relation and its resource limitations separate from consensus enforcement. A wrong component marker, malformed signature, wrong context, mutated policy and wrong key must reject. Any unsupported fallback is a blocked gate. No funded transactions, multisig, BIP448 or EspressoVM architecture import.
+
+Later C09 must replace the linear trace disclosure with a real available challenge witness. Include the deadline race and downstream recipient authority in the eventual native rule design. Any stock-consensus approach must independently demonstrate actual transaction-context binding and all terminal spending routes. A proposal is not an activated output type.
+
+Commit and push shareable results, verified replay bundle and test status on a research branch. Open a draft PR and include an exact commit-pinned GitHub URI in the handoff.
