@@ -1,0 +1,67 @@
+{
+  "baseline_commit": "13ae0859004a62e442c0af8e8427ce8052940793",
+  "baseline_tree": "1b9c18a6508863a397b09af1e2c1adb2ea0edc36",
+  "baseline_verified_before_changes": true,
+  "files": {
+    "research/shrincvm01/GOAL.md": {
+      "bytes": 7517,
+      "sha256": "2450f8a357ff8dd4d2b46ddee8fdeb76c70950a5fff2e1ffc7ab3379a669301a"
+    },
+    "research/shrincvm01/REPORT.md": {
+      "bytes": 7341,
+      "sha256": "bc064637b137327ae39c777f2384adcfd75bcc7e22424fa32e828d3d571fe087"
+    },
+    "research/shrincvm01/bundle/shrincvm01-replay.zip": {
+      "bytes": 199935,
+      "sha256": "d840f39764d2c8f81c148b0301a56456b99585d4008c065d317e0b0c475c9888"
+    },
+    "research/shrincvm01/bundle/shrincvm01-replay.zip.sha256": {
+      "bytes": 88,
+      "sha256": "ec6c01077b905fdfa40b73baf195cb6badf523c9ef52a5a2cc7a9ff3775d45ad"
+    },
+    "research/shrincvm01/claims.json": {
+      "bytes": 4626,
+      "sha256": "0eca197760e438fe0de9db6a50843752058de64edfea50865dd025a3b9ef4883"
+    },
+    "research/shrincvm01/curriculum.json": {
+      "bytes": 1921,
+      "sha256": "15535180b4ed6cf3f006377212d9443664e57f04a2cbe8c400a8a9067eb77cfd"
+    },
+    "research/shrincvm01/fixtures/reference_vectors.json": {
+      "bytes": 19870,
+      "sha256": "11b0363e7e971d7d5139f092165f0ca6c0ee78b485e1d975323d7fddaaa24de2"
+    },
+    "research/shrincvm01/results/authority.json": {
+      "bytes": 2798,
+      "sha256": "2fae2907c9d14283ea6be235f1bd432182aabef6b956d15554be4a6c91579a59"
+    },
+    "research/shrincvm01/results/dispute.json": {
+      "bytes": 4292,
+      "sha256": "9c02fb6c5ce6fef418e5bbf53f1e61a6e9ff82d35983eae1065e84a93b32edcf"
+    },
+    "research/shrincvm01/results/reference.json": {
+      "bytes": 10233,
+      "sha256": "9ae44fd8b3a784b99f62225fda2fdb574e7dd4960c99a84d2ad6a61703b3e726"
+    },
+    "research/shrincvm01/results/resources.json": {
+      "bytes": 6840,
+      "sha256": "de756fc6dd8b4f38443dbf6e3d18ae83786e4e45acc0a7b93f0cdac6e7282d10"
+    },
+    "research/shrincvm01/results/summary.json": {
+      "bytes": 1154,
+      "sha256": "a6f3e3d07bf7e140fceb7ddc57804180f17acacc66f97e81ce418bf7ed61b3ea"
+    },
+    "research/shrincvm01/sources.lock.json": {
+      "bytes": 1091,
+      "sha256": "aa803907d819f831a272d56b70b1d79728ca0b8e5ccf2082b970895101ebff84"
+    }
+  },
+  "frozen_inputs": {
+    "research/shrincvm02/TRANSCRIPT.md": "e353f9c6f3d8f353e36db647e44ed7c9e0f287900ece7d260b71cab86bd166da",
+    "research/shrincvm02/acceptance.json": "5d6b0065c5e0f9bec9c5ca916023e624b4f00708a1a80b74d1dfcea41b164d3a",
+    "research/shrincvm02/fixtures/transcript_vectors.json": "0da0a713c62b14fd08ad029dd287e1672157f520e8588b5eaa686cc2fd955ba4",
+    "src/shrincvm/transcript.py": "2a1b3c449a8c4252da93eafd0ec5c763dfac71053953109a59b796ab46bc7987"
+  },
+  "reference_commit_verified": "9a04e765197b8699ba694a9e4be7e29d257aae34",
+  "schema_version": 1
+}

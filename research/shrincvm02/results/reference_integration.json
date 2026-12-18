@@ -1,0 +1,888 @@
+{
+  "baseline_integrity": {
+    "baseline_commit": "13ae0859004a62e442c0af8e8427ce8052940793",
+    "frozen_inputs": {
+      "research/shrincvm02/TRANSCRIPT.md": "e353f9c6f3d8f353e36db647e44ed7c9e0f287900ece7d260b71cab86bd166da",
+      "research/shrincvm02/acceptance.json": "5d6b0065c5e0f9bec9c5ca916023e624b4f00708a1a80b74d1dfcea41b164d3a",
+      "research/shrincvm02/fixtures/transcript_vectors.json": "0da0a713c62b14fd08ad029dd287e1672157f520e8588b5eaa686cc2fd955ba4",
+      "src/shrincvm/transcript.py": "2a1b3c449a8c4252da93eafd0ec5c763dfac71053953109a59b796ab46bc7987"
+    },
+    "preserved_files": [
+      "research/shrincvm01/GOAL.md",
+      "research/shrincvm01/REPORT.md",
+      "research/shrincvm01/claims.json",
+      "research/shrincvm01/curriculum.json",
+      "research/shrincvm01/fixtures/reference_vectors.json",
+      "research/shrincvm01/results/authority.json",
+      "research/shrincvm01/results/dispute.json",
+      "research/shrincvm01/results/reference.json",
+      "research/shrincvm01/results/resources.json",
+      "research/shrincvm01/results/summary.json",
+      "research/shrincvm01/sources.lock.json"
+    ],
+    "status": "PASS"
+  },
+  "campaign": "SHRINCVM-02",
+  "cases": [
+    {
+      "case_id": "P01",
+      "expected": [
+        "stateful",
+        "STEP_VALID",
+        "SETTLED_CLAIMANT"
+      ],
+      "observed": [
+        "stateful",
+        "STEP_VALID",
+        "SETTLED_CLAIMANT"
+      ],
+      "pass": true
+    },
+    {
+      "case_id": "P02",
+      "expected": [
+        "stateful",
+        "FRAUD_PROVED",
+        "SETTLED_CHALLENGER"
+      ],
+      "observed": [
+        "stateful",
+        "FRAUD_PROVED",
+        "SETTLED_CHALLENGER"
+      ],
+      "pass": true
+    },
+    {
+      "admission": {
+        "pass": true,
+        "rejection": "POLICY_CONTEXT_MISMATCH",
+        "unchanged": true
+      },
+      "case_id": "field:amount_sat",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "reference_accepts": false
+    },
+    {
+      "admission": {
+        "pass": true,
+        "rejection": "POLICY_CONTEXT_MISMATCH",
+        "unchanged": true
+      },
+      "case_id": "field:challengers",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "reference_accepts": false
+    },
+    {
+      "admission": {
+        "pass": true,
+        "rejection": "POLICY_CONTEXT_MISMATCH",
+        "unchanged": true
+      },
+      "case_id": "field:claimant",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "reference_accepts": false
+    },
+    {
+      "admission": {
+        "pass": true,
+        "rejection": "SIGNATURE_INVALID",
+        "unchanged": true
+      },
+      "case_id": "field:claimed_output",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "reference_accepts": false
+    },
+    {
+      "admission": {
+        "pass": true,
+        "rejection": "POLICY_CONTEXT_MISMATCH",
+        "unchanged": true
+      },
+      "case_id": "field:component_policy",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "reference_accepts": false
+    },
+    {
+      "admission": {
+        "pass": true,
+        "rejection": "POLICY_CONTEXT_MISMATCH",
+        "unchanged": true
+      },
+      "case_id": "field:contract_id",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "reference_accepts": false
+    },
+    {
+      "admission": {
+        "pass": true,
+        "rejection": "POLICY_CONTEXT_MISMATCH",
+        "unchanged": true
+      },
+      "case_id": "field:deadline",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "reference_accepts": false
+    },
+    {
+      "admission": {
+        "pass": true,
+        "rejection": "POLICY_CONTEXT_MISMATCH",
+        "unchanged": true
+      },
+      "case_id": "field:destination_script",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "reference_accepts": false
+    },
+    {
+      "admission": {
+        "pass": true,
+        "rejection": "POLICY_CONTEXT_MISMATCH",
+        "unchanged": true
+      },
+      "case_id": "field:funding_txid",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "reference_accepts": false
+    },
+    {
+      "admission": {
+        "pass": true,
+        "rejection": "POLICY_CONTEXT_MISMATCH",
+        "unchanged": true
+      },
+      "case_id": "field:funding_vout",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "reference_accepts": false
+    },
+    {
+      "admission": {
+        "pass": true,
+        "rejection": "POLICY_CONTEXT_MISMATCH",
+        "unchanged": true
+      },
+      "case_id": "field:input_value",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "reference_accepts": false
+    },
+    {
+      "admission": {
+        "pass": true,
+        "rejection": "POLICY_CONTEXT_MISMATCH",
+        "unchanged": true
+      },
+      "case_id": "field:network",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "reference_accepts": false
+    },
+    {
+      "admission": {
+        "pass": true,
+        "rejection": "TRANSCRIPT:PROFILE",
+        "unchanged": true
+      },
+      "case_id": "field:profile",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "reference_accepts": false
+    },
+    {
+      "admission": {
+        "pass": true,
+        "rejection": "POLICY_CONTEXT_MISMATCH",
+        "unchanged": true
+      },
+      "case_id": "field:program",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "reference_accepts": false
+    },
+    {
+      "admission": {
+        "pass": true,
+        "rejection": "TRANSCRIPT:PROTOCOL",
+        "unchanged": true
+      },
+      "case_id": "field:protocol",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "reference_accepts": false
+    },
+    {
+      "admission": {
+        "pass": true,
+        "rejection": "POLICY_CONTEXT_MISMATCH",
+        "unchanged": true
+      },
+      "case_id": "field:sequence",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "reference_accepts": false
+    },
+    {
+      "admission": {
+        "pass": true,
+        "rejection": "POLICY_CONTEXT_MISMATCH",
+        "unchanged": true
+      },
+      "case_id": "field:session_id",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "reference_accepts": false
+    },
+    {
+      "admission": {
+        "pass": true,
+        "rejection": "POLICY_CONTEXT_MISMATCH",
+        "unchanged": true
+      },
+      "case_id": "field:signing_key",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "reference_accepts": false
+    },
+    {
+      "admission": {
+        "pass": true,
+        "rejection": "SIGNATURE_INVALID",
+        "unchanged": true
+      },
+      "case_id": "field:trace_root",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "reference_accepts": false
+    },
+    {
+      "admission": {
+        "pass": true,
+        "rejection": "TRANSCRIPT:VERSION",
+        "unchanged": true
+      },
+      "case_id": "field:version",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "reference_accepts": false
+    },
+    {
+      "case_id": "P03",
+      "expected": true,
+      "mutated_fields": [
+        "amount_sat",
+        "challengers",
+        "claimant",
+        "claimed_output",
+        "component_policy",
+        "contract_id",
+        "deadline",
+        "destination_script",
+        "funding_txid",
+        "funding_vout",
+        "input_value",
+        "network",
+        "profile",
+        "program",
+        "protocol",
+        "sequence",
+        "session_id",
+        "signing_key",
+        "trace_root",
+        "version"
+      ],
+      "observed": true,
+      "pass": true
+    },
+    {
+      "case_id": "P04",
+      "expected": true,
+      "observed": true,
+      "other_key_valid": true,
+      "pass": true,
+      "policy_rejection": {
+        "pass": true,
+        "rejection": "POLICY_CONTEXT_MISMATCH",
+        "unchanged": true
+      },
+      "wrong_key": {
+        "pass": true,
+        "rejection": "SIGNATURE_INVALID",
+        "unchanged": true
+      },
+      "wrong_message": {
+        "pass": true,
+        "rejection": "SIGNATURE_INVALID",
+        "unchanged": true
+      }
+    },
+    {
+      "admission": {
+        "pass": true,
+        "rejection": "SIGNATURE_ENCODING",
+        "unchanged": true
+      },
+      "case_id": "malformed:empty_signature",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "admission": {
+        "pass": true,
+        "rejection": "SIGNATURE_INVALID",
+        "unchanged": true
+      },
+      "case_id": "malformed:truncated_signature",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "admission": {
+        "pass": true,
+        "rejection": "SIGNATURE_INVALID",
+        "unchanged": true
+      },
+      "case_id": "malformed:extended_signature",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "admission": {
+        "pass": true,
+        "rejection": "TRANSCRIPT:JSON_ENCODING",
+        "unchanged": true
+      },
+      "case_id": "malformed:truncated_transcript",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "admission": {
+        "pass": true,
+        "rejection": "TRANSCRIPT:DUPLICATE_FIELD",
+        "unchanged": true
+      },
+      "case_id": "malformed:duplicate_key",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "admission": {
+        "pass": true,
+        "rejection": "TRANSCRIPT:NONCANONICAL_ENCODING",
+        "unchanged": true
+      },
+      "case_id": "malformed:noncanonical_whitespace",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "case_id": "P05",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "case_id": "P06",
+      "expected": [
+        "BAD_MEMBERSHIP",
+        "OPEN"
+      ],
+      "observed": [
+        "BAD_MEMBERSHIP",
+        "OPEN"
+      ],
+      "pass": true
+    },
+    {
+      "case_id": "P07",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "signature_sha256": "f18bf016141a0bf6c3976d1035c1ff7c2671709d1c501ffd8f0b1ba4e47a3253"
+    },
+    {
+      "case_id": "P08",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "rejection": "LEAF_ALREADY_BOUND"
+    },
+    {
+      "case_id": "P09",
+      "expected": "STORAGE_CHECKPOINT_MISMATCH",
+      "observed": "STORAGE_CHECKPOINT_MISMATCH",
+      "pass": true
+    },
+    {
+      "case_id": "fallback_field:amount_sat",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "fallback_field:challengers",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "fallback_field:claimant",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "fallback_field:claimed_output",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "fallback_field:component_policy",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "fallback_field:contract_id",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "fallback_field:deadline",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "fallback_field:destination_script",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "fallback_field:funding_txid",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "fallback_field:funding_vout",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "fallback_field:input_value",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "fallback_field:network",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "fallback_field:profile",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "fallback_field:program",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "fallback_field:protocol",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "fallback_field:sequence",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "fallback_field:session_id",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "fallback_field:signing_key",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "fallback_field:trace_root",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "fallback_field:version",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "case_id": "P10",
+      "expected": true,
+      "fallback_signature_bytes": 5777,
+      "observed": true,
+      "pass": true,
+      "stateless_calls": 1
+    },
+    {
+      "case_id": "P11",
+      "expected": [
+        false,
+        false
+      ],
+      "meaning": [
+        "stateful signature under changed stateless root",
+        "stateless signature under changed stateful root"
+      ],
+      "observed": [
+        false,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "admission": {
+        "pass": true,
+        "rejection": "POLICY_CONTEXT_MISMATCH",
+        "unchanged": true
+      },
+      "case_id": "cross_scope:contract_id",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "admission": {
+        "pass": true,
+        "rejection": "POLICY_CONTEXT_MISMATCH",
+        "unchanged": true
+      },
+      "case_id": "cross_scope:session_id",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "case_id": "P12",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "case_id": "D01_valid_cached_admission_after_deadline",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "admission": {
+        "pass": true,
+        "rejection": "SIGNATURE_INVALID",
+        "unchanged": true
+      },
+      "case_id": "D02_verify_before_cached_admission",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "case_id": "D03_valid_conflicting_claim",
+      "expected": "SESSION_ALREADY_ADMITTED",
+      "observed": "SESSION_ALREADY_ADMITTED",
+      "pass": true,
+      "unchanged": true
+    },
+    {
+      "case_id": "D04_window:90",
+      "expected": "ACCEPTED",
+      "observed": "ACCEPTED",
+      "pass": true
+    },
+    {
+      "case_id": "D04_window:91",
+      "expected": "INSUFFICIENT_CHALLENGE_WINDOW",
+      "observed": "INSUFFICIENT_CHALLENGE_WINDOW",
+      "pass": true
+    },
+    {
+      "case_id": "D04_window:100",
+      "expected": "INSUFFICIENT_CHALLENGE_WINDOW",
+      "observed": "INSUFFICIENT_CHALLENGE_WINDOW",
+      "pass": true
+    },
+    {
+      "case_id": "D05_forbidden_fallback",
+      "expected": true,
+      "observed": true,
+      "pass": true,
+      "rejection": "STATELESS_FORBIDDEN"
+    },
+    {
+      "case_id": "D06_interruption_after_burn",
+      "expected": true,
+      "interruption": "INJECTED_AFTER_BURN",
+      "observed": true,
+      "pass": true,
+      "retry": "UNCERTAIN_OR_RELEASED_LEAF"
+    },
+    {
+      "case_id": "D07_interruption_after_sign",
+      "expected": true,
+      "interruption": "INJECTED_AFTER_SIGN",
+      "observed": true,
+      "pass": true,
+      "retry": "UNCERTAIN_OR_RELEASED_LEAF"
+    },
+    {
+      "case_id": "D08_corrupt_stored_image",
+      "expected": "STORAGE_CHECKPOINT_MISMATCH",
+      "observed": "STORAGE_CHECKPOINT_MISMATCH",
+      "pass": true
+    },
+    {
+      "case_id": "D09_store_belongs_to_key",
+      "expected": "STORAGE_KEY_SCOPE",
+      "observed": "STORAGE_KEY_SCOPE",
+      "pass": true
+    },
+    {
+      "case_id": "D10_rollback_of_both_state_and_anchor",
+      "expected": true,
+      "finding": "Old state plus old trusted anchor grants a new modeled attempt; external freshness is required.",
+      "observed": true,
+      "pass": true
+    },
+    {
+      "case_id": "D11_persist_before_reference_call",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "case_id": "D12_fallback_requires_exhaustion",
+      "expected": "STATEFUL_LEAVES_REMAIN",
+      "observed": "STATEFUL_LEAVES_REMAIN",
+      "pass": true
+    },
+    {
+      "case_id": "D13_cached_request_wrong_counter",
+      "expected": true,
+      "observed": true,
+      "origin": "Initial P08 probe reached this earlier cache rejection; P08 now uses a fresh conflicting request.",
+      "pass": true,
+      "rejection": "CACHE_REQUEST_MISMATCH"
+    }
+  ],
+  "counts": {
+    "passed": 75,
+    "signed_primary_vectors": 5,
+    "total": 75
+  },
+  "evidence_class": "executed_reference_and_host_integration",
+  "final_signer_state": {
+    "cached_outputs": 5,
+    "consumed_leaves": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "journal_sequence": 8,
+    "stateless_calls": 1,
+    "store_digest": "599ef207c03e938135dbb36253a51d27496d5c0de400f93381045f062292dc9e",
+    "store_version": 10
+  },
+  "fraud_witness": {
+    "left": {
+      "index": 1,
+      "siblings": [
+        "c2f57819a324fdf84f07f556b7b6a94d286d686e2d018a7078d2f2a046eb41a2",
+        "6f97eb41b2c202c2db751f4820b64905654bb42a78b3447cca7fad2d7d8d2eb6",
+        "c02b746e5aaf7ec20110ab821eceff0db545294c6616bb6b7251b80c098c790a"
+      ],
+      "value": 5
+    },
+    "right": {
+      "index": 2,
+      "siblings": [
+        "ceb8a534e544515241f88b0ca39d7f9ca2929cd3bfbf747265d8fafa325ab7ce",
+        "95a8230c736cb17abcaab13124c45d364b77e9b20843939eac1c8df205c6a5d2",
+        "c02b746e5aaf7ec20110ab821eceff0db545294c6616bb6b7251b80c098c790a"
+      ],
+      "value": 11
+    },
+    "root": "550d35b3fdb68310e69e94298f1b2943d2876f55b95e856ad37d1f965a9eb846",
+    "trace": [
+      2,
+      5,
+      11,
+      10,
+      50
+    ]
+  },
+  "qualification": {
+    "authenticated_challenger_transport": false,
+    "bitcoin_consensus_executed": false,
+    "durable_hardware_state": false,
+    "external_checkpoint_freshness_assumed": true,
+    "production_qualified": false,
+    "reference_signature_admission_tested": true,
+    "scheme_security_proved": false
+  },
+  "required_matrix": {
+    "ids": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P12"
+    ],
+    "passed": 12,
+    "total": 12
+  },
+  "schema_version": 1,
+  "signer_events": [
+    {
+      "counter": 0,
+      "event": "persist_attempt",
+      "version": 1
+    },
+    {
+      "counter": 0,
+      "event": "invoke_reference"
+    },
+    {
+      "counter": 0,
+      "event": "persist_output",
+      "version": 2
+    },
+    {
+      "counter": 1,
+      "event": "persist_attempt",
+      "version": 3
+    },
+    {
+      "counter": 1,
+      "event": "invoke_reference"
+    },
+    {
+      "counter": 1,
+      "event": "persist_output",
+      "version": 4
+    },
+    {
+      "counter": 2,
+      "event": "persist_attempt",
+      "version": 5
+    },
+    {
+      "counter": 2,
+      "event": "invoke_reference"
+    },
+    {
+      "counter": 2,
+      "event": "persist_output",
+      "version": 6
+    },
+    {
+      "counter": 3,
+      "event": "persist_attempt",
+      "version": 7
+    },
+    {
+      "counter": 3,
+      "event": "invoke_reference"
+    },
+    {
+      "counter": 3,
+      "event": "persist_output",
+      "version": 8
+    },
+    {
+      "counter": 4,
+      "event": "persist_attempt",
+      "version": 9
+    },
+    {
+      "counter": 4,
+      "event": "invoke_reference"
+    },
+    {
+      "counter": 4,
+      "event": "persist_output",
+      "version": 10
+    },
+    {
+      "counter": 0,
+      "event": "cached_release"
+    }
+  ],
+  "signing_context_hex": "534852494e43564d3a61646d697373696f6e3a7631",
+  "source": {
+    "commit": "9a04e765197b8699ba694a9e4be7e29d257aae34",
+    "files": {
+      "SHRINCS.md": "f0fdc507249031dbc4888dca322a0ccd83dd3601f6c3c19eec81062d279811aa",
+      "docs/state.md": "ec4e9b518e321501d4a617495002d9d79506846b2ca1d055d81f14033853eca2",
+      "impl/shrincs.py": "37fd6d8a771bafaf73ab1baf4524ca7d17f482d6e8128be27427c14701e13020"
+    },
+    "repository": "https://github.com/SHRINCS/shrincs-bip.git"
+  },
+  "status": "PASS_SCOPED_INTEGRATION"
+}

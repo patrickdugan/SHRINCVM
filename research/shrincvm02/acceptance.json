@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "campaign": "SHRINCVM-02",
+  "baseline_commit": "13ae0859004a62e442c0af8e8427ce8052940793",
+  "cases": [
+    {"id": "P01", "requirement": "Honest claim with a stateful reference signature admits and completes the modeled honest path."},
+    {"id": "P02", "requirement": "Correctly signed false execution admits and its valid challenge reaches the declared rejection outcome."},
+    {"id": "P03", "requirement": "Every authoritative transcript field has a mutation control that rejects under the frozen schema or signature relation."},
+    {"id": "P04", "requirement": "A signature on another message or key rejects before admission-state mutation."},
+    {"id": "P05", "requirement": "Malformed signatures and truncated transcripts reject deterministically without admission mutation."},
+    {"id": "P06", "requirement": "An altered trace opening rejects at dispute verification."},
+    {"id": "P07", "requirement": "A duplicate approved request returns the exact stored authorization bytes, including after modeled recovery."},
+    {"id": "P08", "requirement": "A consumed leaf presented for a new request rejects before a new reference signing call."},
+    {"id": "P09", "requirement": "Restored stale state rejects against the external current checkpoint in the stated model."},
+    {"id": "P10", "requirement": "Exhaustion followed by permitted stateless fallback verifies and retains complete transcript binding."},
+    {"id": "P11", "requirement": "Corruption of the complementary component root is tested directly against the reference verifier for both signature paths."},
+    {"id": "P12", "requirement": "Cross-contract and cross-session replays reject under independently provisioned admission context."}
+  ],
+  "diagnostic_policy": "Additional diagnostics may extend this matrix. Required cases remain fixed and failures stay in the receipt."
+}

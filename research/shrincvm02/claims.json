@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "campaign": "SHRINCVM-02",
+  "claims": [
+    {"id": "SVM02-ADMISSION", "classification": "executed", "statement": "The tested host gate verifies a pinned reference signature over the complete canonical transcript before creating a dispute.", "evidence": ["results/reference_integration.json"], "scope": "Independently provisioned public key/context, frozen 20-field codec and one gate instance."},
+    {"id": "SVM02-FRAUD", "classification": "executed", "statement": "A correctly signed false trace admits and its supplied valid step challenge reaches the challenger verdict.", "evidence": ["results/reference_integration.json"], "scope": "Four-step host execution relation, available Merkle witness and caller-supplied watcher identity."},
+    {"id": "SVM02-RECOVERY", "classification": "model-only", "statement": "The stored image and current external checkpoint preserve the tested burn and exact-release behavior across recovery.", "evidence": ["results/reference_integration.json"], "scope": "Memory objects represent ordered storage; freshness and non-clonability need external enforcement."},
+    {"id": "SVM02-TRANSCRIPT", "classification": "executed", "statement": "All 20 field mutations reject under the original signature for both signing components.", "evidence": ["fixtures/signed_transcripts.json", "results/reference_integration.json"], "scope": "Specific mutated encodings; no unforgeability theorem implied."},
+    {"id": "SVM02-SESSION", "classification": "open", "statement": "A persistent rule excluding conflicting claims across host restarts and concurrent gate instances remains open.", "evidence": ["REVIEW.md"], "scope": "Current duplicate/conflict enforcement belongs to one in-memory gate."},
+    {"id": "SVM02-BITCOIN", "classification": "open", "statement": "Bitcoin consensus enforcement of the complete spending policy remains open.", "evidence": ["NEXT_GOAL.md"], "scope": "Native authority inventory is the next curriculum gate."}
+  ]
+}

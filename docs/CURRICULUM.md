@@ -3,11 +3,13 @@
 SHRINCVM studies how a SHRINCS signature can authorize a computation claim in a
 BitVM-style dispute protocol, and how Bitcoin would enforce the resulting
 spending rule. The first campaign supplies a reference-signature lane and a
-bounded protocol model. Their integration is the next research goal.
+bounded protocol model. [Campaign 02](../research/shrincvm02/REPORT.md) now connects
+real signature verification to the host admission boundary.
 
 Read [the architecture](ARCHITECTURE.md), [security assumptions](SECURITY_ASSUMPTIONS.md)
 and [versioned sources](SOURCES.md) alongside the exercises. The current work order
-is [campaign SHRINCVM-01](../research/shrincvm01/GOAL.md).
+is [campaign SHRINCVM-02](../research/shrincvm02/GOAL.md). Its
+[next goal](../research/shrincvm02/NEXT_GOAL.md) investigates Bitcoin authority.
 
 ## Evidence vocabulary
 
@@ -36,7 +38,7 @@ security statements require the reductions and threat models in the source ledge
 | SHRINCVM-C03 | What exact statement does each actor authorize? | 00, 02 | Transcript and authority model |
 | SHRINCVM-C04 | Can an observer identify and challenge a false transition? | 03 | Toy computation and dispute model |
 | SHRINCVM-C05 | What do distributed quantum scenarios imply under stated premises? | 00 | Ideal-search calculator |
-| SHRINCVM-C06 | Can a real SHRINCS signature bind the protocol transcript? | 01, 03, 04 | Next implementation goal |
+| SHRINCVM-C06 | Can a real SHRINCS signature bind the protocol transcript? | 01, 03, 04 | Executed host integration in campaign 02 |
 | SHRINCVM-C07 | Which Bitcoin predicate enforces each spending branch? | 06 | Open |
 | SHRINCVM-C08 | Can a reproducible circuit verify the selected SHRINCS profile? | 01, 06 | Proposed |
 | SHRINCVM-C09 | Can every dispute witness be obtained by its assigned actor? | 04, 07, 08 | Proposed |
@@ -178,6 +180,10 @@ Calendar migration guarantees remain outside its results.
 
 ## SHRINCVM-C06: connect signatures to the dispute
 
+**Executed checkpoint.** Campaign 02 passed the fixed twelve-case matrix and
+75 detailed cases. Its [report](../research/shrincvm02/REPORT.md) records the real
+signature gate, frozen 20-field transcript and modeled recovery boundary.
+
 **Exercise.** Implement the next goal in [GOAL.md](../research/shrincvm01/GOAL.md).
 Replace the mock authorization path with an adapter that verifies an upstream
 SHRINCS signature over canonical transcript bytes. Use the current model's
@@ -295,11 +301,14 @@ The bootstrap's offline lane uses the Python standard library:
 ```sh
 python3 -m unittest discover -s tests -v
 python3 tools/replay.py --check
-python3 tools/bundle.py --check
+python3 tools/bundle.py --verify research/shrincvm01/bundle/shrincvm01-replay.zip
 ```
 
 The reference lane uses its pinned source checkout and the command in module C01.
-An absent checkout leaves that lane unexecuted. Report its status independently.
+Campaign 02 adds `tools/run_integration.py --check` and
+`tools/bundle02.py --check`. Its independent signature tests require the reference
+checkout before the unit suite. An absent checkout explicitly skips those tests;
+report that status independently.
 
 Each campaign handoff includes its commit-pinned GitHub URL, exact commands,
 test status, receipt hashes and remaining gates. Commit and push shareable partial
