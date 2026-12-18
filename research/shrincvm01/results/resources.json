@@ -1,0 +1,201 @@
+{
+  "assumptions": [
+    "Each worker sustains a full fault-tolerant coherent search iteration at the entered rate.",
+    "Search partitions have balanced marked-set density and independent workers.",
+    "Multiple marked targets share a predicate whose lookup and uncomputation cost is included.",
+    "Public-key archives alone supply no quantum checkpoint or free shared hash oracle.",
+    "Oracle-relative lower bounds do not establish the hardness of a concrete SHA-256 circuit."
+  ],
+  "cases": [
+    {
+      "case_id": "four_workers_halve_elapsed_time",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "case_id": "192_bits_add_32_query_exponent_bits",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "case_id": "four_marked_targets_halve_elapsed_with_shared_oracle",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "case_id": "independent_public_keys_are_not_free_shared_targets",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "case_id": "single_worker_cannot_spend_fractional_qubits",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "case_id": "40_percent_fleet_example",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    }
+  ],
+  "forty_percent_examples": [
+    {
+      "base_workers": 1,
+      "continuous_fleet_wall_time_gain": 2.151657414559676,
+      "depth_factor": 0.6,
+      "elapsed_time_exponent_reduction": 0.7369655941662062,
+      "fixed_qubit_budget_wall_time_gain": 1.6666666666666667,
+      "fixed_worker_wall_time_gain": 1.6666666666666667,
+      "new_workers": 1,
+      "qubit_factor": 0.6,
+      "scheme_security_bits_lost": null
+    },
+    {
+      "base_workers": 3,
+      "continuous_fleet_wall_time_gain": 2.151657414559676,
+      "depth_factor": 0.6,
+      "elapsed_time_exponent_reduction": 1.1054483912493092,
+      "fixed_qubit_budget_wall_time_gain": 2.151657414559676,
+      "fixed_worker_wall_time_gain": 1.6666666666666667,
+      "new_workers": 5,
+      "qubit_factor": 0.6,
+      "scheme_security_bits_lost": null
+    },
+    {
+      "base_workers": 1000,
+      "continuous_fleet_wall_time_gain": 2.151657414559676,
+      "depth_factor": 0.6,
+      "elapsed_time_exponent_reduction": 1.1051597945179366,
+      "fixed_qubit_budget_wall_time_gain": 2.1512270400350073,
+      "fixed_worker_wall_time_gain": 1.6666666666666667,
+      "new_workers": 1666,
+      "qubit_factor": 0.6,
+      "scheme_security_bits_lost": null
+    },
+    {
+      "base_workers": 1000000,
+      "continuous_fleet_wall_time_gain": 2.151657414559676,
+      "depth_factor": 0.6,
+      "elapsed_time_exponent_reduction": 1.1054481027102434,
+      "fixed_qubit_budget_wall_time_gain": 2.15165698422815,
+      "fixed_worker_wall_time_gain": 1.6666666666666667,
+      "new_workers": 1666666,
+      "qubit_factor": 0.6,
+      "scheme_security_bits_lost": null
+    }
+  ],
+  "open": [
+    "reversible SHRINCS forgery predicate",
+    "salt-aware preprocessing tradeoff",
+    "multi-user reduction",
+    "fault-tolerant circuit schedule"
+  ],
+  "scenarios": [
+    {
+      "approx_aggregate_iterations": 1.4488038916154245e+19,
+      "approx_elapsed_seconds": 1.4488038916154246e+16,
+      "approx_elapsed_years": 459098249.42816454,
+      "approx_iterations_per_worker": 1.4488038916154245e+19,
+      "forecast_year": null,
+      "hash_bits": 128,
+      "iteration_seconds": 0.001,
+      "marked_targets": 1,
+      "model": "ideal_parallel_unstructured_search",
+      "scheme_security_bits": null,
+      "shared_oracle_assumed": false,
+      "workers": 1
+    },
+    {
+      "approx_aggregate_iterations": 1.4488038916154245e+19,
+      "approx_elapsed_seconds": 14488038916154.244,
+      "approx_elapsed_years": 459098.2494281645,
+      "approx_iterations_per_worker": 1.4488038916154245e+19,
+      "forecast_year": null,
+      "hash_bits": 128,
+      "iteration_seconds": 1e-06,
+      "marked_targets": 1,
+      "model": "ideal_parallel_unstructured_search",
+      "scheme_security_bits": null,
+      "shared_oracle_assumed": false,
+      "workers": 1
+    },
+    {
+      "approx_aggregate_iterations": 4.581520180420458e+20,
+      "approx_elapsed_seconds": 458152018042.0458,
+      "approx_elapsed_years": 14517.961379890923,
+      "approx_iterations_per_worker": 4.581520180420458e+17,
+      "forecast_year": null,
+      "hash_bits": 128,
+      "iteration_seconds": 1e-06,
+      "marked_targets": 1,
+      "model": "ideal_parallel_unstructured_search",
+      "scheme_security_bits": null,
+      "shared_oracle_assumed": false,
+      "workers": 1000
+    },
+    {
+      "approx_aggregate_iterations": 1.4488038916154263e+22,
+      "approx_elapsed_seconds": 14488038916.154263,
+      "approx_elapsed_years": 459.0982494281651,
+      "approx_iterations_per_worker": 1.4488038916154264e+16,
+      "forecast_year": null,
+      "hash_bits": 128,
+      "iteration_seconds": 1e-06,
+      "marked_targets": 1,
+      "model": "ideal_parallel_unstructured_search",
+      "scheme_security_bits": null,
+      "shared_oracle_assumed": false,
+      "workers": 1000000
+    },
+    {
+      "approx_aggregate_iterations": 4.5815201804204646e+23,
+      "approx_elapsed_seconds": 458152018.0420464,
+      "approx_elapsed_years": 14.517961379890943,
+      "approx_iterations_per_worker": 458152018042046.44,
+      "forecast_year": null,
+      "hash_bits": 128,
+      "iteration_seconds": 1e-06,
+      "marked_targets": 1,
+      "model": "ideal_parallel_unstructured_search",
+      "scheme_security_bits": null,
+      "shared_oracle_assumed": false,
+      "workers": 1000000000
+    },
+    {
+      "approx_aggregate_iterations": 1.9677479340869915e+33,
+      "approx_elapsed_seconds": 1.9677479340869914e+18,
+      "approx_elapsed_years": 62354169331.22263,
+      "approx_iterations_per_worker": 1.9677479340869914e+24,
+      "forecast_year": null,
+      "hash_bits": 192,
+      "iteration_seconds": 1e-06,
+      "marked_targets": 1,
+      "model": "ideal_parallel_unstructured_search",
+      "scheme_security_bits": null,
+      "shared_oracle_assumed": false,
+      "workers": 1000000000
+    },
+    {
+      "approx_aggregate_iterations": 8.451413023675192e+42,
+      "approx_elapsed_seconds": 8.451413023675192e+27,
+      "approx_elapsed_years": 2.678091180468474e+20,
+      "approx_iterations_per_worker": 8.451413023675192e+33,
+      "forecast_year": null,
+      "hash_bits": 256,
+      "iteration_seconds": 1e-06,
+      "marked_targets": 1,
+      "model": "ideal_parallel_unstructured_search",
+      "scheme_security_bits": null,
+      "shared_oracle_assumed": false,
+      "workers": 1000000000
+    }
+  ],
+  "scope": "Arithmetic for an ideal common unstructured search oracle; no measured QPU or SHRINCS forgery cost.",
+  "status": "MODEL_ONLY"
+}

@@ -1,0 +1,101 @@
+{
+  "assumptions": [
+    "Persist burn and trusted checkpoint before a single secret signing invocation.",
+    "Only NEW_BURN allows that invocation; a crash can strand a leaf.",
+    "Caller serialization, secret non-clonability and checkpoint freshness require enforcement."
+  ],
+  "cases": [
+    {
+      "case_id": "burn_before_release",
+      "expected": "RELEASE_WITHOUT_BURN",
+      "observed": "RELEASE_WITHOUT_BURN",
+      "pass": true
+    },
+    {
+      "case_id": "first_attempt",
+      "expected": "NEW_BURN",
+      "observed": "NEW_BURN",
+      "pass": true
+    },
+    {
+      "case_id": "crash_after_burn",
+      "expected": "ALREADY_BURNED",
+      "observed": "ALREADY_BURNED",
+      "pass": true
+    },
+    {
+      "case_id": "conflicting_message",
+      "expected": "LEAF_ALREADY_BOUND",
+      "observed": "LEAF_ALREADY_BOUND",
+      "pass": true
+    },
+    {
+      "case_id": "transcript_substitution",
+      "expected": "LEAF_ALREADY_BOUND",
+      "observed": "LEAF_ALREADY_BOUND",
+      "pass": true
+    },
+    {
+      "case_id": "successful_output",
+      "expected": "NEW_RELEASE",
+      "observed": "NEW_RELEASE",
+      "pass": true
+    },
+    {
+      "case_id": "duplicate_release",
+      "expected": "CACHED_RELEASE",
+      "observed": "CACHED_RELEASE",
+      "pass": true
+    },
+    {
+      "case_id": "duplicate_has_no_event",
+      "expected": {
+        "digest": "4040e8d3224af92cced6c591f7db5773bfb118477292545576a672a226718e08",
+        "sequence": 2
+      },
+      "observed": {
+        "digest": "4040e8d3224af92cced6c591f7db5773bfb118477292545576a672a226718e08",
+        "sequence": 2
+      },
+      "pass": true
+    },
+    {
+      "case_id": "conflicting_output",
+      "expected": "CONFLICTING_RELEASE",
+      "observed": "CONFLICTING_RELEASE",
+      "pass": true
+    },
+    {
+      "case_id": "trusted_checkpoint_blocks_rollback",
+      "expected": "ROLLBACK_BEHIND_CHECKPOINT",
+      "observed": "ROLLBACK_BEHIND_CHECKPOINT",
+      "pass": true
+    },
+    {
+      "case_id": "same_length_fork",
+      "expected": "CHECKPOINT_FORK",
+      "observed": "CHECKPOINT_FORK",
+      "pass": true
+    },
+    {
+      "case_id": "stale_checkpoint_allows_reuse_negative_control",
+      "expected": "NEW_BURN",
+      "observed": "NEW_BURN",
+      "pass": true
+    },
+    {
+      "case_id": "leaf_exhaustion_boundary",
+      "expected": "LEAF_OUT_OF_RANGE",
+      "observed": "LEAF_OUT_OF_RANGE",
+      "pass": true
+    }
+  ],
+  "evidence_class": "model-only",
+  "final_checkpoint": {
+    "digest": "4040e8d3224af92cced6c591f7db5773bfb118477292545576a672a226718e08",
+    "sequence": 2
+  },
+  "production_qualified": false,
+  "scope": "Serialized public burn journal with externally trusted checkpoint; signing and durable storage are outside the model.",
+  "status": "PASS"
+}

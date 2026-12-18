@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shrincvm-curriculum"
+version = "0.1.0"
+description = "Bounded SHRINCS-based BitVM research exercises"
+requires-python = ">=3.11"
+dependencies = []
+license = {text = "MIT"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

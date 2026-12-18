@@ -1,0 +1,174 @@
+{
+  "assumptions": [
+    "The authenticated statement ledger is supplied as a premise.",
+    "A permitted watcher obtains the trace and acts before the deadline.",
+    "Root binding uses SHA-256 with no quantified security reduction here."
+  ],
+  "bitcoin_enforcement": false,
+  "cases": [
+    {
+      "case_id": "honest_step",
+      "expected": "STEP_VALID",
+      "observed": "STEP_VALID",
+      "pass": true
+    },
+    {
+      "case_id": "early_settlement",
+      "expected": "SETTLEMENT_TOO_EARLY",
+      "observed": "SETTLEMENT_TOO_EARLY",
+      "pass": true
+    },
+    {
+      "case_id": "honest_expiry",
+      "expected": "SETTLED_CLAIMANT",
+      "observed": "SETTLED_CLAIMANT",
+      "pass": true
+    },
+    {
+      "case_id": "invalid_step",
+      "expected": "FRAUD_PROVED",
+      "observed": "FRAUD_PROVED",
+      "pass": true
+    },
+    {
+      "case_id": "fraud_settlement",
+      "expected": "SETTLED_CHALLENGER",
+      "observed": "SETTLED_CHALLENGER",
+      "pass": true
+    },
+    {
+      "case_id": "modified_witness",
+      "expected": "BAD_MEMBERSHIP",
+      "observed": "BAD_MEMBERSHIP",
+      "pass": true
+    },
+    {
+      "case_id": "unauthorized_watcher",
+      "expected": "UNAUTHORIZED_CHALLENGER",
+      "observed": "UNAUTHORIZED_CHALLENGER",
+      "pass": true
+    },
+    {
+      "case_id": "late_challenge",
+      "expected": "CHALLENGE_EXPIRED",
+      "observed": "CHALLENGE_EXPIRED",
+      "pass": true
+    },
+    {
+      "case_id": "watcher_absence_negative_control",
+      "expected": "SETTLED_CLAIMANT",
+      "observed": "SETTLED_CLAIMANT",
+      "pass": true
+    },
+    {
+      "case_id": "authorization_rebinding",
+      "expected": "AUTHORIZATION_MISSING",
+      "observed": "AUTHORIZATION_MISSING",
+      "pass": true
+    },
+    {
+      "case_id": "membership_rebinding",
+      "expected": "BAD_MEMBERSHIP",
+      "observed": "BAD_MEMBERSHIP",
+      "pass": true
+    },
+    {
+      "case_id": "wrong_input",
+      "expected": "FRAUD_PROVED",
+      "observed": "FRAUD_PROVED",
+      "pass": true
+    },
+    {
+      "case_id": "wrong_declared_output",
+      "expected": "FRAUD_PROVED",
+      "observed": "FRAUD_PROVED",
+      "pass": true
+    },
+    {
+      "case_id": "legacy_ecc_branch_negative_control",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "case_id": "required_pq_gate",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    }
+  ],
+  "context": {
+    "challengers": [
+      "watcher-B"
+    ],
+    "claimant": "claimant-A",
+    "deadline": 100,
+    "game_id": "synthetic-game-A",
+    "input_value": 2,
+    "program": [
+      [
+        "ADD",
+        3
+      ],
+      [
+        "MUL",
+        2
+      ],
+      [
+        "ADD",
+        -1
+      ],
+      [
+        "MUL",
+        5
+      ]
+    ]
+  },
+  "evidence_class": "model-only",
+  "faulty_trace": [
+    2,
+    5,
+    11,
+    10,
+    50
+  ],
+  "fraud_witness": {
+    "left": {
+      "index": 1,
+      "siblings": [
+        "6a05f35833c99de79d8849529dd3a240c2b8ae07c831648c2637f24e9a6c4127",
+        "26c208025db1bd2f38b6198bd60bcfa45e6dc72d592d559e8c0f832120ffbc86",
+        "1b4c898f13ee533c9dddc3e7c78cc8d7a50b660142b4c23cab05824ffb40b531"
+      ],
+      "value": 5
+    },
+    "right": {
+      "index": 2,
+      "siblings": [
+        "d2d03f90ab4c808f2eae975a9f2cdf472936b62db04546350d39956ab92d851f",
+        "0deff762f3622dc5e4d724886baf4033ef64e3958834f60d701386d47140316b",
+        "1b4c898f13ee533c9dddc3e7c78cc8d7a50b660142b4c23cab05824ffb40b531"
+      ],
+      "value": 11
+    }
+  },
+  "honest_trace": [
+    2,
+    5,
+    10,
+    9,
+    45
+  ],
+  "production_qualified": false,
+  "roots": {
+    "faulty": "c23cefad6ddb9c341e8432b59e98268003796e77e222a9884648237d9e5b23cd",
+    "honest": "590977fc80fc60aa3499661cc8afd25374a5a7d681af2716c88f9181f9a59670"
+  },
+  "scope": "Finite committed integer trace and assumed authenticated statement ledger; host verdicts have no Bitcoin enforcement.",
+  "status": "PASS",
+  "witness_knowledge": {
+    "claimant": "Full proposed trace and every path; public program and context.",
+    "verifier": "Context, authorized statement, commitment root and the two opened values with paths.",
+    "watcher": "Public trace and paths supplied by this fixture; availability is assumed."
+  }
+}

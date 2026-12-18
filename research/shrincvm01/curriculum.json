@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "campaign": "SHRINCVM-01",
+  "next_campaign": "SHRINCVM-02",
+  "modules": [
+    {"id": "SHRINCVM-C00", "title": "Source contract", "requires": [], "coverage": "version pins and claim boundaries"},
+    {"id": "SHRINCVM-C01", "title": "Reference signatures", "requires": ["SHRINCVM-C00"], "coverage": "executed reference lane"},
+    {"id": "SHRINCVM-C02", "title": "Consume signing state", "requires": ["SHRINCVM-C00"], "coverage": "finite model"},
+    {"id": "SHRINCVM-C03", "title": "Bind authority", "requires": ["SHRINCVM-C00", "SHRINCVM-C02"], "coverage": "finite model with assumed authorization"},
+    {"id": "SHRINCVM-C04", "title": "Challenge computation", "requires": ["SHRINCVM-C03"], "coverage": "committed four-step trace model"},
+    {"id": "SHRINCVM-C05", "title": "Budget quantum attacks", "requires": ["SHRINCVM-C00"], "coverage": "ideal-search arithmetic"},
+    {"id": "SHRINCVM-C06", "title": "Connect real signatures", "requires": ["SHRINCVM-C01", "SHRINCVM-C03", "SHRINCVM-C04"], "coverage": "preregistered next campaign"},
+    {"id": "SHRINCVM-C07", "title": "Establish Bitcoin enforceability", "requires": ["SHRINCVM-C06"], "coverage": "open"},
+    {"id": "SHRINCVM-C08", "title": "Build verifier circuit", "requires": ["SHRINCVM-C01", "SHRINCVM-C06"], "coverage": "proposed"},
+    {"id": "SHRINCVM-C09", "title": "Assign dispute witnesses", "requires": ["SHRINCVM-C04", "SHRINCVM-C07", "SHRINCVM-C08"], "coverage": "proposed"},
+    {"id": "SHRINCVM-C10", "title": "Execute native transaction graph", "requires": ["SHRINCVM-C07", "SHRINCVM-C09"], "coverage": "proposed"},
+    {"id": "SHRINCVM-C11", "title": "Review security statement", "requires": ["SHRINCVM-C00"], "coverage": "review criteria; release awaits relevant preceding gates"}
+  ],
+  "deferred": ["multisig", "threshold signing", "MuSig analogues", "BIP448 application work"],
+  "production_qualified": false
+}

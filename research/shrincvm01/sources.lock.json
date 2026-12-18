@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "shrincs_reference": {
+    "repository": "https://github.com/SHRINCS/shrincs-bip.git",
+    "commit": "9a04e765197b8699ba694a9e4be7e29d257aae34",
+    "version": "0.2.0 Draft",
+    "files": {
+      "impl/shrincs.py": "37fd6d8a771bafaf73ab1baf4524ca7d17f482d6e8128be27427c14701e13020",
+      "SHRINCS.md": "f0fdc507249031dbc4888dca322a0ccd83dd3601f6c3c19eec81062d279811aa",
+      "docs/state.md": "ec4e9b518e321501d4a617495002d9d79506846b2ca1d055d81f14033853eca2"
+    },
+    "redistribution": "Acquired separately from the pinned upstream; reference source is excluded from the SHRINCVM bundle."
+  },
+  "shrincs_security_analysis": {
+    "repository": "https://github.com/SHRINCS/Security-Analysis",
+    "commit": "1507370cb408d53e527c4411de88079adf7f2972",
+    "role": "Reading and proof obligations; no numerical bound adopted by the runner."
+  },
+  "bitcoin_bips": {
+    "repository": "https://github.com/bitcoin/bips",
+    "commit": "c1adae92e056679a24d0849d46a9909e5f3cbf93",
+    "role": "Consensus documentation and draft status; no activation inferred."
+  }
+}
