@@ -1,0 +1,49 @@
+name: SHRINCVM-09 Application SDK Qualification & Assurance
+
+on:
+  push:
+    branches: ['research/shrincvm-09*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  shrincvm09_qualification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify clean-tree offline replay and frozen bundles (01/02/05/06/07/08/09)
+        run: |
+          python -B tools/replay.py --check
+          python -B tools/bundle.py --verify research/shrincvm01/bundle/shrincvm01-replay.zip
+          python -B tools/bundle02.py --verify research/shrincvm02/bundle/shrincvm02-replay.zip
+          python -B tools/bundle05.py --check
+          python -B tools/bundle06.py --check
+          python -B tools/bundle07.py --check
+          python -B tools/bundle08.py --check
+          if [ -f tools/bundle09.py ]; then
+            python -B tools/bundle09.py --check
+          fi
+      - name: Pinned SHRINCS reference acquisition
+        run: python -B tools/fetch_reference.py
+      - name: Pinned Bitcoin Core 31.1 acquisition and verification
+        run: |
+          python -B tools/fetch_core31.py
+          python -B tools/fetch_core31.py --check
+      - name: Run SHRINCVM-09 SDK test suites (live Core 31.1, zero skipped tests)
+        run: |
+          python -B -m unittest \
+            tests/test_shrincvm09_core_vm.py \
+            tests/test_shrincvm09_proof_backend.py \
+            tests/test_shrincvm09_applications.py \
+            tests/test_shrincvm09_assurance.py \
+            -v
+      - name: Verify SHRINCVM-09 migrated applications regtest receipt
+        run: python -B -m sdk.demos --verify-receipt
+      - name: Verify SHRINCVM-09 independent assurance receipt
+        run: python -B -m sdk.assurance --check
