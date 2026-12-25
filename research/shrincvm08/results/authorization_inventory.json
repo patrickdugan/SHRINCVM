@@ -1,0 +1,2816 @@
+{
+  "authorization_paths": [
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-01",
+      "category": "verification",
+      "consensus_assumptions": [
+        "CA-WOTS-2R-MULTITARGET-FLOOR"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Pinned upstream shrincs-bip@9a04e765 SHA-256 FXMSS stateful (564 B) & SLH-DSA stateless (5,777 B) reference verifier.",
+      "migration_blocker": null,
+      "name": "Pinned Upstream SHRINCS v0.2.0 Reference Keygen/Sign/Verify",
+      "notes": "Verified byte-pinned upstream SHA-256 reference; zero ECC dependency.",
+      "path_id": "SRC-REF-01",
+      "related_symbols": [
+        "load_reference",
+        "run_reference"
+      ],
+      "source_file": "src/shrincvm/reference.py",
+      "subsystem": "src/shrincvm",
+      "symbol": "verify_reference",
+      "target_architecture": "SHRINCS-native (host cryptographic oracle; direct L1 target is BIP-363 OP_CHECKSHRINCS or P2MR+covenant BitVM2)."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-02",
+      "category": "signing",
+      "consensus_assumptions": [],
+      "evidence_class": "executed",
+      "mechanism": "Frozen ASCII JSON authorization transcript binding funding outpoint, destination script, program, trace_root, deadline, and 48 B SHRINCS public key.",
+      "migration_blocker": null,
+      "name": "Canonical 20-Field SHRINCS Authorization Transcript Codec",
+      "notes": "All 20 single-field mutations rejected under real stateful & stateless SHRINCS signatures.",
+      "path_id": "SRC-TRANS-01",
+      "related_symbols": [
+        "Transcript.decode",
+        "Transcript.context"
+      ],
+      "source_file": "src/shrincvm/transcript.py",
+      "subsystem": "src/shrincvm",
+      "symbol": "Transcript.encode",
+      "target_architecture": "SHRINCS-native canonical signing message format."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-01",
+      "category": "state_management",
+      "consensus_assumptions": [
+        "CA-SIGNER-FRESHNESS-NV-BOUNDARY"
+      ],
+      "evidence_class": "model-only",
+      "mechanism": "Hash-chained SHA-256 burn/release/recover journal over stateful leaf indices with external Checkpoint.",
+      "migration_blocker": null,
+      "name": "Single-Process Hash-Chained Public Burn Journal",
+      "notes": "Model-only single-process authority prototype; explicitly reproduces rollback hazard when checkpoint is cloned.",
+      "path_id": "SRC-AUTH-01",
+      "related_symbols": [
+        "LeafJournal.release",
+        "LeafJournal.recover"
+      ],
+      "source_file": "src/shrincvm/authority.py",
+      "subsystem": "src/shrincvm",
+      "symbol": "LeafJournal.burn",
+      "target_architecture": "SHRINCS-native (superseded in production by state/storage.py DurableStateWAL + hardware monotonic NV)."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-02",
+      "category": "signing",
+      "consensus_assumptions": [
+        "CA-SIGNER-FRESHNESS-NV-BOUNDARY"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Pairs LeafJournal + MemoryStore + TrustedAnchor with pinned upstream shrincs_sign for stateful leaves 0..3 and stateless fallback counter 4.",
+      "migration_blocker": null,
+      "name": "Guarded Store-then-Sign SHRINCS Signer Wrapper",
+      "notes": "Zero ECC; enforces burn-before-release ordering against in-memory store.",
+      "path_id": "SRC-SIGN-01",
+      "related_symbols": [],
+      "source_file": "src/shrincvm/signing.py",
+      "subsystem": "src/shrincvm",
+      "symbol": "GuardedSigner.sign",
+      "target_architecture": "SHRINCS-native (upgraded to DurableStateWAL + asymmetric FXMSS in state/wallet.py)."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-02",
+      "category": "verification",
+      "consensus_assumptions": [
+        "CA-WOTS-2R-MULTITARGET-FLOOR"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Verifies real pinned SHRINCS signature over frozen 20-field canonical ASCII JSON transcript before creating a Dispute.",
+      "migration_blocker": null,
+      "name": "SHRINCS Transcript Admission Verification Gate",
+      "notes": "Rejects all 20 transcript field mutations across both stateful and stateless components.",
+      "path_id": "SRC-INT-01",
+      "related_symbols": [
+        "ShrincsAdapter.verify",
+        "signature_component"
+      ],
+      "source_file": "src/shrincvm/integration.py",
+      "subsystem": "src/shrincvm",
+      "symbol": "AdmissionGate.admit",
+      "target_architecture": "SHRINCS-native host admission gate."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-01",
+      "category": "dispute_slashing",
+      "consensus_assumptions": [],
+      "evidence_class": "model-only",
+      "mechanism": "Pure SHA-256 Merkle inclusion witness verification for invalid execution step or boundary fraud challenges.",
+      "migration_blocker": null,
+      "name": "Committed SHA-256 TraceTree Dispute Challenge & Settlement",
+      "notes": "Host dispute state machine with zero ECC dependency.",
+      "path_id": "SRC-DISP-01",
+      "related_symbols": [
+        "Dispute.challenge_boundary",
+        "Dispute.settle",
+        "verify_membership"
+      ],
+      "source_file": "src/shrincvm/dispute.py",
+      "subsystem": "src/shrincvm",
+      "symbol": "Dispute.challenge_step",
+      "target_architecture": "SHRINCS-native hash-committed dispute state transition."
+    },
+    {
+      "auth_class": "hybrid",
+      "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+      "campaign_origin": "SHRINCVM-01",
+      "category": "verification",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP341-KEYPATH-CRQC"
+      ],
+      "evidence_class": "model-only",
+      "mechanism": "Evaluates PQ-only, PQ-AND-ECC, and PQ-OR-ECC boolean spend policies (explicitly demonstrating ECC bypass under pq_or_ecc).",
+      "migration_blocker": "Models hybrid PQ/ECC spend policy semantics mirroring BIP-341 PQ-OR-ECC key-path residual.",
+      "name": "Boolean Spend Policy Gate (pq_required / pq_and_ecc / pq_or_ecc)",
+      "notes": "Explicit negative-control model proving PQ-OR-ECC preserves classical attack surface.",
+      "path_id": "SRC-DISP-02",
+      "related_symbols": [],
+      "source_file": "src/shrincvm/dispute.py",
+      "subsystem": "src/shrincvm",
+      "symbol": "accepts_spend",
+      "target_architecture": "Enforce strict pq_required policy at consensus layer via BIP-360 P2MR."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-02",
+      "category": "verification",
+      "consensus_assumptions": [
+        "CA-SIGNER-FRESHNESS-NV-BOUNDARY"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Orchestrates GuardedSigner + AdmissionGate + TraceTree dispute replay across all 20 transcript mutation controls.",
+      "migration_blocker": null,
+      "name": "SHRINCVM-02 Transcript & Admission Campaign Runner",
+      "notes": "Zero ECC; pure SHRINCS reference + SHA-256 trace verification.",
+      "path_id": "SRC-EXP02-01",
+      "related_symbols": [],
+      "source_file": "src/shrincvm/experiment02.py",
+      "subsystem": "src/shrincvm",
+      "symbol": "run_campaign",
+      "target_architecture": "SHRINCS-native host regression suite."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-05",
+      "category": "proof_verification",
+      "consensus_assumptions": [
+        "CA-WOTS-2R-MULTITARGET-FLOOR"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Zero-host-shortcut Boolean XOR/AND/INV verifier for balanced depth-2 stateful SHRINCS (11,434,868 AND, 501 cached-midstate SHA blocks).",
+      "migration_blocker": null,
+      "name": "Full Static Boolean Stateful SHRINCS Verifier Circuit (501 SHA-256 Blocks)",
+      "notes": "Matches upstream shrincs_verify on 4/4 real leaves and rejects 16/16 oblivious adversarial negatives.",
+      "path_id": "SRC-BVM-BOOL-01",
+      "related_symbols": [],
+      "source_file": "src/shrincvm/bitvm/bool_verifier.py",
+      "subsystem": "src/shrincvm",
+      "symbol": "verify_stateful_boolean",
+      "target_architecture": "SHRINCS-native oblivious Boolean verifier (compacted to 7.08M AND in state/bitvm_bridge.py)."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-05",
+      "category": "proof_verification",
+      "consensus_assumptions": [],
+      "evidence_class": "executed",
+      "mechanism": "Actor-isolated Zahur-Rosulek-Evans Free-XOR + Half-Gates SHA-256 garbling, wire label SHA-256 commitments, and exact global Delta recovery on equivocation.",
+      "migration_blocker": null,
+      "name": "BitVM3 Free-XOR + Half-Gates Garbler & Label Equivocation Slashing",
+      "notes": "Pure symmetric SHA-256 garbling; zero elliptic-curve operations.",
+      "path_id": "SRC-BVM-GARB-01",
+      "related_symbols": [
+        "Garbler.open_inputs",
+        "Garbler.leak_equivocation_pair",
+        "Evaluator.check_equivocation"
+      ],
+      "source_file": "src/shrincvm/bitvm/garble.py",
+      "subsystem": "src/shrincvm",
+      "symbol": "Garbler.garble",
+      "target_architecture": "SHRINCS-native BitVM3 garbled verifier (cut-and-choose amplification tracked separately as UNSUP-07)."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-05",
+      "category": "dispute_slashing",
+      "consensus_assumptions": [
+        "CA-WOTS-2R-MULTITARGET-FLOOR"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "32-byte untweaked OP_SHA256 Winternitz OTS (w=16 + checksum) committing all 507 SHRINCS+execution DAG chunks with zero-secret watcher audit.",
+      "migration_blocker": null,
+      "name": "BitVM2 Untweaked OP_SHA256 WOTS Sign/Verify/Equivocation & 507-Chunk DAG",
+      "notes": "Zero ECC in WOTS signing/auditing; L1 transaction linking is separately classified in tapscript_compiler.py & native_bitvm.py.",
+      "path_id": "SRC-BVM-CHUNK-01",
+      "related_symbols": [
+        "verify_wots_signature",
+        "verify_wots_equivocation",
+        "BitVMOperator.build_assert",
+        "BitVMWatcher.audit"
+      ],
+      "source_file": "src/shrincvm/bitvm/chunked_protocol.py",
+      "subsystem": "src/shrincvm",
+      "symbol": "WotsKeypair.sign",
+      "target_architecture": "SHRINCS-native hash-based BitVM2 assertion & zero-secret watcher fraud detection."
+    },
+    {
+      "auth_class": "classical-required",
+      "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+      "campaign_origin": "SHRINCVM-05",
+      "category": "signing",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Pure-Python secp256k1 BIP-340 x-only Schnorr signing and verification over tagged challenge hashes.",
+      "migration_blocker": "Bitcoin Core 31.1 consensus requires secp256k1 BIP-340 Schnorr for OP_CHECKSIG and Taproot key-path spending.",
+      "name": "BIP-340 secp256k1 Schnorr Keygen, Sign, and Verify",
+      "notes": "Foundational classical ECC primitive imported by all on-chain regtest protocols.",
+      "path_id": "SRC-BVM-TAP-01",
+      "related_symbols": [
+        "schnorr_verify",
+        "xonly_pubkey"
+      ],
+      "source_file": "src/shrincvm/bitvm/taproot.py",
+      "subsystem": "src/shrincvm",
+      "symbol": "schnorr_sign",
+      "target_architecture": "Retire BIP-340 Schnorr in favor of BIP-360 P2MR + OP_CTV/OP_TEMPLATEHASH and/or native OP_CHECKSHRINCS."
+    },
+    {
+      "auth_class": "classical-required",
+      "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+      "campaign_origin": "SHRINCVM-05",
+      "category": "taptree_output",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP341-KEYPATH-CRQC",
+        "CA-MISSING-BIP360-P2MR"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Computes secp256k1 Taproot output key Q = P + H_TapTweak(P||m)*G, tweaked private key d_Q, and balanced TapTree output.",
+      "migration_blocker": "BIP-341 requires secp256k1 point tweaking Q = P + H(P||m)*G, exposing every P2TR output to CRQC key-path bypass.",
+      "name": "BIP-341 Taproot Output Key Tweak, Key-Path Sign & TapTree Builder",
+      "notes": "Even with BIP341_NUMS_X internal key, Q remains a secp256k1 curve point vulnerable to Shor's algorithm.",
+      "path_id": "SRC-BVM-TAP-02",
+      "related_symbols": [
+        "tweak_seckey",
+        "build_taptree"
+      ],
+      "source_file": "src/shrincvm/bitvm/taproot.py",
+      "subsystem": "src/shrincvm",
+      "symbol": "tweak_pubkey",
+      "target_architecture": "Replace P2TR output tweaking with keypath-less BIP-360 Pay-to-Merkle-Root (P2MR) outputs."
+    },
+    {
+      "auth_class": "classical-required",
+      "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+      "campaign_origin": "SHRINCVM-05",
+      "category": "signing",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP341-KEYPATH-CRQC"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Computes BIP-341 key-path and BIP-342 script-path tagged TapSighash digests consumed exclusively by BIP-340 Schnorr signing.",
+      "migration_blocker": "Sighash computation directly feeds secp256k1 BIP-340 Schnorr signatures on Core 31.1.",
+      "name": "BIP-341/342 Taproot Sighash Digest Computation",
+      "notes": "Used across all BitVM2, Rubin, Ark, LN-DLC, UTXORef, and WHIR regtest spend transactions.",
+      "path_id": "SRC-BVM-TAP-03",
+      "related_symbols": [],
+      "source_file": "src/shrincvm/bitvm/taproot.py",
+      "subsystem": "src/shrincvm",
+      "symbol": "taproot_sighash",
+      "target_architecture": "Bind sighash digests to BIP-363 OP_CHECKSHRINCS or replace interactive signing with OP_CTV/OP_TEMPLATEHASH."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-05",
+      "category": "tapscript",
+      "consensus_assumptions": [
+        "CA-BIP342-TAPSCRIPT-LIMITS",
+        "CA-CORE31-MEMPOOL-STANDARDNESS",
+        "CA-WOTS-2R-MULTITARGET-FLOOR"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Pure OP_SHA256 WOTS + 64-round u4-LUT SHA-256 Tapscript leaf proving a forged SHRINCS WOTS+C F link (ZERO OP_CHECKSIG).",
+      "migration_blocker": null,
+      "name": "Permissionless BitVM2 Disprove SHRINCS WOTS+C F-Chain Tapscript (67,146 vB)",
+      "notes": "Mined on Bitcoin Core 31.1 regtest at 67,146 vB (67,130 vB under active-240 skewed TapTree).",
+      "path_id": "SRC-BVM-TS-01",
+      "related_symbols": [
+        "emit_wots_verify",
+        "U4Sha256Tapscript.compile_compress",
+        "eval_tapscript"
+      ],
+      "source_file": "src/shrincvm/bitvm/tapscript_compiler.py",
+      "subsystem": "src/shrincvm",
+      "symbol": "compile_disprove_shrincs_f",
+      "target_architecture": "SHRINCS-native permissionless Tapscript leaf (compactable via OP_CAT; hosted directly under BIP-360 P2MR)."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-05",
+      "category": "tapscript",
+      "consensus_assumptions": [
+        "CA-BIP342-TAPSCRIPT-LIMITS",
+        "CA-CORE31-MEMPOOL-STANDARDNESS",
+        "CA-WOTS-2R-MULTITARGET-FLOOR"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Pure OP_SHA256 WOTS + 64-round u4-LUT SHA-256 Tapscript leaf proving a forged SHRINCS FXMSS Merkle parent node (ZERO OP_CHECKSIG).",
+      "migration_blocker": null,
+      "name": "Permissionless BitVM2 Disprove SHRINCS FXMSS Merkle H-Node Tapscript (68,944 vB)",
+      "notes": "Mined on Bitcoin Core 31.1 regtest at 68,944 vB.",
+      "path_id": "SRC-BVM-TS-02",
+      "related_symbols": [],
+      "source_file": "src/shrincvm/bitvm/tapscript_compiler.py",
+      "subsystem": "src/shrincvm",
+      "symbol": "compile_disprove_shrincs_h",
+      "target_architecture": "SHRINCS-native permissionless Tapscript leaf (compactable via OP_CAT; hosted directly under BIP-360 P2MR)."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-05",
+      "category": "tapscript",
+      "consensus_assumptions": [
+        "CA-BIP342-TAPSCRIPT-LIMITS",
+        "CA-CORE31-MEMPOOL-STANDARDNESS",
+        "CA-WOTS-2R-MULTITARGET-FLOOR"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Pure OP_SHA256 WOTS + 64-round u4-LUT SHA-256 Tapscript leaf proving invalid WOTS+C grinding counter or sum!=240 (ZERO OP_CHECKSIG).",
+      "migration_blocker": null,
+      "name": "Permissionless BitVM2 Disprove SHRINCS H_grind + Sum=240 Tapscript (69,143 vB)",
+      "notes": "Mined on Bitcoin Core 31.1 regtest at 69,143 vB.",
+      "path_id": "SRC-BVM-TS-03",
+      "related_symbols": [],
+      "source_file": "src/shrincvm/bitvm/tapscript_compiler.py",
+      "subsystem": "src/shrincvm",
+      "symbol": "compile_disprove_shrincs_grind_sum",
+      "target_architecture": "SHRINCS-native permissionless Tapscript leaf (compactable via OP_CAT; hosted directly under BIP-360 P2MR)."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-05",
+      "category": "tapscript",
+      "consensus_assumptions": [
+        "CA-BIP342-TAPSCRIPT-LIMITS",
+        "CA-WOTS-2R-MULTITARGET-FLOOR"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Pure OP_SHA256 WOTS Tapscript leaf proving final FXMSS root != committed sf_root (ZERO OP_CHECKSIG).",
+      "migration_blocker": null,
+      "name": "Permissionless BitVM2 Disprove SHRINCS sf_root Mismatch Tapscript (1,932 vB)",
+      "notes": "Mined on Bitcoin Core 31.1 regtest at 1,932 vB.",
+      "path_id": "SRC-BVM-TS-04",
+      "related_symbols": [],
+      "source_file": "src/shrincvm/bitvm/tapscript_compiler.py",
+      "subsystem": "src/shrincvm",
+      "symbol": "compile_disprove_shrincs_root",
+      "target_architecture": "SHRINCS-native permissionless Tapscript leaf hosted directly under BIP-360 P2MR."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-05",
+      "category": "tapscript",
+      "consensus_assumptions": [
+        "CA-BIP342-TAPSCRIPT-LIMITS",
+        "CA-WOTS-2R-MULTITARGET-FLOOR"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Pure OP_SHA256 WOTS + arithmetic Tapscript leaf proving a faulty program transition under a valid SHRINCS signature (ZERO OP_CHECKSIG).",
+      "migration_blocker": null,
+      "name": "Permissionless BitVM2 Disprove Execution Step MUL 2 Tapscript (1,999 vB)",
+      "notes": "Mined on Bitcoin Core 31.1 regtest at 1,999 vB.",
+      "path_id": "SRC-BVM-TS-05",
+      "related_symbols": [],
+      "source_file": "src/shrincvm/bitvm/tapscript_compiler.py",
+      "subsystem": "src/shrincvm",
+      "symbol": "compile_disprove_exec_step",
+      "target_architecture": "SHRINCS-native permissionless Tapscript leaf hosted directly under BIP-360 P2MR."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-05",
+      "category": "dispute_slashing",
+      "consensus_assumptions": [
+        "CA-BIP342-TAPSCRIPT-LIMITS",
+        "CA-WOTS-2R-MULTITARGET-FLOOR"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Pure OP_SHA256 Tapscript leaf proving conflicting BitVM2 WOTS openings on the same chunk key (ZERO OP_CHECKSIG).",
+      "migration_blocker": null,
+      "name": "Permissionless BitVM2 Disprove WOTS Equivocation Tapscript (3,717 vB)",
+      "notes": "Mined on Bitcoin Core 31.1 regtest at 3,717 vB (and 750 vB in rubin_state).",
+      "path_id": "SRC-BVM-TS-06",
+      "related_symbols": [],
+      "source_file": "src/shrincvm/bitvm/tapscript_compiler.py",
+      "subsystem": "src/shrincvm",
+      "symbol": "compile_disprove_equivocation",
+      "target_architecture": "SHRINCS-native permissionless WOTS slashing leaf hosted directly under BIP-360 P2MR."
+    },
+    {
+      "auth_class": "hybrid",
+      "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+      "campaign_origin": "SHRINCVM-05",
+      "category": "tapscript",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP342-TAPSCRIPT-LIMITS",
+        "CA-MISSING-COVENANTS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Verifies 32 B OP_SHA256 WOTS chunk openings AND enforces <operator_xonly> OP_CHECKSIG to bind Assert outputs.",
+      "migration_blocker": "Requires <operator_xonly> OP_CHECKSIG for transaction-output binding because Core 31.1 lacks OP_CTV / OP_TEMPLATEHASH.",
+      "name": "BitVM2 Assert Tapscript (OP_SHA256 WOTS Commitments + Operator Schnorr)",
+      "notes": "Combines PQ hash-based WOTS commitments with classical Schnorr authorization (18,076 vB).",
+      "path_id": "SRC-BVM-TS-07",
+      "related_symbols": [],
+      "source_file": "src/shrincvm/bitvm/tapscript_compiler.py",
+      "subsystem": "src/shrincvm",
+      "symbol": "compile_assert_wots_script",
+      "target_architecture": "Replace operator Schnorr gate with BIP-360 P2MR + OP_CTV/OP_TEMPLATEHASH covenant binding to the exact Assert output."
+    },
+    {
+      "auth_class": "classical-required",
+      "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+      "campaign_origin": "SHRINCVM-05",
+      "category": "tapscript",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP68-CSV",
+        "CA-MISSING-COVENANTS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "<csv_blocks> OP_CHECKSEQUENCEVERIFY OP_DROP <committee_xonly> OP_CHECKSIG enforcing challenge delay + 1-of-N presigned settlement.",
+      "migration_blocker": "Honest BitVM2 Take settlement relies on presigned BIP-340 Schnorr committee/claimant signature due to missing Bitcoin covenants.",
+      "name": "BitVM2 Honest Take Timelock Tapscript (CSV + Presigned Committee Schnorr)",
+      "notes": "Executed natively at 153 vB (balanced) and 137 vB (skewed depth-1) on Bitcoin Core 31.1 regtest; also reused by rubin_state, ln_dlc, and whir_verifier.",
+      "path_id": "SRC-BVM-TS-08",
+      "related_symbols": [],
+      "source_file": "src/shrincvm/bitvm/tapscript_compiler.py",
+      "subsystem": "src/shrincvm",
+      "symbol": "compile_take_timelock_script",
+      "target_architecture": "Replace presigned Schnorr Take with CSV + OP_CTV/OP_TEMPLATEHASH output-template lock inside BIP-360 P2MR."
+    },
+    {
+      "auth_class": "hybrid",
+      "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+      "campaign_origin": "SHRINCVM-05",
+      "category": "settlement",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP341-KEYPATH-CRQC",
+        "CA-BIP342-TAPSCRIPT-LIMITS",
+        "CA-CORE31-MEMPOOL-STANDARDNESS",
+        "CA-BIP68-CSV",
+        "CA-MISSING-BIP360-P2MR",
+        "CA-MISSING-COVENANTS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Executes live Core 31.1 regtest Funding -> Assert (WOTS+Schnorr) -> Honest Take (CSV+Schnorr) / 6 pure-SHA-256 Disprove leaves + Scenario 7 BIP-341 key-path bypass control.",
+      "migration_blocker": "Enclosing P2TR outputs retain BIP-341 key-path CRQC residual (Scenario 7, 111 vB) and Assert/Take linking requires presigned Schnorr.",
+      "name": "End-to-End Native Bitcoin Core 31.1 BitVM2-SHRINCS Contract Graph Suite",
+      "notes": "23/23 tx checks passed on isolated Bitcoin Core 31.1.0 regtest.",
+      "path_id": "SRC-BVM-NAT-01",
+      "related_symbols": [],
+      "source_file": "src/shrincvm/bitvm/native_bitvm.py",
+      "subsystem": "src/shrincvm",
+      "symbol": "run_native_bitvm_suite",
+      "target_architecture": "BIP-360 P2MR output containers + OP_CTV/OP_TEMPLATEHASH covenant linking over the existing pure-SHA-256 Disprove leaves."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-06",
+      "category": "signing",
+      "consensus_assumptions": [
+        "CA-WOTS-2R-MULTITARGET-FLOOR"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Curated ~600 B asymmetric FXMSS profiles (WALLET_SINGLE_UTXO_600, CONTRACT_BITVM_600, WALLET_ACTIVE_600, WALLET_BIPOLAR_DEEP) 100% compatible with unmodified upstream shrincs_verify.",
+      "migration_blocker": null,
+      "name": "Asymmetric Shallow/Deep FXMSS, BXMSS, and UXMSS Keygen & Stateful/Stateless Signing",
+      "notes": "Zero ECC; produces 548-660 B stateful signatures and 5,777 B stateless SLH-DSA fallback.",
+      "path_id": "STATE-PROF-01",
+      "related_symbols": [
+        "fxmss_profile_sign_stateful",
+        "fxmss_profile_sign_stateless",
+        "fxmss_profile_verify_stateful",
+        "parse_stateful_signature_header"
+      ],
+      "source_file": "state/profiles.py",
+      "subsystem": "state",
+      "symbol": "fxmss_profile_keygen",
+      "target_architecture": "SHRINCS-native PQ signature engine (direct L1 spend target: BIP-363 OP_CHECKSHRINCS)."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-06",
+      "category": "verification",
+      "consensus_assumptions": [
+        "CA-WOTS-2R-MULTITARGET-FLOOR"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Programmatically enforces Yukon 2/R ROM chain floor, rejects unsafe 16 B untweaked WOTS truncation, and blocks all 6 closed Yukon/Delving traps.",
+      "migration_blocker": null,
+      "name": "FXMSS Configuration & Yukon 2/R / Untweaked Multi-Target Security Auditor",
+      "notes": "Zero ECC; enforces exact discrete parameter safety.",
+      "path_id": "STATE-PROF-02",
+      "related_symbols": [],
+      "source_file": "state/profiles.py",
+      "subsystem": "state",
+      "symbol": "audit_configuration_safety",
+      "target_architecture": "SHRINCS-native cryptographic parameter safety gate."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-06",
+      "category": "key_management",
+      "consensus_assumptions": [
+        "CA-SIGNER-FRESHNESS-NV-BOUNDARY"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "HMAC-SHA256 deterministic 48-byte seed derivation, 6-round Feistel PRP O(1) self-explaining pk_seed lookup, and 44 B seed-masked HMAC-authenticated OP_RETURN subaccount announcements (Delving #3583/#3666/#3810).",
+      "migration_blocker": null,
+      "name": "Seed-Bound SHRINCS Key Derivation, Feistel Reverse Lookup & Masked OP_RETURN Recovery",
+      "notes": "Zero ECC; eliminates BXMSS depth-24 scanning DoS via O(1) Feistel inversion.",
+      "path_id": "STATE-DERIV-01",
+      "related_symbols": [
+        "DeterministicKeyDeriver.reverse_lookup_pk_seed",
+        "DeterministicKeyDeriver.encode_subaccount_announcement",
+        "DeterministicKeyDeriver.decode_subaccount_announcement",
+        "SubaccountPolicyState.signing_mode_for_subaccount"
+      ],
+      "source_file": "state/derivation.py",
+      "subsystem": "state",
+      "symbol": "DeterministicKeyDeriver.derive_seed48",
+      "target_architecture": "SHRINCS-native deterministic HD derivation and stateless-recovery policy engine."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-06",
+      "category": "state_management",
+      "consensus_assumptions": [
+        "CA-SIGNER-FRESHNESS-NV-BOUNDARY"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "O_CREAT|O_EXCL lockfile + fsync'd JSONL Store-then-Sign lease journal binding each leaf slot to a ContractScope digest and escalating crash-stranded primaries to asymmetric reserve leaves.",
+      "migration_blocker": null,
+      "name": "Contract-Scoped Durable Store-then-Sign Fsync WAL & Exclusive Lock",
+      "notes": "Software durability executed on local filesystem; whole-disk hardware rollback resistance tracked in UNSUP-06.",
+      "path_id": "STATE-STOR-01",
+      "related_symbols": [
+        "DurableStateWAL.commit_release",
+        "DurableStateWAL.mark_exhausted_durable"
+      ],
+      "source_file": "state/storage.py",
+      "subsystem": "state",
+      "symbol": "DurableStateWAL.reserve_for_sign",
+      "target_architecture": "SHRINCS-native durable WAL paired with future hardware secure-element monotonic NV counter."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-06",
+      "category": "state_management",
+      "consensus_assumptions": [
+        "CA-SIGNER-FRESHNESS-NV-BOUNDARY"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "HMAC-SHA256 authenticated counter envelopes replicated across n independent sites, rejecting rolled-back and tampered-counter DoS replicas.",
+      "migration_blocker": null,
+      "name": "Authenticated Multi-Site State Quorum (Rollback & Forged-Site Resilience)",
+      "notes": "Pure symmetric HMAC-SHA256 quorum; zero ECC.",
+      "path_id": "STATE-STOR-02",
+      "related_symbols": [
+        "RedundantStateQuorum.verify_envelope",
+        "RedundantStateQuorum.resolve_state"
+      ],
+      "source_file": "state/storage.py",
+      "subsystem": "state",
+      "symbol": "RedundantStateQuorum.commit_all_sites",
+      "target_architecture": "SHRINCS-native multi-site quorum state freshness."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-06",
+      "category": "key_management",
+      "consensus_assumptions": [],
+      "evidence_class": "executed",
+      "mechanism": "Stores only public SHA-256 FXMSS Merkle nodes (zero secret key material), verified against sf_root on load, delivering 17.31x-64.44x signing speedup.",
+      "migration_blocker": null,
+      "name": "Public FXMSS Tree Cache & O(h) BDS Auth-Path Integrity Verification",
+      "notes": "Bit-exact across all asymmetric profiles and 16/16 BXMSS-4 BDS traversal steps.",
+      "path_id": "STATE-CACHE-01",
+      "related_symbols": [
+        "FxmsTreeCache.build",
+        "BdsTraversalState.advance"
+      ],
+      "source_file": "state/caching.py",
+      "subsystem": "state",
+      "symbol": "FxmsTreeCache.verify_cache_integrity",
+      "target_architecture": "SHRINCS-native signing acceleration cache."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-06",
+      "category": "state_management",
+      "consensus_assumptions": [
+        "CA-SIGNER-FRESHNESS-NV-BOUNDARY"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "p=32 packed sparse SHA-256 Merkle tree (2^32 keys) verified in O(1) RAM against a single 32-byte hardware root anchor with monotonic counter transitions.",
+      "migration_blocker": null,
+      "name": "Height-27 Packed Sparse Merkle Host State Offload & 32 B Streaming Anchor",
+      "notes": "Pure SHA-256 streaming verifier; zero ECC.",
+      "path_id": "STATE-OFFLOAD-01",
+      "related_symbols": [
+        "PackedSparseMerkleState.open_key",
+        "PackedSparseMerkleState.set_counter"
+      ],
+      "source_file": "state/merkle_offload.py",
+      "subsystem": "state",
+      "symbol": "StreamingHardwareStateAnchor.verify_and_advance_stream",
+      "target_architecture": "SHRINCS-native constant-RAM device anchor (awaiting physical secure-element NV silicon qualification)."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-06",
+      "category": "signing",
+      "consensus_assumptions": [
+        "CA-SIGNER-FRESHNESS-NV-BOUNDARY",
+        "CA-WOTS-2R-MULTITARGET-FLOOR"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Combines deterministic seed derivation, public tree cache, DurableStateWAL crash-reserve escalation, stateless fallback on exhaustion, and WOTS+C leaf-reuse equivocation proof extraction.",
+      "migration_blocker": null,
+      "name": "Turnkey ~600 B SHRINCS Wallet Lifecycle & Leaf-Reuse Equivocation Detector",
+      "notes": "Zero ECC; forms the foundation for SHRINCVM-08 unified lifecycle.",
+      "path_id": "STATE-WAL-01",
+      "related_symbols": [
+        "ShrincsWalletStateManager.restore_from_seed",
+        "ShrincsWalletStateManager.derive_receive_address",
+        "ShrincsWalletStateManager.reverse_lookup_pubkey",
+        "detect_shrincs_equivocation"
+      ],
+      "source_file": "state/wallet.py",
+      "subsystem": "state",
+      "symbol": "ShrincsWalletStateManager.sign_spend",
+      "target_architecture": "SHRINCS-native single-wallet PQ signing lifecycle."
+    },
+    {
+      "auth_class": "hybrid",
+      "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+      "campaign_origin": "SHRINCVM-06",
+      "category": "signing",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-SIGNER-FRESHNESS-NV-BOUNDARY"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Enforces atomic preflight & completeness across mixed PSBT inputs requiring both stateful SHRINCS signatures and classical BIP-340 / P-521 Schnorr signatures (Delving #3864).",
+      "migration_blocker": "Coordinates hybrid transitional PSBTs containing classical BIP-340 inputs alongside SHRINCS inputs.",
+      "name": "PSBT All-or-None Multi-Method Coordinator (SHRINCS + Classical Schnorr)",
+      "notes": "Prevents burning stateful SHRINCS leaves when co-signing classical inputs fail preflight.",
+      "path_id": "STATE-WAL-02",
+      "related_symbols": [
+        "PsbtAllOrNoneCoordinator.verify_psbt_completeness"
+      ],
+      "source_file": "state/wallet.py",
+      "subsystem": "state",
+      "symbol": "PsbtAllOrNoneCoordinator.preflight_validate",
+      "target_architecture": "Pure PQ PSBT signing once all spend inputs migrate to BIP-360 P2MR / BIP-363 SHRINCS outputs."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-06",
+      "category": "proof_verification",
+      "consensus_assumptions": [],
+      "evidence_class": "executed",
+      "mechanism": "SHA-256 ordered state-continuity batch commitment catching 6/6 tamper modes plus a 45,918-AND BitVM3 garbled monotonic state-leaf increment circuit.",
+      "migration_blocker": null,
+      "name": "ShrincsStateBatchV1 Ordered Lineage Commit, Audit & Garbled Monotonic Increment",
+      "notes": "Reused across Ark OOR lineages and UTXORef V2 checkpoint batches.",
+      "path_id": "STATE-BVM-01",
+      "related_symbols": [
+        "audit_state_batch",
+        "run_garbled_state_increment_demo"
+      ],
+      "source_file": "state/bitvm_bridge.py",
+      "subsystem": "state",
+      "symbol": "commit_state_batch",
+      "target_architecture": "SHRINCS-native state lineage & garbled monotonic counter proof."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-06",
+      "category": "proof_verification",
+      "consensus_assumptions": [
+        "CA-WOTS-2R-MULTITARGET-FLOOR",
+        "CA-CORE31-MEMPOOL-STANDARDNESS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Exploits exact WOTS+C constant-sum=240 invariant to compact BitVM2 DAG to 268 chunks (-47.14%) and oblivious Boolean verifier to 7,082,362 AND / 216.14 MiB Half-Gates (-38.06%).",
+      "migration_blocker": null,
+      "name": "Active-240 Compacted BitVM2 DAG & Oblivious 7.08M-AND BooleanShrincs240Verifier",
+      "notes": "Zero ECC; 4/4 valid leaves accepted, 8/8 oblivious adversarial negatives rejected.",
+      "path_id": "STATE-BVM-02",
+      "related_symbols": [
+        "verify_active_240_schedule",
+        "discrete_parameter_frontier_audit"
+      ],
+      "source_file": "state/bitvm_bridge.py",
+      "subsystem": "state",
+      "symbol": "BooleanShrincs240Verifier.verify",
+      "target_architecture": "SHRINCS-native compacted BitVM2/BitVM3 SHRINCS verifier."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-06",
+      "category": "dispute_slashing",
+      "consensus_assumptions": [
+        "CA-BIP342-TAPSCRIPT-LIMITS",
+        "CA-CORE31-MEMPOOL-STANDARDNESS",
+        "CA-WOTS-2R-MULTITARGET-FLOOR"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Extracts colliding WOTS+C chain step from two distinct SHRINCS signatures on the same (sf_root, leaf_height, leaf_index) and compiles a permissionless ~65.4 kvB pure OP_SHA256 + 64-round u4 SHA-256 slashing Tapscript (ZERO OP_CHECKSIG).",
+      "migration_blocker": null,
+      "name": "Permissionless 64-Round SHA-256 DISPROVE_SHRINCS_EQUIVOCATION Tapscript Leaf",
+      "notes": "Executed natively on Bitcoin Core 31.1 regtest across SHRINCVM-06, rubin_state, ark, ln_dlc, and utxoref (~65.4 kvB).",
+      "path_id": "STATE-BVM-03",
+      "related_symbols": [
+        "extract_equivocation_preimage_from_sigs"
+      ],
+      "source_file": "state/bitvm_bridge.py",
+      "subsystem": "state",
+      "symbol": "compile_disprove_shrincs_equivocation",
+      "target_architecture": "SHRINCS-native universal equivocation slashing leaf (compactable via OP_CAT; keypath-free under BIP-360 P2MR)."
+    },
+    {
+      "auth_class": "hybrid",
+      "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+      "campaign_origin": "SHRINCVM-06",
+      "category": "taptree_output",
+      "consensus_assumptions": [
+        "CA-BIP341-KEYPATH-CRQC",
+        "CA-BIP342-TAPSCRIPT-LIMITS",
+        "CA-CORE31-MEMPOOL-STANDARDNESS",
+        "CA-MISSING-BIP360-P2MR"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Huffman-skewed TapTree placing high-frequency settlement leaves at depth 1 (65 B control block) and certifying max_push<=520, peak_stack<=1000, vsize<100 kvB \u2014 wrapped in a BIP-341 secp256k1 tweaked P2TR output.",
+      "migration_blocker": "BIP-341 output container embeds secp256k1 tweaked key Q = P + H(P||m)*G, leaving key-path CRQC residual.",
+      "name": "Skewed Asymmetric BIP-341 TapTree Builder & Core 31.1 Resource Certifier",
+      "notes": "Used universally across SHRINCVM-06 and all five SHRINCVM-07 protocol suites.",
+      "path_id": "STATE-BVM-04",
+      "related_symbols": [
+        "certify_taptree_resources"
+      ],
+      "source_file": "state/bitvm_bridge.py",
+      "subsystem": "state",
+      "symbol": "build_asymmetric_taptree",
+      "target_architecture": "Retain identical Huffman-skewed Merkle tree and resource certifier directly over keypath-less BIP-360 P2MR outputs."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "signing",
+      "consensus_assumptions": [],
+      "evidence_class": "executed",
+      "mechanism": "Pure SHA-256 bitwise Lamport one-time state signatures with dual-preimage equivocation extraction and reuse forgery negative control.",
+      "migration_blocker": null,
+      "name": "Bitwise OP_SHA256 Lamport 16-Bit State Sign, Verify & Equivocation Extraction",
+      "notes": "Zero ECC; models rubin.io 5-byte/16-bit hash-signed state disclosure.",
+      "path_id": "RUBIN-LAMP-01",
+      "related_symbols": [
+        "verify_lamport_state_signature",
+        "extract_lamport_equivocation",
+        "forge_reused_lamport_combination"
+      ],
+      "source_file": "protocols/rubin_state/lamport_state.py",
+      "subsystem": "protocols/rubin_state",
+      "symbol": "LamportStateKeypair.sign",
+      "target_architecture": "SHRINCS-native hash-based one-time state commitment primitive."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "dispute_slashing",
+      "consensus_assumptions": [
+        "CA-BIP342-TAPSCRIPT-LIMITS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Permissionless pure OP_SHA256 Tapscript verifying both preimage_0 and preimage_1 for a reused bit slot (ZERO OP_CHECKSIG; 202 vB mined on Core 31.1).",
+      "migration_blocker": null,
+      "name": "Permissionless Lamport Dual-Preimage Equivocation Slashing Tapscript (202 vB)",
+      "notes": "Zero ECC opcodes inside script leaf.",
+      "path_id": "RUBIN-LAMP-02",
+      "related_symbols": [],
+      "source_file": "protocols/rubin_state/lamport_state.py",
+      "subsystem": "protocols/rubin_state",
+      "symbol": "compile_rubin_lamport_equivocation_slash",
+      "target_architecture": "SHRINCS-native permissionless hash-slashing leaf hosted inside BIP-360 P2MR."
+    },
+    {
+      "auth_class": "hybrid",
+      "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "tapscript",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP342-TAPSCRIPT-LIMITS",
+        "CA-MISSING-COVENANTS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Decodes 16-bit integer state via pure OP_SHA256 Lamport preimages and enforces <auth_xonly> OP_CHECKSIGVERIFY when binding the spend to specific L1 outputs (600 vB on Core 31.1).",
+      "migration_blocker": "Requires <auth_xonly> OP_CHECKSIGVERIFY for L1 output binding because Core 31.1 lacks OP_CTV / OP_TEMPLATEHASH.",
+      "name": "Rubin Lamport State Transition Tapscript (OP_SHA256 Decode + Schnorr TX Binding)",
+      "notes": "Pure hash-based when auth_xonly=None; regtest runner enables auth_xonly to bind state outputs.",
+      "path_id": "RUBIN-LAMP-03",
+      "related_symbols": [],
+      "source_file": "protocols/rubin_state/lamport_state.py",
+      "subsystem": "protocols/rubin_state",
+      "symbol": "compile_rubin_lamport_state_script",
+      "target_architecture": "Pair pure OP_SHA256 Lamport decoding with OP_CTV/OP_TEMPLATEHASH covenant output binding inside BIP-360 P2MR."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "signing",
+      "consensus_assumptions": [
+        "CA-WOTS-2R-MULTITARGET-FLOOR"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "6-key untweaked 32 B OP_SHA256 WOTS signing over old/new sequence, balances, and anti-replay state tags.",
+      "migration_blocker": null,
+      "name": "WOTS Multi-Variable State Transition Signer & Verifier",
+      "notes": "Zero ECC; enforces monotonic seq, balance conservation, and tag inequality.",
+      "path_id": "RUBIN-SM-01",
+      "related_symbols": [
+        "verify_wots_transition_signatures"
+      ],
+      "source_file": "protocols/rubin_state/taproot_state_machine.py",
+      "subsystem": "protocols/rubin_state",
+      "symbol": "WotsStateTransitionSigner.sign_transition",
+      "target_architecture": "SHRINCS-native hash-based state-transition signatures."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "signing",
+      "consensus_assumptions": [
+        "CA-SIGNER-FRESHNESS-NV-BOUNDARY",
+        "CA-WOTS-2R-MULTITARGET-FLOOR"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Authorizes state transitions with CONTRACT_BITVM_600 / WALLET_SINGLE_UTXO_600 stateful SHRINCS signatures guarded by DurableStateWAL crash-reserve escalation.",
+      "migration_blocker": null,
+      "name": "SHRINCS Stateful State-Machine Controller (DurableStateWAL + Upstream Verify)",
+      "notes": "Zero ECC; verified 100% against upstream shrincs_verify.",
+      "path_id": "RUBIN-SM-02",
+      "related_symbols": [],
+      "source_file": "protocols/rubin_state/taproot_state_machine.py",
+      "subsystem": "protocols/rubin_state",
+      "symbol": "RubinShrincsStateController.advance_state",
+      "target_architecture": "SHRINCS-native PQ state controller."
+    },
+    {
+      "auth_class": "hybrid",
+      "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "tapscript",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP342-TAPSCRIPT-LIMITS",
+        "CA-WOTS-2R-MULTITARGET-FLOOR",
+        "CA-MISSING-COVENANTS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Verifies 6-key OP_SHA256 WOTS openings, monotonic seq_new > seq_old, balance conservation, tag inequality, plus <auth_xonly> OP_CHECKSIG TX binding (2,838 vB on Core 31.1).",
+      "migration_blocker": "Requires <auth_xonly> OP_CHECKSIG to bind output templates on unmodified Bitcoin Core 31.1.",
+      "name": "WOTS Monotonic + Conservation + Anti-Replay State Transition Tapscript (2,838 vB)",
+      "notes": "All state-transition invariants are checked purely via OP_SHA256 and Script arithmetic.",
+      "path_id": "RUBIN-SM-03",
+      "related_symbols": [],
+      "source_file": "protocols/rubin_state/taproot_state_machine.py",
+      "subsystem": "protocols/rubin_state",
+      "symbol": "compile_wots_state_transition_script",
+      "target_architecture": "Replace Schnorr TX binding with OP_CTV/OP_TEMPLATEHASH covenant verification inside BIP-360 P2MR."
+    },
+    {
+      "auth_class": "hybrid",
+      "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "taptree_output",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP341-KEYPATH-CRQC",
+        "CA-BIP342-TAPSCRIPT-LIMITS",
+        "CA-BIP68-CSV",
+        "CA-MISSING-BIP360-P2MR",
+        "CA-MISSING-COVENANTS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Certified skewed BIP-341 NUMS TapTree combining depth-1 SETTLE_STATE_CSV (Schnorr+CSV via compile_take_timelock_script), hybrid WOTS/Lamport updates, and permissionless WOTS/Lamport/SHRINCS equivocation slashes.",
+      "migration_blocker": "BIP-341 NUMS output retains key-path CRQC residual; depth-1 SETTLE_STATE_CSV and update binding use BIP-340 Schnorr.",
+      "name": "21-Leaf Skewed Rubin-SHRINCS Taproot State Machine Tree",
+      "notes": "All 21 leaves pass Core 31.1 compile-time resource certification.",
+      "path_id": "RUBIN-SM-04",
+      "related_symbols": [],
+      "source_file": "protocols/rubin_state/taproot_state_machine.py",
+      "subsystem": "protocols/rubin_state",
+      "symbol": "build_rubin_shrincs_state_taptree",
+      "target_architecture": "Keypath-less BIP-360 P2MR tree with OP_CTV/OP_TEMPLATEHASH settlement & update leaves plus pure PQ slashing leaves."
+    },
+    {
+      "auth_class": "hybrid",
+      "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "settlement",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP341-KEYPATH-CRQC",
+        "CA-BIP342-TAPSCRIPT-LIMITS",
+        "CA-CORE31-MEMPOOL-STANDARDNESS",
+        "CA-BIP68-CSV"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Executes 17 tx checks on isolated Core 31.1 regtest including Lamport/WOTS/SHRINCS slashes, hybrid state transitions, classical CSV settlement (137 vB), and classical S7 BIP-341 key-path bypass (111 vB).",
+      "migration_blocker": "Includes classical SETTLE_STATE_CSV (137 vB) and demonstrates BIP-341 key-path bypass (111 vB) under Core 31.1.",
+      "name": "Live Core 31.1 Rubin State Scripts Regtest Suite (Scenarios 1-7 incl. S7 Keypath Control)",
+      "notes": "17/17 checks passed (8 positive mined, 9 negative controls rejected).",
+      "path_id": "RUBIN-REG-01",
+      "related_symbols": [],
+      "source_file": "protocols/rubin_state/regtest_runner.py",
+      "subsystem": "protocols/rubin_state",
+      "symbol": "run_rubin_state_regtest",
+      "target_architecture": "Migrate regtest suite to BIP-360 P2MR + covenant-native state transitions when activated."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "signing",
+      "consensus_assumptions": [
+        "CA-SIGNER-FRESHNESS-NV-BOUNDARY",
+        "CA-WOTS-2R-MULTITARGET-FLOOR"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "WAL-guarded <600 B SHRINCS stateful authorization for round boarding intents and SHA-256 ShrincsStateBatchV1 VTXO lineage anchors.",
+      "migration_blocker": null,
+      "name": "Ark Scoped Stateful SHRINCS Signer, Boarding Intent & ShrincsStateBatchV1 Lineage",
+      "notes": "Zero ECC in SHRINCS boarding attestation and lineage batching.",
+      "path_id": "ARK-SIGN-01",
+      "related_symbols": [
+        "ArkProtocolEngine.create_boarding_intent",
+        "ArkProtocolEngine.verify_boarding_intent",
+        "ArkProtocolEngine.commit_lineage_batch"
+      ],
+      "source_file": "protocols/ark/engine.py",
+      "subsystem": "protocols/ark",
+      "symbol": "ArkShrincsSigner.sign_scoped",
+      "target_architecture": "SHRINCS-native off-chain Ark participant authorization and lineage commitment."
+    },
+    {
+      "auth_class": "classical-required",
+      "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "tapscript",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-MISSING-COVENANTS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "<asp_xonly> OP_CHECKSIG spending ASP connector outputs bound into 2-input atomic Forfeit transactions.",
+      "migration_blocker": "Connector output spend directly requires BIP-340 Schnorr OP_CHECKSIG under Core 31.1.",
+      "name": "Ark Connector Single-Sig Schnorr Tapscript Leaf",
+      "notes": "Pure secp256k1 consensus predicate.",
+      "path_id": "ARK-SCR-01",
+      "related_symbols": [],
+      "source_file": "protocols/ark/scripts.py",
+      "subsystem": "protocols/ark",
+      "symbol": "compile_single_sig_script",
+      "target_architecture": "Replace connector chains with covenant-native Ark (OP_CTV / OP_TEMPLATEHASH) + OP_CHECKSHRINCS inside BIP-360 P2MR."
+    },
+    {
+      "auth_class": "classical-required",
+      "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "tapscript",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-MISSING-COVENANTS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "<pk_0> OP_CHECKSIGVERIFY ... <pk_{n-1}> OP_CHECKSIG authorizing presigned binary VTXO tree fanout branches.",
+      "migration_blocker": "Interactive N-of-N VTXO tree presigning requires BIP-340 Schnorr because Core 31.1 lacks OP_CTV / OP_TEMPLATEHASH.",
+      "name": "Ark N-of-N Tree Unrolling Cosign Schnorr Tapscript Leaf",
+      "notes": "Core interactivity & ECC bottleneck of stock-Bitcoin Ark (covenant-less mode).",
+      "path_id": "ARK-SCR-02",
+      "related_symbols": [],
+      "source_file": "protocols/ark/scripts.py",
+      "subsystem": "protocols/ark",
+      "symbol": "compile_n_of_n_cosign_script",
+      "target_architecture": "Replace N-of-N presigned tree edges with non-interactive OP_CTV / OP_TEMPLATEHASH fanout covenants inside BIP-360 P2MR."
+    },
+    {
+      "auth_class": "classical-required",
+      "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "tapscript",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-MISSING-OP-CHECKSHRINCS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "<user_xonly> OP_CHECKSIGVERIFY <asp_xonly> OP_CHECKSIG placed at depth 1 (65 B control block) for fast forfeit and OOR spends.",
+      "migration_blocker": "Cooperative VTXO forfeiture and OOR transfer execution directly validate 2-of-2 BIP-340 Schnorr on Core 31.1.",
+      "name": "Ark Cooperative 2-of-2 Forfeit & OOR Schnorr Tapscript Leaf",
+      "notes": "Depth-1 happy path on every leaf VTXO.",
+      "path_id": "ARK-SCR-03",
+      "related_symbols": [],
+      "source_file": "protocols/ark/scripts.py",
+      "subsystem": "protocols/ark",
+      "symbol": "compile_coop_2of2_script",
+      "target_architecture": "2-of-2 BIP-363 OP_CHECKSHRINCS (or P2MR covenant + BitVM2) cooperative spend inside BIP-360 P2MR."
+    },
+    {
+      "auth_class": "classical-required",
+      "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "tapscript",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP68-CSV",
+        "CA-MISSING-OP-CHECKSHRINCS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "<exit_delta> OP_CHECKSEQUENCEVERIFY OP_DROP <owner_xonly> OP_CHECKSIG allowing unilateral VTXO exit without ASP cooperation.",
+      "migration_blocker": "Unilateral VTXO owner claim enforces BIP-340 Schnorr OP_CHECKSIG under Core 31.1.",
+      "name": "Ark Owner Unilateral CSV Exit Schnorr Tapscript Leaf",
+      "notes": "Executed across 2-hop and 3-hop OOR unilateral exits (145 vB).",
+      "path_id": "ARK-SCR-04",
+      "related_symbols": [],
+      "source_file": "protocols/ark/scripts.py",
+      "subsystem": "protocols/ark",
+      "symbol": "compile_owner_csv_exit_script",
+      "target_architecture": "CSV + BIP-363 OP_CHECKSHRINCS owner claim inside BIP-360 P2MR."
+    },
+    {
+      "auth_class": "classical-required",
+      "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "tapscript",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP65-CLTV",
+        "CA-MISSING-OP-CHECKSHRINCS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "<expiry_height> OP_CHECKLOCKTIMEVERIFY OP_DROP <asp_xonly> OP_CHECKSIG enabling single-tx liquidity reclamation after round expiry.",
+      "migration_blocker": "ASP round-expiry sweep directly requires BIP-340 Schnorr OP_CHECKSIG under Core 31.1.",
+      "name": "Ark ASP Round-Expiry CLTV Sweep Schnorr Tapscript Leaf",
+      "notes": "Placed at depth 1 (65 B CB, 138 vB) on Round Root TapTree.",
+      "path_id": "ARK-SCR-05",
+      "related_symbols": [],
+      "source_file": "protocols/ark/scripts.py",
+      "subsystem": "protocols/ark",
+      "symbol": "compile_asp_cltv_sweep_script",
+      "target_architecture": "CLTV + BIP-363 OP_CHECKSHRINCS ASP sweep inside BIP-360 P2MR."
+    },
+    {
+      "auth_class": "classical-required",
+      "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "tapscript",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP65-CLTV",
+        "CA-MISSING-OP-CHECKSHRINCS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "<refund_height> OP_CHECKLOCKTIMEVERIFY OP_DROP <sender_xonly> OP_CHECKSIG for expired VHTLC refund.",
+      "migration_blocker": "VHTLC timeout refund enforces BIP-340 Schnorr OP_CHECKSIG under Core 31.1.",
+      "name": "Arkade VHTLC CLTV Sender Refund Schnorr Tapscript Leaf",
+      "notes": "Pure secp256k1 + CLTV timeout branch.",
+      "path_id": "ARK-SCR-06",
+      "related_symbols": [],
+      "source_file": "protocols/ark/scripts.py",
+      "subsystem": "protocols/ark",
+      "symbol": "compile_vhtlc_refund_script",
+      "target_architecture": "CLTV + BIP-363 OP_CHECKSHRINCS sender refund inside BIP-360 P2MR."
+    },
+    {
+      "auth_class": "classical-required",
+      "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "taptree_output",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP341-KEYPATH-CRQC",
+        "CA-BIP65-CLTV",
+        "CA-MISSING-BIP360-P2MR",
+        "CA-MISSING-COVENANTS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Skewed BIP-341 NUMS P2TR tree combining exclusively Schnorr leaves (ASP expiry sweep, N-of-N tree unroll, coop round close).",
+      "migration_blocker": "Both BIP-341 P2TR output and all three branch leaves rely exclusively on secp256k1 ECC.",
+      "name": "Ark Branch & Round Root BIP-341 TapTree (Pure Schnorr Output Container)",
+      "notes": "Certified via certify_taptree_resources.",
+      "path_id": "ARK-SCR-07",
+      "related_symbols": [],
+      "source_file": "protocols/ark/scripts.py",
+      "subsystem": "protocols/ark",
+      "symbol": "build_branch_skewed_taptree",
+      "target_architecture": "BIP-360 P2MR + OP_CTV/OP_TEMPLATEHASH covenant fanout tree."
+    },
+    {
+      "auth_class": "classical-required",
+      "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "taptree_output",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP341-KEYPATH-CRQC",
+        "CA-MISSING-BIP360-P2MR",
+        "CA-MISSING-COVENANTS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Depth-0 BIP-341 NUMS P2TR output wrapping CONNECTOR_SPEND (<asp_xonly> OP_CHECKSIG).",
+      "migration_blocker": "Connector output container and spend leaf are exclusively secp256k1 ECC.",
+      "name": "Ark Connector BIP-341 TapTree (Pure Schnorr Output Container)",
+      "notes": "Atomically links 2-input Forfeit txs to round funding.",
+      "path_id": "ARK-SCR-08",
+      "related_symbols": [],
+      "source_file": "protocols/ark/scripts.py",
+      "subsystem": "protocols/ark",
+      "symbol": "build_connector_taptree",
+      "target_architecture": "Retire connector outputs via covenant-native Ark or host OP_CHECKSHRINCS connector inside BIP-360 P2MR."
+    },
+    {
+      "auth_class": "hybrid",
+      "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "tapscript",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP68-CSV",
+        "CA-MISSING-OP-CHECKSHRINCS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Commits 32-byte SHA-256(owner_shrincs_pk) into TapTree via <digest> OP_DROP, followed by CSV+2 and <asp_xonly> OP_CHECKSIG.",
+      "migration_blocker": "Anchors PQ key digest via OP_DROP while actual spend validation still enforces classical ASP Schnorr.",
+      "name": "Ark Forfeit Guard Tapscript (SHRINCS PK Digest Anchor + CSV + ASP Schnorr)",
+      "notes": "Explicitly documented commitment anchor \u2014 does not verify a SHRINCS signature in Script.",
+      "path_id": "ARK-SCR-09",
+      "related_symbols": [],
+      "source_file": "protocols/ark/scripts.py",
+      "subsystem": "protocols/ark",
+      "symbol": "compile_forfeit_guard_script",
+      "target_architecture": "Validate SHRINCS key directly via BIP-363 OP_CHECKSHRINCS inside BIP-360 P2MR."
+    },
+    {
+      "auth_class": "hybrid",
+      "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "taptree_output",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP341-KEYPATH-CRQC",
+        "CA-BIP65-CLTV",
+        "CA-BIP68-CSV",
+        "CA-MISSING-BIP360-P2MR"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Skewed BIP-341 NUMS VTXO TapTree combining depth-1 COOP_FORFEIT, OWNER_CSV_EXIT, ASP_EXPIRY_SWEEP, and SHRINCS-anchored ASP_FORFEIT_GUARD plus Bark vtxo-claim-export v1 manifest.",
+      "migration_blocker": "BIP-341 P2TR container exposes CRQC key-path bypass and all leaf spend routes use classical Schnorr.",
+      "name": "Ark Leaf VTXO Skewed BIP-341 TapTree & Bark Claim Manifest",
+      "notes": "Universally certified against Core 31.1 resource limits.",
+      "path_id": "ARK-SCR-10",
+      "related_symbols": [
+        "build_vtxo_claim_manifest"
+      ],
+      "source_file": "protocols/ark/scripts.py",
+      "subsystem": "protocols/ark",
+      "symbol": "build_vtxo_skewed_taptree",
+      "target_architecture": "BIP-360 P2MR VTXO tree with OP_CHECKSHRINCS + covenant exits."
+    },
+    {
+      "auth_class": "hybrid",
+      "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "tapscript",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP341-KEYPATH-CRQC",
+        "CA-BIP65-CLTV",
+        "CA-MISSING-BIP360-P2MR"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Combines 32-byte OP_SHA256 payment preimage verification with <receiver_xonly> OP_CHECKSIG inside a skewed BIP-341 VHTLC TapTree (163 vB mined).",
+      "migration_blocker": "Hashlock preimage check is PQ-safe, but receiver claim authorization and TapTree output require secp256k1 Schnorr / BIP-341.",
+      "name": "Arkade VHTLC Hashlock Claim Tapscript & Skewed VHTLC TapTree",
+      "notes": "Bridges Ark VTXOs to Lightning HTLCs.",
+      "path_id": "ARK-SCR-11",
+      "related_symbols": [
+        "build_vhtlc_skewed_taptree"
+      ],
+      "source_file": "protocols/ark/scripts.py",
+      "subsystem": "protocols/ark",
+      "symbol": "compile_vhtlc_claim_script",
+      "target_architecture": "OP_SHA256 payment hashlock + OP_CHECKSHRINCS receiver authentication inside BIP-360 P2MR."
+    },
+    {
+      "auth_class": "hybrid",
+      "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "covenant_presigning",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP341-KEYPATH-CRQC",
+        "CA-MISSING-COVENANTS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Verifies SHRINCS boarding intents then cosigns the full binary VTXO transaction tree and connector chain using BIP-340 N-of-N Schnorr.",
+      "migration_blocker": "Binary VTXO tree edges require interactive N-of-N BIP-340 Schnorr presigning on unmodified Core 31.1.",
+      "name": "Ark Round Tree Finalization & Presigned N-of-N Cosigning",
+      "notes": "Pairs PQ boarding intents with classical L1 tree presigning.",
+      "path_id": "ARK-ENG-01",
+      "related_symbols": [],
+      "source_file": "protocols/ark/engine.py",
+      "subsystem": "protocols/ark",
+      "symbol": "ArkProtocolEngine.finalize_round_from_anchor",
+      "target_architecture": "Non-interactive OP_CTV / OP_TEMPLATEHASH covenant VTXO tree fanout inside BIP-360 P2MR."
+    },
+    {
+      "auth_class": "hybrid",
+      "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "covenant_presigning",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-MISSING-COVENANTS",
+        "CA-SIGNER-FRESHNESS-NV-BOUNDARY"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Pairs WAL-guarded stateful SHRINCS forfeit attestation with BIP-340 2-of-2 COOP_FORFEIT + ASP CONNECTOR_SPEND Schnorr signatures (236 vB mined).",
+      "migration_blocker": "Atomic forfeit tx execution requires 2-of-2 + connector BIP-340 Schnorr signatures on Core 31.1.",
+      "name": "Ark Atomic 2-Input Connector-Bound Forfeit Creation & Verification",
+      "notes": "Rejects connector-stripped forfeit forgery natively.",
+      "path_id": "ARK-ENG-02",
+      "related_symbols": [
+        "ArkProtocolEngine.verify_forfeit_atomicity"
+      ],
+      "source_file": "protocols/ark/engine.py",
+      "subsystem": "protocols/ark",
+      "symbol": "ArkProtocolEngine.create_atomic_forfeit",
+      "target_architecture": "Covenant-bound OP_CHECKSHRINCS forfeit transactions inside BIP-360 P2MR."
+    },
+    {
+      "auth_class": "hybrid",
+      "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "covenant_presigning",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-SIGNER-FRESHNESS-NV-BOUNDARY"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Signs virtual OOR VTXO transfers with stateful SHRINCS + ShrincsStateBatchV1 lineage AND 2-of-2 BIP-340 COOP_FORFEIT Schnorr signatures.",
+      "migration_blocker": "OOR virtual transactions rely on 2-of-2 BIP-340 Schnorr cosigning for L1 unilateral exit validity.",
+      "name": "Ark Out-of-Round (OOR) Virtual Spend Execution",
+      "notes": "Supports 2-hop and 3-hop unilateral CSV exits on Core 31.1.",
+      "path_id": "ARK-ENG-03",
+      "related_symbols": [],
+      "source_file": "protocols/ark/engine.py",
+      "subsystem": "protocols/ark",
+      "symbol": "ArkProtocolEngine.spend_oor",
+      "target_architecture": "OP_CHECKSHRINCS 2-of-2 OOR spends inside BIP-360 P2MR."
+    },
+    {
+      "auth_class": "hybrid",
+      "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "dispute_slashing",
+      "consensus_assumptions": [
+        "CA-BIP341-KEYPATH-CRQC",
+        "CA-BIP342-TAPSCRIPT-LIMITS",
+        "CA-CORE31-MEMPOOL-STANDARDNESS",
+        "CA-MISSING-BIP360-P2MR"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Extracts SHRINCS leaf-reuse equivocation from conflicting forfeit attestations and builds a BIP-341 TapTree bond hosting the permissionless 64-round SHA-256 DISPROVE_SHRINCS_EQUIVOCATION leaf.",
+      "migration_blocker": "Disprove leaf is pure OP_SHA256, but enclosing equivocation bond container uses BIP-341 P2TR + classical Take fallback.",
+      "name": "Ark Double-Forfeit BitVM2 SHRINCS Equivocation Slash Bundle (65,420 vB)",
+      "notes": "Mined at 65,420 vB on isolated Core 31.1 regtest.",
+      "path_id": "ARK-ENG-04",
+      "related_symbols": [],
+      "source_file": "protocols/ark/engine.py",
+      "subsystem": "protocols/ark",
+      "symbol": "ArkProtocolEngine.build_double_forfeit_slash_bundle",
+      "target_architecture": "Host unchanged permissionless DISPROVE_SHRINCS_EQUIVOCATION leaf inside keypath-less BIP-360 P2MR bond."
+    },
+    {
+      "auth_class": "hybrid",
+      "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "settlement",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP341-KEYPATH-CRQC"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Constructs VHTLC claim tx combining 32 B SHA-256 payment preimage with BIP-340 receiver Schnorr signature (163 vB mined).",
+      "migration_blocker": "Receiver claim witness requires BIP-340 Schnorr signature on Core 31.1.",
+      "name": "Arkade VHTLC Hashlock + Schnorr Claim Transaction Builder",
+      "notes": "Verified positive & forged-preimage negative controls on Core 31.1.",
+      "path_id": "ARK-ENG-05",
+      "related_symbols": [],
+      "source_file": "protocols/ark/engine.py",
+      "subsystem": "protocols/ark",
+      "symbol": "ArkProtocolEngine.build_vhtlc_claim_tx",
+      "target_architecture": "OP_SHA256 preimage + OP_CHECKSHRINCS receiver claim inside BIP-360 P2MR."
+    },
+    {
+      "auth_class": "classical-required",
+      "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "settlement",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP341-KEYPATH-CRQC",
+        "CA-BIP68-CSV"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Verifies BIP-340 Schnorr cosigned exit-chain hops and signs owner unilateral CSV exit claim tx (145 vB).",
+      "migration_blocker": "Exit-chain verification and owner exit claim directly rely on BIP-340 Schnorr signatures.",
+      "name": "Ark Unilateral CSV Exit Claim TX Builder & Exit-Chain Schnorr Verifier",
+      "notes": "Executed across 2-hop and 3-hop OOR exits on Core 31.1.",
+      "path_id": "ARK-ENG-06",
+      "related_symbols": [
+        "verify_exit_chain"
+      ],
+      "source_file": "protocols/ark/engine.py",
+      "subsystem": "protocols/ark",
+      "symbol": "ArkProtocolEngine.build_unilateral_exit_claim_tx",
+      "target_architecture": "BIP-360 P2MR + OP_CTV/OP_TEMPLATEHASH exit chain + OP_CHECKSHRINCS owner claim."
+    },
+    {
+      "auth_class": "classical-required",
+      "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "settlement",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP341-KEYPATH-CRQC",
+        "CA-BIP65-CLTV"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Signs ASP CLTV round expiry sweep (138 vB) via BIP-340 Schnorr and builds connector-stripped Schnorr forgery negative control.",
+      "migration_blocker": "ASP expiry sweep directly requires BIP-340 Schnorr OP_CHECKSIG on Core 31.1.",
+      "name": "Ark ASP CLTV Expiry Sweep TX Builder & Connector-Stripped Forgery Control",
+      "notes": "Mined at 138 vB (depth-1 control block) on Core 31.1 regtest.",
+      "path_id": "ARK-ENG-07",
+      "related_symbols": [
+        "ArkProtocolEngine.build_connector_stripped_forfeit_forgery"
+      ],
+      "source_file": "protocols/ark/engine.py",
+      "subsystem": "protocols/ark",
+      "symbol": "ArkProtocolEngine.build_expiry_sweep_tx",
+      "target_architecture": "BIP-360 P2MR + CLTV + OP_CHECKSHRINCS ASP sweep."
+    },
+    {
+      "auth_class": "hybrid",
+      "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "settlement",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP341-KEYPATH-CRQC",
+        "CA-CORE31-MEMPOOL-STANDARDNESS",
+        "CA-BIP65-CLTV",
+        "CA-BIP68-CSV",
+        "CA-MISSING-COVENANTS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Executes full Ark round funding, 2-hop/3-hop OOR CSV exits, atomic connector forfeits, CLTV sweeps, VHTLC claims, and 65,420 vB BitVM2 double-forfeit SHRINCS equivocation slashing on Core 31.1 regtest.",
+      "migration_blocker": "Requires presigned secp256k1 Schnorr VTXO tree / forfeit transactions and BIP-341 P2TR outputs on Core 31.1.",
+      "name": "Live Core 31.1 Ark-SHRINCS Regtest Campaign (24 Tx Checks)",
+      "notes": "24/24 checks passed (15 positive mined, 9 negative controls rejected).",
+      "path_id": "ARK-REG-01",
+      "related_symbols": [],
+      "source_file": "protocols/ark/regtest.py",
+      "subsystem": "protocols/ark",
+      "symbol": "run_ark_regtest",
+      "target_architecture": "Covenant-native P2MR Ark with pure PQ SHRINCS authorization."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "signing",
+      "consensus_assumptions": [
+        "CA-SIGNER-FRESHNESS-NV-BOUNDARY",
+        "CA-WOTS-2R-MULTITARGET-FLOOR"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "3-of-5 CONTRACT_BITVM_600 SHRINCS stateful oracle quorum (DurableStateWAL + crash-reserve escalation, 564-596 B sigs) releasing HMAC-SHA256 CET hashlock preimages with equivocation detection.",
+      "migration_blocker": null,
+      "name": "3-of-5 SHRINCS Stateful PQ Oracle Confederation & Hashlock Preimage Matrix",
+      "notes": "Zero ECC; 14/14 oracle signatures verified in 564-596 B against upstream shrincs_verify.",
+      "path_id": "LNDLC-ORC-01",
+      "related_symbols": [
+        "derive_release_secret",
+        "release_commitment",
+        "PqOracleAnnouncement.verify_matrix",
+        "PqOracleMemberNode.sign_vote_honest",
+        "PqOracleMemberNode.sign_vote_malicious_reuse_leaf",
+        "PqOracleConfederation.announce_contract_event",
+        "verify_pq_oracle_vote",
+        "verify_pq_oracle_attestation",
+        "verify_oracle_equivocation"
+      ],
+      "source_file": "protocols/ln_dlc/oracle.py",
+      "subsystem": "protocols/ln_dlc",
+      "symbol": "PqOracleConfederation.attest_price",
+      "target_architecture": "SHRINCS-native PQ oracle attestation replacing classical Schnorr adaptor signatures."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "signing",
+      "consensus_assumptions": [
+        "CA-SIGNER-FRESHNESS-NV-BOUNDARY",
+        "CA-WOTS-2R-MULTITARGET-FLOOR"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "WAL-guarded stateful SHRINCS channel commitment signing, SHA-256 per-commitment revocation preimage disclosure, embedded DLC lifecycle, and peer SHRINCS leaf-reuse detection.",
+      "migration_blocker": null,
+      "name": "Off-Chain Two-Party SHRINCS Channel Commitments, Revocations & Equivocation Detection",
+      "notes": "Zero ECC in off-chain state signing; on-chain funding/split/CET/close scripts are separately classified in scripts.py.",
+      "path_id": "LNDLC-CH-01",
+      "related_symbols": [
+        "derive_revocation_pair",
+        "PeerChannelSigner.sign_malicious_reuse_leaf",
+        "LnDlcChannel.fund",
+        "LnDlcChannel.open_embedded_dlc",
+        "LnDlcChannel.cooperative_rollover_dlc",
+        "LnDlcChannel.cooperative_close_off_chain",
+        "LnDlcChannel.unilateral_force_close_and_settle_cet",
+        "LnDlcChannel.catch_revoked_broadcast",
+        "detect_channel_shrincs_equivocation"
+      ],
+      "source_file": "protocols/ln_dlc/channel.py",
+      "subsystem": "protocols/ln_dlc",
+      "symbol": "PeerChannelSigner.sign_state_message",
+      "target_architecture": "SHRINCS-native off-chain Lightning-DLC state channel engine."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "tapscript",
+      "consensus_assumptions": [
+        "CA-BIP342-TAPSCRIPT-LIMITS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Pure BIP-342 Tapscript checking >= t-of-n SHA-256 oracle preimage openings via OP_SHA256 + OP_EQUAL + OP_ADD + OP_WITHIN (ZERO OP_CHECKSIG).",
+      "migration_blocker": null,
+      "name": "Pure 3-of-5 OP_SHA256 CET Hash-Quorum Tapscript Predicate",
+      "notes": "Eliminates classical Schnorr adaptor signatures for DLC outcome selection.",
+      "path_id": "LNDLC-SCR-01",
+      "related_symbols": [],
+      "source_file": "protocols/ln_dlc/scripts.py",
+      "subsystem": "protocols/ln_dlc",
+      "symbol": "compile_cet_hash_quorum_pure",
+      "target_architecture": "SHRINCS-native PQ oracle settlement predicate (pair directly with OP_CTV/OP_TEMPLATEHASH CET output inside BIP-360 P2MR)."
+    },
+    {
+      "auth_class": "hybrid",
+      "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "tapscript",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP342-TAPSCRIPT-LIMITS",
+        "CA-BIP65-CLTV",
+        "CA-MISSING-COVENANTS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "CLTV(maturity) + 3-of-5 OP_SHA256 PQ oracle hash-quorum gate + 2-of-2 presigned BIP-340 Schnorr CET authorization.",
+      "migration_blocker": "Oracle outcome selection is pure OP_SHA256, but binding each CET to exact long/short payout outputs requires 2-of-2 presigned Schnorr on Core 31.1.",
+      "name": "On-Chain CET Hash-Quorum + 2-of-2 Presigned Schnorr Tapscript Leaf (344 vB)",
+      "notes": "Mined at 344 vB on isolated Core 31.1 regtest.",
+      "path_id": "LNDLC-SCR-02",
+      "related_symbols": [],
+      "source_file": "protocols/ln_dlc/scripts.py",
+      "subsystem": "protocols/ln_dlc",
+      "symbol": "compile_cet_hash_quorum_leaf",
+      "target_architecture": "CLTV + 3-of-5 OP_SHA256 + OP_CTV/OP_TEMPLATEHASH CET payout commitment inside BIP-360 P2MR (zero Schnorr)."
+    },
+    {
+      "auth_class": "hybrid",
+      "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "dispute_slashing",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP342-TAPSCRIPT-LIMITS",
+        "CA-MISSING-OP-CHECKSHRINCS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "0-delay OP_SHA256 <rev_hash> OP_EQUALVERIFY <honest_pk> OP_CHECKSIG sweeping revoked Lightning commitment outputs.",
+      "migration_blocker": "Revocation secret check is PQ-safe OP_SHA256, but honest-peer sweep authorization uses BIP-340 Schnorr.",
+      "name": "LN-DLC Immediate Revocation Penalty Tapscript Leaf (154 vB)",
+      "notes": "Placed at depth 1 (65 B CB, 154 vB) on Commitment Local TapTree.",
+      "path_id": "LNDLC-SCR-03",
+      "related_symbols": [],
+      "source_file": "protocols/ln_dlc/scripts.py",
+      "subsystem": "protocols/ln_dlc",
+      "symbol": "compile_revocation_penalty_leaf",
+      "target_architecture": "OP_SHA256 revocation preimage + BIP-363 OP_CHECKSHRINCS inside BIP-360 P2MR."
+    },
+    {
+      "auth_class": "hybrid",
+      "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "taptree_output",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP341-KEYPATH-CRQC",
+        "CA-BIP65-CLTV",
+        "CA-MISSING-BIP360-P2MR",
+        "CA-MISSING-COVENANTS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "BIP-341 NUMS TapTree hosting arbitrarily many compressed PQ hash-quorum CET leaves plus CLTV refund fallback.",
+      "migration_blocker": "BIP-341 P2TR buffer container exposes CRQC key-path bypass and CET/refund leaves require 2-of-2 Schnorr presigning.",
+      "name": "326-Leaf DLC Buffer BIP-341 TapTree (Compressed CETs + CLTV Refund)",
+      "notes": "Eliminates legacy 4-CET P2WSH capacity ceiling.",
+      "path_id": "LNDLC-SCR-04",
+      "related_symbols": [],
+      "source_file": "protocols/ln_dlc/scripts.py",
+      "subsystem": "protocols/ln_dlc",
+      "symbol": "build_dlc_buffer_taptree",
+      "target_architecture": "Keypath-less BIP-360 P2MR buffer tree over covenant-locked CET leaves."
+    },
+    {
+      "auth_class": "hybrid",
+      "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "taptree_output",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP341-KEYPATH-CRQC",
+        "CA-BIP68-CSV",
+        "CA-MISSING-BIP360-P2MR"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Skewed BIP-341 NUMS TapTree pairing depth-1 OP_SHA256+Schnorr REVOCATION_PENALTY with CSV+Schnorr DELAYED_TO_LOCAL.",
+      "migration_blocker": "BIP-341 P2TR output retains CRQC key-path residual and both leaves authenticate via BIP-340 Schnorr.",
+      "name": "LN-DLC Commitment Local Skewed BIP-341 TapTree",
+      "notes": "Depth-1 penalty leaf verified on Core 31.1 regtest.",
+      "path_id": "LNDLC-SCR-05",
+      "related_symbols": [],
+      "source_file": "protocols/ln_dlc/scripts.py",
+      "subsystem": "protocols/ln_dlc",
+      "symbol": "build_commitment_local_taptree",
+      "target_architecture": "BIP-360 P2MR commitment tree with OP_CHECKSHRINCS."
+    },
+    {
+      "auth_class": "hybrid",
+      "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "dispute_slashing",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP341-KEYPATH-CRQC",
+        "CA-BIP342-TAPSCRIPT-LIMITS",
+        "CA-CORE31-MEMPOOL-STANDARDNESS",
+        "CA-BIP68-CSV",
+        "CA-MISSING-BIP360-P2MR",
+        "CA-MISSING-COVENANTS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "BitVM2 ASSERT_WOTS (WOTS+Schnorr) + skewed Assert TapTree pairing depth-1 TAKE_TIMELOCK (CSV+Schnorr) with permissionless 64-round SHA-256 DISPROVE_SHRINCS_EQUIVOCATION.",
+      "migration_blocker": "Equivocation slash leaf is pure OP_SHA256, but bond output container uses BIP-341 P2TR and Assert/Take require Schnorr.",
+      "name": "LN-DLC Oracle/Peer SHRINCS Equivocation Bond TapTrees (65,422 vB)",
+      "notes": "Slashes equivocating PQ oracle member on Core 31.1 regtest at 65,422 vB.",
+      "path_id": "LNDLC-SCR-06",
+      "related_symbols": [],
+      "source_file": "protocols/ln_dlc/scripts.py",
+      "subsystem": "protocols/ln_dlc",
+      "symbol": "build_equivocation_bond_trees",
+      "target_architecture": "BIP-360 P2MR + OP_CTV/OP_TEMPLATEHASH equivocation bond hosting unchanged DISPROVE_SHRINCS_EQUIVOCATION."
+    },
+    {
+      "auth_class": "classical-required",
+      "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "tapscript",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-MISSING-OP-CHECKSHRINCS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "<pk0> OP_CHECKSIGVERIFY <pk1> OP_CHECKSIG for channel split and cooperative close.",
+      "migration_blocker": "2-of-2 channel split and mutual close directly require BIP-340 Schnorr OP_CHECKSIG on Core 31.1.",
+      "name": "LN-DLC Cooperative 2-of-2 Mutual Close / Split Schnorr Tapscript Leaf (196 vB)",
+      "notes": "Mined at 196 vB for both Split and Coop Close on Core 31.1 regtest.",
+      "path_id": "LNDLC-SCR-07",
+      "related_symbols": [],
+      "source_file": "protocols/ln_dlc/scripts.py",
+      "subsystem": "protocols/ln_dlc",
+      "symbol": "compile_coop_2of2_leaf",
+      "target_architecture": "2-of-2 BIP-363 OP_CHECKSHRINCS inside BIP-360 P2MR."
+    },
+    {
+      "auth_class": "classical-required",
+      "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "tapscript",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP65-CLTV",
+        "CA-MISSING-COVENANTS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "<refund_height> OP_CHECKLOCKTIMEVERIFY OP_DROP <pk0> OP_CHECKSIGVERIFY <pk1> OP_CHECKSIG.",
+      "migration_blocker": "Presigned CLTV refund fallback enforces 2-of-2 BIP-340 Schnorr on Core 31.1.",
+      "name": "LN-DLC Unattested Oracle CLTV Refund 2-of-2 Schnorr Tapscript Leaf (230 vB)",
+      "notes": "Mined at 230 vB on Core 31.1 regtest.",
+      "path_id": "LNDLC-SCR-08",
+      "related_symbols": [],
+      "source_file": "protocols/ln_dlc/scripts.py",
+      "subsystem": "protocols/ln_dlc",
+      "symbol": "compile_refund_cltv_leaf",
+      "target_architecture": "CLTV + OP_CTV/OP_TEMPLATEHASH refund covenant inside BIP-360 P2MR."
+    },
+    {
+      "auth_class": "classical-required",
+      "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "tapscript",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP68-CSV",
+        "CA-MISSING-OP-CHECKSHRINCS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "<csv_delay> OP_CHECKSEQUENCEVERIFY OP_DROP <local_pk> OP_CHECKSIG delaying unilateral force-close self-claim.",
+      "migration_blocker": "Delayed self-claim directly validates BIP-340 Schnorr OP_CHECKSIG on Core 31.1.",
+      "name": "LN-DLC Delayed Force-Close Local Output CSV + Schnorr Tapscript Leaf",
+      "notes": "Paired with immediate revocation penalty leaf in commitment TapTree.",
+      "path_id": "LNDLC-SCR-09",
+      "related_symbols": [],
+      "source_file": "protocols/ln_dlc/scripts.py",
+      "subsystem": "protocols/ln_dlc",
+      "symbol": "compile_delayed_to_local_leaf",
+      "target_architecture": "CSV + BIP-363 OP_CHECKSHRINCS inside BIP-360 P2MR."
+    },
+    {
+      "auth_class": "classical-required",
+      "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "taptree_output",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP341-KEYPATH-CRQC",
+        "CA-MISSING-BIP360-P2MR",
+        "CA-MISSING-OP-CHECKSHRINCS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Depth-0 BIP-341 NUMS P2TR funding output wrapping 2-of-2 Schnorr COOP_2OF2.",
+      "migration_blocker": "Channel funding UTXO relies exclusively on BIP-341 P2TR + 2-of-2 BIP-340 Schnorr.",
+      "name": "LN-DLC 2-of-2 Channel Funding BIP-341 TapTree",
+      "notes": "Root L1 anchor for all off-chain SHRINCS channel states.",
+      "path_id": "LNDLC-SCR-10",
+      "related_symbols": [],
+      "source_file": "protocols/ln_dlc/scripts.py",
+      "subsystem": "protocols/ln_dlc",
+      "symbol": "build_channel_funding_taptree",
+      "target_architecture": "BIP-360 P2MR 2-of-2 OP_CHECKSHRINCS channel funding output."
+    },
+    {
+      "auth_class": "hybrid",
+      "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "settlement",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP341-KEYPATH-CRQC",
+        "CA-CORE31-MEMPOOL-STANDARDNESS",
+        "CA-BIP65-CLTV",
+        "CA-BIP68-CSV",
+        "CA-MISSING-COVENANTS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Executes live Core 31.1 Channel Split (196 vB), 3-of-5 PQ Oracle CET (344 vB), Coop Close (196 vB), 0-delay Penalty Sweep (154 vB), Oracle SHRINCS Equivocation Slash (65,422 vB), and CLTV Refund (230 vB).",
+      "migration_blocker": "Combines PQ oracle hash-quorum and SHRINCS equivocation slashing with classical 2-of-2 Schnorr channel funding/CET presigning.",
+      "name": "Live Core 31.1 LN-DLC Regtest Suite (Flows 1-5, 16 Tx Checks)",
+      "notes": "16/16 checks passed (8 positive mined, 8 negative controls rejected).",
+      "path_id": "LNDLC-REG-01",
+      "related_symbols": [],
+      "source_file": "protocols/ln_dlc/regtest.py",
+      "subsystem": "protocols/ln_dlc",
+      "symbol": "run_ln_dlc_regtest",
+      "target_architecture": "P2MR + covenant CET templates + native OP_CHECKSHRINCS channel funding."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "verification",
+      "consensus_assumptions": [],
+      "evidence_class": "executed",
+      "mechanism": "Pure SHA-256 domain-separated Merkle inclusion proof and conservation verifier for UTXORef V1 sweep payouts.",
+      "migration_blocker": null,
+      "name": "UTXORef V1 Payout Merkle Proof & Anti-Double-Claim Sweep Verifier",
+      "notes": "Zero ECC; rejects duplicate leaves, conservation violations, and forged Merkle paths.",
+      "path_id": "UTXOREF-V1-01",
+      "related_symbols": [
+        "PayoutMerkleTree.verify_proof"
+      ],
+      "source_file": "protocols/utxoref/types_v1.py",
+      "subsystem": "protocols/utxoref",
+      "symbol": "verify_sweep",
+      "target_architecture": "SHRINCS-native hash-only payout inclusion verifier."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "signing",
+      "consensus_assumptions": [
+        "CA-SIGNER-FRESHNESS-NV-BOUNDARY",
+        "CA-WOTS-2R-MULTITARGET-FLOOR"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Per-outpoint DurableStateWAL + upstream-verified SHRINCS stateful checkpoint signing (CONTRACT_BITVM_600 / WALLET_SINGLE_UTXO_600), ShrincsStateBatchV1 lineage, SHA-256 V2 commitment, and 304 B SettlementStatementV0.",
+      "migration_blocker": null,
+      "name": "Outpoint-Scoped SHRINCS Checkpoint Signer, Verifier, Commitment & 304 B Statement",
+      "notes": "Zero ECC; enforces monotonic freshness and spent-outpoint revocation.",
+      "path_id": "UTXOREF-V2-01",
+      "related_symbols": [
+        "verify_signed_state_checkpoint_v2",
+        "build_utxoref_commitment_v2",
+        "OutpointScopedUtxoRefSigner.commit_lineage_batch",
+        "OutpointScopedUtxoRefSigner.audit_lineage",
+        "encode_settlement_statement_v0",
+        "state_checkpoint_signing_bytes",
+        "build_unsigned_settlement_tx_hex"
+      ],
+      "source_file": "protocols/utxoref/checkpoint_v2.py",
+      "subsystem": "protocols/utxoref",
+      "symbol": "OutpointScopedUtxoRefSigner.sign_state_checkpoint",
+      "target_architecture": "SHRINCS-native off-chain checkpoint authorization and deterministic settlement statement."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "dispute_slashing",
+      "consensus_assumptions": [],
+      "evidence_class": "executed",
+      "mechanism": "Pure SHA-256 BitVM wire bit-commitments, BVM-1 bound-predicate trace verification, secret-safe public trace auditing, and OP_RETURN trace commitment script.",
+      "migration_blocker": null,
+      "name": "UTXORef V2 SHA-256 BitVM Wire Secrets, Public Trace Verification & Watcher Fraud Detection",
+      "notes": "Zero ECC; detects gate fraud, input-binding fraud, and wire equivocation.",
+      "path_id": "UTXOREF-BVM-01",
+      "related_symbols": [
+        "build_wire_secret_set_v2",
+        "build_public_trace_v2",
+        "find_fraud_evidence_v2",
+        "build_trace_commitment_script",
+        "build_settlement_trace_binding_v2"
+      ],
+      "source_file": "protocols/utxoref/bitvm_graph.py",
+      "subsystem": "protocols/utxoref",
+      "symbol": "verify_public_trace_v2",
+      "target_architecture": "SHRINCS-native hash-committed BitVM referee trace verification."
+    },
+    {
+      "auth_class": "hybrid",
+      "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "dispute_slashing",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP342-TAPSCRIPT-LIMITS",
+        "CA-MISSING-COVENANTS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Verifies SHA-256 wire bit preimages proving an invalid BVM-1 gate or input-binding row AND authenticates challenger payout via <challenger_xonly> OP_CHECKSIG (186-244 vB mined).",
+      "migration_blocker": "Wire fraud predicate is pure OP_SHA256, but challenger payout routing enforces BIP-340 Schnorr OP_CHECKSIG.",
+      "name": "UTXORef V2 Gate/Input Reveal Disprove Tapscript (SHA-256 Preimages + Challenger Schnorr)",
+      "notes": "Mined at 244 vB (gate fraud) and 186 vB (input-binding fraud) on Core 31.1.",
+      "path_id": "UTXOREF-BVM-02",
+      "related_symbols": [],
+      "source_file": "protocols/utxoref/bitvm_graph.py",
+      "subsystem": "protocols/utxoref",
+      "symbol": "build_reveal_disprove_script",
+      "target_architecture": "Pure OP_SHA256 fraud disprove + permissionless payout / OP_CTV slash routing inside BIP-360 P2MR."
+    },
+    {
+      "auth_class": "hybrid",
+      "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "dispute_slashing",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP342-TAPSCRIPT-LIMITS",
+        "CA-MISSING-COVENANTS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Verifies both SHA-256 preimages (bit=0 and bit=1) for a single equivocated BitVM wire AND enforces <challenger_xonly> OP_CHECKSIG (235 vB mined).",
+      "migration_blocker": "Equivocation check is pure OP_SHA256, but challenger authorization enforces BIP-340 Schnorr OP_CHECKSIG.",
+      "name": "UTXORef V2 Wire Equivocation Disprove Tapscript (Dual SHA-256 + Challenger Schnorr)",
+      "notes": "Mined at 235 vB on Core 31.1 regtest.",
+      "path_id": "UTXOREF-BVM-03",
+      "related_symbols": [],
+      "source_file": "protocols/utxoref/bitvm_graph.py",
+      "subsystem": "protocols/utxoref",
+      "symbol": "build_wire_equivocation_script",
+      "target_architecture": "Permissionless dual-preimage slash inside BIP-360 P2MR."
+    },
+    {
+      "auth_class": "hybrid",
+      "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "taptree_output",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP341-KEYPATH-CRQC",
+        "CA-BIP342-TAPSCRIPT-LIMITS",
+        "CA-BIP68-CSV",
+        "CA-MISSING-BIP360-P2MR",
+        "CA-MISSING-COVENANTS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "NUMS BIP-341 assertion TapTree combining 2-of-2 Schnorr coop settlement, CSV recovery, hybrid gate/wire disproves, and permissionless 65,437 vB DISPROVE_SHRINCS_EQUIVOCATION.",
+      "migration_blocker": "Assertion output container uses BIP-341 NUMS P2TR (CRQC key-path residual) and settlement graph relies on presigned Schnorr.",
+      "name": "UTXORef V2 Skewed Assertion TapTree, Graph Builder & Disprove Spend Builder",
+      "notes": "Hosts permissionless DISPROVE_SHRINCS_EQUIVOCATION alongside BVM-1 gate/wire disproves.",
+      "path_id": "UTXOREF-BVM-04",
+      "related_symbols": [
+        "build_unsigned_assertion_graph_v2",
+        "build_disprove_spend_tx_v2"
+      ],
+      "source_file": "protocols/utxoref/bitvm_graph.py",
+      "subsystem": "protocols/utxoref",
+      "symbol": "build_bitvm_assertion_template_v2",
+      "target_architecture": "BIP-360 P2MR assertion container + OP_CTV/OP_TEMPLATEHASH settlement & permissionless hash-only disproves."
+    },
+    {
+      "auth_class": "classical-required",
+      "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "key_management",
+      "consensus_assumptions": [
+        "CA-BIP341-KEYPATH-CRQC",
+        "CA-MISSING-BIP360-P2MR"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Deterministically derives secp256k1 x-only NUMS internal keys via SHA-256 try-and-increment on-curve lift_x for BIP-341 Taproot outputs.",
+      "migration_blocker": "Only required because BIP-341 mandates a secp256k1 internal key P; still leaves tweaked Q = P + H(P||m)*G vulnerable to CRQC.",
+      "name": "UTXORef V2 Hash-to-Curve secp256k1 NUMS Internal Key Derivation",
+      "notes": "Prevents classical key-path spend, but NOT quantum key-path spend.",
+      "path_id": "UTXOREF-BVM-05",
+      "related_symbols": [
+        "derive_reserve_vault_nums_xonly"
+      ],
+      "source_file": "protocols/utxoref/bitvm_graph.py",
+      "subsystem": "protocols/utxoref",
+      "symbol": "derive_assertion_nums_xonly",
+      "target_architecture": "Eliminate NUMS internal keys entirely via keypath-less BIP-360 P2MR."
+    },
+    {
+      "auth_class": "classical-required",
+      "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "tapscript",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-MISSING-OP-CHECKSHRINCS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "<operator_xonly> OP_CHECKSIGVERIFY <challenger_xonly> OP_CHECKSIG for mutual settlement.",
+      "migration_blocker": "Cooperative settlement directly enforces 2-of-2 BIP-340 Schnorr OP_CHECKSIG on Core 31.1.",
+      "name": "UTXORef V2 Cooperative 2-of-2 Schnorr Settlement Tapscript Leaf (205 vB)",
+      "notes": "Mined at 205 vB on Core 31.1 regtest.",
+      "path_id": "UTXOREF-BVM-06",
+      "related_symbols": [],
+      "source_file": "protocols/utxoref/bitvm_graph.py",
+      "subsystem": "protocols/utxoref",
+      "symbol": "build_cooperative_settlement_script",
+      "target_architecture": "2-of-2 BIP-363 OP_CHECKSHRINCS inside BIP-360 P2MR."
+    },
+    {
+      "auth_class": "classical-required",
+      "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "tapscript",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP68-CSV",
+        "CA-MISSING-OP-CHECKSHRINCS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "<csv_blocks> OP_CHECKSEQUENCEVERIFY OP_DROP <recovery_xonly> OP_CHECKSIG.",
+      "migration_blocker": "Emergency recovery branch enforces BIP-340 Schnorr OP_CHECKSIG on Core 31.1.",
+      "name": "UTXORef V2 Emergency Recovery CSV + Schnorr Tapscript Leaf (146 vB)",
+      "notes": "Mined at 146 vB on Core 31.1 regtest.",
+      "path_id": "UTXOREF-BVM-07",
+      "related_symbols": [],
+      "source_file": "protocols/utxoref/bitvm_graph.py",
+      "subsystem": "protocols/utxoref",
+      "symbol": "build_emergency_recovery_script",
+      "target_architecture": "CSV + BIP-363 OP_CHECKSHRINCS inside BIP-360 P2MR."
+    },
+    {
+      "auth_class": "classical-required",
+      "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "covenant_presigning",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-MISSING-COVENANTS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Two-round BIP-340 Schnorr presigning ceremony binding settlement transaction outputs prior to assertion funding.",
+      "migration_blocker": "Interactive BVM-4 presigning requires BIP-340 Schnorr because Core 31.1 lacks OP_CTV / OP_TEMPLATEHASH.",
+      "name": "UTXORef V2 BVM-4 Bilateral Schnorr Presigning Ceremony (Challenger + Operator)",
+      "notes": "Exact classical presigning boundary inherited from UTXORef V2.",
+      "path_id": "UTXOREF-BVM-08",
+      "related_symbols": [
+        "operator_finalize_assertion_graph_v2"
+      ],
+      "source_file": "protocols/utxoref/bitvm_graph.py",
+      "subsystem": "protocols/utxoref",
+      "symbol": "challenger_sign_assertion_graph_v2",
+      "target_architecture": "Eliminate BVM-4 presigning ceremony with OP_CTV / OP_TEMPLATEHASH settlement covenants inside BIP-360 P2MR."
+    },
+    {
+      "auth_class": "classical-required",
+      "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "taptree_output",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP341-KEYPATH-CRQC",
+        "CA-BIP68-CSV",
+        "CA-MISSING-BIP360-P2MR",
+        "CA-MISSING-OP-CHECKSHRINCS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "NUMS BIP-341 Taproot vault with Schnorr guardian spend (170 vB) and CSV + Schnorr emergency recovery (146 vB).",
+      "migration_blocker": "Reserve vault output container, guardian authorization, and recovery path are exclusively secp256k1 ECC.",
+      "name": "UTXORef V2 TaprootReserveVault Template & On-Chain Verification (Guardian + Recovery)",
+      "notes": "Both guardian (170 vB) and CSV recovery (146 vB) verified on Core 31.1 regtest.",
+      "path_id": "UTXOREF-BVM-09",
+      "related_symbols": [
+        "verify_reserve_vault_on_chain"
+      ],
+      "source_file": "protocols/utxoref/bitvm_graph.py",
+      "subsystem": "protocols/utxoref",
+      "symbol": "build_reserve_vault_template",
+      "target_architecture": "BIP-360 P2MR reserve vault with OP_CHECKSHRINCS guardian/recovery + OP_CTV vault covenants."
+    },
+    {
+      "auth_class": "hybrid",
+      "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "settlement",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP341-KEYPATH-CRQC",
+        "CA-CORE31-MEMPOOL-STANDARDNESS",
+        "CA-BIP68-CSV",
+        "CA-MISSING-COVENANTS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Executes live Core 31.1 cooperative settlement (205 vB), gate/input/wire fraud slashes (186-244 vB), 65,437 vB SHRINCS equivocation slash, and TaprootReserveVault guardian/recovery spends.",
+      "migration_blocker": "Combines PQ SHRINCS checkpoints and equivocation slashing with BIP-340 BVM-4 presigning and BIP-341 NUMS outputs.",
+      "name": "Live Core 31.1 UTXORef V2 Regtest Suite (17 Tx Checks)",
+      "notes": "17/17 checks passed (8 positive mined, 9 negative controls rejected).",
+      "path_id": "UTXOREF-REG-01",
+      "related_symbols": [],
+      "source_file": "protocols/utxoref/regtest_runner.py",
+      "subsystem": "protocols/utxoref",
+      "symbol": "run_utxoref_regtest_suite",
+      "target_architecture": "Keypath-less BIP-360 P2MR + covenant-native settlement graph."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "proof_verification",
+      "consensus_assumptions": [],
+      "evidence_class": "executed",
+      "mechanism": "Pure algebraic + hash-based post-quantum WHIR IOPP and Spartan-WHIR verifier over KoalaBear (p = 2^31 - 2^24 + 1), Quintic extension F_{p^5}, and Plonky3 Poseidon2 Fiat-Shamir transcript.",
+      "migration_blocker": null,
+      "name": "Zero-Dependency KoalaBear + Quintic + Poseidon2 WHIR IOPP & Spartan-WHIR Verifier",
+      "notes": "Differentially matched pinned ethereum/spartan-whir@14d6da42 proof (1,896 B, 215 Fiat-Shamir events, 24/24 accepted, 14/14 mutations rejected).",
+      "path_id": "WHIR-CORE-01",
+      "related_symbols": [
+        "verify_spartan_whir_lvsw",
+        "prove_whir_iopp",
+        "verify_whir_iopp"
+      ],
+      "source_file": "protocols/whir_verifier/whir.py",
+      "subsystem": "protocols/whir_verifier",
+      "symbol": "verify_whir_opening_core",
+      "target_architecture": "SHRINCS-native PQ SNARK/IOPP verifier (zero elliptic-curve pairings or discrete-log commitments)."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "proof_verification",
+      "consensus_assumptions": [],
+      "evidence_class": "executed",
+      "mechanism": "Hash-based pruned Poseidon2 MerkleTreeMmcs batch multiproof verifier (widths 16/24) paired with SHA-256 WHIR commitment tree.",
+      "migration_blocker": null,
+      "name": "Plonky3 Poseidon2 Pruned Merkle Multiproof & SHA-256 WHIR Commitment Tree",
+      "notes": "Zero ECC; verified against Plonky3 test vectors and Spartan-WHIR control proof.",
+      "path_id": "WHIR-POSEIDON-01",
+      "related_symbols": [
+        "sha256_whir_node",
+        "build_sha256_commitment_tree"
+      ],
+      "source_file": "protocols/whir_verifier/merkle.py",
+      "subsystem": "protocols/whir_verifier",
+      "symbol": "verify_pruned_merkle_multiproof",
+      "target_architecture": "SHRINCS-native PQ Merkle proof verification."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "proof_verification",
+      "consensus_assumptions": [],
+      "evidence_class": "executed",
+      "mechanism": "Hash-based Plonky3 Poseidon2 permutation and Fiat-Shamir DuplexChallenger proof-of-work grinding/checking over KoalaBear field elements.",
+      "migration_blocker": null,
+      "name": "Poseidon2 Permutation & DuplexChallenger Fiat-Shamir PoW Grinding/Checking",
+      "notes": "Zero ECC.",
+      "path_id": "WHIR-POSEIDON-02",
+      "related_symbols": [
+        "DuplexChallenger.grind_witness",
+        "poseidon2_permute"
+      ],
+      "source_file": "protocols/whir_verifier/poseidon2.py",
+      "subsystem": "protocols/whir_verifier",
+      "symbol": "DuplexChallenger.check_witness",
+      "target_architecture": "SHRINCS-native hash-based Fiat-Shamir PoW check."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "dispute_slashing",
+      "consensus_assumptions": [
+        "CA-BIP342-TAPSCRIPT-LIMITS",
+        "CA-WOTS-2R-MULTITARGET-FLOOR"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Permissionless pure OP_SHA256 WOTS Tapscript (ZERO OP_CHECKSIG) slashing non-canonical (h0==P, 1,716 vB) or forged (1,717 vB) KoalaBear sumcheck additions plus 226-AND BitVM3 garbled sumcheck.",
+      "migration_blocker": null,
+      "name": "Permissionless WHIR KoalaBear Sumcheck-Add Disprove Tapscript & BitVM3 Garbled Circuit",
+      "notes": "32 B WOTS security audited at 244.016 b classical / 122.008 b Grover.",
+      "path_id": "WHIR-BVM-01",
+      "related_symbols": [
+        "run_garbled_whir_sumcheck_demo"
+      ],
+      "source_file": "protocols/whir_verifier/bitvm_bridge.py",
+      "subsystem": "protocols/whir_verifier",
+      "symbol": "compile_disprove_whir_sumcheck_add",
+      "target_architecture": "SHRINCS-native WHIR BitVM2/3 sumcheck verification predicate hosted under BIP-360 P2MR."
+    },
+    {
+      "auth_class": "SHRINCS-native",
+      "blocker_code": "NONE",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "dispute_slashing",
+      "consensus_assumptions": [
+        "CA-BIP342-TAPSCRIPT-LIMITS",
+        "CA-CORE31-MEMPOOL-STANDARDNESS",
+        "CA-WOTS-2R-MULTITARGET-FLOOR"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Permissionless pure OP_SHA256 WOTS + 64-round u4 SHA-256 Tapscript (68,940 vB mined, ZERO OP_CHECKSIG) slashing forged WHIR SHA-256 Merkle parents plus 25-chunk WHIR+CONTRACT_BITVM_600 SHRINCS operator/watcher audit.",
+      "migration_blocker": null,
+      "name": "Permissionless WHIR 64-Round SHA-256 Merkle Disprove Tapscript & BitVM2 DAG Audit",
+      "notes": "Poseidon2-in-Tapscript tracked separately as UNSUP-05.",
+      "path_id": "WHIR-BVM-02",
+      "related_symbols": [
+        "WhirBitVMOperator.build_assert",
+        "WhirBitVMWatcher.audit"
+      ],
+      "source_file": "protocols/whir_verifier/bitvm_bridge.py",
+      "subsystem": "protocols/whir_verifier",
+      "symbol": "compile_disprove_whir_merkle_sha256",
+      "target_architecture": "SHRINCS-native WHIR Merkle disprove leaf (compactable via OP_CAT; hosted directly under BIP-360 P2MR)."
+    },
+    {
+      "auth_class": "hybrid",
+      "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "taptree_output",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP341-KEYPATH-CRQC",
+        "CA-BIP342-TAPSCRIPT-LIMITS",
+        "CA-BIP68-CSV",
+        "CA-MISSING-BIP360-P2MR",
+        "CA-MISSING-COVENANTS"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Certified 64-leaf skewed BIP-341 NUMS TapTree combining depth-1 TAKE_TIMELOCK (CSV + committee Schnorr, 137 vB) with permissionless WHIR sumcheck and SHA-256 Merkle disprove leaves.",
+      "migration_blocker": "BIP-341 NUMS output retains key-path CRQC residual (S5, 111 vB) and depth-1 TAKE_TIMELOCK requires presigned committee Schnorr.",
+      "name": "64-Leaf Skewed WHIR-BitVM2 BIP-341 TapTree",
+      "notes": "All 64 leaves pass Core 31.1 compile-time resource certification.",
+      "path_id": "WHIR-BVM-03",
+      "related_symbols": [],
+      "source_file": "protocols/whir_verifier/bitvm_bridge.py",
+      "subsystem": "protocols/whir_verifier",
+      "symbol": "build_whir_skewed_taptree",
+      "target_architecture": "Keypath-less BIP-360 P2MR TapTree with OP_CTV/OP_TEMPLATEHASH Take leaf."
+    },
+    {
+      "auth_class": "hybrid",
+      "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "settlement",
+      "consensus_assumptions": [
+        "CA-BIP340-SCHNORR",
+        "CA-BIP341-KEYPATH-CRQC",
+        "CA-CORE31-MEMPOOL-STANDARDNESS",
+        "CA-BIP68-CSV"
+      ],
+      "evidence_class": "executed",
+      "mechanism": "Executes live Core 31.1 depth-1 Take (137 vB), forged sumcheck slash (1,717 vB), non-canonical h0==P slash (1,716 vB), 64-round SHA-256 Merkle slash (68,940 vB), 4 negative rejections, and explicit S5 BIP-341 key-path bypass (111 vB).",
+      "migration_blocker": "Requires classical Take Schnorr presigning and BIP-341 P2TR output container (CRQC bypass demonstrated in S5 at 111 vB).",
+      "name": "Live Core 31.1 WHIR-BitVM-SHRINCS Regtest Campaign (14 Tx Checks incl. S5 Keypath Control)",
+      "notes": "14/14 checks passed on isolated Bitcoin Core 31.1.0 regtest.",
+      "path_id": "WHIR-REG-01",
+      "related_symbols": [],
+      "source_file": "protocols/whir_verifier/regtest.py",
+      "subsystem": "protocols/whir_verifier",
+      "symbol": "run_whir_regtest_campaign",
+      "target_architecture": "BIP-360 P2MR + OP_CTV/OP_TEMPLATEHASH WHIR-BitVM verifier."
+    },
+    {
+      "auth_class": "unsupported",
+      "blocker_code": "NO_OP_CHECKSHRINCS",
+      "campaign_origin": "SHRINCVM-03",
+      "category": "consensus_blocked",
+      "consensus_assumptions": [
+        "CA-MISSING-OP-CHECKSHRINCS",
+        "CA-BIP342-TAPSCRIPT-LIMITS"
+      ],
+      "evidence_class": "open",
+      "mechanism": "Single-opcode L1 verification of 548-660 B stateful FXMSS and 5,777 B stateless SLH-DSA SHRINCS signatures directly inside Bitcoin consensus script.",
+      "migration_blocker": "Unmodified Bitcoin Core 31.1 has no OP_CHECKSHRINCS opcode and enforces a 520 B single-push Tapscript limit.",
+      "name": "Native L1 OP_CHECKSHRINCS / BIP-363 Consensus Opcode Verification",
+      "notes": "Note: Full PQ BitVM2 settlement does NOT strictly require OP_CHECKSHRINCS if BIP-360 P2MR + OP_CTV/OP_TEMPLATEHASH activate, but direct wallet/channel spends do.",
+      "path_id": "UNSUP-01",
+      "related_symbols": [],
+      "source_file": null,
+      "subsystem": "consensus_and_deployment",
+      "symbol": null,
+      "target_architecture": "Activate BIP-363 OP_CHECKSHRINCS soft fork (with relaxed witness item sizing for SHRINCS signatures) inside BIP-360 P2MR."
+    },
+    {
+      "auth_class": "unsupported",
+      "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+      "campaign_origin": "SHRINCVM-05",
+      "category": "consensus_blocked",
+      "consensus_assumptions": [
+        "CA-BIP341-KEYPATH-CRQC",
+        "CA-MISSING-BIP360-P2MR"
+      ],
+      "evidence_class": "open",
+      "mechanism": "SegWit output committing directly to the TapTree Merkle root with zero secp256k1 internal/output key Q.",
+      "migration_blocker": "BIP-360 P2MR is not activated in unmodified Bitcoin Core 31.1.0.",
+      "name": "Keypath-Less BIP-360 Pay-to-Merkle-Root (P2MR) Output Class",
+      "notes": "Highest-leverage single consensus upgrade: closes the BIP-341 CRQC residual across all 5 protocols simultaneously.",
+      "path_id": "UNSUP-02",
+      "related_symbols": [],
+      "source_file": null,
+      "subsystem": "consensus_and_deployment",
+      "symbol": null,
+      "target_architecture": "Activate BIP-360 P2MR soft fork so every skewed TapTree in SHRINCVM eliminates the 111 vB CRQC key-path bypass."
+    },
+    {
+      "auth_class": "unsupported",
+      "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+      "campaign_origin": "SHRINCVM-05",
+      "category": "consensus_blocked",
+      "consensus_assumptions": [
+        "CA-MISSING-COVENANTS",
+        "CA-BIP340-SCHNORR"
+      ],
+      "evidence_class": "open",
+      "mechanism": "Non-interactive covenant template commitments replacing presigned 1-of-N, 2-of-2, and N-of-N secp256k1 Schnorr transaction graphs.",
+      "migration_blocker": "Bitcoin Core 31.1 lacks OP_CTV, OP_TEMPLATEHASH, OP_TXHASH, and OP_CSFS.",
+      "name": "Covenant-Native Transaction Introspection (OP_CTV / OP_TEMPLATEHASH / OP_CSFS)",
+      "notes": "Together with BIP-360 P2MR, removes 100% of ECC assumptions from BitVM2 dispute and settlement graphs.",
+      "path_id": "UNSUP-03",
+      "related_symbols": [],
+      "source_file": null,
+      "subsystem": "consensus_and_deployment",
+      "symbol": null,
+      "target_architecture": "Activate OP_CTV / OP_TEMPLATEHASH (+ optional OP_CSFS) with BIP-360 P2MR to retire presigned BitVM2 Take/Assert, Ark VTXO trees, Rubin state bindings, LN-DLC CETs, and UTXORef BVM-4 graphs."
+    },
+    {
+      "auth_class": "unsupported",
+      "blocker_code": "NO_OP_CAT_TWEAKED_HASH",
+      "campaign_origin": "SHRINCVM-06",
+      "category": "consensus_blocked",
+      "consensus_assumptions": [
+        "CA-MISSING-OP-CAT",
+        "CA-WOTS-2R-MULTITARGET-FLOOR",
+        "CA-CORE31-MEMPOOL-STANDARDNESS"
+      ],
+      "evidence_class": "open",
+      "mechanism": "Domain-separated hash chains H(pk_seed || ADRS || x) and native 2-input OP_SHA256 Merkle proofs in Tapscript.",
+      "migration_blocker": "OP_CAT (BIP-347) is disabled in Bitcoin Core 31.1, forcing untweaked 32 B WOTS and ~65-69 kvB 64-round u4 SHA-256 Tapscripts.",
+      "name": "OP_CAT Tweaked WOTS+C / Lamport Chains & Compact Native Merkle Folding in Tapscript",
+      "notes": "Directly unlocks compact tweaked WOTS chains that are currently rejected as unsafe under untweaked 16 B truncation.",
+      "path_id": "UNSUP-04",
+      "related_symbols": [],
+      "source_file": null,
+      "subsystem": "consensus_and_deployment",
+      "symbol": null,
+      "target_architecture": "Activate BIP-347 OP_CAT to cut SHA-256 disprove scripts by >50x and eliminate untweaked multi-target WOTS security loss."
+    },
+    {
+      "auth_class": "unsupported",
+      "blocker_code": "NO_TAPSCRIPT_POSEIDON2_ARITH",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "consensus_blocked",
+      "consensus_assumptions": [
+        "CA-BIP342-TAPSCRIPT-LIMITS",
+        "CA-CORE31-MEMPOOL-STANDARDNESS"
+      ],
+      "evidence_class": "open",
+      "mechanism": "On-chain Tapscript verification of full Plonky3 Poseidon2 permutations (widths 16/24) and F_{p^5} Quintic WHIR folding/query checks.",
+      "migration_blocker": "BIP-342 4-byte signed CScriptNum lacks OP_MUL / 31-bit field multiplication and standardness caps single txs at 100 kvB.",
+      "name": "Full Multi-Round Poseidon2 & Quintic Extension WHIR Verifier Inside Bitcoin Tapscript",
+      "notes": "Currently Poseidon2 runs off-chain in protocols/whir_verifier/poseidon2.py while BitVM2 Tapscript verifies KoalaBear sumcheck add and SHA-256 Merkle nodes.",
+      "path_id": "UNSUP-05",
+      "related_symbols": [],
+      "source_file": null,
+      "subsystem": "consensus_and_deployment",
+      "symbol": null,
+      "target_architecture": "Either BitVM2/BitVM3 chunked garbled Poseidon2 sub-circuits (with cut-and-choose DV-SNARK) or future 64-bit arithmetic + OP_MUL/OP_CAT Tapscript upgrade."
+    },
+    {
+      "auth_class": "unsupported",
+      "blocker_code": "NO_HARDWARE_MONOTONIC_NV",
+      "campaign_origin": "SHRINCVM-06",
+      "category": "consensus_blocked",
+      "consensus_assumptions": [
+        "CA-SIGNER-FRESHNESS-NV-BOUNDARY"
+      ],
+      "evidence_class": "open",
+      "mechanism": "Physical tamper-resistant non-volatile monotonic counter & flash-wear qualification backing DurableStateWAL and StreamingHardwareStateAnchor against whole-disk VM/snapshot rollback.",
+      "migration_blocker": "Current WAL and 32 B streaming anchor are host-software implementations without physical secure-element / TPM hardware qualification.",
+      "name": "Hardware Secure-Element / TPM Monotonic NV Counter Qualification for Stateful SHRINCS",
+      "notes": "Explicit open gate across SHRINCVM-01, SHRINCVM-05, SHRINCVM-06, and SHRINCVM-07.",
+      "path_id": "UNSUP-06",
+      "related_symbols": [],
+      "source_file": null,
+      "subsystem": "consensus_and_deployment",
+      "symbol": null,
+      "target_architecture": "Hardware enclave / HSM monotonic NV counter paired with authenticated multi-site quorum and on-chain equivocation slashing."
+    },
+    {
+      "auth_class": "unsupported",
+      "blocker_code": "UNBUILT_BITVM3_AMPLIFICATION",
+      "campaign_origin": "SHRINCVM-05",
+      "category": "consensus_blocked",
+      "consensus_assumptions": [
+        "CA-CORE31-MEMPOOL-STANDARDNESS"
+      ],
+      "evidence_class": "open",
+      "mechanism": "Multi-instance cut-and-choose or succinct garbler-honesty proof preventing malicious garbler tables across the 216.14 MiB BitVM3 SHRINCS verifier.",
+      "migration_blocker": "Single-shot Free-XOR/Half-Gates garbler fixture in src/shrincvm/bitvm/garble.py and state/bitvm_bridge.py lacks full cut-and-choose or DV-SNARK setup protocol.",
+      "name": "Cut-and-Choose / DV-SNARK BitVM3 Garbler-Cheating Soundness Amplification",
+      "notes": "Explicitly bounded in SHRINCVM-05 (SVM05-C09-BITVM3-GARBLING) and SHRINCVM-06 (SVM06-BITVM3-240-OBLIVIOUS-VERIFIER).",
+      "path_id": "UNSUP-07",
+      "related_symbols": [],
+      "source_file": null,
+      "subsystem": "consensus_and_deployment",
+      "symbol": null,
+      "target_architecture": "N-instance cut-and-choose or SNARK-attested garbled-circuit setup protocol anchored on P2MR + covenants."
+    },
+    {
+      "auth_class": "unsupported",
+      "blocker_code": "UNQUALIFIED_MAINNET_CUSTODY",
+      "campaign_origin": "SHRINCVM-01",
+      "category": "consensus_blocked",
+      "consensus_assumptions": [
+        "CA-WOTS-2R-MULTITARGET-FLOOR",
+        "CA-BIP68-CSV",
+        "CA-SIGNER-FRESHNESS-NV-BOUNDARY"
+      ],
+      "evidence_class": "open",
+      "mechanism": "Formal QROM multi-user/preprocessing cryptographic proofs for asymmetric FXMSS/SHRINCS v0.2.0, adversarial mainnet fee-market/censorship economics, and real-value custody hardening.",
+      "migration_blocker": "All SHRINCVM keys, proofs, and regtest transactions are unfunded synthetic research fixtures without formal QROM proof or mainnet fee/censorship qualification.",
+      "name": "Formal QROM Multi-User Security Proofs & Production Mainnet Custody Deployment",
+      "notes": "Mandatory non-custody boundary per docs/SECURITY_ASSUMPTIONS.md and AGENTS.md.",
+      "path_id": "UNSUP-08",
+      "related_symbols": [],
+      "source_file": null,
+      "subsystem": "consensus_and_deployment",
+      "symbol": null,
+      "target_architecture": "Formal peer-reviewed QROM proofs + adversarial fee-bumping/anchor economics + hardware-backed custody audit."
+    },
+    {
+      "auth_class": "unsupported",
+      "blocker_code": "DEFERRED_THRESHOLD_AND_ASSETS",
+      "campaign_origin": "SHRINCVM-07",
+      "category": "consensus_blocked",
+      "consensus_assumptions": [
+        "CA-MISSING-OP-CHECKSHRINCS"
+      ],
+      "evidence_class": "open",
+      "mechanism": "Non-interactive PQ threshold/aggregated signatures, BIP-448 rebinding, and Taproot Assets / RGB collateral in LN-DLC v0 (explicitly disabled in protocols/ln_dlc/payoff.py).",
+      "migration_blocker": "Hash-based SHRINCS signatures are non-aggregatable; BIP-448 rebinding and Taproot Assets/RGB collateral are out of scope / explicitly rejected in v0.",
+      "name": "Multi-Party Threshold SHRINCS (MuSig-Equivalent), BIP-448 Rebinding & Non-BTC LN-DLC Collateral",
+      "notes": "CollateralAsset.validate_v0_funding explicitly rejects Taproot Assets and RGB in protocols/ln_dlc/payoff.py.",
+      "path_id": "UNSUP-09",
+      "related_symbols": [],
+      "source_file": null,
+      "subsystem": "consensus_and_deployment",
+      "symbol": null,
+      "target_architecture": "Multi-signature PQ policy via OP_CHECKSHRINCS or succinct PQ proof aggregation (WHIR/lattice) plus dedicated asset-protocol integration."
+    }
+  ],
+  "campaign": "SHRINCVM-08",
+  "consensus_assumptions": [
+    {
+      "affected_subsystems": [
+        "src/shrincvm",
+        "state",
+        "protocols/rubin_state",
+        "protocols/ark",
+        "protocols/ln_dlc",
+        "protocols/utxoref",
+        "protocols/whir_verifier"
+      ],
+      "assumption_id": "CA-BIP340-SCHNORR",
+      "bip_or_spec": "BIP-340",
+      "category": "cryptographic_primitive",
+      "core31_rule": "64-byte Schnorr signatures over secp256k1 x-only 32-byte pubkeys verified via OP_CHECKSIG / OP_CHECKSIGVERIFY and BIP-341 key-path validation.",
+      "evidence_class": "executed",
+      "evidence_ref": "src/shrincvm/bitvm/taproot.py",
+      "mitigation_or_softfork": "Retire on-chain OP_CHECKSIG / Schnorr presigning via keypath-less covenants (OP_CTV / OP_TEMPLATEHASH) and/or native OP_CHECKSHRINCS (BIP-363).",
+      "quantum_impact": "CRQC-broken (Shor discrete logarithm breaks secp256k1 completely).",
+      "title": "BIP-340 secp256k1 Schnorr Signatures"
+    },
+    {
+      "affected_subsystems": [
+        "src/shrincvm",
+        "state",
+        "protocols/rubin_state",
+        "protocols/ark",
+        "protocols/ln_dlc",
+        "protocols/utxoref",
+        "protocols/whir_verifier"
+      ],
+      "assumption_id": "CA-BIP341-KEYPATH-CRQC",
+      "bip_or_spec": "BIP-341",
+      "category": "output_script_consensus",
+      "core31_rule": "Every SegWit v1 P2TR output commits Q = P + H_TapTweak(P || m) * G and unconditionally permits a 64-byte Schnorr key-path spend directly against Q, even when P is a NUMS point such as BIP341_NUMS_X or hash-to-curve NUMS.",
+      "evidence_class": "executed",
+      "evidence_ref": "research/shrincvm05/results/native_core31_receipt.json",
+      "mitigation_or_softfork": "Activate keypath-less SegWit output class BIP-360 Pay-to-Merkle-Root (P2MR) committing directly to the TapTree Merkle root without an ECC output key Q.",
+      "quantum_impact": "CRQC-bypassable: Shor's algorithm extracts d_Q = dlog_G(Q) directly from the published output key Q (111 vB key-path bypass executed natively in SHRINCVM-05, SHRINCVM-06, rubin_state, and whir_verifier).",
+      "title": "BIP-341 Taproot Key-Path CRQC Residual (Even Under NUMS)"
+    },
+    {
+      "affected_subsystems": [
+        "src/shrincvm",
+        "state",
+        "protocols/rubin_state",
+        "protocols/ark",
+        "protocols/ln_dlc",
+        "protocols/utxoref",
+        "protocols/whir_verifier"
+      ],
+      "assumption_id": "CA-BIP342-TAPSCRIPT-LIMITS",
+      "bip_or_spec": "BIP-342",
+      "category": "tapscript_vm_limits",
+      "core31_rule": "Max stack element size <= 520 B; max combined main+alt stack <= 1000 items; strict MINIMALIF; 4-byte signed CScriptNum arithmetic with no OP_MUL/OP_CAT/OP_XOR; leaf version 0xC0; OP_SUCCESS reserved for soft-fork upgrades.",
+      "evidence_class": "executed",
+      "evidence_ref": "research/shrincvm06/results/taptree_certificate.json",
+      "mitigation_or_softfork": "Certified compile-time resource bounds (max_push=32<=520, peak_stack=725<=1000) today; OP_CAT / OP_CHECKSHRINCS / 64-bit script arithmetic soft forks long-term.",
+      "quantum_impact": "Non-cryptographic VM constraint; forces 548-5,777 B SHRINCS signatures to be verified via BitVM2 WOTS chunks and 64-round u4-LUT SHA-256 (~65-69 kvB) instead of single-push native verification, and prevents full Poseidon2/Quintic field math.",
+      "title": "BIP-342 Tapscript Stack, Push, and Arithmetic Limits"
+    },
+    {
+      "affected_subsystems": [
+        "src/shrincvm",
+        "state",
+        "protocols/rubin_state",
+        "protocols/ark",
+        "protocols/ln_dlc",
+        "protocols/utxoref",
+        "protocols/whir_verifier"
+      ],
+      "assumption_id": "CA-CORE31-MEMPOOL-STANDARDNESS",
+      "bip_or_spec": "Bitcoin Core 31.1.0 policy",
+      "category": "mempool_policy",
+      "core31_rule": "MAX_STANDARD_TX_WEIGHT = 400,000 WU (< 100,000 vB); P2TR witness 4:1 discount; dust threshold and minrelaytxfee enforced by testmempoolaccept.",
+      "evidence_class": "executed",
+      "evidence_ref": "research/shrincvm06/results/bitvm_compaction_and_circuits.json",
+      "mitigation_or_softfork": "Active-240 compaction + chained Assert splitting under Core 31.1; native OP_CHECKSHRINCS or OP_CAT collapses proof tx weight by >100x.",
+      "quantum_impact": "Non-cryptographic relay constraint; all single-leaf BitVM2 SHA-256 disprove txs (65,420-69,143 vB) fit under 100 kvB, while 240-chunk BitVM2 Assert witnesses require 23 chained Assert txs (491,782 vB total, peak 21,408 vB).",
+      "title": "Bitcoin Core 31.1.0 Default Mempool Standardness & Weight Ceiling"
+    },
+    {
+      "affected_subsystems": [
+        "protocols/ark",
+        "protocols/ln_dlc"
+      ],
+      "assumption_id": "CA-BIP65-CLTV",
+      "bip_or_spec": "BIP-65",
+      "category": "timelock_consensus",
+      "core31_rule": "Enforces tx nLockTime >= script locktime with non-final input sequence (< 0xFFFFFFFF) for Ark round expiry sweeps, VHTLC refunds, and LN-DLC CET maturity / refund branches.",
+      "evidence_class": "executed",
+      "evidence_ref": "research/shrincvm07/results/ark.json",
+      "mitigation_or_softfork": "Retained natively under post-quantum Bitcoin consensus.",
+      "quantum_impact": "Non-cryptographic consensus rule (post-quantum neutral).",
+      "title": "BIP-65 Absolute Timelock (OP_CHECKLOCKTIMEVERIFY)"
+    },
+    {
+      "affected_subsystems": [
+        "src/shrincvm",
+        "state",
+        "protocols/rubin_state",
+        "protocols/ark",
+        "protocols/ln_dlc",
+        "protocols/utxoref",
+        "protocols/whir_verifier"
+      ],
+      "assumption_id": "CA-BIP68-CSV",
+      "bip_or_spec": "BIP-68 / BIP-112",
+      "category": "timelock_consensus",
+      "core31_rule": "Enforces relative block-age confirmation depth via tx version >= 2 and input nSequence for BitVM2 challenge windows (Take), Rubin CSV settle, Ark unilateral exits, LN-DLC delayed local claims, and UTXORef emergency recovery.",
+      "evidence_class": "executed",
+      "evidence_ref": "research/shrincvm06/results/native_core31_shrincvm06.json",
+      "mitigation_or_softfork": "Retained natively; production deployments require fee-bumping/anchor analysis.",
+      "quantum_impact": "Non-cryptographic liveness assumption; requires honest watcher / owner inclusion before the CSV window expires under bounded censorship resistance.",
+      "title": "BIP-68 / BIP-112 Relative Timelock (OP_CHECKSEQUENCEVERIFY)"
+    },
+    {
+      "affected_subsystems": [
+        "src/shrincvm",
+        "state",
+        "protocols/rubin_state",
+        "protocols/whir_verifier"
+      ],
+      "assumption_id": "CA-WOTS-2R-MULTITARGET-FLOOR",
+      "bip_or_spec": "SHRINCS v0.2.0 / Yukon ROM / Untweaked OP_SHA256 WOTS",
+      "category": "hash_security_floor",
+      "core31_rule": "Stock Tapscript lacks OP_CAT, so BitVM2 WOTS chains iterate untweaked OP_SHA256 over 32-byte digests. Under the conservative 2/R chain-collision floor + multi-target loss, 32 B WOTS provides 237.710 b classical / 118.855 b Grover security (safe), whereas 16 B truncation drops to 109.710 b classical / 54.855 b Grover (rejected).",
+      "evidence_class": "derived",
+      "evidence_ref": "research/shrincvm06/results/bitvm_compaction_and_circuits.json",
+      "mitigation_or_softfork": "Mandate full 32 B untweaked WOTS digests today (audit_configuration_safety / discrete_parameter_frontier_audit); activate OP_CAT to permit tweaked compact chains.",
+      "quantum_impact": "Grover-bounded hash security: 32 B untweaked WOTS remains >= 118.855 b Grover-safe; truncating to 16 B without OP_CAT domain tweaks is cryptographically unsafe.",
+      "title": "WOTS+C 2/R ROM Security Floor & Untweaked Multi-Target OP_SHA256 Loss"
+    },
+    {
+      "affected_subsystems": [
+        "src/shrincvm",
+        "state",
+        "protocols/rubin_state",
+        "protocols/ark",
+        "protocols/ln_dlc",
+        "protocols/utxoref",
+        "protocols/whir_verifier"
+      ],
+      "assumption_id": "CA-MISSING-BIP360-P2MR",
+      "bip_or_spec": "BIP-360 (draft, not in Core 31.1)",
+      "category": "missing_soft_fork",
+      "core31_rule": "Unmodified Bitcoin Core 31.1 provides no script-tree-only SegWit output without an ECC internal/output key.",
+      "evidence_class": "open",
+      "evidence_ref": "docs/SECURITY_ASSUMPTIONS.md",
+      "mitigation_or_softfork": "Activate BIP-360 Pay-to-Merkle-Root (P2MR) soft fork.",
+      "quantum_impact": "Blocks elimination of the BIP-341 CRQC key-path bypass on L1.",
+      "title": "Absence of Keypath-Less BIP-360 P2MR Output Class"
+    },
+    {
+      "affected_subsystems": [
+        "src/shrincvm",
+        "state",
+        "protocols/rubin_state",
+        "protocols/ark",
+        "protocols/ln_dlc",
+        "protocols/utxoref",
+        "protocols/whir_verifier"
+      ],
+      "assumption_id": "CA-MISSING-COVENANTS",
+      "bip_or_spec": "BIP-119 (OP_CTV) / OP_TEMPLATEHASH / BIP-348 (OP_CSFS)",
+      "category": "missing_soft_fork",
+      "core31_rule": "Unmodified Bitcoin Core 31.1 has no transaction-template introspection opcode; binding an output spend to exact downstream outputs requires presigned BIP-340 Schnorr signatures (1-of-N committee, 2-of-2 channel/forfeit, N-of-N Ark tree).",
+      "evidence_class": "open",
+      "evidence_ref": "research/shrincvm07/claims.json",
+      "mitigation_or_softfork": "Activate keypath-less covenant soft fork (OP_CTV / OP_TEMPLATEHASH / OP_TXHASH) combined with BIP-360 P2MR to retire all ECC presigning keys.",
+      "quantum_impact": "Forces classical secp256k1 presigning across BitVM2 Assert/Take, Rubin state transitions, Ark VTXO trees/forfeits, LN-DLC CETs/refunds, and UTXORef graphs.",
+      "title": "Absence of Native Covenants (OP_CTV / OP_TEMPLATEHASH / OP_CSFS)"
+    },
+    {
+      "affected_subsystems": [
+        "src/shrincvm",
+        "state",
+        "protocols/rubin_state",
+        "protocols/utxoref",
+        "protocols/whir_verifier"
+      ],
+      "assumption_id": "CA-MISSING-OP-CAT",
+      "bip_or_spec": "BIP-347 (OP_CAT, not in Core 31.1)",
+      "category": "missing_soft_fork",
+      "core31_rule": "Bitcoin Core 31.1 disables OP_CAT; Tapscript cannot concatenate domain tweaks, sibling Merkle hashes, or transaction preimages directly inside OP_SHA256.",
+      "evidence_class": "open",
+      "evidence_ref": "research/shrincvm06/REPORT.md",
+      "mitigation_or_softfork": "Activate OP_CAT soft fork to enable native tweaked WOTS+C, 2-input SHA-256 Merkle proofs, and compact covenant introspection.",
+      "quantum_impact": "Forces untweaked 32 B WOTS chains and ~65-69 kvB 64-round u4-LUT SHA-256 Tapscripts for SHRINCS F/H/equivocation and WHIR SHA-256 Merkle verification.",
+      "title": "Absence of OP_CAT in Bitcoin Core 31.1 Tapscript"
+    },
+    {
+      "affected_subsystems": [
+        "src/shrincvm",
+        "state",
+        "protocols/rubin_state",
+        "protocols/ark",
+        "protocols/ln_dlc",
+        "protocols/utxoref",
+        "protocols/whir_verifier"
+      ],
+      "assumption_id": "CA-MISSING-OP-CHECKSHRINCS",
+      "bip_or_spec": "BIP-363 SHRINCS v0.2.0 (draft, not in Core 31.1)",
+      "category": "missing_soft_fork",
+      "core31_rule": "Bitcoin Core 31.1 cannot natively validate 548-660 B stateful FXMSS or 5,777 B stateless SLH-DSA SHRINCS signatures in consensus script; verification must be offloaded to optimistic BitVM2/BitVM3 disprove graphs or off-chain attestation.",
+      "evidence_class": "open",
+      "evidence_ref": "research/shrincvm05/claims.json",
+      "mitigation_or_softfork": "Either activate native OP_CHECKSHRINCS (BIP-363) for direct L1 PQ spends, or pair BIP-360 P2MR + OP_CTV/OP_TEMPLATEHASH for pure PQ BitVM2 without OP_CHECKSHRINCS.",
+      "quantum_impact": "Does not prevent PQ BitVM2 verification once P2MR + covenants exist, but imposes multi-tx Assert/Disprove complexity and interactive watcher liveness overhead.",
+      "title": "Absence of Native OP_CHECKSHRINCS (BIP-363) Consensus Opcode"
+    },
+    {
+      "affected_subsystems": [
+        "src/shrincvm",
+        "state",
+        "protocols/rubin_state",
+        "protocols/ark",
+        "protocols/ln_dlc",
+        "protocols/utxoref",
+        "protocols/whir_verifier"
+      ],
+      "assumption_id": "CA-SIGNER-FRESHNESS-NV-BOUNDARY",
+      "bip_or_spec": "SHRINCS Store-then-Sign / Delving #3583/#3666/#3810",
+      "category": "hardware_freshness_boundary",
+      "core31_rule": "Reusing a stateful FXMSS WOTS+C leaf across distinct messages compromises security and enables permissionless on-chain equivocation slashing. Current WAL (fsync + O_CREAT|O_EXCL) and 32 B streaming Merkle anchor are host-software primitives.",
+      "evidence_class": "open",
+      "evidence_ref": "docs/SECURITY_ASSUMPTIONS.md",
+      "mitigation_or_softfork": "Qualify physical secure-element / TPM monotonic NV counters + multi-site authenticated quorum + on-chain equivocation slashing bonds.",
+      "quantum_impact": "State-rollback vulnerability (orthogonal to CRQC): whole-disk VM/snapshot clones without an external monotonic hardware counter or authenticated quorum can induce leaf reuse (reproduced in SHRINCVM-01/06 negative controls).",
+      "title": "Stateful SHRINCS Signer Non-Rollback & Hardware Monotonic NV Boundary"
+    }
+  ],
+  "content_sha256": "a95bd4f00a449d41c69b996d420e14b64142f82f6805fe3437c0538f33e24664",
+  "historical_campaign_traceability": [
+    {
+      "campaign": "SHRINCVM-01",
+      "evidence_ref": "research/shrincvm01/claims.json",
+      "key_authorization_finding": "Established that PQ-OR-ECC spend policies preserve classical ECC bypass; native Bitcoin consensus remained open.",
+      "scope": "Pinned SHRINCS v0.2.0 reference, single-process burn journal, TraceTree dispute model, PQ-OR-ECC negative control."
+    },
+    {
+      "campaign": "SHRINCVM-02",
+      "evidence_ref": "research/shrincvm02/claims.json",
+      "key_authorization_finding": "All 20 transcript field mutations rejected under real stateful & stateless SHRINCS signatures; L1 enforcement remained open.",
+      "scope": "GuardedSigner + AdmissionGate binding real SHRINCS signatures to canonical 20-field transcript."
+    },
+    {
+      "campaign": "SHRINCVM-03",
+      "evidence_ref": "research/shrincvm03/REPORT.md",
+      "key_authorization_finding": "Decision BLOCKED_CONSENSUS_AUTHORITY: stock P2WSH comparator lacked dispute enforcement and TX binding for SHRINCS.",
+      "scope": "P2WSH comparator scripts (cooperative ECC CHECKSIG + delayed bearer hashlock)."
+    },
+    {
+      "campaign": "SHRINCVM-04",
+      "evidence_ref": "research/shrincvm04/REPORT.md",
+      "key_authorization_finding": "Quantified exact 501-block stateful & 2,872-block stateless SHA-256 cached-midstate fixed envelopes; full circuit and L1 scripts remained open.",
+      "scope": "Boolean SHA-256 component host composition over 6 real SHRINCS vectors (6/6 accept, 48/48 reject)."
+    },
+    {
+      "campaign": "SHRINCVM-05",
+      "evidence_ref": "research/shrincvm05/claims.json",
+      "key_authorization_finding": "6 pure OP_SHA256 BitVM2 Disprove leaves mined on unmodified Core 31.1 (<100 kvB); Scenario 7 proved 111 vB BIP-341 key-path CRQC residual.",
+      "scope": "Full 11.43M-AND Boolean stateful SHRINCS verifier, BitVM3 garbling, 507-chunk BitVM2 DAG, and native Bitcoin Core 31.1 regtest (23 tx checks)."
+    },
+    {
+      "campaign": "SHRINCVM-06",
+      "evidence_ref": "research/shrincvm06/claims.json",
+      "key_authorization_finding": "Cut BitVM3 garbled table to 216.14 MiB (-38.06%), mined 65.4 kvB permissionless SHRINCS equivocation slash on Core 31.1, and quantified WOTS 2/R + untweaked multi-target floor.",
+      "scope": "Zero-dep /state ~600 B asymmetric FXMSS wallet, fsync WAL, 3-site quorum, height-27 Merkle offload, active-240 compaction, skewed TapTree certifier, and on-chain SHRINCS equivocation slash."
+    },
+    {
+      "campaign": "SHRINCVM-07",
+      "evidence_ref": "research/shrincvm07/claims.json",
+      "key_authorization_finding": "88 live regtest tx checks passed across all 5 protocols while explicitly surfacing BIP-341 key-path and presigned Schnorr/covenant residuals.",
+      "scope": "Five native Core 31.1 protocol suites: Rubin Taproot state scripts, Ark VTXO/OOR/VHTLC, SatsHedgeZero LN-DLC + 3-of-5 PQ oracles, UTXORef V1/V2, and WHIR IOPP verifier + BitVM2/3."
+    }
+  ],
+  "module": "wt1_authorization_inventory",
+  "required_subsystems": [
+    "src/shrincvm",
+    "state",
+    "protocols/rubin_state",
+    "protocols/ark",
+    "protocols/ln_dlc",
+    "protocols/utxoref",
+    "protocols/whir_verifier"
+  ],
+  "schema_version": 1,
+  "summary": {
+    "all_non_native_have_blockers": true,
+    "all_non_native_have_target_architecture": true,
+    "assumption_count": 12,
+    "blocker_counts": {
+      "BIP340_SCHNORR_AUTH_REQUIRED": 24,
+      "BIP341_KEYPATH_CRQC_RESIDUAL": 17,
+      "DEFERRED_THRESHOLD_AND_ASSETS": 1,
+      "NO_COVENANT_PRESIGNING_REQUIRED": 14,
+      "NO_HARDWARE_MONOTONIC_NV": 1,
+      "NO_OP_CAT_TWEAKED_HASH": 1,
+      "NO_OP_CHECKSHRINCS": 1,
+      "NO_TAPSCRIPT_POSEIDON2_ARITH": 1,
+      "UNBUILT_BITVM3_AMPLIFICATION": 1,
+      "UNQUALIFIED_MAINNET_CUSTODY": 1
+    },
+    "class_by_subsystem": {
+      "consensus_and_deployment": {
+        "SHRINCS-native": 0,
+        "classical-required": 0,
+        "hybrid": 0,
+        "unsupported": 9
+      },
+      "protocols/ark": {
+        "SHRINCS-native": 1,
+        "classical-required": 10,
+        "hybrid": 9,
+        "unsupported": 0
+      },
+      "protocols/ln_dlc": {
+        "SHRINCS-native": 3,
+        "classical-required": 4,
+        "hybrid": 6,
+        "unsupported": 0
+      },
+      "protocols/rubin_state": {
+        "SHRINCS-native": 4,
+        "classical-required": 0,
+        "hybrid": 4,
+        "unsupported": 0
+      },
+      "protocols/utxoref": {
+        "SHRINCS-native": 3,
+        "classical-required": 5,
+        "hybrid": 4,
+        "unsupported": 0
+      },
+      "protocols/whir_verifier": {
+        "SHRINCS-native": 5,
+        "classical-required": 0,
+        "hybrid": 2,
+        "unsupported": 0
+      },
+      "src/shrincvm": {
+        "SHRINCS-native": 16,
+        "classical-required": 4,
+        "hybrid": 3,
+        "unsupported": 0
+      },
+      "state": {
+        "SHRINCS-native": 11,
+        "classical-required": 0,
+        "hybrid": 2,
+        "unsupported": 0
+      }
+    },
+    "counts_by_class": {
+      "SHRINCS-native": 43,
+      "classical-required": 23,
+      "hybrid": 30,
+      "unsupported": 9
+    },
+    "counts_by_subsystem": {
+      "consensus_and_deployment": 9,
+      "protocols/ark": 20,
+      "protocols/ln_dlc": 13,
+      "protocols/rubin_state": 8,
+      "protocols/utxoref": 12,
+      "protocols/whir_verifier": 7,
+      "src/shrincvm": 23,
+      "state": 13
+    },
+    "implemented_path_count": 96,
+    "non_native_path_count": 62,
+    "percentages_by_class": {
+      "SHRINCS-native": 40.95,
+      "classical-required": 21.9,
+      "hybrid": 28.57,
+      "unsupported": 8.57
+    },
+    "subsystems_covered": [
+      "src/shrincvm",
+      "state",
+      "protocols/rubin_state",
+      "protocols/ark",
+      "protocols/ln_dlc",
+      "protocols/utxoref",
+      "protocols/whir_verifier"
+    ],
+    "total_paths": 105,
+    "verification_passed": true
+  },
+  "verification": {
+    "checked_files_count": 39,
+    "checked_symbols_count": 206,
+    "duplicate_path_ids": [],
+    "invalid_classes": [],
+    "missing_files": [],
+    "missing_migration_metadata": [],
+    "missing_subsystems": [],
+    "missing_symbols": [],
+    "passed": true,
+    "scanned_entry_points_count": 192,
+    "scanned_python_files_count": 46,
+    "subsystems_covered": [
+      "protocols/ark",
+      "protocols/ln_dlc",
+      "protocols/rubin_state",
+      "protocols/utxoref",
+      "protocols/whir_verifier",
+      "src/shrincvm",
+      "state"
+    ],
+    "uncataloged_entry_points": [],
+    "unknown_assumption_refs": []
+  }
+}
