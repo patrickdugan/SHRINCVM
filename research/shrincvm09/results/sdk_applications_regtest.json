@@ -1,0 +1,1870 @@
+{
+  "applications": {
+    "ark": {
+      "app_details": {
+        "alice_exit_chain_hops": 2,
+        "atomic_forfeit_vsize": 236,
+        "boarding_sig_bytes": 548,
+        "depth1_expiry_sweep_vsize": 138,
+        "double_forfeit_shrincs_slash_vsize": 65413,
+        "double_forfeit_under_100kvb": true,
+        "erin_oor_exit_chain_hops": 3,
+        "oor_3hop_csv_exit_vsize": 145,
+        "unilateral_csv_exit_vsize": 145,
+        "vhtlc_claim_vsize": 163
+      },
+      "app_id": "ark",
+      "batch_committed_count": 7,
+      "batch_merkle_root_hex": "030df2b5c3fd8594ccfaf5d3f9aa0f303ade9531b5ca24eb598bd5569e2cfcdc",
+      "comparable_resources": {
+        "boundary_flags": {
+          "custody_authorized": false,
+          "mainnet_allowed": false,
+          "stock_consensus_verifies_whir_proof": false,
+          "testnet4_deployment_approved": false
+        },
+        "durable_storage_breakdown": {
+          "da_disk_bytes": 603038,
+          "ledger_disk_bytes": 10980,
+          "total_disk_bytes": 670621,
+          "wal_disk_bytes": 56603
+        },
+        "durable_storage_bytes": 670621,
+        "l1_max_vsize": 65413,
+        "l1_min_vsize": 129,
+        "l1_negative_controls_rejected": 8,
+        "l1_total_vsize": 69829,
+        "l1_total_weight_wu": 279300,
+        "l1_tx_count": 15,
+        "negative_controls_rejected": 9,
+        "peak_ram_kib": 4635.273,
+        "proof_backend_modes_used": [
+          "whir_multiround_pow",
+          "bitvm2_dispute_dag"
+        ],
+        "proof_bytes": 275429,
+        "proof_verify_ms": 41642.902,
+        "sdk_proof_negative_controls_rejected": 1,
+        "settlement_wall_ms": 203448.21,
+        "shrinx_sig_bytes_range": {
+          "all_under_600_bytes": true,
+          "all_upstream_verified": true,
+          "count": 7,
+          "max": 580,
+          "min": 548
+        }
+      },
+      "status": "PASS",
+      "transactions": [
+        {
+          "block_accepted": true,
+          "block_height": 154,
+          "height_before": 153,
+          "id": "ARK_ROUND1_FUNDING_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 248,
+          "txid": "62175d8d2c26e0cb61667870943e534b90ae8177ffd39b737129a11033289156",
+          "vsize": 197,
+          "weight": 788,
+          "wtxid": "94c2805a57933482a9946d1b263e2415397cfe2775c7ba0c1afc88bd63f3f3ca"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 155,
+          "height_before": 154,
+          "id": "ARK_UNROLL_T1_ROOT_SPLIT",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 734,
+          "txid": "659d9e42467945fb657ea91745892e35ab06d33bb82168195b226bdfe7f1d2fd",
+          "vsize": 287,
+          "weight": 1145,
+          "wtxid": "b29df9a3b7cae020190c7982f34848cd294e582da9c7b5de46a93a382c7f65c7"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 156,
+          "height_before": 155,
+          "id": "ARK_UNROLL_T2_LEFT_BRANCH",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 536,
+          "txid": "89e0a83793ad64dad0dc4635502e3a9e7ac8dd1f231cc89f42b9025f80d3bd1c",
+          "vsize": 237,
+          "weight": 947,
+          "wtxid": "c8995f5194777927a7d97eac4f86c6e092509a2779b50198bb88a8fe5834e555"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 157,
+          "height_before": 156,
+          "id": "ARK_UNROLL_T3_OOR_BOB_ERIN",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 405,
+          "txid": "97e8d25a646d0c01fb90b8a00b35b20d814de27524f3510d8d7b32a2618be6a9",
+          "vsize": 204,
+          "weight": 816,
+          "wtxid": "48486f97f1752da7d793152d17617d841706fcdd36f184c828a09bd890220c48"
+        },
+        {
+          "height_before": 159,
+          "id": "ARK_CTRL_PREMATURE_CSV_EXIT",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "non-BIP68-final",
+          "total_bytes": 298,
+          "txid": "2998f3b0763ac05a311df38b46898bdd36fdab032d140e4cd0179372ed55faf6",
+          "vsize": 145,
+          "weight": 580,
+          "wtxid": "c71ad73e2b5018a872a482a90dd26b6768bebb70f9637f9682f5ae445b10834e"
+        },
+        {
+          "height_before": 163,
+          "id": "ARK_CTRL_EXIT_DEST_SUBSTITUTION",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)",
+          "total_bytes": 298,
+          "txid": "8e047ae92afd01d1b8b83d21407132449467057bf96cd619ba94f4f211d9d2df",
+          "vsize": 145,
+          "weight": 580,
+          "wtxid": "838bbe6d209597d375e85969252a87771c983e75048bbbc3709a6a53f20b3904"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 164,
+          "height_before": 163,
+          "id": "ARK_ALICE_UNILATERAL_CSV_EXIT_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 298,
+          "txid": "2998f3b0763ac05a311df38b46898bdd36fdab032d140e4cd0179372ed55faf6",
+          "vsize": 145,
+          "weight": 580,
+          "wtxid": "c71ad73e2b5018a872a482a90dd26b6768bebb70f9637f9682f5ae445b10834e"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 165,
+          "height_before": 164,
+          "id": "ARK_ERIN_OOR_CSV_EXIT_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 298,
+          "txid": "f6fc728c5654eafbfcfc082cc606df3b01e3d6c630a7a95fbb94ffc3637bb905",
+          "vsize": 145,
+          "weight": 580,
+          "wtxid": "a48fdc08793b69adc06a1698645c1a5950562c813d0f6d7ef67e8ef9fa989931"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 166,
+          "height_before": 165,
+          "id": "ARK_UNROLL_T2_RIGHT_CAROL",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 536,
+          "txid": "23c985f9fff2b1a12a85a7be282cd2804632c3975e5d1e519d0b4ea3b4af14dc",
+          "vsize": 237,
+          "weight": 947,
+          "wtxid": "f8eaac9dfe8a79d66f0284432328a728f3290cf431bc05a2313c18f86403efd8"
+        },
+        {
+          "height_before": 166,
+          "id": "ARK_CTRL_FORFEIT_WITHOUT_CONNECTOR",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "missing-inputs",
+          "total_bytes": 538,
+          "txid": "810a503ba1ad81f5a1b0d40eb81cdbe86daaa5e7e4393541f5de3317487718cd",
+          "vsize": 236,
+          "weight": 943,
+          "wtxid": "6e422c8460fd9816d70b07fe2c9c32bad21790c5368152111b99204fa676f1a6"
+        },
+        {
+          "height_before": 166,
+          "id": "ARK_CTRL_FORFEIT_CONNECTOR_STRIPPED",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)",
+          "total_bytes": 362,
+          "txid": "685e9c4c36ed7af997c36a959479c7df4065ecd6527902c09c2a54822b8ed249",
+          "vsize": 161,
+          "weight": 644,
+          "wtxid": "948e3bf247f390e7b1222f52b3483ec8cb7efb4c54d9febdfaa6e4ff8581954d"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 167,
+          "height_before": 166,
+          "id": "ARK_ROUND2_FUNDING_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 248,
+          "txid": "7ef5598eeb22e0d57e7596b6d8b34aa89ffa5a82b49d8299bdcf9dfd5513ac39",
+          "vsize": 197,
+          "weight": 788,
+          "wtxid": "9df9325f5d4d8cee311cf16355ffb984c158787b762eeb1608a64802f912ce05"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 168,
+          "height_before": 167,
+          "id": "ARK_ROUND2_CONNECTOR_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 231,
+          "txid": "4f470ef1d4f0a079bc3b8156d07944a0e66761907a71075e6edfee95765495cc",
+          "vsize": 129,
+          "weight": 513,
+          "wtxid": "305e6fc3a32a176040262c57ddfaacc0712171fd982f135a7c3d09d92c280806"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 169,
+          "height_before": 168,
+          "id": "ARK_ATOMIC_CONNECTOR_FORFEIT_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 538,
+          "txid": "810a503ba1ad81f5a1b0d40eb81cdbe86daaa5e7e4393541f5de3317487718cd",
+          "vsize": 236,
+          "weight": 943,
+          "wtxid": "6e422c8460fd9816d70b07fe2c9c32bad21790c5368152111b99204fa676f1a6"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 170,
+          "height_before": 169,
+          "id": "ARK_ROUND3_FUNDING_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 248,
+          "txid": "9056a0e5847da23bb4463b57e2fb3fb46c9b34fd0a7d1ac11b94df915d9e0c26",
+          "vsize": 197,
+          "weight": 788,
+          "wtxid": "6a8598f443067c62bfb0207699da0be22e9be6ed262c8799eae908a74fca5f02"
+        },
+        {
+          "height_before": 170,
+          "id": "ARK_CTRL_PREMATURE_EXPIRY_SWEEP",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "non-final",
+          "total_bytes": 268,
+          "txid": "e64c2db3fd5d65bb5a9ff385981ef935f762d8cd07055eafb2ef26425697ed15",
+          "vsize": 138,
+          "weight": 550,
+          "wtxid": "ec24523fcfca6c97a061b1e4d0af17a4c7a7496723ba018e29676140cc5a483d"
+        },
+        {
+          "height_before": 170,
+          "id": "ARK_CTRL_EARLY_CLTV_EXPIRY_SWEEP",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "mempool-script-verify-flag-failed (Locktime requirement not satisfied)",
+          "total_bytes": 268,
+          "txid": "b7ceead7808254925e440d947d47df6f3fa93b649729d52e629b2d2bb1539151",
+          "vsize": 138,
+          "weight": 550,
+          "wtxid": "1f4af4981c7348dcab0afb84e8bddc954007cc18020880920e72ea06878b297e"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 178,
+          "height_before": 177,
+          "id": "ARK_DEPTH1_EXPIRY_SWEEP_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 268,
+          "txid": "e64c2db3fd5d65bb5a9ff385981ef935f762d8cd07055eafb2ef26425697ed15",
+          "vsize": 138,
+          "weight": 550,
+          "wtxid": "ec24523fcfca6c97a061b1e4d0af17a4c7a7496723ba018e29676140cc5a483d"
+        },
+        {
+          "height_before": 179,
+          "id": "ARK_CTRL_VHTLC_WRONG_PREIMAGE",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)",
+          "total_bytes": 367,
+          "txid": "178d156bef67029774dbd289eb779adfa7bd787a4a1fc55ddf4ca2ca63720ebc",
+          "vsize": 163,
+          "weight": 649,
+          "wtxid": "adcd6e314bcb3aeaf0b78479ef516e3af71bf60ba2809b3d90eb22f5ac044524"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 180,
+          "height_before": 179,
+          "id": "ARK_VHTLC_CLAIM_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 367,
+          "txid": "178d156bef67029774dbd289eb779adfa7bd787a4a1fc55ddf4ca2ca63720ebc",
+          "vsize": 163,
+          "weight": 649,
+          "wtxid": "ae7a83fd4a9c6cd97ca6c056ecfb52a029357d955cee6ed36c7d0bd38060aa5f"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 182,
+          "height_before": 181,
+          "id": "ARK_BONDED_ASP_EQUIV_ASSERT_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 7334,
+          "txid": "3364daf5b14eced9f2ae5fc01f42df3d01f41f456ce6c3ae62d2b9d19390d40d",
+          "vsize": 1904,
+          "weight": 7616,
+          "wtxid": "9b9fa6e9bab90ef57dacfb89abb86a848a963b081f4df02f930272b5cc08303a"
+        },
+        {
+          "height_before": 182,
+          "id": "ARK_CTRL_FALSE_EQUIV_PREIMAGE",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)",
+          "total_bytes": 261367,
+          "txid": "e4f12863edf5d28caa3ed4f00251da8d8d48fd24cfddb610a859d2a71c8d1aa3",
+          "vsize": 65413,
+          "weight": 261649,
+          "wtxid": "eb29c1873e50fac88c06be4bbc0012e315204b9e5fd9be48480debd467ffb805"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 183,
+          "height_before": 182,
+          "id": "ARK_DOUBLE_FORFEIT_SHRINCS_SLASH_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 261368,
+          "txid": "e4f12863edf5d28caa3ed4f00251da8d8d48fd24cfddb610a859d2a71c8d1aa3",
+          "vsize": 65413,
+          "weight": 261650,
+          "wtxid": "d6b67b0665af9173c01dbe21eb75c2c84b7044e4a8c315ef474e61eb9a5ea63a"
+        }
+      ],
+      "vm_invariants_enforced": [
+        "INV-1_MONOTONIC_EPOCH",
+        "INV-2_CONSERVATION_OF_VALUE",
+        "INV-3_UNIQUE_STATEFUL_LEAF",
+        "INV-4_CANONICAL_DOMAIN_SEPARATION",
+        "INV-5_PARENT_STATE_CONTINUITY",
+        "INV-6_NO_SILENT_STATELESS_CLIFF",
+        "INV-7_CRYPTOGRAPHIC_AUTHORIZATION",
+        "INV-8_TYPED_SCHEMA_CONFORMANCE",
+        "INV-9_REPLAY_NONCE_AND_BUDGET_GUARD"
+      ],
+      "vm_resource_snapshot": {
+        "current_memory_kib": 2789.076,
+        "da_disk_bytes": 603038,
+        "label": "ark_regtest",
+        "latency_ms": 203448.2103,
+        "ledger_disk_bytes": 10980,
+        "peak_memory_kib": 4635.273,
+        "signature_bytes": 3916,
+        "total_disk_bytes": 670621,
+        "wal_disk_bytes": 56603
+      }
+    },
+    "lightninger_beta": {
+      "app_details": {
+        "phase1_workloads": {
+          "adaptive_k124": {
+            "allowed_rungs": [
+              1,
+              2,
+              4
+            ],
+            "anchor_txid": "d846e6f26bac3b5a88a01e1f2bba64ff7497d9d214bd59e4517fb25a7684ab6a",
+            "batch_k": 4,
+            "batches": 1,
+            "cold_replay_passed": true,
+            "l1_anchor_vbytes_per_settlement": 48.25,
+            "settlements": 4,
+            "total_l1_anchor_vbytes": 193,
+            "total_whir_bytes": 3245,
+            "whir_bytes_per_settlement": 811.25
+          },
+          "disallowed_cold_swap_rungs_rejected": {
+            "K=16": "REJECTED_RUNG_NOT_ALLOWED",
+            "K=8": "REJECTED_RUNG_NOT_ALLOWED"
+          },
+          "k1_single": {
+            "anchor_txids": [
+              "0e9c0e1fcd90b615dfa2d0113c4bf8be3dfd3e30f8ca095dbd80d73e3f4cdde3",
+              "fc9b66d679a0de144c28ebf24f992a754b55af3f9cfe4a8d15efe40f39f3cf49",
+              "8b985db57aa5b4cc0d015bc65faaac4b350d4c3d8bfa527a1fe9a443f915d0e3",
+              "ffbc979864e1167176b2b57004e542acac059e6220ad7980882786d811afec3e"
+            ],
+            "batches": 4,
+            "cold_replay_passed": true,
+            "l1_anchor_vbytes_per_settlement": 193.0,
+            "settlements": 4,
+            "total_l1_anchor_vbytes": 772,
+            "total_whir_bytes": 8840,
+            "whir_bytes_per_settlement": 2210.0
+          },
+          "l1_anchor_vbyte_amortization_ratio": 4.0,
+          "whir_bandwidth_compression_ratio": 2.724
+        },
+        "phase2_sequential_lifecycle": {
+          "channel_id": "CH_BETA_SEQ_01",
+          "cold_replay_audit": {
+            "batch_reports": [
+              {
+                "active_slots": 4,
+                "batch_id": "batch_00001_seq_k4_m4",
+                "batch_k": 4,
+                "cold_replay_passed": true,
+                "cold_verify_ms": 866.796,
+                "da_blob_sha256": "54f71f189e0d423bb9d413e0c6594a9a6a6f4e3f602e075df1e2ad42c81f5f0b"
+              },
+              {
+                "active_slots": 1,
+                "batch_id": "batch_00002_seq_k1_m1",
+                "batch_k": 1,
+                "cold_replay_passed": true,
+                "cold_verify_ms": 630.898,
+                "da_blob_sha256": "93d447d4d7bdc622dd694b79452adb47f4926c6b247638383db79fa2237fc6c8"
+              },
+              {
+                "active_slots": 3,
+                "batch_id": "batch_00003_seq_k4_m3",
+                "batch_k": 4,
+                "cold_replay_passed": true,
+                "cold_verify_ms": 906.398,
+                "da_blob_sha256": "62aa90c37a61591ce608e44fada16da726850e4f62ac4a9b46bb6a96467b55d0"
+              }
+            ],
+            "batches_passed": 3,
+            "batches_replayed": 3,
+            "da_blobs_verified": 3,
+            "total_vm_da_blobs_verified": 91
+          },
+          "crash_recovery": {
+            "da_blobs_verified_on_restart": 54,
+            "escalated_reserve_slot": 2,
+            "escalated_sig_bytes": 596,
+            "pending_drained_count": 2,
+            "stateless_cliff_avoided": true,
+            "stranded_primary_slot": 1
+          },
+          "cross_restart_replay_http_code": 409,
+          "final_l1_csv6_close": {
+            "assertion_txid": "4098bebf51e21b2051af1bf96f6ff967d23c14c3b125e6177b8f02f604fdfeb2",
+            "assertion_vsize": 153,
+            "final_payout_txid": "f7bde04e48de5c838b8ca97fedf59c2c7edbb550ba1986bf3f976123aaa30be6",
+            "final_payout_vsize": 180,
+            "payouts_sat": {
+              "long_sats": 533333,
+              "short_sats": 666667
+            },
+            "total_vbytes": 333
+          },
+          "l1_anchor_txids": {
+            "batch_00001_seq_k4_m4": "8a69da4f8350f5d9fb9709807247e931cfe47ac925f402e110692e54e4a233ce",
+            "batch_00002_seq_k1_m1": "df4d9f08c544d8d2ad52b69e0e4f603832676dc98bbbf75a0e51a65263891e5f",
+            "batch_00003_seq_k4_m3": "0325aaefe4365d65198eda23d29959aaa3ca361d7d703b30edb6e8cf490e638d"
+          },
+          "seq4_pre_crash_state_root_hex": "64061c323bf8d4277847e222fee552f1076def80b8054e41cd490c3de63aef19",
+          "seq8_final_state_root_hex": "9ee82a67008fe6e31b67c1e53a2aecc9073e5402a070706bf6a847fd7ae6347f",
+          "stale_root_http_code": 422,
+          "steps_committed": 8,
+          "vm_lane_tip_root_hex": "39a4223a8856fd14846f375f7808d3d25836a3eb63e6d648077b27bf73a5c2c5"
+        },
+        "phase3_controls": {
+          "all_passed": true,
+          "controls": [
+            {
+              "category": "service_backpressure",
+              "control_id": "SVC1_BACKPRESSURE_QUEUE_BOUND",
+              "detail": "HTTP status sequence [202, 202, 202, 429] at max_queue_depth=3",
+              "passed": true
+            },
+            {
+              "category": "service_replay",
+              "control_id": "SVC2_CROSS_RESTART_REPLAY_PROTECTION",
+              "detail": "HTTP 409 REPLAY_NONCE_REJECTED: replay_nonce 'ch_beta_seq_01:seq:1' already committed or pending",
+              "passed": true
+            },
+            {
+              "category": "service_state_binding",
+              "control_id": "SVC3_BROKEN_SEQUENTIAL_STATE_BINDING",
+              "detail": "HTTP 422 BROKEN_OUTPOINT_STATE_BINDING: prev_state_root ffffffffffffffff != outpoint tip f0f7fed9f810cc02",
+              "passed": true
+            },
+            {
+              "category": "service_budget",
+              "control_id": "SVC4_VALUE_AND_FEE_BUDGET_CEILINGS",
+              "detail": "Value cap rejected (422 VALUE_BUDGET_EXCEEDED), Fee cap rejected (422 FEE_BUDGET_EXCEEDED)",
+              "passed": true
+            },
+            {
+              "category": "service_config",
+              "control_id": "SVC5_PINNED_AND_HOSTILE_CONFIG_AUDIT",
+              "detail": "regtest policy PASS; mainnet, testnet4, 600B sig, boundary bypasses, r2_f6_4_p24, K=8, K=16 ALL REJECTED",
+              "passed": true
+            },
+            {
+              "category": "service_da_integrity",
+              "control_id": "SVC6_CORRUPTED_DA_BLOB_FAIL_CLOSED",
+              "detail": "1-bit DA blob tamper rejected on startup (DA_BLOB_HASH_MISMATCH) & ProofAdmissionGate (DA_BLOB_SHA256_INTEGRITY_VIOLATION)",
+              "passed": true
+            },
+            {
+              "category": "service_recovery",
+              "control_id": "SVC7_DETERMINISTIC_RESTART_RECOVERY",
+              "detail": "Recovered pending seq 4->5 + batch_00002 on 596 B reserve leaf (slot 2); final seq=8 root=9ee82a67008fe6e3...",
+              "passed": true
+            },
+            {
+              "category": "service_custody_boundary",
+              "control_id": "SVC8_STATUS_UI_CLI_AND_CUSTODY_BOUNDARY",
+              "detail": "lightninger-beta-01 | profile=r1_f6_4_p16 | rungs=[1,2,4] | batches=3 | seq=8 | custody_authorized=false | stock_consensus_verifies_whir_proof=false | testnet4_deployment_approved=false | mainnet_allowed=false",
+              "passed": true
+            },
+            {
+              "category": "preserved_whir_batch01_negative_control",
+              "control_id": "AB1_CONSERVATION_TAMPER_SLOT3",
+              "detail": "applied_settlements=0, reason=slot 3 ('CH_BETA_SEQ_01_S04') Predicate 1 (sequential state_validity) failed: net on-chain output + anchor + fee conservation violated",
+              "passed": true
+            },
+            {
+              "category": "preserved_whir_batch01_negative_control",
+              "control_id": "AB2_SHRINCS_AUTH_TAMPER_SLOT2",
+              "detail": "applied_settlements=0, reason=slot 2 ('CH_BETA_SEQ_01_S03') Predicate 2 (participant_authorization) failed: SHRINCS PQ signature verification failed for role long",
+              "passed": true
+            },
+            {
+              "category": "preserved_whir_batch01_negative_control",
+              "control_id": "AB3_ORACLE_EQUIVOCATION_SLOT1",
+              "detail": "applied_settlements=0, reason=slot 1 ('CH_BETA_SEQ_01_S02') Predicate 3 (oracle_evidence) failed: oracle equivocation detected for member 1: conflicting prices 102200 vs 102700",
+              "passed": true
+            },
+            {
+              "category": "preserved_whir_batch01_negative_control",
+              "control_id": "AB4_WHIR_PROOF_BITFLIP",
+              "detail": "applied_settlements=0, verdict=REJECTED_INVALID_PROOF, reason=whir_final_sumcheck_r2:POW_FAILED",
+              "passed": true
+            },
+            {
+              "category": "preserved_whir_batch01_negative_control",
+              "control_id": "AB5_FORGED_INACTIVE_PADDING_SLOT",
+              "detail": "applied_settlements=0, reason=FORGED_INACTIVE_PADDING_SLOT:3:FORGED_SENTINEL_PAD_STATE, gate=REJECTED_BAD_SENTINEL_PAD",
+              "passed": true
+            },
+            {
+              "category": "preserved_whir_batch01_negative_control",
+              "control_id": "AB6_BROKEN_SEQUENTIAL_CAUSAL_LINK",
+              "detail": "applied_settlements=0, reason=sequential chain state_root discontinuity between slots 1 and 2",
+              "passed": true
+            },
+            {
+              "category": "preserved_whir_batch01_negative_control",
+              "control_id": "AB7A_WRONG_VK_PIN",
+              "detail": "applied_settlements=0, verdict=REJECTED_VK_MISMATCH, reason=REQUEST_VK_PIN_MISMATCH:got=aaaaaaaaaaaaaaaa!=pinned=92ee9afd61a48b53",
+              "passed": true
+            },
+            {
+              "category": "preserved_whir_batch01_negative_control",
+              "control_id": "AB7B_WITHHELD_PROOF_DA",
+              "detail": "applied_settlements=0, verdict=REJECTED_DATA_UNAVAILABLE, reason=MISSING_PROOF_DA_BYTES",
+              "passed": true
+            },
+            {
+              "category": "preserved_whir_batch01_negative_control",
+              "control_id": "AB7C_RELAXED_SOUNDNESS_REJECTED",
+              "detail": "applied_settlements=0, verdict=REJECTED_SOUNDNESS_POLICY, reason=RELAXED_L1_SOUNDNESS:r2_f6_4_p24:93.11b<100.00b",
+              "passed": true
+            }
+          ],
+          "controls_passed": 17,
+          "controls_total": 17
+        },
+        "status_view": {
+          "allowed_rungs": [
+            1,
+            2,
+            4
+          ],
+          "boundary_flags": {
+            "custody_authorized": false,
+            "mainnet_allowed": false,
+            "stock_consensus_verifies_whir_proof": false,
+            "testnet4_deployment_approved": false
+          },
+          "channel_tip_root_hex": "9ee82a67008fe6e31b67c1e53a2aecc9073e5402a070706bf6a847fd7ae6347f",
+          "channel_tip_seq": 8,
+          "cli_status_line": "lightninger-beta-01 | profile=r1_f6_4_p16 | rungs=[1,2,4] | batches=3 | seq=8 | custody_authorized=false | stock_consensus_verifies_whir_proof=false | testnet4_deployment_approved=false | mainnet_allowed=false",
+          "committed_batches": 3,
+          "queue_depth": 0,
+          "schema": "lightninger-beta-01/status-view/v1",
+          "whir_profile_id": "r1_f6_4_p16"
+        }
+      },
+      "app_id": "lightninger_beta",
+      "batch_committed_count": 45,
+      "batch_merkle_root_hex": "91d5b6afa03bf3e4144f71f32729f89498413da3f8896f7317dc44e2d82c88fe",
+      "comparable_resources": {
+        "boundary_flags": {
+          "custody_authorized": false,
+          "mainnet_allowed": false,
+          "stock_consensus_verifies_whir_proof": false,
+          "testnet4_deployment_approved": false
+        },
+        "durable_storage_breakdown": {
+          "da_disk_bytes": 423671,
+          "ledger_disk_bytes": 70129,
+          "total_disk_bytes": 884639,
+          "wal_disk_bytes": 390839
+        },
+        "durable_storage_bytes": 884639,
+        "l1_max_vsize": 193,
+        "l1_min_vsize": 153,
+        "l1_negative_controls_rejected": 1,
+        "l1_total_vsize": 1877,
+        "l1_total_weight_wu": 7508,
+        "l1_tx_count": 10,
+        "negative_controls_rejected": 18,
+        "peak_ram_kib": 3264.982,
+        "proof_backend_modes_used": [
+          "whir_batch_ladder"
+        ],
+        "proof_bytes": 21280,
+        "proof_verify_ms": 83748.063,
+        "sdk_proof_negative_controls_rejected": 17,
+        "settlement_wall_ms": 104880.427,
+        "shrinx_sig_bytes_range": {
+          "all_under_600_bytes": true,
+          "all_upstream_verified": true,
+          "count": 49,
+          "max": 596,
+          "min": 564
+        }
+      },
+      "conformance_target": {
+        "allowed_rungs": [
+          1,
+          2,
+          4
+        ],
+        "campaign": "LIGHTNINGER-BETA-01",
+        "commit": "beb17f4",
+        "l1_interactive_bits": 100.36,
+        "l2_non_interactive_bits": 113.6,
+        "offchain_auth_upgrade": "SHRINCS stateful FXMSS (<600 B, upstream shrincs_verify)",
+        "repo": "patrickdugan/SatsHedgeZero",
+        "whir_profile": "r1_f6_4_p16"
+      },
+      "status": "PASS",
+      "transactions": [
+        {
+          "block_accepted": true,
+          "block_height": 247,
+          "height_before": 246,
+          "id": "BETA01_P1_K1_ANCHOR_0",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 244,
+          "txid": "0e9c0e1fcd90b615dfa2d0113c4bf8be3dfd3e30f8ca095dbd80d73e3f4cdde3",
+          "vsize": 193,
+          "weight": 772,
+          "wtxid": "9d3210880b4ede0aeb833015dfd4886b76c3173846b44a5f96f54e9e8b44238e"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 248,
+          "height_before": 247,
+          "id": "BETA01_P1_K1_ANCHOR_1",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 244,
+          "txid": "fc9b66d679a0de144c28ebf24f992a754b55af3f9cfe4a8d15efe40f39f3cf49",
+          "vsize": 193,
+          "weight": 772,
+          "wtxid": "9f6bb46e5c0de3fc6a1365f11667a446cb3a764e2bea87f22b6374724221ece0"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 249,
+          "height_before": 248,
+          "id": "BETA01_P1_K1_ANCHOR_2",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 244,
+          "txid": "8b985db57aa5b4cc0d015bc65faaac4b350d4c3d8bfa527a1fe9a443f915d0e3",
+          "vsize": 193,
+          "weight": 772,
+          "wtxid": "3c62300be86f9ff1ae95841dbee98acac743acebb6aa439d7b2590c8d731b439"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 250,
+          "height_before": 249,
+          "id": "BETA01_P1_K1_ANCHOR_3",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 244,
+          "txid": "ffbc979864e1167176b2b57004e542acac059e6220ad7980882786d811afec3e",
+          "vsize": 193,
+          "weight": 772,
+          "wtxid": "92de40655d50693775a1f166b533aa2087caebe2a37e46f6be520897951cf8cd"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 251,
+          "height_before": 250,
+          "id": "BETA01_P1_ADAPTIVE_K4_ANCHOR",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 244,
+          "txid": "d846e6f26bac3b5a88a01e1f2bba64ff7497d9d214bd59e4517fb25a7684ab6a",
+          "vsize": 193,
+          "weight": 772,
+          "wtxid": "c92368ab8c738e8343003377ba98db96dd601747840b87f5a20750fdace6747f"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 253,
+          "height_before": 252,
+          "id": "BETA01_SEQ_BATCH1_K4_M4_ANCHOR",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 244,
+          "txid": "8a69da4f8350f5d9fb9709807247e931cfe47ac925f402e110692e54e4a233ce",
+          "vsize": 193,
+          "weight": 772,
+          "wtxid": "2bb68768c2b58e727930ad52a7f8b79654d72377b0a5e3a1d4a21de4f98af54d"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 254,
+          "height_before": 253,
+          "id": "BETA01_SEQ_BATCH2_K1_M1_ANCHOR",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 244,
+          "txid": "df4d9f08c544d8d2ad52b69e0e4f603832676dc98bbbf75a0e51a65263891e5f",
+          "vsize": 193,
+          "weight": 772,
+          "wtxid": "6b4c63a390b4d919b703e3ad6106ae3b9a1686648983b9a681e94dc20553b792"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 255,
+          "height_before": 254,
+          "id": "BETA01_SEQ_BATCH3_K4_M3_ANCHOR",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 244,
+          "txid": "0325aaefe4365d65198eda23d29959aaa3ca361d7d703b30edb6e8cf490e638d",
+          "vsize": 193,
+          "weight": 772,
+          "wtxid": "a46b7e6809ee4759521da537074814b3d765b63a5b8e4cb5ccbab2fd37a1edb9"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 256,
+          "height_before": 255,
+          "id": "BETA01_SEQ_CSV6_ASSERT_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 330,
+          "txid": "4098bebf51e21b2051af1bf96f6ff967d23c14c3b125e6177b8f02f604fdfeb2",
+          "vsize": 153,
+          "weight": 612,
+          "wtxid": "b2f0950c0c2f3e568887d0619826722f1513a1fe8dae85c683453e385c1ae7ad"
+        },
+        {
+          "height_before": 259,
+          "id": "BETA01_CTRL_PREMATURE_CSV6_CLOSE",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "non-BIP68-final",
+          "total_bytes": 309,
+          "txid": "f7bde04e48de5c838b8ca97fedf59c2c7edbb550ba1986bf3f976123aaa30be6",
+          "vsize": 180,
+          "weight": 720,
+          "wtxid": "dacc8bd978586c83b57256adabd72c0a42bdba5bf0b90090fbcc7194a685f7be"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 263,
+          "height_before": 262,
+          "id": "BETA01_SEQ_CSV6_FINAL_PAYOUT_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 309,
+          "txid": "f7bde04e48de5c838b8ca97fedf59c2c7edbb550ba1986bf3f976123aaa30be6",
+          "vsize": 180,
+          "weight": 720,
+          "wtxid": "dacc8bd978586c83b57256adabd72c0a42bdba5bf0b90090fbcc7194a685f7be"
+        }
+      ],
+      "vm_invariants_enforced": [
+        "INV-1_MONOTONIC_EPOCH",
+        "INV-2_CONSERVATION_OF_VALUE",
+        "INV-3_UNIQUE_STATEFUL_LEAF",
+        "INV-4_CANONICAL_DOMAIN_SEPARATION",
+        "INV-5_PARENT_STATE_CONTINUITY",
+        "INV-6_NO_SILENT_STATELESS_CLIFF",
+        "INV-7_CRYPTOGRAPHIC_AUTHORIZATION",
+        "INV-8_TYPED_SCHEMA_CONFORMANCE",
+        "INV-9_REPLAY_NONCE_AND_BUDGET_GUARD"
+      ],
+      "vm_resource_snapshot": {
+        "current_memory_kib": 3173.916,
+        "da_disk_bytes": 423671,
+        "label": "lightninger_beta_regtest",
+        "latency_ms": 104880.4267,
+        "ledger_disk_bytes": 70129,
+        "peak_memory_kib": 3264.982,
+        "signature_bytes": 29012,
+        "total_disk_bytes": 884639,
+        "wal_disk_bytes": 390839
+      }
+    },
+    "ln_settlement": {
+      "app_details": {
+        "cltv_refund_vsize": 230,
+        "compressed_cet_count": 325,
+        "coop_close_150k_vsize": 196,
+        "coop_close_payouts_sat": {
+          "long_sats": 533333,
+          "short_sats": 666667
+        },
+        "covered_1x_short_non_liquidation": true,
+        "crash_reserve_escalation": {
+          "escalated_reserve_slot": 2,
+          "escalated_sig_bytes": 596,
+          "stateless_cliff_avoided": true,
+          "stranded_primary_slot": 1
+        },
+        "oracle_shrincs_equiv_slash_vsize": 65421,
+        "revocation_penalty_0delay_vsize": 154,
+        "winning_3of5_pq_cet_vsize": 344
+      },
+      "app_id": "ln_settlement",
+      "batch_committed_count": 7,
+      "batch_merkle_root_hex": "1e84ad3d2a530a46205f23f03f06f1b63f87a8fd38662dc2a412a82582bc3c50",
+      "comparable_resources": {
+        "boundary_flags": {
+          "custody_authorized": false,
+          "mainnet_allowed": false,
+          "stock_consensus_verifies_whir_proof": false,
+          "testnet4_deployment_approved": false
+        },
+        "durable_storage_breakdown": {
+          "da_disk_bytes": 676285,
+          "ledger_disk_bytes": 22585,
+          "total_disk_bytes": 760031,
+          "wal_disk_bytes": 61161
+        },
+        "durable_storage_bytes": 760031,
+        "l1_max_vsize": 65421,
+        "l1_min_vsize": 153,
+        "l1_negative_controls_rejected": 8,
+        "l1_total_vsize": 68599,
+        "l1_total_weight_wu": 274385,
+        "l1_tx_count": 8,
+        "negative_controls_rejected": 10,
+        "peak_ram_kib": 6048.426,
+        "proof_backend_modes_used": [
+          "whir_multiround_pow",
+          "bitvm3_garbled_circuit",
+          "bitvm2_dispute_dag"
+        ],
+        "proof_bytes": 312047,
+        "proof_verify_ms": 36098.442,
+        "sdk_proof_negative_controls_rejected": 2,
+        "settlement_wall_ms": 71813.678,
+        "shrinx_sig_bytes_range": {
+          "all_under_600_bytes": true,
+          "all_upstream_verified": true,
+          "count": 7,
+          "max": 596,
+          "min": 564
+        }
+      },
+      "status": "PASS",
+      "transactions": [
+        {
+          "block_accepted": true,
+          "block_height": 224,
+          "height_before": 223,
+          "id": "LN_COOP_CLOSE_150K_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 373,
+          "txid": "9436ad5ba997c207ed24cbcae6d332084a59fc21834aaefc26ff9206188249de",
+          "vsize": 196,
+          "weight": 784,
+          "wtxid": "33ac01b8a188d926fd04890e27852173e6bc4da681cfa7db4157e53f29e7670e"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 226,
+          "height_before": 225,
+          "id": "LN_FORCE_CLOSE_SPLIT_BUFFER_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 373,
+          "txid": "171973c8287af1eebfcd99ca2c9764db2ca7503b322bb75e5d588a85a60c3f14",
+          "vsize": 196,
+          "weight": 784,
+          "wtxid": "db23c2af673727eabd1828ad14b7c4248de02d9509efda86550e3d1d15d23814"
+        },
+        {
+          "height_before": 226,
+          "id": "LN_CTRL_PREMATURE_CET",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "non-final",
+          "total_bytes": 964,
+          "txid": "a3b8c454fdc3694bf511211d46ff56c3caf1afdb1cd0c1fcfe808fde3d99abb1",
+          "vsize": 344,
+          "weight": 1375,
+          "wtxid": "68d64de426529c0b8a90b06029ff95ebc57211ede057d7ef0f407b3a9a6bd6ee"
+        },
+        {
+          "height_before": 229,
+          "id": "LN_CTRL_WRONG_CET_BRANCH",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_VERIFY operation)",
+          "total_bytes": 964,
+          "txid": "a3b8c454fdc3694bf511211d46ff56c3caf1afdb1cd0c1fcfe808fde3d99abb1",
+          "vsize": 344,
+          "weight": 1375,
+          "wtxid": "a66ae427a80059fe2c16ee7a9d67593787cd9e1d35325e7d7c2d0a268ea6cc39"
+        },
+        {
+          "height_before": 229,
+          "id": "LN_CTRL_2OF5_QUORUM",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_VERIFY operation)",
+          "total_bytes": 932,
+          "txid": "a3b8c454fdc3694bf511211d46ff56c3caf1afdb1cd0c1fcfe808fde3d99abb1",
+          "vsize": 336,
+          "weight": 1343,
+          "wtxid": "b3c714f426139ffdfe691c4e7f38a81e29f74c2bd03155e45a42bef973c7a7e8"
+        },
+        {
+          "height_before": 229,
+          "id": "LN_CTRL_DUPLICATE_PREIMAGE",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_VERIFY operation)",
+          "total_bytes": 964,
+          "txid": "a3b8c454fdc3694bf511211d46ff56c3caf1afdb1cd0c1fcfe808fde3d99abb1",
+          "vsize": 344,
+          "weight": 1375,
+          "wtxid": "78e67b333ba8ec738f1339dcacd3d17389c755dc27a559ede88bca439b454445"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 230,
+          "height_before": 229,
+          "id": "LN_3OF5_PQ_CET_SETTLED_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 964,
+          "txid": "a3b8c454fdc3694bf511211d46ff56c3caf1afdb1cd0c1fcfe808fde3d99abb1",
+          "vsize": 344,
+          "weight": 1375,
+          "wtxid": "68d64de426529c0b8a90b06029ff95ebc57211ede057d7ef0f407b3a9a6bd6ee"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 232,
+          "height_before": 231,
+          "id": "LN_REVOKED_COMMITMENT_BROADCAST_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 330,
+          "txid": "f6d2b0861090fe0f9ee8192566a4b2ce29d7c85ed24fc768550f47a2c1816ccd",
+          "vsize": 153,
+          "weight": 612,
+          "wtxid": "26b870f0d4240d84169b2e74200a2b58a8e7ba77257a37063c8694e8bf46c559"
+        },
+        {
+          "height_before": 234,
+          "id": "LN_CTRL_CHEATER_PREMATURE_CSV",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "non-BIP68-final",
+          "total_bytes": 266,
+          "txid": "933312a7f18db19bb72dd1d4f298dbf600e9b06416b7faa73c75486df7f6dd73",
+          "vsize": 137,
+          "weight": 548,
+          "wtxid": "8626f6c262f7e408241d2cb7dbf69aeefffd8a043133a50f3d0cd44e14e343c9"
+        },
+        {
+          "height_before": 234,
+          "id": "LN_CTRL_WRONG_REVOCATION_PREIMAGE",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)",
+          "total_bytes": 331,
+          "txid": "ecc31bf775173ffa9038804e8627f69fb3cdcbfd936dd2588e2047db34339fe4",
+          "vsize": 154,
+          "weight": 613,
+          "wtxid": "7632cefa9ed05831e471f31a58dc7694181b45a4a49e1a39606b03cab2cbbb3e"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 235,
+          "height_before": 234,
+          "id": "LN_0DELAY_REVOCATION_PENALTY_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 331,
+          "txid": "ecc31bf775173ffa9038804e8627f69fb3cdcbfd936dd2588e2047db34339fe4",
+          "vsize": 154,
+          "weight": 613,
+          "wtxid": "bf8989f6cf913c5469714511e9fb2c4a3997fbcecf4e0cac79f33f6dfb0bae9e"
+        },
+        {
+          "height_before": 241,
+          "id": "LN_CTRL_PREMATURE_CLTV_REFUND",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "non-final",
+          "total_bytes": 506,
+          "txid": "2b7d25072a1c5d0e5204befc5ee783c4f747f834046b2e30e3200df1be98892e",
+          "vsize": 230,
+          "weight": 917,
+          "wtxid": "f9f8914613c6fad21970abc5737aa652ca1260ecb0016a81bb9b686c2be17b5b"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 243,
+          "height_before": 242,
+          "id": "LN_CLTV_REFUND_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 506,
+          "txid": "2b7d25072a1c5d0e5204befc5ee783c4f747f834046b2e30e3200df1be98892e",
+          "vsize": 230,
+          "weight": 917,
+          "wtxid": "f9f8914613c6fad21970abc5737aa652ca1260ecb0016a81bb9b686c2be17b5b"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 245,
+          "height_before": 244,
+          "id": "LN_ORACLE_EQUIV_BOND_ASSERT_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 7335,
+          "txid": "2f2ec608efb6ff2a0f8dd1bca4ec49e9985dae5ae6e08d2efff37d0ab6f48a8f",
+          "vsize": 1905,
+          "weight": 7617,
+          "wtxid": "972df8c22979c80c6ea07c38ce03fc8b88747bf4839674972aa11a774fc98a0d"
+        },
+        {
+          "height_before": 245,
+          "id": "LN_CTRL_FORGED_ORACLE_EQUIV_PREIMAGE",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)",
+          "total_bytes": 261402,
+          "txid": "0ed0f7348c4a6252fbb04e81534dfc013b5f059938cd912a30974e0ead5631d8",
+          "vsize": 65421,
+          "weight": 261684,
+          "wtxid": "0e0c66375f1b2cf1bbd8be5b91585ad89f70dfdbfee2663661b96905585979a6"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 246,
+          "height_before": 245,
+          "id": "LN_ORACLE_SHRINCS_EQUIV_SLASH_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 261401,
+          "txid": "0ed0f7348c4a6252fbb04e81534dfc013b5f059938cd912a30974e0ead5631d8",
+          "vsize": 65421,
+          "weight": 261683,
+          "wtxid": "066a174bd84ac17ac6366080272a624d10ff4eb28c43244da663ba9c1618f523"
+        }
+      ],
+      "vm_invariants_enforced": [
+        "INV-1_MONOTONIC_EPOCH",
+        "INV-2_CONSERVATION_OF_VALUE",
+        "INV-3_UNIQUE_STATEFUL_LEAF",
+        "INV-4_CANONICAL_DOMAIN_SEPARATION",
+        "INV-5_PARENT_STATE_CONTINUITY",
+        "INV-6_NO_SILENT_STATELESS_CLIFF",
+        "INV-7_CRYPTOGRAPHIC_AUTHORIZATION",
+        "INV-8_TYPED_SCHEMA_CONFORMANCE",
+        "INV-9_REPLAY_NONCE_AND_BUDGET_GUARD"
+      ],
+      "vm_resource_snapshot": {
+        "current_memory_kib": 4201.545,
+        "da_disk_bytes": 676285,
+        "label": "ln_settlement_regtest",
+        "latency_ms": 71813.6785,
+        "ledger_disk_bytes": 22585,
+        "peak_memory_kib": 6048.426,
+        "signature_bytes": 3980,
+        "total_disk_bytes": 760031,
+        "wal_disk_bytes": 61161
+      }
+    },
+    "rubin_state": {
+      "app_details": {
+        "lamport_equivocation_slash_vsize": 202,
+        "lamport_script_bytes": 1293,
+        "lamport_update_vsize": 600,
+        "shrincs_equivocation_slash_vsize": 65445,
+        "shrincs_equivocation_under_100kvb": true,
+        "skewed_depth1_settle_csv_vsize": 137,
+        "skewed_settle_cb_bytes": 65,
+        "skewed_settle_depth": 1,
+        "wots_equivocation_slash_vsize": 750,
+        "wots_laddered_update_vsize": 2838
+      },
+      "app_id": "rubin_state",
+      "batch_committed_count": 4,
+      "batch_merkle_root_hex": "427837bb9b499c407be8e28d8a034ab0c71e91fd5ce0c03f04c2301ccb80ec8a",
+      "comparable_resources": {
+        "boundary_flags": {
+          "custody_authorized": false,
+          "mainnet_allowed": false,
+          "stock_consensus_verifies_whir_proof": false,
+          "testnet4_deployment_approved": false
+        },
+        "durable_storage_breakdown": {
+          "da_disk_bytes": 585931,
+          "ledger_disk_bytes": 7984,
+          "total_disk_bytes": 629850,
+          "wal_disk_bytes": 35935
+        },
+        "durable_storage_bytes": 629850,
+        "l1_max_vsize": 65445,
+        "l1_min_vsize": 137,
+        "l1_negative_controls_rejected": 9,
+        "l1_total_vsize": 71877,
+        "l1_total_weight_wu": 287502,
+        "l1_tx_count": 7,
+        "negative_controls_rejected": 11,
+        "peak_ram_kib": 4302.869,
+        "proof_backend_modes_used": [
+          "whir_multiround_pow",
+          "bitvm2_dispute_dag"
+        ],
+        "proof_bytes": 275315,
+        "proof_verify_ms": 83247.671,
+        "sdk_proof_negative_controls_rejected": 2,
+        "settlement_wall_ms": 146029.403,
+        "shrinx_sig_bytes_range": {
+          "all_under_600_bytes": true,
+          "all_upstream_verified": true,
+          "count": 4,
+          "max": 564,
+          "min": 548
+        }
+      },
+      "status": "PASS",
+      "transactions": [
+        {
+          "height_before": 131,
+          "id": "RUBIN_CTRL_LAMPORT_STALE_ROLLBACK",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)",
+          "total_bytes": 2116,
+          "txid": "71e94364b5cca3c5a4955c4aa70985a7ea5f59b723bbffed8aacfce6e8e991fe",
+          "vsize": 600,
+          "weight": 2398,
+          "wtxid": "6503fd58e8e9a18a4c652ef11ad76f7c9b44c4ac0af25e83bbc9b6b1e987286b"
+        },
+        {
+          "height_before": 131,
+          "id": "RUBIN_CTRL_LAMPORT_FORGED_PREIMAGE",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)",
+          "total_bytes": 2116,
+          "txid": "71e94364b5cca3c5a4955c4aa70985a7ea5f59b723bbffed8aacfce6e8e991fe",
+          "vsize": 600,
+          "weight": 2398,
+          "wtxid": "12356bd8084cad8769a0f870b87a0035f63b135d60fc96c3b47dfd04f72c0db6"
+        },
+        {
+          "height_before": 131,
+          "id": "RUBIN_CTRL_LAMPORT_UNAUTHORIZED_SPEND",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)",
+          "total_bytes": 2116,
+          "txid": "9d907279056b9c658376a2445401bcfe26bc58e79b9e6bf63577970d9e2cc2ef",
+          "vsize": 600,
+          "weight": 2398,
+          "wtxid": "7a3ac8c92cc3c8b8e100de6e946fdb9862ff0e2227f8e44f917cf67bacf4eb3c"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 132,
+          "height_before": 131,
+          "id": "RUBIN_LAMPORT_UPDATE_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 2116,
+          "txid": "71e94364b5cca3c5a4955c4aa70985a7ea5f59b723bbffed8aacfce6e8e991fe",
+          "vsize": 600,
+          "weight": 2398,
+          "wtxid": "9e8f433ecd2bd4e6aa33f63ee0603d68a77bf458207c55e537e87da21aaf8d23"
+        },
+        {
+          "height_before": 133,
+          "id": "RUBIN_CTRL_WOTS_ROLLBACK",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_VERIFY operation)",
+          "total_bytes": 11068,
+          "txid": "4d0c8595cada5325d861d7a5cdfa23f61b0c27ca420d2079782631dda3bd91a0",
+          "vsize": 2838,
+          "weight": 11350,
+          "wtxid": "7df2a54fcfd5898bce15e5894da387b65a72f68dbeb15229a8ff0e00ab4c8000"
+        },
+        {
+          "height_before": 133,
+          "id": "RUBIN_CTRL_WOTS_BALANCE_INFLATION",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_NUMEQUALVERIFY operation)",
+          "total_bytes": 11068,
+          "txid": "4d0c8595cada5325d861d7a5cdfa23f61b0c27ca420d2079782631dda3bd91a0",
+          "vsize": 2838,
+          "weight": 11350,
+          "wtxid": "100ee06d0b7906e261f70273711eb76e20bfcc04f0d064e37bc0950b82141644"
+        },
+        {
+          "height_before": 133,
+          "id": "RUBIN_CTRL_WOTS_ANTI_REPLAY_COLLISION",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_VERIFY operation)",
+          "total_bytes": 11067,
+          "txid": "4d0c8595cada5325d861d7a5cdfa23f61b0c27ca420d2079782631dda3bd91a0",
+          "vsize": 2838,
+          "weight": 11349,
+          "wtxid": "a06e49d47506350c98433afb6ed9bbd62d8236e054d3efb568ee6cbebd5a91bd"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 134,
+          "height_before": 133,
+          "id": "RUBIN_WOTS_LADDERED_UPDATE_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 11068,
+          "txid": "4d0c8595cada5325d861d7a5cdfa23f61b0c27ca420d2079782631dda3bd91a0",
+          "vsize": 2838,
+          "weight": 11350,
+          "wtxid": "d816a263317349b1c6bd23686f32d97bb2a2fc3fd59401f2b332c9867eddec76"
+        },
+        {
+          "height_before": 140,
+          "id": "RUBIN_CTRL_PREMATURE_SETTLE_CSV",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "non-BIP68-final",
+          "total_bytes": 266,
+          "txid": "857a0b3e6ecb5acc45e0f94c0c9d134bb9921aa94347301db5733c398bf6fbf8",
+          "vsize": 137,
+          "weight": 548,
+          "wtxid": "5acf7baed929e9ed10b1a6816d8d1281fff6189b3296b4f6f819e6f8a8822c7d"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 146,
+          "height_before": 145,
+          "id": "RUBIN_DEPTH1_SETTLE_CSV_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 266,
+          "txid": "857a0b3e6ecb5acc45e0f94c0c9d134bb9921aa94347301db5733c398bf6fbf8",
+          "vsize": 137,
+          "weight": 548,
+          "wtxid": "5acf7baed929e9ed10b1a6816d8d1281fff6189b3296b4f6f819e6f8a8822c7d"
+        },
+        {
+          "height_before": 147,
+          "id": "RUBIN_CTRL_FALSE_LAMPORT_SLASH",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)",
+          "total_bytes": 526,
+          "txid": "10b77a441c045d3721d902f56aada40705d668d13775b1b051650ef7b7a9bff8",
+          "vsize": 202,
+          "weight": 808,
+          "wtxid": "7c8d37c092db1cfe792506b881c2a47119b49a0bee7cd074187cc3070aa82edb"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 148,
+          "height_before": 147,
+          "id": "RUBIN_LAMPORT_EQUIVOCATION_SLASH_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 526,
+          "txid": "10b77a441c045d3721d902f56aada40705d668d13775b1b051650ef7b7a9bff8",
+          "vsize": 202,
+          "weight": 808,
+          "wtxid": "0368d727a007191c3de759978f1c8b33dcc770566f284b2a0958f8863174b43f"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 150,
+          "height_before": 149,
+          "id": "RUBIN_WOTS_EQUIVOCATION_SLASH_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 2717,
+          "txid": "f5b638640d444134197da134b8324e23d7a24a88070de6fc787bb3bae9257b83",
+          "vsize": 750,
+          "weight": 2999,
+          "wtxid": "b47c2c87e5415318cfa50e5d17dcfa8e55e56174effad1f6a41a287455225c52"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 152,
+          "height_before": 151,
+          "id": "RUBIN_SHRINCS_BOND_ASSERT_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 7337,
+          "txid": "18754896ddbc1ba204ab8a0da604bd68693183f91a56c766e2c1a5d11e400c93",
+          "vsize": 1905,
+          "weight": 7619,
+          "wtxid": "f22b88c52c7545691305d7c78eb7364ff87e92209bd38d10033c69ad9387f5c9"
+        },
+        {
+          "height_before": 152,
+          "id": "RUBIN_CTRL_FALSE_SHRINCS_SLASH",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)",
+          "total_bytes": 261498,
+          "txid": "079a73af147cdf368115b8da71bba97c56498f85be6cee99b87f1f6e99361579",
+          "vsize": 65445,
+          "weight": 261780,
+          "wtxid": "1cbe040090497c928a3a6acb2288d4f72a7796a06dc19a6c3be66fca9115e6b8"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 153,
+          "height_before": 152,
+          "id": "RUBIN_SHRINCS_EQUIVOCATION_SLASH_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 261498,
+          "txid": "079a73af147cdf368115b8da71bba97c56498f85be6cee99b87f1f6e99361579",
+          "vsize": 65445,
+          "weight": 261780,
+          "wtxid": "63428a2a32148d09a7169791eb650018ccab509e0c9c7380e3b4d1264e9fc327"
+        }
+      ],
+      "vm_invariants_enforced": [
+        "INV-1_MONOTONIC_EPOCH",
+        "INV-2_CONSERVATION_OF_VALUE",
+        "INV-3_UNIQUE_STATEFUL_LEAF",
+        "INV-4_CANONICAL_DOMAIN_SEPARATION",
+        "INV-5_PARENT_STATE_CONTINUITY",
+        "INV-6_NO_SILENT_STATELESS_CLIFF",
+        "INV-7_CRYPTOGRAPHIC_AUTHORIZATION",
+        "INV-8_TYPED_SCHEMA_CONFORMANCE",
+        "INV-9_REPLAY_NONCE_AND_BUDGET_GUARD"
+      ],
+      "vm_resource_snapshot": {
+        "current_memory_kib": 3064.453,
+        "da_disk_bytes": 585931,
+        "label": "rubin_state_regtest",
+        "latency_ms": 146029.4033,
+        "ledger_disk_bytes": 7984,
+        "peak_memory_kib": 4302.869,
+        "signature_bytes": 2240,
+        "total_disk_bytes": 629850,
+        "wal_disk_bytes": 35935
+      }
+    },
+    "utxoref": {
+      "app_details": {
+        "coop_csv_settlement_vsize": 205,
+        "emergency_recovery_vsize": 146,
+        "gate_fraud_disprove_vsize": 244,
+        "input_fraud_disprove_vsize": 186,
+        "reserve_vault_guardian_vsize": 170,
+        "shrincs_equiv_slash_vsize": 65436,
+        "skewed_settlement_cb_bytes": 65,
+        "skewed_settlement_depth": 1,
+        "statement_v0_bytes": 304,
+        "statement_v0_digest": "3ae42545004e4dcc997bd15e446449829bc3fcb56f348cfaf07ce703342710a9",
+        "v1_sweep_verified": true,
+        "whir_control_proof_sha256": "cdfa3cd3fd51133f16bfad5e8dec69408b439df11c4183e827e2667aa1ffcbda",
+        "whir_pow_proof_sha256": "fe5f32c1a4fa947389ccfad4611177363b47f79b31ec17aa2a09db05d7aa5790"
+      },
+      "app_id": "utxoref",
+      "batch_committed_count": 3,
+      "batch_merkle_root_hex": "cfebf3fdfccac79867125ad33275002d3a088a1295964cdbf765ac8942941437",
+      "comparable_resources": {
+        "boundary_flags": {
+          "custody_authorized": false,
+          "mainnet_allowed": false,
+          "stock_consensus_verifies_whir_proof": false,
+          "testnet4_deployment_approved": false
+        },
+        "durable_storage_breakdown": {
+          "da_disk_bytes": 660373,
+          "ledger_disk_bytes": 5469,
+          "total_disk_bytes": 691761,
+          "wal_disk_bytes": 25919
+        },
+        "durable_storage_bytes": 691761,
+        "l1_max_vsize": 65436,
+        "l1_min_vsize": 146,
+        "l1_negative_controls_rejected": 7,
+        "l1_total_vsize": 68292,
+        "l1_total_weight_wu": 273153,
+        "l1_tx_count": 7,
+        "negative_controls_rejected": 11,
+        "peak_ram_kib": 3894.876,
+        "proof_backend_modes_used": [
+          "whir_control_spartan",
+          "whir_multiround_pow",
+          "bitvm2_dispute_dag"
+        ],
+        "proof_bytes": 316005,
+        "proof_verify_ms": 35999.029,
+        "sdk_proof_negative_controls_rejected": 4,
+        "settlement_wall_ms": 86083.421,
+        "shrinx_sig_bytes_range": {
+          "all_under_600_bytes": true,
+          "all_upstream_verified": true,
+          "count": 3,
+          "max": 564,
+          "min": 564
+        }
+      },
+      "status": "PASS",
+      "transactions": [
+        {
+          "height_before": 187,
+          "id": "UTXOREF_CTRL_PREMATURE_SETTLEMENT",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "non-BIP68-final",
+          "total_bytes": 408,
+          "txid": "77bcc7231e62c2f1c9275aad21175da02c603ac282ba407dcfbb39bae9e9e6fc",
+          "vsize": 205,
+          "weight": 819,
+          "wtxid": "c134b2d4c162f088cade493feae055821c02cea364e12882873c1d43bbec6fd6"
+        },
+        {
+          "height_before": 187,
+          "id": "UTXOREF_CTRL_FALSE_GATE_DISPROVE",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)",
+          "total_bytes": 693,
+          "txid": "00fdadeb7c32dd0d9b0284cd11d2709019bb2984e4a09aba72d290281fe79923",
+          "vsize": 244,
+          "weight": 975,
+          "wtxid": "33f5f8e1c0231dc18291ab1b058be25a23899078d90a739e660ed567d39bd63a"
+        },
+        {
+          "height_before": 187,
+          "id": "UTXOREF_CTRL_FALSE_INPUT_DISPROVE",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)",
+          "total_bytes": 459,
+          "txid": "00fdadeb7c32dd0d9b0284cd11d2709019bb2984e4a09aba72d290281fe79923",
+          "vsize": 186,
+          "weight": 741,
+          "wtxid": "0f4e870b6f6e53692dfd489040499a4108a353cdfe2581e681eb4422cd29916a"
+        },
+        {
+          "height_before": 190,
+          "id": "UTXOREF_CTRL_OUTPUT_SUBSTITUTION",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)",
+          "total_bytes": 408,
+          "txid": "779fea95a14deae48b4498c9d89fd5e04265abca6959651d407248a7dfef8ab5",
+          "vsize": 205,
+          "weight": 819,
+          "wtxid": "447310a224aa6028e9c697b78857e756af39abcc0c16721d51fd30f7182fc8d6"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 191,
+          "height_before": 190,
+          "id": "UTXOREF_COOP_CSV_SETTLEMENT_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 408,
+          "txid": "77bcc7231e62c2f1c9275aad21175da02c603ac282ba407dcfbb39bae9e9e6fc",
+          "vsize": 205,
+          "weight": 819,
+          "wtxid": "c134b2d4c162f088cade493feae055821c02cea364e12882873c1d43bbec6fd6"
+        },
+        {
+          "height_before": 191,
+          "id": "UTXOREF_CTRL_SPENT_OUTPOINT_REPLAY",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "missing-inputs",
+          "total_bytes": 299,
+          "txid": "788db82cf5b4ce7c693f394372b85d5bc465217a18152713148f7441bf753d0d",
+          "vsize": 146,
+          "weight": 581,
+          "wtxid": "cc649d73d71f574e5c6f6136d60637a746e1e3812568c32be26d68b2ad374355"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 193,
+          "height_before": 192,
+          "id": "UTXOREF_GATE_FRAUD_DISPROVE_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 693,
+          "txid": "fe02664419dca49c3b3e1ded8fe32927173414519f83f38e397c5dd1ee19e995",
+          "vsize": 244,
+          "weight": 975,
+          "wtxid": "b02177fa269fd3591d36819ee60d501324c9d29a7341b234e1f688a6be4fb82e"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 195,
+          "height_before": 194,
+          "id": "UTXOREF_INPUT_FRAUD_DISPROVE_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 459,
+          "txid": "eb7b2fc943f7fdc5e2f511b03ecd143e7c3f87afe31f8b01f2098a92a9b883db",
+          "vsize": 186,
+          "weight": 741,
+          "wtxid": "995c99399bafa05d918669ffa78288febe95400c7fd9ccd0c7a203225bdc5eff"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 197,
+          "height_before": 196,
+          "id": "UTXOREF_RESERVE_VAULT_GUARDIAN_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 396,
+          "txid": "047e60c0878ec2d950439f0ee863115db4a1bb1cace46ff12ed9d96e1bcf2fbe",
+          "vsize": 170,
+          "weight": 678,
+          "wtxid": "83adddac1b8a53c4df848739c5fbfaaf0c323ba7f90597d7f9afb8fc28d7d232"
+        },
+        {
+          "height_before": 204,
+          "id": "UTXOREF_CTRL_PREMATURE_RECOVERY_CSV",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "non-BIP68-final",
+          "total_bytes": 299,
+          "txid": "2d47fe1cb56d5bfbe5cd29df8d1939f62780583fe7bea863c463964eded52255",
+          "vsize": 146,
+          "weight": 581,
+          "wtxid": "e7f4eafe30af35af3e792031664b8fc19bed35e4c3c04649953e9fd4074f3fcc"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 219,
+          "height_before": 218,
+          "id": "UTXOREF_EMERGENCY_RECOVERY_CSV_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 299,
+          "txid": "2d47fe1cb56d5bfbe5cd29df8d1939f62780583fe7bea863c463964eded52255",
+          "vsize": 146,
+          "weight": 581,
+          "wtxid": "e7f4eafe30af35af3e792031664b8fc19bed35e4c3c04649953e9fd4074f3fcc"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 221,
+          "height_before": 220,
+          "id": "UTXOREF_SHRINCS_EQUIV_ASSERT_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 7336,
+          "txid": "9d1926c618ecf6a97ea24517f45acee26b92381465719bfbf4eff22abd68e5d2",
+          "vsize": 1905,
+          "weight": 7618,
+          "wtxid": "14b1c7a4396024c575d9aecbda025906bd511ac3c038893b202e9d79bb27a752"
+        },
+        {
+          "height_before": 221,
+          "id": "UTXOREF_CTRL_FALSE_SHRINCS_SLASH",
+          "mempool_allowed": false,
+          "mempool_reject_reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)",
+          "total_bytes": 261463,
+          "txid": "3a864d4b0c293ceb0c0bc93018c149b8284c393865990c08f8c73d5c63d99113",
+          "vsize": 65437,
+          "weight": 261745,
+          "wtxid": "9e64bc7afaccf13e172b5d0f8c33336539e61396da4388a52b78048898af2367"
+        },
+        {
+          "block_accepted": true,
+          "block_height": 222,
+          "height_before": 221,
+          "id": "UTXOREF_SHRINCS_EQUIV_SLASH_MINED",
+          "mempool_allowed": true,
+          "mempool_reject_reason": null,
+          "total_bytes": 261459,
+          "txid": "3a864d4b0c293ceb0c0bc93018c149b8284c393865990c08f8c73d5c63d99113",
+          "vsize": 65436,
+          "weight": 261741,
+          "wtxid": "584ed8843f753f70a6fef7f02235529e7439f99fabd3037aab69981970db5b58"
+        }
+      ],
+      "vm_invariants_enforced": [
+        "INV-1_MONOTONIC_EPOCH",
+        "INV-2_CONSERVATION_OF_VALUE",
+        "INV-3_UNIQUE_STATEFUL_LEAF",
+        "INV-4_CANONICAL_DOMAIN_SEPARATION",
+        "INV-5_PARENT_STATE_CONTINUITY",
+        "INV-6_NO_SILENT_STATELESS_CLIFF",
+        "INV-7_CRYPTOGRAPHIC_AUTHORIZATION",
+        "INV-8_TYPED_SCHEMA_CONFORMANCE",
+        "INV-9_REPLAY_NONCE_AND_BUDGET_GUARD"
+      ],
+      "vm_resource_snapshot": {
+        "current_memory_kib": 2619.918,
+        "da_disk_bytes": 660373,
+        "label": "utxoref_regtest",
+        "latency_ms": 86083.421,
+        "ledger_disk_bytes": 5469,
+        "peak_memory_kib": 3894.876,
+        "signature_bytes": 1692,
+        "total_disk_bytes": 691761,
+        "wal_disk_bytes": 25919
+      }
+    }
+  },
+  "apps_executed": [
+    "rubin_state",
+    "ark",
+    "utxoref",
+    "ln_settlement",
+    "lightninger_beta"
+  ],
+  "bip341_ecc_keypath_residual_control": {
+    "block_accepted": true,
+    "transaction": {
+      "block_accepted": true,
+      "block_height": 265,
+      "height_before": 264,
+      "id": "SDK09_CTRL_BIP341_KEYPATH_RESIDUAL_BYPASS",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 162,
+      "txid": "c9aa5355c1e2fbaf91411f3b327ac26e19c76fd1ebbb0b1fd7b62f2988b25832",
+      "vsize": 111,
+      "weight": 444,
+      "wtxid": "5d1375ceae195c945713e9bf8d1241180cd50e9161f3ef34a6547d0a2e432977"
+    },
+    "txid": "c9aa5355c1e2fbaf91411f3b327ac26e19c76fd1ebbb0b1fd7b62f2988b25832",
+    "vsize": 111,
+    "weight": 444
+  },
+  "boundary_flags": {
+    "custody_authorized": false,
+    "mainnet_allowed": false,
+    "stock_consensus_verifies_whir_proof": false,
+    "testnet4_deployment_approved": false
+  },
+  "boundary_note": "All five applications (Rubin state scripts, Ark, UTXORef, LN settlement, and Lightninger BETA-01) execute strictly on SHRINCVM-09 ShrincsAppVm (9/9 invariants, <600 B upstream-verified SHRINCS stateful PQ keys, fsync WAL + DurableDaStore) and ProofAdmissionGate (WhirProofBackend + BitVmProofBackend). custody_authorized=False, mainnet_allowed=False, testnet4_deployment_approved=False, stock_consensus_verifies_whir_proof=False; explicit 111 vB BIP-341 secp256k1 key-path residual control mined on Core 31.1.0 regtest.",
+  "campaign": "SHRINCVM-09",
+  "comparable_resource_matrix": {
+    "ark": {
+      "boundary_flags": {
+        "custody_authorized": false,
+        "mainnet_allowed": false,
+        "stock_consensus_verifies_whir_proof": false,
+        "testnet4_deployment_approved": false
+      },
+      "consensus_deterministic": {
+        "l1_max_vsize": 65413,
+        "l1_min_vsize": 129,
+        "l1_total_vsize": 69829,
+        "l1_total_weight_wu": 279300,
+        "l1_tx_count": 15,
+        "negative_controls_rejected": 9,
+        "proof_backend_modes_used": [
+          "whir_multiround_pow",
+          "bitvm2_dispute_dag"
+        ],
+        "proof_bytes": 275429,
+        "shrinx_sig_bytes_range": {
+          "all_under_600_bytes": true,
+          "all_upstream_verified": true,
+          "count": 7,
+          "max": 580,
+          "min": 548
+        }
+      },
+      "host_calibrated": {
+        "durable_storage_bytes": 670621,
+        "peak_ram_kib": 4635.273,
+        "proof_verify_ms": 41642.902,
+        "settlement_wall_ms": 203448.21
+      }
+    },
+    "lightninger_beta": {
+      "boundary_flags": {
+        "custody_authorized": false,
+        "mainnet_allowed": false,
+        "stock_consensus_verifies_whir_proof": false,
+        "testnet4_deployment_approved": false
+      },
+      "consensus_deterministic": {
+        "l1_max_vsize": 193,
+        "l1_min_vsize": 153,
+        "l1_total_vsize": 1877,
+        "l1_total_weight_wu": 7508,
+        "l1_tx_count": 10,
+        "negative_controls_rejected": 18,
+        "proof_backend_modes_used": [
+          "whir_batch_ladder"
+        ],
+        "proof_bytes": 21280,
+        "shrinx_sig_bytes_range": {
+          "all_under_600_bytes": true,
+          "all_upstream_verified": true,
+          "count": 49,
+          "max": 596,
+          "min": 564
+        }
+      },
+      "host_calibrated": {
+        "durable_storage_bytes": 884639,
+        "peak_ram_kib": 3264.982,
+        "proof_verify_ms": 83748.063,
+        "settlement_wall_ms": 104880.427
+      }
+    },
+    "ln_settlement": {
+      "boundary_flags": {
+        "custody_authorized": false,
+        "mainnet_allowed": false,
+        "stock_consensus_verifies_whir_proof": false,
+        "testnet4_deployment_approved": false
+      },
+      "consensus_deterministic": {
+        "l1_max_vsize": 65421,
+        "l1_min_vsize": 153,
+        "l1_total_vsize": 68599,
+        "l1_total_weight_wu": 274385,
+        "l1_tx_count": 8,
+        "negative_controls_rejected": 10,
+        "proof_backend_modes_used": [
+          "whir_multiround_pow",
+          "bitvm3_garbled_circuit",
+          "bitvm2_dispute_dag"
+        ],
+        "proof_bytes": 312047,
+        "shrinx_sig_bytes_range": {
+          "all_under_600_bytes": true,
+          "all_upstream_verified": true,
+          "count": 7,
+          "max": 596,
+          "min": 564
+        }
+      },
+      "host_calibrated": {
+        "durable_storage_bytes": 760031,
+        "peak_ram_kib": 6048.426,
+        "proof_verify_ms": 36098.442,
+        "settlement_wall_ms": 71813.678
+      }
+    },
+    "rubin_state": {
+      "boundary_flags": {
+        "custody_authorized": false,
+        "mainnet_allowed": false,
+        "stock_consensus_verifies_whir_proof": false,
+        "testnet4_deployment_approved": false
+      },
+      "consensus_deterministic": {
+        "l1_max_vsize": 65445,
+        "l1_min_vsize": 137,
+        "l1_total_vsize": 71877,
+        "l1_total_weight_wu": 287502,
+        "l1_tx_count": 7,
+        "negative_controls_rejected": 11,
+        "proof_backend_modes_used": [
+          "whir_multiround_pow",
+          "bitvm2_dispute_dag"
+        ],
+        "proof_bytes": 275315,
+        "shrinx_sig_bytes_range": {
+          "all_under_600_bytes": true,
+          "all_upstream_verified": true,
+          "count": 4,
+          "max": 564,
+          "min": 548
+        }
+      },
+      "host_calibrated": {
+        "durable_storage_bytes": 629850,
+        "peak_ram_kib": 4302.869,
+        "proof_verify_ms": 83247.671,
+        "settlement_wall_ms": 146029.403
+      }
+    },
+    "utxoref": {
+      "boundary_flags": {
+        "custody_authorized": false,
+        "mainnet_allowed": false,
+        "stock_consensus_verifies_whir_proof": false,
+        "testnet4_deployment_approved": false
+      },
+      "consensus_deterministic": {
+        "l1_max_vsize": 65436,
+        "l1_min_vsize": 146,
+        "l1_total_vsize": 68292,
+        "l1_total_weight_wu": 273153,
+        "l1_tx_count": 7,
+        "negative_controls_rejected": 11,
+        "proof_backend_modes_used": [
+          "whir_control_spartan",
+          "whir_multiround_pow",
+          "bitvm2_dispute_dag"
+        ],
+        "proof_bytes": 316005,
+        "shrinx_sig_bytes_range": {
+          "all_under_600_bytes": true,
+          "all_upstream_verified": true,
+          "count": 3,
+          "max": 564,
+          "min": 564
+        }
+      },
+      "host_calibrated": {
+        "durable_storage_bytes": 691761,
+        "peak_ram_kib": 3894.876,
+        "proof_verify_ms": 35999.029,
+        "settlement_wall_ms": 86083.421
+      }
+    }
+  },
+  "core_pin": {
+    "bitcoind_sha256": "f79eeb94e1379986df9f7be4c78c8fc8e18dc9be64a31cbaa8acad249d3db77a",
+    "connections_after": 0,
+    "connections_before": 0,
+    "networkactive_after": false,
+    "networkactive_before": false,
+    "rpc_port": 19312,
+    "version": "31.1",
+    "version_int": 310100
+  },
+  "evidence_class": "executed",
+  "module": "wt3_sdk_applications_and_lightninger_beta01",
+  "overall_summary": {
+    "all_shrinx_sigs_under_600_bytes": true,
+    "all_upstream_shrincs_verified": true,
+    "apps_passed": 5,
+    "apps_total": 5,
+    "bip341_111vb_residual_control_mined": true,
+    "lightninger_beta01_controls_passed": 17,
+    "lightninger_beta01_controls_total": 17,
+    "total_l1_negative_controls_rejected": 33,
+    "total_negative_controls_rejected": 59,
+    "total_positive_l1_txs_mined": 47,
+    "total_sdk_proof_negative_controls_rejected": 26
+  },
+  "sdk_invariants_enforced": [
+    "INV-1_MONOTONIC_EPOCH",
+    "INV-2_CONSERVATION_OF_VALUE",
+    "INV-3_UNIQUE_STATEFUL_LEAF",
+    "INV-4_CANONICAL_DOMAIN_SEPARATION",
+    "INV-5_PARENT_STATE_CONTINUITY",
+    "INV-6_NO_SILENT_STATELESS_CLIFF",
+    "INV-7_CRYPTOGRAPHIC_AUTHORIZATION",
+    "INV-8_TYPED_SCHEMA_CONFORMANCE",
+    "INV-9_REPLAY_NONCE_AND_BUDGET_GUARD"
+  ],
+  "status": "PASS_SHRINCVM09_SDK_APPLICATIONS_CORE31_REGTEST"
+}
