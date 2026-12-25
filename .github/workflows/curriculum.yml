@@ -22,6 +22,12 @@ jobs:
         run: |
           python -B tools/fetch_core31.py
           python -B tools/fetch_core31.py --check
+      - name: Frozen campaign-05..08 clean-tree archives
+        run: |
+          python -B tools/bundle05.py --check
+          python -B tools/bundle06.py --check
+          python -B tools/bundle07.py --check
+          if [ -f tools/bundle08.py ]; then python -B tools/bundle08.py --check; fi
       - name: Threat-model unit checks
         run: python -B -m unittest discover -s tests -v
       - name: Offline receipt replay

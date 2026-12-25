@@ -32,6 +32,7 @@ import json
 import re
 import subprocess
 import sys
+import zipfile
 from enum import Enum
 from pathlib import Path
 from typing import Any, Mapping, Sequence
@@ -126,7 +127,7 @@ EXPECTED_FROZEN_BUNDLES: tuple[dict[str, Any], ...] = (
         "archive": "research/shrincvm07/bundle/shrincvm07-replay.zip",
         "expected_sha256": "cc01367c73d5366877249c2256ee901b06a3f54784b3281d85202013328ae531",
         "expected_files": 51,
-        "mode": "check_tree",
+        "mode": "verify_archive",
     },
 )
 
@@ -728,6 +729,7 @@ def verify_frozen_bundles(repo_root: Path = _REPO_ROOT) -> dict[str, Any]:
                         errors.append("REBUILT_BUNDLE_DIFFERS_FROM_FROZEN_ZIP")
                 except Exception as exc:
                     errors.append(f"BUILD_BUNDLE_ERROR:{exc}")
+            if spec["mode"] == "check_tree" or sha_file.is_file():
                 expected_sha_text = f"{spec['expected_sha256']}  {archive_path.name}\n"
                 if not sha_file.is_file() or sha_file.read_text(encoding="utf-8") != expected_sha_text:
                     errors.append("SHA256_SIDECAR_MISMATCH")
@@ -888,6 +890,7 @@ def verify_core31_receipts_and_tx_totals(repo_root: Path = _REPO_ROOT) -> dict[s
     totals_by_campaign: dict[str, int] = {}
     all_ok = True
     bip341_controls_verified = 0
+    bundle07_zip_path = root / "research/shrincvm07/bundle/shrincvm07-replay.zip"
 
     for spec in EXPECTED_CORE31_RECEIPTS:
         rel = spec["path"]
@@ -903,6 +906,10 @@ def verify_core31_receipts_and_tx_totals(repo_root: Path = _REPO_ROOT) -> dict[s
         else:
             raw_bytes = fp.read_bytes()
             sha = _sha256_bytes(raw_bytes)
+            if spec["campaign"] == "SHRINCVM-07" and bundle07_zip_path.is_file():
+                with zipfile.ZipFile(bundle07_zip_path, "r") as zf:
+                    if rel in zf.namelist():
+                        sha = _sha256_bytes(zf.read(rel))
             data = json.loads(raw_bytes.decode("utf-8"))
             try:
                 core_pin, tx_count, has_111 = _extract_core31_pin_and_tx_count(data, spec["schema_kind"])

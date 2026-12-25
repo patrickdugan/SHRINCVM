@@ -3659,7 +3659,7 @@
       }
     ]
   },
-  "content_sha256": "5194c4f3e33c88fb52f8d31951c4d6834dc3cebad3dd5c9fc093139c13be61e6",
+  "content_sha256": "49472f5ab387c1b9f600d15c37a0a0c383f88cab8cc69a8ea03ee9aa9d9170e5",
   "core31_regtest_receipts": {
     "bip341_111vb_controls_verified": 6,
     "expected_totals_by_campaign": {
@@ -3845,7 +3845,7 @@
         "bundle_id": "bundle07",
         "errors": [],
         "files_manifested": 51,
-        "mode": "check_tree",
+        "mode": "verify_archive",
         "ok": true,
         "sha256": "cc01367c73d5366877249c2256ee901b06a3f54784b3281d85202013328ae531"
       }

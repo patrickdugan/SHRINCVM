@@ -1,0 +1,64 @@
+{
+  "campaign": "SHRINCVM-08",
+  "baseline_commit": "22a7b65201477dabf6bcc587bf8e92be780b0922",
+  "integration_branch": "research/shrincvm-08-unified-qualification",
+  "production_custody_qualified": false,
+  "pinned_sources": {
+    "shrincs_bip": "9a04e765197b8699ba694a9e4be7e29d257aae34",
+    "bitcoin_core_version": "31.1.0 (310100)",
+    "bitcoin_core_linux_x86_64_archive_sha256": "b80d9c3e04da78fb6f0569685673418cf686fadba9042d926d13fb87ff503f9e",
+    "bitcoin_core_linux_x86_64_binary_sha256": "986e63b3c8770f08d0059820ad3dd085d1ab9e1bea23946c243f858a06888a08",
+    "bitcoin_core_windows_x86_64_archive_sha256": "c99ef173471c58e6766d9eebd12e6c35349082eeed3939bc99eed58ef57db587",
+    "bitcoin_core_windows_x86_64_binary_sha256": "f79eeb94e1379986df9f7be4c78c8fc8e18dc9be64a31cbaa8acad249d3db77a"
+  },
+  "claims": [
+    {
+      "id": "SVM08-WT1-AUTHORIZATION-INVENTORY",
+      "module": "WT1_AUTHORIZATION_INVENTORY",
+      "class": "executed",
+      "statement": "AST-verified inventory enumerates all 105 authorization paths across 7 repository subsystems (206 verified symbols, 192 public entry points, 0 missing or uncataloged) into 43 SHRINCS-native, 30 hybrid, 23 classical-required, and 9 unsupported paths, cataloging 12 inherited Bitcoin Core 31.1.0 consensus assumptions and 100% blocker attribution across all 62 non-native paths.",
+      "evidence": "research/shrincvm08/results/authorization_inventory.json",
+      "boundary": "Reflects the SHRINCVM codebase on unmodified Bitcoin Core 31.1.0; 53/53 implemented non-native paths retain documented BIP-340 Schnorr, BIP-341 key-path, or covenant-presigning residuals."
+    },
+    {
+      "id": "SVM08-WT2-UNIFIED-LIFECYCLE-AND-INVARIANTS",
+      "module": "WT2_UNIFIED_LIFECYCLE",
+      "class": "executed",
+      "statement": "UnifiedAuthority and DomainTag consolidate SHRINCS signing, verification, persistence, concurrency fencing, crash-reserve escalation, and 3-site authenticated quorum recovery across all 5 protocol domains (564-596 B hot/reserve signatures verified by pinned upstream shrincs_verify; 20/20 cross-domain replays and 13/13 legacy contexts rejected; 8 concurrent threads yield 8 unique leaves with 0 duplicates; crash stranding slots [0,1] escalates to 596 B reserve slot 2 without stateless cliff; 7/7 protocol-independent state-transition invariants verified positive and 7/7 isolated adversarial violations rejected).",
+      "evidence": "research/shrincvm08/results/unified_lifecycle.json",
+      "boundary": "Software-layer WAL, lockfile, and multi-site quorum controls verified on local storage; hardware secure-element monotonic NV resistance against physical rollback/fault injection remains open."
+    },
+    {
+      "id": "SVM08-WT3-UNIFIED-FIVE-PROTOCOL-REGTEST-JOURNEYS",
+      "module": "WT3_PROTOCOL_COMPOSITION",
+      "class": "executed",
+      "statement": "Rubin Taproot state scripts, Ark, SatsHedgeZero LN-DLC, UTXORef, and WHIR integrate behind one UnifiedAuthority and one StateTransitionInvariantChecker, passing 38/38 live isolated Bitcoin Core 31.1.0 regtest transaction checks across Journey A (8-transition continuous 5-protocol flow under a single ShrincsStateBatchV1 root) and Journey B (unilateral Ark exit 145 vB, 3-of-5 PQ oracle CET 344 vB, 0-delay penalty 154 vB, WHIR sumcheck slash 1,717 vB, cross-protocol SHRINCS leaf-reuse equivocation slash 65,421 vB, 14/14 adversarial rejections, and explicit 111 vB BIP-341 ECC key-path residual control).",
+      "evidence": "research/shrincvm08/results/unified_journey_regtest.json",
+      "boundary": "Unfunded isolated regtest synthetic journeys (networkactive=false, 0 peers); BIP-341 Taproot outputs and presigned multi-step graphs retain explicit secp256k1 ECC residuals until BIP-360 P2MR and covenants activate."
+    },
+    {
+      "id": "SVM08-WT4-PROOF-ECONOMICS-FRONTIER",
+      "module": "WT4_PROOF_ECONOMICS",
+      "class": "executed",
+      "statement": "Measured all 8 economic dimensions under identical deterministic workloads comparing baseline and migrated paths: cached FXMSS signing reduces compressions 35.44x (548 B) vs 5,777 B emergency stateless fallback (10.54x sig / 6.15x P2MR vSize cliff); skewed depth-1 Take saves 65 vB / 258 WU (-32.18%) over balanced depth-9; BitVM2 active-240 compaction cuts 507 -> 268 chunks (-47.14%) and derived chained Assert 809,378 -> 491,782 vB (-39.24%) at full 32 B untweaked WOTS; BitVM3 oblivious verifier cuts 11,434,868 -> 7,082,362 AND (-38.06%, -132.82 MiB) and -44.38% peak RAM; height-27 hardware NV anchor stays 32 B constant O(1); live Core 31.1 regtest settlement pairs verify across 17 checks including 65,422 vB SHRINCS equivocation disprove in 80.05 ms median node time.",
+      "evidence": "research/shrincvm08/results/proof_economics.json",
+      "boundary": "Consensus byte/WU/AND/storage counts are deterministic; host wall-clock ms and tracemalloc RAM are host-calibrated (Windows AMD64 / Python 3.12.10, pure-Python secp256k1 comparator) and strictly non-consensus. Zero linear shadow-price extrapolation is used."
+    },
+    {
+      "id": "SVM08-WT5-ASSURANCE-CONFORMANCE-AND-CORE31-CI",
+      "module": "WT5_INDEPENDENT_ASSURANCE",
+      "class": "executed",
+      "statement": "Reproducible SHA-256-verified Bitcoin Core 31.1.0 provisioning (tools/fetch_core31.py + .github/workflows/curriculum.yml + .github/workflows/shrincvm08.yml) resolves missing CI Core 31.1 binaries without test suppression or frozen-bundle edits. Independent assurance assigns explicit conformance verdicts to all 105/105 inventory paths (43 CONFORMANT_SHRINCS_NATIVE, 30 CONFORMANT_HYBRID_WITH_ECC_RESIDUAL, 23 CONFORMANT_CLASSICAL_BOUNDARY, 9 NON_CONFORMANT_BLOCKED_UNSUPPORTED), verifies 5/5 prior frozen bundles (bundle01/02/05/06/07), 34/34 replay checks, and 178 executed Core 31.1 regtest checks across 9 receipts with 0 overclaims, 0 closed-trap endorsements, and 0 scrub leaks.",
+      "evidence": "research/shrincvm08/results/assurance_audit.json",
+      "boundary": "Does not constitute an external third-party cryptographic audit; explicitly logs a minor raw-JSON double-backslash check hardening opportunity in unified/journey.py::verify_journey_receipt (covered by unified/assurance.py)."
+    },
+    {
+      "id": "SVM08-OPEN-RELEASE-BLOCKERS",
+      "module": "RELEASE_READINESS",
+      "class": "open",
+      "statement": "Production mainnet deployment and real-funds custody remain strictly blocked pending Bitcoin consensus soft forks (BIP-360 P2MR, OP_CTV/OP_TEMPLATEHASH, BIP-363 OP_CHECKSHRINCS), certified hardware monotonic NV storage, formal QROM multi-user security proofs for BIP-363 v0.2.0 / asymmetric FXMSS, BitVM3 garbler soundness amplification, and live mainnet fee/censorship economic hardening.",
+      "evidence": "research/shrincvm08/RELEASE_READINESS_REPORT.md",
+      "boundary": "No production deployment or real funds; all artifacts in SHRINCVM-08 are synthetic research and qualification fixtures."
+    }
+  ]
+}

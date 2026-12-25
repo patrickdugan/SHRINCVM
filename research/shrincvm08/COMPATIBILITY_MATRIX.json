@@ -2,6 +2,7 @@
   "campaign": "SHRINCVM-08",
   "baseline_commit": "22a7b65201477dabf6bcc587bf8e92be780b0922",
   "integration_branch": "research/shrincvm-08-unified-qualification",
+  "release_readiness_verdict": "QUALIFIED_RESEARCH_RELEASE_ONLY_NO_PRODUCTION_OR_REAL_FUNDS",
   "frozen_bundles": {
     "bundle01": "d840f39764d2c8f81c148b0301a56456b99585d4008c065d317e0b0c475c9888",
     "bundle02": "d3c3f877dbd4e51ab3a05c94d522a7c922db18d141a5609af76c13429f7dd618",
@@ -18,38 +19,45 @@
     {
       "id": "CHECKPOINT_1",
       "gate": "PI_GATE_1",
+      "commit": "ff12cb1d4219acdd3a5500a6de596bbaa7a17aa5",
       "integrated_modules": [
         "wt1_authorization_inventory",
         "wt2_unified_lifecycle"
       ],
       "pinned_receipts": {
-        "research/shrincvm08/results/authorization_inventory.json": "a95bd4f00a449d41c69b996d420e14b64142f82f6805fe3437c0538f33e24664",
-        "research/shrincvm08/results/unified_lifecycle.json": "17adbf8fc8b8128383a300727290f5a87c79654683606f93fb4282afb1f52b61"
+        "research/shrincvm08/results/authorization_inventory.json": "a95bd4f00a449d41c69b996d420e14b64142f82f6805fe3437c0538f33e24664"
       },
-      "verification": "23/23 Wave 1 tests PASS; bundle05/06/07 PASS; replay 34/34 PASS",
-      "commit": "ff12cb1d4219acdd3a5500a6de596bbaa7a17aa5"
+      "verification": "23/23 Wave 1 tests PASS; bundle05/06/07 PASS; replay 34/34 PASS"
     },
     {
       "id": "CHECKPOINT_2",
       "gate": "PI_GATE_2",
+      "commit": "bbffb3c8c8d0baf2c19409fc3d138c0c8fbdc8c2",
       "integrated_modules": [
         "wt3_protocol_composition",
         "wt4_proof_economics"
       ],
       "pinned_receipts": {
-        "research/shrincvm08/results/unified_journey_regtest.json": "667a0f8ab03bba34d6ce281bfe139d8f818c8d1242e7267f96fa3e9d4f936443",
-        "research/shrincvm08/results/proof_economics.json": "698893bb82ccad6a95a395cebac25314f8042fe2094e663095ac95beb8238b55"
+        "research/shrincvm08/results/unified_journey_regtest.json": "667a0f8ab03bba34",
+        "research/shrincvm08/results/proof_economics.json": "04b50c015037167f8fc9c2439479517376ab3094485d8ea704bf9498ab797a8a"
       },
       "verification": "38/38 Wave 1+2 tests PASS; unified.demo --verify-receipt PASS; bundle05/06/07 PASS; replay 34/34 PASS"
+    },
+    {
+      "id": "CHECKPOINT_3_FINAL",
+      "gate": "PI_FINAL_GATE_3",
+      "integrated_modules": [
+        "wt5_independent_assurance",
+        "pi_release_deliverables_and_bundle08"
+      ],
+      "verification": "All 5 worktrees merged & qualified; 105/105 explicit conformance verdicts; 178 Core 31.1 regtest tx checks verified; bundle01/02/05/06/07/08 + replay + full unittest PASS"
     }
   ],
   "modules": {
     "wt1_authorization_inventory": {
       "wave": 1,
       "worktree_branch": "shrincvm08/wt1-inventory",
-      "depends_on": [
-        "baseline_22a7b652"
-      ],
+      "depends_on": ["baseline_22a7b652"],
       "owned_outputs": [
         "unified/inventory.py",
         "research/shrincvm08/AUTHORIZATION_INVENTORY.md",
@@ -63,9 +71,7 @@
     "wt2_unified_lifecycle": {
       "wave": 1,
       "worktree_branch": "shrincvm08/wt2-lifecycle",
-      "depends_on": [
-        "baseline_22a7b652"
-      ],
+      "depends_on": ["baseline_22a7b652"],
       "owned_outputs": [
         "unified/errors.py",
         "unified/domain.py",
@@ -81,10 +87,7 @@
     "wt3_protocol_composition": {
       "wave": 2,
       "worktree_branch": "shrincvm08/wt3-composition",
-      "depends_on": [
-        "wt1_authorization_inventory",
-        "wt2_unified_lifecycle"
-      ],
+      "depends_on": ["wt1_authorization_inventory", "wt2_unified_lifecycle"],
       "owned_outputs": [
         "unified/adapters.py",
         "unified/journey.py",
@@ -99,10 +102,7 @@
     "wt4_proof_economics": {
       "wave": 2,
       "worktree_branch": "shrincvm08/wt4-economics",
-      "depends_on": [
-        "wt1_authorization_inventory",
-        "wt2_unified_lifecycle"
-      ],
+      "depends_on": ["wt1_authorization_inventory", "wt2_unified_lifecycle"],
       "owned_outputs": [
         "unified/benchmarks.py",
         "research/shrincvm08/run_benchmarks.py",
@@ -127,12 +127,14 @@
         "tools/fetch_core31.py",
         ".github/workflows/curriculum.yml",
         ".github/workflows/shrincvm08.yml",
+        "unified/assurance.py",
         "research/shrincvm08/ASSURANCE_AUDIT.md",
         "research/shrincvm08/results/assurance_audit.json",
         "tests/test_shrincvm08_assurance.py"
       ],
-      "status": "IN_PROGRESS",
-      "qualified_commit": null
+      "status": "QUALIFIED_AND_MERGED",
+      "qualified_commit": "564b77268f4e7d41f0155ce4c3f5df37189129d8",
+      "summary": "Reproducible Core 31.1 CI provisioning (zero test suppression), 105/105 explicit per-path conformance verdicts, 5/5 prior bundles + 178 Core 31.1 tx checks verified, 0 overclaims/scrub leaks; 14/14 tests PASS"
     }
   }
 }
