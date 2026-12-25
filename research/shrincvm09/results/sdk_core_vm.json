@@ -1,0 +1,205 @@
+{
+  "boundary_flags": {
+    "custody_authorized": false,
+    "mainnet_allowed": false,
+    "stock_consensus_verifies_whir_proof": false,
+    "testnet4_deployment_approved": false
+  },
+  "campaign": "SHRINCVM-09",
+  "crash_recovery_and_da": {
+    "broken_state_binding_http_status": 422,
+    "cross_restart_replay_http_status": 409,
+    "da_1bit_tamper_error_code": "DA_BLOB_HASH_MISMATCH",
+    "da_1bit_tamper_rejected_fail_closed": true,
+    "da_blobs_verified_on_restart": 3,
+    "disk_bytes_post_recovery": {
+      "da_disk_bytes": 18880,
+      "ledger_disk_bytes": 6049,
+      "total_disk_bytes": 49791,
+      "wal_disk_bytes": 24862
+    },
+    "drained_sig_bytes": 596,
+    "drained_slot": 2,
+    "drained_tier": "reserve",
+    "drained_upstream_verified": true,
+    "escalated_to_reserve": true,
+    "ledger_integrity_ok": true,
+    "pending_drained_count": 1,
+    "post_recovery_batch_count": 3,
+    "post_recovery_batch_merkle_root_hex": "e9885018c70cf813953fe6066e35678b549bad8db5ef3d73d9f18356dbc53c60",
+    "pre_crash_primary_sig_bytes": 564,
+    "stale_checkpoint_rollback_rejected": true,
+    "stateless_cliff_avoided": true,
+    "stateless_cliff_bytes": 5777,
+    "stranded_primary_slots": [
+      1
+    ]
+  },
+  "equivocation_slashing": {
+    "chain_index": 2,
+    "digit_a": 15,
+    "digit_b": 9,
+    "equivocation_detected": true,
+    "eval_tapscript_forged_preimage_ok": false,
+    "eval_tapscript_positive_ok": true,
+    "leaf_height": 253,
+    "leaf_index": 0,
+    "preimage_16B_hex": "ee516c70caea6c104eb7c939d0b1d22d",
+    "sf_root_hex": "4755d6325fa6be8642625fe575eba163",
+    "step_prev": 14,
+    "tapscript_bytes": 259917,
+    "tapscript_leaf_name": "DISPROVE_SHRINCS_EQUIVOCATION_h253_l0_c02_s14",
+    "tapscript_peak_stack": 724
+  },
+  "evidence_class": "executed",
+  "invariants_enforced": [
+    "INV-1_MONOTONIC_EPOCH",
+    "INV-2_CONSERVATION_OF_VALUE",
+    "INV-3_UNIQUE_STATEFUL_LEAF",
+    "INV-4_CANONICAL_DOMAIN_SEPARATION",
+    "INV-5_PARENT_STATE_CONTINUITY",
+    "INV-6_NO_SILENT_STATELESS_CLIFF",
+    "INV-7_CRYPTOGRAPHIC_AUTHORIZATION",
+    "INV-8_TYPED_SCHEMA_CONFORMANCE",
+    "INV-9_REPLAY_NONCE_AND_BUDGET_GUARD"
+  ],
+  "module": "wt1_core_vm",
+  "multi_app_positive_chain": {
+    "all_sigs_under_600_bytes": true,
+    "all_upstream_verified": true,
+    "apps": {
+      "ark": {
+        "domain_wire": "SHRINCVM:v8:ark:asp:regtest:ark-round-09",
+        "envelope_sha256": "96d4e2beab58a1a37a061a6d6f57e7a9a86caaf36ead50d425bfb4a80b5448aa",
+        "epoch": 2,
+        "protocol": "ark",
+        "signature_bytes": 564,
+        "slot": 0,
+        "tier": "primary",
+        "upstream_verified": true
+      },
+      "custom": {
+        "domain_wire": "SHRINCVM:v8:core_vm:app_operator:regtest:custom-app-09",
+        "envelope_sha256": "1e7a6d68fa88312fba27f1e4f289a345f02be6acc42f8f8b694ee46efdb883d8",
+        "epoch": 6,
+        "protocol": "core_vm",
+        "signature_bytes": 564,
+        "slot": 0,
+        "tier": "primary",
+        "upstream_verified": true
+      },
+      "lightninger_beta": {
+        "domain_wire": "SHRINCVM:v8:whir:batch_operator:regtest:lightninger-batch-09",
+        "envelope_sha256": "93d311418b09e89d30c2df27680509636f6cd7b7289e55ed7658d2f813778a7c",
+        "epoch": 5,
+        "protocol": "whir",
+        "signature_bytes": 564,
+        "slot": 0,
+        "tier": "primary",
+        "upstream_verified": true
+      },
+      "ln_settlement": {
+        "domain_wire": "SHRINCVM:v8:ln_dlc:channel_long:regtest:ln-channel-09",
+        "envelope_sha256": "06ad8e5039be9ac0f795a37cc197c5df18e19a23bd63d57d23fe8e634cbc3437",
+        "epoch": 4,
+        "protocol": "ln_dlc",
+        "signature_bytes": 564,
+        "slot": 0,
+        "tier": "primary",
+        "upstream_verified": true
+      },
+      "rubin_state": {
+        "domain_wire": "SHRINCVM:v8:rubin_state:state_operator:regtest:rubin-vault-09",
+        "envelope_sha256": "87dec95b7e601c80efd569b2e018daa820790da2d7f207a84c32d6f5f8484601",
+        "epoch": 1,
+        "protocol": "rubin_state",
+        "signature_bytes": 564,
+        "slot": 0,
+        "tier": "primary",
+        "upstream_verified": true
+      },
+      "utxoref": {
+        "domain_wire": "SHRINCVM:v8:utxoref:checkpoint_signer:regtest:utxoref-ckpt-09",
+        "envelope_sha256": "584a8704df1ac8dc84ef23f94f9fe65995541c57664066d744259b045f9504fd",
+        "epoch": 3,
+        "protocol": "utxoref",
+        "signature_bytes": 564,
+        "slot": 0,
+        "tier": "primary",
+        "upstream_verified": true
+      }
+    },
+    "batch_audit_ok": true,
+    "batch_merkle_root_hex": "b40a41f67263904bbd59a27dfe95f95e1ef46cc4202f119bfa3c846bc54ea941",
+    "committed_count": 7,
+    "da_blobs_verified": 14,
+    "final_root_hex": "993cac52bfe895416f4b8af924322a642d09080eaf4864397612b80a7bb8796f",
+    "initial_root_hex": "880803d2f4c1a08c64d8b228ed688e10f89fe8e934be369927a8d9a942361ff4",
+    "sentinel_pad_count": 1
+  },
+  "negative_controls": {
+    "controls": {
+      "INV-1_MONOTONIC_EPOCH": {
+        "caught_id": "INV-1_MONOTONIC_EPOCH",
+        "rejected": true
+      },
+      "INV-2_CONSERVATION_OF_VALUE": {
+        "caught_id": "INV-2_CONSERVATION_OF_VALUE",
+        "rejected": true
+      },
+      "INV-3_UNIQUE_STATEFUL_LEAF": {
+        "caught_id": "INV-3_UNIQUE_STATEFUL_LEAF",
+        "rejected": true
+      },
+      "INV-4_CANONICAL_DOMAIN_SEPARATION": {
+        "caught_id": "INV-4_CANONICAL_DOMAIN_SEPARATION",
+        "rejected": true
+      },
+      "INV-5_PARENT_STATE_CONTINUITY": {
+        "caught_id": "INV-5_PARENT_STATE_CONTINUITY",
+        "rejected": true
+      },
+      "INV-6_NO_SILENT_STATELESS_CLIFF": {
+        "caught_id": "INV-6_NO_SILENT_STATELESS_CLIFF",
+        "rejected": true,
+        "rejected_stateless_bytes": 5777
+      },
+      "INV-7_CRYPTOGRAPHIC_AUTHORIZATION": {
+        "caught_id": "INV-7_CRYPTOGRAPHIC_AUTHORIZATION",
+        "rejected": true
+      },
+      "INV-8_TYPED_SCHEMA_CONFORMANCE": {
+        "caught_id": "INV-8_TYPED_SCHEMA_CONFORMANCE",
+        "http_status": 422,
+        "rejected": true
+      },
+      "INV-9_REPLAY_NONCE_AND_BUDGET_GUARD": {
+        "caught_id": "INV-9_REPLAY_NONCE_AND_BUDGET_GUARD",
+        "fee_budget_http_status": 422,
+        "rejected": true,
+        "replay_http_status": 409,
+        "value_budget_http_status": 422
+      }
+    },
+    "isolated_invariants_rejected": 9
+  },
+  "policy_and_schema": {
+    "app_id_protocol_bijection_count": 6,
+    "canonical_sentinel_sha256": "535d7f86dfb18e41a880e0e6815885cf549860dafc08304a9da1398084d73698",
+    "forged_sentinel_cases_rejected": 5,
+    "hostile_configs_rejected": 12,
+    "schema_determinism_sha256": "6145244b88495aaec81ea7ccd5997c28be4d3edde88cfb4a553d099e518ac772"
+  },
+  "queue_backpressure_and_lanes": {
+    "max_queue_depth": 3,
+    "observed_http_statuses": [
+      202,
+      202,
+      202,
+      429
+    ],
+    "outpoint_overlap_http_status": 409
+  },
+  "status": "PASS",
+  "upstream_shrincs_verified": true
+}
