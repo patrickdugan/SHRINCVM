@@ -1,0 +1,449 @@
+{
+  "bitvm_shrincs_integration": {
+    "bitvm3_garbled_koalabear_sumcheck": {
+      "circuit_stats": {
+        "and_gates": 226,
+        "digest_sha256": "7f8e6cef785390b96a655316264a5f7fb86f738732ebc955afa4e50418638218",
+        "half_gates_table_bytes": 7232,
+        "inv_gates": 36,
+        "name": "whir_koalabear_sumcheck_add",
+        "num_inputs": 96,
+        "num_outputs": 33,
+        "num_wires": 858,
+        "total_gates": 762,
+        "xor_gates": 500
+      },
+      "equivocation_status": "EQUIVOCATION_SLASH",
+      "forged_status": "HONEST_MATCH",
+      "forged_valid_bit": 0,
+      "honest_status": "HONEST_MATCH",
+      "honest_valid_bit": 1,
+      "noncanonical_status": "HONEST_MATCH",
+      "noncanonical_valid_bit": 0,
+      "recovered_delta_matches": true
+    },
+    "bitvm_chunk_count": 25,
+    "evidence_class": "executed",
+    "forged_shrincs_sig_rejected_by_watcher": true,
+    "shrincs_primary_sig_bytes": 564,
+    "shrincs_profile": "contract-bitvm-600",
+    "shrincs_reserve_sig_bytes": 596,
+    "skewed_taptree": {
+      "global_max_peak_stack": 724,
+      "global_max_worst_case_vsize": 68943,
+      "merkle_sha256_peak_stack": 724,
+      "merkle_sha256_script_bytes": 271582,
+      "resource_certificate_status": "CERTIFIED_ALL_LEAVES_WITHIN_CORE31_BOUNDS",
+      "sumcheck_peak_stack": 63,
+      "sumcheck_script_bytes": 5340,
+      "take_control_block_bytes": 65,
+      "take_depth": 1,
+      "total_leaves": 64
+    },
+    "upstream_shrincs_verify_passed": true,
+    "wots_security_audit": {
+      "safe": true,
+      "violations": [],
+      "warnings": [],
+      "wots_security_model": {
+        "chain_bytes": 32,
+        "effective_classical_bits": 244.016,
+        "effective_grover_bits": 122.008,
+        "evidence_class": "derived",
+        "multitarget_loss_classical_bits": 10.984,
+        "rom_2_over_r_loss_bits": 1.0,
+        "total_chain_links": 2025,
+        "tweaked": false
+      }
+    }
+  },
+  "boundary_note": "Unmodified Bitcoin Core 31.1 natively enforces KoalaBear modular sumcheck arithmetic (including wrap-around and canonical < P checks), 64-round SHA-256 WHIR commitment Merkle verification, OP_SHA256 WOTS commitments, 10-block CSV challenge windows, and depth-1 skewed Take spends within default mempool standardness (< 100 kvB). Full Poseidon2/Quintic WHIR verification executes in pure Python with bit-for-bit differential parity against pinned ethereum/spartan-whir@14d6da42 + Plonky3@458ef546. Scenario 5 explicitly records the residual BIP-341 secp256k1 key-path boundary requiring keypath-less covenants (e.g. BIP-360 P2MR) to eliminate the final ECC assumption.",
+  "campaign": "SHRINCVM-07",
+  "core_pin": {
+    "bitcoind_sha256": "f79eeb94e1379986df9f7be4c78c8fc8e18dc9be64a31cbaa8acad249d3db77a",
+    "connections_after": 0,
+    "connections_before": 0,
+    "networkactive_after": false,
+    "networkactive_before": false,
+    "rpc_port": 19152,
+    "version": "31.1",
+    "version_int": 310100
+  },
+  "differential_pinned_control_proof": {
+    "accepted": true,
+    "checks_passed": 24,
+    "evidence_class": "executed",
+    "horner_checks": 14,
+    "merkle_multiproofs": 1,
+    "mutations": [
+      {
+        "mutation": "wrong_lvsw_version",
+        "reason": "BAD_VERSION:2!=1",
+        "rejected": true
+      },
+      {
+        "mutation": "trailing_word",
+        "reason": "TRAILING_WORDS:474!=475",
+        "rejected": true
+      },
+      {
+        "mutation": "non_canonical_word_eq_p",
+        "reason": "NON_CANONICAL_WORD_AT_8:2130706433",
+        "rejected": true
+      },
+      {
+        "mutation": "non_canonical_word_bit31",
+        "reason": "NON_CANONICAL_WORD_AT_8:3855129922",
+        "rejected": true
+      },
+      {
+        "mutation": "changed_public_input_in_proof",
+        "reason": "PUBLIC_INPUT_MISMATCH_0",
+        "rejected": true
+      },
+      {
+        "mutation": "changed_independent_statement",
+        "reason": "PUBLIC_INPUT_MISMATCH_0",
+        "rejected": true
+      },
+      {
+        "mutation": "wrong_statement_digest",
+        "reason": "STATEMENT_DIGEST_MISMATCH",
+        "rejected": true
+      },
+      {
+        "mutation": "changed_witness_commitment",
+        "reason": "SPARTAN_OUTER_TERMINAL_MISMATCH",
+        "rejected": true
+      },
+      {
+        "mutation": "changed_outer_sumcheck",
+        "reason": "SPARTAN_OUTER_TERMINAL_MISMATCH",
+        "rejected": true
+      },
+      {
+        "mutation": "changed_initial_ood_answer",
+        "reason": "SPARTAN_OUTER_TERMINAL_MISMATCH",
+        "rejected": true
+      },
+      {
+        "mutation": "changed_whir_initial_sumcheck",
+        "reason": "FINAL_MERKLE:MERKLE_ROOT_MISMATCH",
+        "rejected": true
+      },
+      {
+        "mutation": "changed_whir_final_poly",
+        "reason": "FINAL_MERKLE:MERKLE_ROOT_MISMATCH",
+        "rejected": true
+      },
+      {
+        "mutation": "changed_whir_opening_row",
+        "reason": "FINAL_MERKLE:MERKLE_ROOT_MISMATCH",
+        "rejected": true
+      },
+      {
+        "mutation": "changed_whir_merkle_sibling",
+        "reason": "FINAL_MERKLE:MERKLE_ROOT_MISMATCH",
+        "rejected": true
+      }
+    ],
+    "mutations_rejected": 14,
+    "proof_bytes": 1896,
+    "proof_sha256": "cdfa3cd3fd51133f16bfad5e8dec69408b439df11c4183e827e2667aa1ffcbda",
+    "proof_words": 474,
+    "sumcheck_rounds": 6,
+    "transcript_events": 215,
+    "transcript_sha256": "e4466b85a0171229da85740d1ccc28ddad93252693b864a1811b3c79e3d0ae08",
+    "verify_ms": 46.702,
+    "vk_id_sha256": "b25690fe0a8b4f677e998ca573f54b4b23851321556eed7cabbf650138ed852c"
+  },
+  "evidence_class": "executed",
+  "module": "PROTOCOLS_WHIR_VERIFIER",
+  "multiround_pow_whir_iopp": {
+    "accepted": true,
+    "bundle_sha256": "e797502f12b40cc384cbedc3c27360fbb8e4c0b071e8e8b7438e61f556a38289",
+    "checks_passed": 23,
+    "evidence_class": "executed",
+    "horner_checks": 6,
+    "merkle_multiproofs": 2,
+    "mutations": [
+      {
+        "mutation": "bad_claimed_eval",
+        "reason": "whir_initial_sumcheck_r0:POW_FAILED",
+        "rejected": true
+      },
+      {
+        "mutation": "bad_initial_sumcheck",
+        "reason": "whir_initial_sumcheck_r0:POW_FAILED",
+        "rejected": true
+      },
+      {
+        "mutation": "bad_initial_pow_nonce",
+        "reason": "whir_initial_sumcheck_r0:POW_FAILED",
+        "rejected": true
+      },
+      {
+        "mutation": "bad_initial_ood_response",
+        "reason": "whir_initial_sumcheck_r0:POW_FAILED",
+        "rejected": true
+      },
+      {
+        "mutation": "forged_round0_merkle_auth_path",
+        "reason": "ROUND_0_MERKLE:MERKLE_ROOT_MISMATCH",
+        "rejected": true
+      },
+      {
+        "mutation": "bad_round0_query_pow_nonce",
+        "reason": "ROUND_0_QUERY_POW_FAILED",
+        "rejected": true
+      },
+      {
+        "mutation": "bad_round0_ood_response",
+        "reason": "ROUND_0_QUERY_POW_FAILED",
+        "rejected": true
+      },
+      {
+        "mutation": "bad_final_poly_eval",
+        "reason": "FINAL_QUERY_POW_FAILED",
+        "rejected": true
+      },
+      {
+        "mutation": "bad_final_pow_nonce",
+        "reason": "FINAL_QUERY_POW_FAILED",
+        "rejected": true
+      }
+    ],
+    "mutations_rejected": 9,
+    "pow_checks": 8,
+    "prove_ms": 417.736,
+    "soundness_model": {
+      "base_field": "KoalaBear (2^31 - 2^24 + 1)",
+      "evidence_class": "derived",
+      "exact_base_field_bits": 30.9887,
+      "exact_ext_field_bits": 154.9434,
+      "extension_field": "QuinticTrinomial (X^5 + X^2 - 1)",
+      "final_poly_len": 4,
+      "initial_folding_factor": 2,
+      "intermediate_rounds": 1,
+      "num_variables": 6,
+      "poseidon2_classical_birthday_bits": 123.9547,
+      "poseidon2_quantum_bht_collision_bits": 82.6365,
+      "poseidon2_raw_digest_bits": 247.9095,
+      "pow_steps": 5,
+      "soundness_assumption": "JohnsonBound"
+    },
+    "sumcheck_rounds": 6,
+    "verify_ms": 46.415
+  },
+  "status": "PASS_WHIR_VERIFIER_BITVM_SHRINCS_CORE31_WITH_EXPLICIT_BIP341_BOUNDARY",
+  "summary": {
+    "all_disproves_standard_mempool_accepted": true,
+    "asserts_mined": 5,
+    "bip341_ecc_keypath_residual_demonstrated": true,
+    "control_mutations_rejected": 14,
+    "control_proof_accepted": true,
+    "honest_skewed_depth1_take_mined": true,
+    "honest_skewed_depth1_take_vsize": 137,
+    "multiround_mutations_rejected": 9,
+    "multiround_whir_accepted": true,
+    "negative_controls_rejected": 4,
+    "noncanon_koalabear_slash_mined": true,
+    "noncanon_koalabear_slash_vsize": 1716,
+    "total_tx_checks": 14,
+    "whir_merkle_sha256_slash_mined": true,
+    "whir_merkle_sha256_slash_vsize": 68940,
+    "whir_sumcheck_slash_mined": true,
+    "whir_sumcheck_slash_vsize": 1717
+  },
+  "transactions": [
+    {
+      "block_accepted": true,
+      "block_height": 107,
+      "height_before": 106,
+      "id": "S1_HONEST_WHIR:ASSERT",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 27630,
+      "txid": "e562ff51af86900dfc9860ce9697470a97e0bdef39550749efd0fab850c0ba8c",
+      "vsize": 6978,
+      "weight": 27912,
+      "wtxid": "6de2ce96323b857384033cf40ef1932c65992d41961f13bd6ff6e2d6850a7a96"
+    },
+    {
+      "height_before": 112,
+      "id": "S1_CTRL_PREMATURE_TAKE",
+      "mempool_allowed": false,
+      "mempool_reject_reason": "non-BIP68-final",
+      "total_bytes": 266,
+      "txid": "269fee95cf467ae69c010973f3586d5b4157b453eea07198b3dfdb18bc5b49c2",
+      "vsize": 137,
+      "weight": 548,
+      "wtxid": "196952f47e528627365706d4f954ae891016f19fc2655a186959da7ad7b50557"
+    },
+    {
+      "height_before": 112,
+      "id": "S1_CTRL_FALSE_DISPROVE_WHIR_SUMCHECK",
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)",
+      "total_bytes": 6586,
+      "txid": "9988332f4bcc4d231e5bc418edcf059dfc1acaec67d2bff68271f2a7e9c4edb7",
+      "vsize": 1717,
+      "weight": 6868,
+      "wtxid": "55887ba132e5757c8e23c465e71785b50caa7652b98fb9d1ef43957608346a6f"
+    },
+    {
+      "height_before": 112,
+      "id": "S1_CTRL_FALSE_DISPROVE_WHIR_MERKLE_SHA256",
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)",
+      "total_bytes": 275478,
+      "txid": "bfd97ef2f7a21c6b7f83c631238bf151bb407a69c5302a62b773c6b23439ffd0",
+      "vsize": 68940,
+      "weight": 275760,
+      "wtxid": "7fea1ce0e79e489a68d5689c0f2e6dfd0688e21c662bfc8b21cf1b6b04ab7b13"
+    },
+    {
+      "height_before": 117,
+      "id": "S1_CTRL_TAKE_DEST_SUBSTITUTION",
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)",
+      "total_bytes": 266,
+      "txid": "ede65067df246f01efa958e8f619f9c37286a70885871d554a3cedb9c19660e1",
+      "vsize": 137,
+      "weight": 548,
+      "wtxid": "97f24f6022dba1666d666485a9037f62f60b6418b01f28352ebfaa8b3b1d7a54"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 118,
+      "height_before": 117,
+      "id": "S1_HONEST_SKEWED_DEPTH1_TAKE_SETTLED",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 266,
+      "txid": "269fee95cf467ae69c010973f3586d5b4157b453eea07198b3dfdb18bc5b49c2",
+      "vsize": 137,
+      "weight": 548,
+      "wtxid": "196952f47e528627365706d4f954ae891016f19fc2655a186959da7ad7b50557"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 120,
+      "height_before": 119,
+      "id": "S2_FORGED_WHIR_SC:ASSERT",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 27630,
+      "txid": "6e13fc140f5bc902a52656f09c583fc5ea48a44d69fc984d482f9cd35537b464",
+      "vsize": 6978,
+      "weight": 27912,
+      "wtxid": "abca0519ac52b3b3d300fce7f526c0de4604bba5d64e88c58939dfdc50394cf9"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 121,
+      "height_before": 120,
+      "id": "S2_DISPROVE_WHIR_SUMCHECK_SLASH",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 6586,
+      "txid": "b708351fbaf227572f17b918ade397102aae545dc888cbd9be6ad3c079c6b6ce",
+      "vsize": 1717,
+      "weight": 6868,
+      "wtxid": "29d058b995258c0a9c2933cdd408eec40c51f38c9fe7af9dbf9bfd7826bbfc87"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 123,
+      "height_before": 122,
+      "id": "S3_NONCANON_KOALA:ASSERT",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 27626,
+      "txid": "304f1ea4073127805b9e7e61fdf567d653950939f68124c2e1d91c041438cd1a",
+      "vsize": 6977,
+      "weight": 27908,
+      "wtxid": "39381ee43efab257a9ec9a9ddbe9919a5c952da093d506d4682eabe28121b4ce"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 124,
+      "height_before": 123,
+      "id": "S3_DISPROVE_NONCANON_KOALABEAR_SLASH",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 6582,
+      "txid": "9db7d2ceb1687f9e7ea71b7101fef06b06ddcb34250591ff0e1d09c6ba09bdcd",
+      "vsize": 1716,
+      "weight": 6864,
+      "wtxid": "f68db52749a990052b40b3a37d0ff4125cc45ff3c3b81298d6d4608db8290ff1"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 126,
+      "height_before": 125,
+      "id": "S4_FORGED_WHIR_MERKLE:ASSERT",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 27630,
+      "txid": "e1c73f987b12744bf85d0a145c0a2d7b8d73b16725a9b91632ba79dbf5007f8f",
+      "vsize": 6978,
+      "weight": 27912,
+      "wtxid": "6fd61eba795507a6e8acc0788f18a77d538deaf6bae269ce88c5330b06dafe2b"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 127,
+      "height_before": 126,
+      "id": "S4_DISPROVE_WHIR_MERKLE_SHA256_SLASH",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 275478,
+      "txid": "f737bd8e064a3cfb694657568b95f7993993dc631dc7638e0cee1c4da7a2f8e4",
+      "vsize": 68940,
+      "weight": 275760,
+      "wtxid": "05290a9e016b74c085e77fbed01b35b314d82483477297948035306c0c02a814"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 129,
+      "height_before": 128,
+      "id": "S5_BIP341_RESIDUAL:ASSERT",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 27630,
+      "txid": "7e15557550780948dfa1bd58d2d184d9b5b4ac380aa9ac2a85ce20c9c104b783",
+      "vsize": 6978,
+      "weight": 27912,
+      "wtxid": "306f3612d111fbd3acfcdcb8879f156a8e9ee8849a653be423894d4e9c3c83f8"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 130,
+      "height_before": 129,
+      "id": "S5_CTRL_BIP341_KEYPATH_BYPASS",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 162,
+      "txid": "987010b6e673fdd91b2bf1c1ca303ca66a2b6ccda01143d7f0c47232541b448f",
+      "vsize": 111,
+      "weight": 444,
+      "wtxid": "c16fd5fff25ee1858fa4f0220bf305e3ae97e6026abab3de4c42ea89571c969d"
+    }
+  ],
+  "upstream_pins": {
+    "garbled_snark_verifier": "af374b4a5bb5a805ecaea749c61ff446986e8f10",
+    "plonky3": "458ef546a251ab4d9d73c453d24a414334786ca0",
+    "shz_whir_prod": "c6e99c5",
+    "spartan_whir": "14d6da4211eda59e65cfd0af5e2dcd89d523edc3"
+  },
+  "whir_cryptographic_spec": {
+    "base_field": "KoalaBear (P = 2^31 - 2^24 + 1 = 2,130,706,433, two_adicity = 24)",
+    "bitvm_commitment_hash": "SHA-256 (64-round u4 Tapscript + 32B untweaked OP_SHA256 WOTS)",
+    "extension_field": "QuinticTrinomial (F_p[X] / (X^5 + X^2 - 1))",
+    "hash_and_sponge": "Poseidon2 widths 16 (DuplexChallenger + Merkle compress) and 24 (leaf sponge)",
+    "shrincs_primary_sig_bytes": 564,
+    "shrincs_profile": "contract-bitvm-600",
+    "shrincs_reserve_sig_bytes": 596
+  }
+}

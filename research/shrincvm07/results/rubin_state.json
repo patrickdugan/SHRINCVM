@@ -1,0 +1,313 @@
+{
+  "boundary_note": "Unmodified Bitcoin Core 31.1.0 natively enforces Rubin's bitwise OP_SHA256 Lamport state scripts, Lamport dual-preimage equivocation bonds, WOTS multi-variable monotonic + conservation + anti-replay state transitions, skewed depth-1 CSV settlement (65 B control block), WOTS equivocation slashing, and bonded SHRINCS WOTS+C 1-step preimage slashing (~67 kvB < 100 kvB). Scenario 7 explicitly records the BIP-341 secp256k1 key-path residual noted in Rubin (2021-07-06): eliminating the last ECC key-path assumption requires a keypath-less output class such as BIP-360 P2MR plus native covenant opcodes.",
+  "campaign": "SHRINCVM-07",
+  "core_pin": {
+    "bitcoind_sha256": "f79eeb94e1379986df9f7be4c78c8fc8e18dc9be64a31cbaa8acad249d3db77a",
+    "connections_after": 0,
+    "connections_before": 0,
+    "networkactive_after": false,
+    "networkactive_before": false,
+    "rpc_port": 19112,
+    "version": "31.1",
+    "version_int": 310100
+  },
+  "evidence_class": "executed",
+  "lamport_state_script_metrics": {
+    "bytes_per_bit_script": 80.81,
+    "label": "state_s1",
+    "n_bits": 16,
+    "peak_stack": 19,
+    "script_bytes": 1293,
+    "witness_preimages_bytes": 528
+  },
+  "module": "RUBIN_TAPROOT_STATE_SCRIPTS_ON_SHRINCVM",
+  "primary_sources": [
+    {
+      "date": "2021-07-02",
+      "role": "Bitwise OP_SHA256 Lamport state script, OP_WITHIN bounds, CSV binding, and dual-preimage equivocation burn",
+      "title": "CheckSigFromStack for 5 Byte Values",
+      "url": "https://rubin.io/blog/2021/07/02/signing-5-bytes/"
+    },
+    {
+      "date": "2021-07-06",
+      "role": "Taproot script-tree nesting of 32-byte hash-based one-time state keys and explicit BIP-341 key-path quantum residual",
+      "title": "Quantum Proofing Bitcoin with a CAT",
+      "url": "https://rubin.io/blog/2021/07/06/quantum-bitcoin/"
+    },
+    {
+      "date": "2024-12-02",
+      "role": "Taproot monotonic state machine (update(n) -> update(m>n) vs settlement(n)), dual-commitment inequality (2DUP EQUAL NOT VERIFY), and key/signature laddering",
+      "title": "CSFS Re-Keying and Laddering, Deterministic Update Rekeying, & Applications to LN-Symmetry",
+      "url": "https://rubin.io/bitcoin/2024/12/02/csfs-ctv-rekey-symmetry/"
+    },
+    {
+      "date": "2025-03-05",
+      "role": "NUMS-keypath Irreplaceable Irreusable Taproot Addresses and permissionless equivocation bonds",
+      "title": "Fun with CSFS I",
+      "url": "https://rubin.io/bitcoin/2025/03/05/csfs-fun/"
+    },
+    {
+      "date": "2021-07-02",
+      "role": "Comparative design of CTV, CSFS, CAT, and APO for stateful Bitcoin contracts in Taproot",
+      "title": "Templates, Eltoo, and Covenants, Oh My!",
+      "url": "https://rubin.io/blog/2021/07/02/covenants/"
+    },
+    {
+      "date": "2026-12-18",
+      "role": "Stateful (SF) vs stateless (SL) SHRINCS channel/commitment behavior in Taproot",
+      "title": "SHRINCS, wallet behavior and block capacity",
+      "url": "https://rubin.io/bitcoin/2026/12/18/shrincs-wallet-behavior/"
+    }
+  ],
+  "shrincs_reference_pin": {
+    "commit": "9a04e765197b8699ba694a9e4be7e29d257aae34"
+  },
+  "shrincs_stateful_profiles_verified": {
+    "contract_crashed_primary_slots": [
+      0,
+      1
+    ],
+    "contract_escalated_reserve_slot": 2,
+    "contract_profile": "contract-bitvm-600",
+    "contract_signature_bytes": 596,
+    "upstream_shrincs_verify_passed": true,
+    "wallet_hot_slot": 0,
+    "wallet_profile": "wallet-single-utxo-600",
+    "wallet_signature_bytes": 548
+  },
+  "status": "PASS_RUBIN_STATE_SCRIPTS_CORE31_WITH_EXPLICIT_BIP341_BOUNDARY",
+  "summary": {
+    "bip341_ecc_keypath_residual_demonstrated": true,
+    "depth1_settle_csv_vsize": 137,
+    "lamport_equivocation_slash_vsize": 202,
+    "lamport_transition_vsize": 600,
+    "negative_controls_rejected": 9,
+    "positive_mined_txs": 7,
+    "shrincs_equivocation_slash_vsize": 65445,
+    "total_tx_checks": 17,
+    "wots_equivocation_slash_vsize": 750,
+    "wots_laddered_transition_vsize": 2838
+  },
+  "taptree_depth_comparison": {
+    "balanced_settle_cb_bytes": 193,
+    "balanced_settle_depth": 5,
+    "internal_key_is_nums": true,
+    "skewed_lamport_update_depth": 3,
+    "skewed_settle_cb_bytes": 65,
+    "skewed_settle_depth": 1,
+    "skewed_wots_update_depth": 2,
+    "total_leaves": 20
+  },
+  "taptree_resource_certificate_summary": {
+    "global_max_peak_stack": 724,
+    "global_max_push_bytes": 32,
+    "global_max_worst_case_vsize": 65446,
+    "status": "CERTIFIED_ALL_LEAVES_WITHIN_CORE31_BOUNDS",
+    "total_leaves_certified": 21
+  },
+  "transactions": [
+    {
+      "height_before": 106,
+      "id": "S1_CTRL_LAMPORT_STALE_ROLLBACK",
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)",
+      "total_bytes": 2116,
+      "txid": "8738c6389df7f8c7c8804d2564973f26458d0e6b5919f6ee3ca81d926e5fad9a",
+      "vsize": 600,
+      "weight": 2398,
+      "wtxid": "61a341af37ec2c6ca409ab81f9131adde0d890fdb35e61e45fe66d4c7be48380"
+    },
+    {
+      "height_before": 106,
+      "id": "S1_CTRL_LAMPORT_FORGED_PREIMAGE",
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)",
+      "total_bytes": 2116,
+      "txid": "8738c6389df7f8c7c8804d2564973f26458d0e6b5919f6ee3ca81d926e5fad9a",
+      "vsize": 600,
+      "weight": 2398,
+      "wtxid": "d98f47791017ae9d8eaf98bb0dffff2419604054cf8c0130887dd3196cd8cb9e"
+    },
+    {
+      "height_before": 106,
+      "id": "S1_CTRL_LAMPORT_UNAUTHORIZED_SPEND",
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)",
+      "total_bytes": 2116,
+      "txid": "13c206fa6dd8dae4358a2c11bfd6008886cb0b37f6ec6c26f3d4b12613249f20",
+      "vsize": 600,
+      "weight": 2398,
+      "wtxid": "3c3e8fa0eebb7ce927d714a0a394a723778483ed655d1a8a35a2f65ac134d233"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 107,
+      "height_before": 106,
+      "id": "S1_RUBIN_LAMPORT_STATE_TRANSITION_MINED",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 2116,
+      "txid": "8738c6389df7f8c7c8804d2564973f26458d0e6b5919f6ee3ca81d926e5fad9a",
+      "vsize": 600,
+      "weight": 2398,
+      "wtxid": "64b76ac8c1948d9de30a3914ea574ac8c3adbcc2f4efdc2694fa0e0f2d6547fa"
+    },
+    {
+      "height_before": 108,
+      "id": "S2_CTRL_FALSE_LAMPORT_SLASH",
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)",
+      "total_bytes": 526,
+      "txid": "4b7860db60ee3fc9997de2564c0a95e262fc07c1e9e2fb0c03d5d6d3eb90c742",
+      "vsize": 202,
+      "weight": 808,
+      "wtxid": "800420b8035a20b09b9ae962f2d9537933a5c5e47bb4878ad262869d6bb04973"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 109,
+      "height_before": 108,
+      "id": "S2_RUBIN_LAMPORT_EQUIVOCATION_SLASH_MINED",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 526,
+      "txid": "4b7860db60ee3fc9997de2564c0a95e262fc07c1e9e2fb0c03d5d6d3eb90c742",
+      "vsize": 202,
+      "weight": 808,
+      "wtxid": "fbd09e5c463cd41478a07d3ca243eed66a8ff184b00ebc7fc1685ef15ae9a861"
+    },
+    {
+      "height_before": 110,
+      "id": "S3_CTRL_WOTS_ROLLBACK_STATE",
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_VERIFY operation)",
+      "total_bytes": 11070,
+      "txid": "9560294607241fea0315761ab3e83efbca81d8e60a5dbef18e76ee703a80eb7c",
+      "vsize": 2838,
+      "weight": 11352,
+      "wtxid": "f86d60362801aeebe46c676216ea98504717bbf6ea59537d01cd7a9674068d4b"
+    },
+    {
+      "height_before": 110,
+      "id": "S3_CTRL_WOTS_BALANCE_INFLATION",
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_NUMEQUALVERIFY operation)",
+      "total_bytes": 11070,
+      "txid": "9560294607241fea0315761ab3e83efbca81d8e60a5dbef18e76ee703a80eb7c",
+      "vsize": 2838,
+      "weight": 11352,
+      "wtxid": "d599318c302805bdbe6f58e00693aa27d4409ee6ffbfcb54447c81dc7580a897"
+    },
+    {
+      "height_before": 110,
+      "id": "S3_CTRL_WOTS_ANTI_REPLAY_TAG_COLLISION",
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_VERIFY operation)",
+      "total_bytes": 11069,
+      "txid": "9560294607241fea0315761ab3e83efbca81d8e60a5dbef18e76ee703a80eb7c",
+      "vsize": 2838,
+      "weight": 11351,
+      "wtxid": "142df1ce748d345940c41fa77c1ca0b9fef4e84ea17dbb0043353b43274ba179"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 111,
+      "height_before": 110,
+      "id": "S3_SHRINCS_WOTS_STATE_TRANSITION_MINED",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 11070,
+      "txid": "9560294607241fea0315761ab3e83efbca81d8e60a5dbef18e76ee703a80eb7c",
+      "vsize": 2838,
+      "weight": 11352,
+      "wtxid": "8db751ba17436fdc49c5a8531fc6d7cab944e691af5d16155421f30b94e22b08"
+    },
+    {
+      "height_before": 117,
+      "id": "S4_CTRL_PREMATURE_SETTLE_CSV",
+      "mempool_allowed": false,
+      "mempool_reject_reason": "non-BIP68-final",
+      "total_bytes": 266,
+      "txid": "08af2be51e361cd316e6a6412b6becb71ba95c9fa6fbeae07868c97ff0189dda",
+      "vsize": 137,
+      "weight": 548,
+      "wtxid": "ff41e30ebef558134cc32eb6667733f24c94152f863c0bd7d30ff47947c6099e"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 123,
+      "height_before": 122,
+      "id": "S4_HONEST_DEPTH1_SETTLE_CSV_MINED",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 266,
+      "txid": "08af2be51e361cd316e6a6412b6becb71ba95c9fa6fbeae07868c97ff0189dda",
+      "vsize": 137,
+      "weight": 548,
+      "wtxid": "ff41e30ebef558134cc32eb6667733f24c94152f863c0bd7d30ff47947c6099e"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 125,
+      "height_before": 124,
+      "id": "S5_WOTS_STATE_EQUIVOCATION_SLASH_MINED",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 2717,
+      "txid": "3479081bd1f7197284ced08d537913410d02165cd6b42cf9cc88aefe6c1a84b1",
+      "vsize": 750,
+      "weight": 2999,
+      "wtxid": "68db1cafd3e6f74c28a249b237890c2e9d82a16d02bd03d62305cc45de097ffd"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 127,
+      "height_before": 126,
+      "id": "S6_SHRINCS_BOND:ASSERT",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 7336,
+      "txid": "02f444fc862b988738bab1e504852c7b1f0001bbe98c0d771db369a04996cb34",
+      "vsize": 1905,
+      "weight": 7618,
+      "wtxid": "c04ebdeb30c639fcf90fc5806d0b79d8578ed6b8bcad546e74295ff32318ad47"
+    },
+    {
+      "height_before": 127,
+      "id": "S6_CTRL_FALSE_SHRINCS_EQUIV_SLASH",
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)",
+      "total_bytes": 261497,
+      "txid": "56d7ed701b2bbee8287d8e70d274e5ba857da2ba88c730d22df3b8d52226789b",
+      "vsize": 65445,
+      "weight": 261779,
+      "wtxid": "b67ecee40b5f437a487e9ae7e8f7e21829ed96762579f600640352469fa81a4a"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 128,
+      "height_before": 127,
+      "id": "S6_SHRINCS_EQUIVOCATION_SLASH_MINED",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 261498,
+      "txid": "56d7ed701b2bbee8287d8e70d274e5ba857da2ba88c730d22df3b8d52226789b",
+      "vsize": 65445,
+      "weight": 261780,
+      "wtxid": "778174017dfe0734566c5ea78ef551addb5104b2f5be9529c40562e070968462"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 130,
+      "height_before": 129,
+      "id": "S7_CTRL_BIP341_KEYPATH_BYPASS",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 162,
+      "txid": "b67bd5e37239e5054b1ebc90149615fbbba1580dad2d022ba0a61d1aaf7f5be5",
+      "vsize": 111,
+      "weight": 444,
+      "wtxid": "59b2dd4fb6eb867ad27c6628444906f9254fb6bcd1521ea2d27a0ad4547e563d"
+    }
+  ]
+}

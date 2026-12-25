@@ -1,0 +1,585 @@
+{
+  "campaign": "SHRINCVM-07",
+  "evidence_class": "executed",
+  "protocol": "SatsHedgeZero_LN_DLC_on_SHRINCVM",
+  "receipt_path": "research/shrincvm07/results/ln_dlc.json",
+  "regtest_core31": {
+    "boundary_note": "Unmodified Bitcoin Core 31.1.0 enforces the LN-DLC Split/Buffer Tx, 3-of-5 PQ OP_SHA256 hash-quorum CET unlocking, non-matching CET rejection, CLTV maturity/refund locks, CSV delayed force-close, 0-delay revocation penalty sweeps, and ~67 kvB BitVM2 Disprove_SHRINCS_EQUIVOCATION slashing natively within default mempool standardness (< 100 kvB). Per AGENTS.md, BIP-341 Taproot presigning/key-path outputs retain a residual secp256k1 ECC boundary until Bitcoin activates native PQ Tapscript verification / keypath-less covenants (e.g., BIP-360 P2MR + BIP-363 SHRINCS).",
+    "core_pin": {
+      "bitcoind_sha256": "f79eeb94e1379986df9f7be4c78c8fc8e18dc9be64a31cbaa8acad249d3db77a",
+      "connections_after": 0,
+      "connections_before": 0,
+      "networkactive_after": false,
+      "networkactive_before": false,
+      "rpc_port": 19132,
+      "version": "31.1",
+      "version_int": 310100
+    },
+    "evidence_class": "executed",
+    "flow1_force_close_cet": {
+      "buffer_taptree_leaves": 326,
+      "cet_txid": "48eb8bf87ccd306146f0fe3f44b98eb6d15dd5c4d5b731aa4d47db3dad129a86",
+      "compressed_cet_leaves": 325,
+      "onchain_payout_sats": {
+        "fee_sats": 5000,
+        "long_sats": 533394,
+        "short_sats": 666606
+      },
+      "oracle_vote_sig_bytes": [
+        564,
+        564,
+        564
+      ],
+      "split_txid": "4fcb1a11f612f45c76f78f59672d79b4a69a63462c3f91e20a359f0b88f1d94f",
+      "winning_cet_control_block_bytes": 321,
+      "winning_cet_index": 161,
+      "winning_cet_leaf_bytes": 265,
+      "winning_cet_vsize": 344
+    },
+    "flow2_cooperative_close": {
+      "long_sats": 533333,
+      "mark_price_usd": 150000,
+      "short_sats": 666667,
+      "txid": "cb0b8552b50ea4c4a626124ebe98a411e48c5e0195988d1ab9c9163dac2094ac",
+      "vsize": 196
+    },
+    "flow3_revocation_penalty": {
+      "latest_state_num": 2,
+      "penalty_sweep_txid": "1adcfcaf0de7f0d3e7f04184ec41da1b0933c0899990325103880e1f1d8773ec",
+      "penalty_sweep_vsize": 154,
+      "revoked_commit_txid": "779b4f9a75a1da50eaef913d53710c8b4b625408cd3713e57a84c1524f8c457d",
+      "revoked_state_num": 1,
+      "swept_sats": 1195000
+    },
+    "flow4_shrincs_equivocation_slash": {
+      "assert_txid": "2ced0a63bdd697317e7e44347b5f8efd5ab4f4bfb8336afec4f370002c104ce2",
+      "bond_tree_meta": {
+        "equiv_control_block_bytes": 97,
+        "equiv_max_push_bytes": 32,
+        "equiv_peak_stack": 724,
+        "equiv_script_bytes": 259919,
+        "take_control_block_bytes": 65,
+        "take_depth": 1,
+        "total_leaves": 17
+      },
+      "conflict_chain": 0,
+      "digit_a": 9,
+      "digit_b": 4,
+      "reused_leaf_height": 253,
+      "reused_leaf_index": 0,
+      "slash_txid": "5442fe6d232ea81fae9458b751ac887944a0308beade6005659d73a6c3b6cc40",
+      "slash_vsize": 65422
+    },
+    "flow5_unattested_cltv_refund": {
+      "refund_height": 128,
+      "refund_txid": "25dc9f92f761807a758d15325216eb03f439c0ce114f14892af97f31a7747e3b",
+      "refund_vsize": 230,
+      "returned_margins_sats": {
+        "long_sats": 200000,
+        "short_sats": 1000000
+      }
+    },
+    "status": "PASS_SHRINCVM07_LN_DLC_NATIVE_CORE31",
+    "summary": {
+      "all_negative_controls_rejected": true,
+      "all_positive_mempool_and_block_accepted": true,
+      "negative_controls_rejected": 8,
+      "positive_txs_mined": 8,
+      "total_tx_checks": 16
+    },
+    "transactions": [
+      {
+        "block_accepted": true,
+        "block_height": 107,
+        "height_before": 106,
+        "id": "F1_FORCE_CLOSE_SPLIT_BUFFER_TX",
+        "mempool_allowed": true,
+        "mempool_reject_reason": null,
+        "total_bytes": 373,
+        "txid": "4fcb1a11f612f45c76f78f59672d79b4a69a63462c3f91e20a359f0b88f1d94f",
+        "vsize": 196,
+        "weight": 784,
+        "wtxid": "8fc30f8d87435074dbdc94116b88edeb55f7e3fb1fee27e65596605fcee63a62"
+      },
+      {
+        "height_before": 107,
+        "id": "F1_CTRL_PREMATURE_CET",
+        "mempool_allowed": false,
+        "mempool_reject_reason": "non-final",
+        "total_bytes": 963,
+        "txid": "48eb8bf87ccd306146f0fe3f44b98eb6d15dd5c4d5b731aa4d47db3dad129a86",
+        "vsize": 344,
+        "weight": 1374,
+        "wtxid": "a3666f59b57a737b2c3824daa911531acba6e0b598294520b43ca6d02cac8ba5"
+      },
+      {
+        "height_before": 110,
+        "id": "F1_CTRL_NON_MATCHING_CET_BRANCH",
+        "mempool_allowed": false,
+        "mempool_reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_VERIFY operation)",
+        "total_bytes": 963,
+        "txid": "48eb8bf87ccd306146f0fe3f44b98eb6d15dd5c4d5b731aa4d47db3dad129a86",
+        "vsize": 344,
+        "weight": 1374,
+        "wtxid": "d11b11b356700588614f086f01a9bbef669722a2338cecbc2c8e68077ce6d8b5"
+      },
+      {
+        "height_before": 110,
+        "id": "F1_CTRL_2OF5_INSUFFICIENT_QUORUM",
+        "mempool_allowed": false,
+        "mempool_reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_VERIFY operation)",
+        "total_bytes": 931,
+        "txid": "48eb8bf87ccd306146f0fe3f44b98eb6d15dd5c4d5b731aa4d47db3dad129a86",
+        "vsize": 336,
+        "weight": 1342,
+        "wtxid": "02b17200c0d2411e1a8e8fbcf3e4be67db387ad63abf8156dedf6027b9861ea3"
+      },
+      {
+        "height_before": 110,
+        "id": "F1_CTRL_DUPLICATE_PREIMAGE_REPLAY",
+        "mempool_allowed": false,
+        "mempool_reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_VERIFY operation)",
+        "total_bytes": 963,
+        "txid": "48eb8bf87ccd306146f0fe3f44b98eb6d15dd5c4d5b731aa4d47db3dad129a86",
+        "vsize": 344,
+        "weight": 1374,
+        "wtxid": "08aefd48122563b27cae07e39e34e3e5b0fbff2e371353c0b77f6e06ceac5035"
+      },
+      {
+        "block_accepted": true,
+        "block_height": 111,
+        "height_before": 110,
+        "id": "F1_WINNING_PQ_ORACLE_CET_SETTLED",
+        "mempool_allowed": true,
+        "mempool_reject_reason": null,
+        "total_bytes": 963,
+        "txid": "48eb8bf87ccd306146f0fe3f44b98eb6d15dd5c4d5b731aa4d47db3dad129a86",
+        "vsize": 344,
+        "weight": 1374,
+        "wtxid": "a3666f59b57a737b2c3824daa911531acba6e0b598294520b43ca6d02cac8ba5"
+      },
+      {
+        "block_accepted": true,
+        "block_height": 113,
+        "height_before": 112,
+        "id": "F2_COOPERATIVE_MUTUAL_CLOSE_150K",
+        "mempool_allowed": true,
+        "mempool_reject_reason": null,
+        "total_bytes": 373,
+        "txid": "cb0b8552b50ea4c4a626124ebe98a411e48c5e0195988d1ab9c9163dac2094ac",
+        "vsize": 196,
+        "weight": 784,
+        "wtxid": "c9f679d2dd5d75a52b3ee2a747ebe0609a8482f0758670d39c86d41f61063a66"
+      },
+      {
+        "block_accepted": true,
+        "block_height": 115,
+        "height_before": 114,
+        "id": "F3_CHEATER_REVOKED_COMMITMENT_BROADCAST",
+        "mempool_allowed": true,
+        "mempool_reject_reason": null,
+        "total_bytes": 330,
+        "txid": "779b4f9a75a1da50eaef913d53710c8b4b625408cd3713e57a84c1524f8c457d",
+        "vsize": 153,
+        "weight": 612,
+        "wtxid": "141357f0fc49b83f343f421451117d5cf0b7dd3774b745afa1febe26a7c4797b"
+      },
+      {
+        "height_before": 117,
+        "id": "F3_CTRL_CHEATER_PREMATURE_CSV_CLAIM",
+        "mempool_allowed": false,
+        "mempool_reject_reason": "non-BIP68-final",
+        "total_bytes": 266,
+        "txid": "d834f053daed578667b6f27cc85527504a6ef3843eb2b3eaa5f7179a6078d9b5",
+        "vsize": 137,
+        "weight": 548,
+        "wtxid": "d13afe5c3fe6f12b995d5dc2b1530f2a468fb7bcda5367cd5e98bc7f88edbdeb"
+      },
+      {
+        "height_before": 117,
+        "id": "F3_CTRL_WRONG_REVOCATION_PREIMAGE",
+        "mempool_allowed": false,
+        "mempool_reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)",
+        "total_bytes": 331,
+        "txid": "1adcfcaf0de7f0d3e7f04184ec41da1b0933c0899990325103880e1f1d8773ec",
+        "vsize": 154,
+        "weight": 613,
+        "wtxid": "957526f19b127e5203ec9e559275a0b261791cf8262256b3b327423e0fbcba32"
+      },
+      {
+        "block_accepted": true,
+        "block_height": 118,
+        "height_before": 117,
+        "id": "F3_HONEST_REVOCATION_PENALTY_SWEEP",
+        "mempool_allowed": true,
+        "mempool_reject_reason": null,
+        "total_bytes": 331,
+        "txid": "1adcfcaf0de7f0d3e7f04184ec41da1b0933c0899990325103880e1f1d8773ec",
+        "vsize": 154,
+        "weight": 613,
+        "wtxid": "80fdb82adf60231f74c5c27ae3d6a692091e9b64068ecb95f9f743ceeda1c2fb"
+      },
+      {
+        "block_accepted": true,
+        "block_height": 120,
+        "height_before": 119,
+        "id": "F4_ORACLE_EQUIV_BOND:ASSERT",
+        "mempool_allowed": true,
+        "mempool_reject_reason": null,
+        "total_bytes": 7336,
+        "txid": "2ced0a63bdd697317e7e44347b5f8efd5ab4f4bfb8336afec4f370002c104ce2",
+        "vsize": 1905,
+        "weight": 7618,
+        "wtxid": "ca6555bfa2f616b1e2a6f999478b492754896fca831078315e30fd02ad530ca1"
+      },
+      {
+        "height_before": 120,
+        "id": "F4_CTRL_FORGED_EQUIVOCATION_PREIMAGE",
+        "mempool_allowed": false,
+        "mempool_reject_reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)",
+        "total_bytes": 261403,
+        "txid": "5442fe6d232ea81fae9458b751ac887944a0308beade6005659d73a6c3b6cc40",
+        "vsize": 65422,
+        "weight": 261685,
+        "wtxid": "ad0c1f7ebde6e2061a5a59a604318847f426854b90431996ab7159f753479574"
+      },
+      {
+        "block_accepted": true,
+        "block_height": 121,
+        "height_before": 120,
+        "id": "F4_ORACLE_SHRINCS_EQUIVOCATION_SLASH",
+        "mempool_allowed": true,
+        "mempool_reject_reason": null,
+        "total_bytes": 261403,
+        "txid": "5442fe6d232ea81fae9458b751ac887944a0308beade6005659d73a6c3b6cc40",
+        "vsize": 65422,
+        "weight": 261685,
+        "wtxid": "a616af877273a4af20b1a11f6fdb4bbcd48fb0766eb44fd9caaa63e213cf8433"
+      },
+      {
+        "height_before": 127,
+        "id": "F5_CTRL_PREMATURE_CLTV_REFUND",
+        "mempool_allowed": false,
+        "mempool_reject_reason": "non-final",
+        "total_bytes": 506,
+        "txid": "25dc9f92f761807a758d15325216eb03f439c0ce114f14892af97f31a7747e3b",
+        "vsize": 230,
+        "weight": 917,
+        "wtxid": "452db991fb93c8b2c2b55e759c947cdb3744028d2c96ce43250ce16e9f28de2d"
+      },
+      {
+        "block_accepted": true,
+        "block_height": 129,
+        "height_before": 128,
+        "id": "F5_UNATTESTED_CLTV_REFUND_SETTLED",
+        "mempool_allowed": true,
+        "mempool_reject_reason": null,
+        "total_bytes": 506,
+        "txid": "25dc9f92f761807a758d15325216eb03f439c0ce114f14892af97f31a7747e3b",
+        "vsize": 230,
+        "weight": 917,
+        "wtxid": "452db991fb93c8b2c2b55e759c947cdb3744028d2c96ce43250ce16e9f28de2d"
+      }
+    ],
+    "upstream_shrincs_commit": "9a04e765197b8699ba694a9e4be7e29d257aae34"
+  },
+  "satshedgezero_modules_ported": [
+    "shz-margin/src/lib.rs (InverseContractSpec, ZeroFeePolicy, CollateralAsset, round_half_even, dyadic CET compression)",
+    "shz-margin/src/payoff.rs (exact breakpoint max-loss portfolio engine)",
+    "shz-margin/src/liquidation_auction.rs (partial-liquidation Dutch auction tranche)",
+    "shz-dlc/src/lib.rs (LnDlcSubchannel lifecycle, Buffer/Split tx, cooperative close & CET settlement)",
+    "shz-hdc/src/lib.rs (3-of-5 HMAC-derived SHA-256 hash-quorum CET commitment matrix & CLTV refund)",
+    "shz-pq/src/oracle.rs (3-of-5 enrolled PQ OraclePolicy, OracleStatement, equivocation verification)",
+    "shz-pq-channel/src/lib.rs + signing_fence.rs (monotonic predecessor-chained channel states & durable signing fence)"
+  ],
+  "simulation": {
+    "evidence_class": "executed",
+    "profiles": {
+      "contract_profile": {
+        "description": "Per-contract BitVM subtree: 2 primary leaves (564 B) + 8 crash-reserve leaves (596 B); all 10 leaves < 600 B.",
+        "max_p2mr_vsize": 266,
+        "max_sig_bytes": 596,
+        "min_p2mr_vsize": 258,
+        "min_sig_bytes": 564,
+        "name": "contract-bitvm-600",
+        "param_byte": 2,
+        "primary_leaves": 2,
+        "primary_sig_bytes_range": [
+          564,
+          564
+        ],
+        "profile_id": 2,
+        "reserve_leaves": 8,
+        "reserve_sig_bytes_range": [
+          596,
+          596
+        ],
+        "shape_byte": 2,
+        "total_leaves": 10,
+        "tree_cache_bytes": 304
+      },
+      "wallet_profile": {
+        "description": "Consumer fresh-address wallet: 4 hot leaves (548/564/580/596 B for spend + 3 RBFs) + 16 crash-reserve leaves (660 B).",
+        "max_p2mr_vsize": 282,
+        "max_sig_bytes": 660,
+        "min_p2mr_vsize": 254,
+        "min_sig_bytes": 548,
+        "name": "wallet-single-utxo-600",
+        "param_byte": 1,
+        "primary_leaves": 4,
+        "primary_sig_bytes_range": [
+          548,
+          596
+        ],
+        "profile_id": 1,
+        "reserve_leaves": 16,
+        "reserve_sig_bytes_range": [
+          660,
+          660
+        ],
+        "shape_byte": 2,
+        "total_leaves": 20,
+        "tree_cache_bytes": 624
+      }
+    },
+    "scenarios": {
+      "S1_SPOT_UNCHANGED": {
+        "evidence_class": "executed",
+        "payout": {
+          "long_sats": 200000,
+          "protocol_fee_sats": 0,
+          "short_sats": 1000000,
+          "total_sats": 1200000
+        },
+        "sats_conserved": true,
+        "short_realized_usd": 1000.0,
+        "spot_entry_usd": 100000,
+        "spot_settle_usd": 100000,
+        "usd_hedge_error_bps": 0.0
+      },
+      "S2_RALLY_PLUS_50PCT": {
+        "covered_short_never_liquidates": true,
+        "double_price_200k_short_sats": 500000,
+        "evidence_class": "executed",
+        "extreme_10m_short_sats": 10000,
+        "extreme_10m_short_usd": 1000.0,
+        "payout": {
+          "long_sats": 533333,
+          "protocol_fee_sats": 0,
+          "short_sats": 666667,
+          "total_sats": 1200000
+        },
+        "sats_conserved": true,
+        "short_realized_usd": 1000.0005,
+        "spot_entry_usd": 100000,
+        "spot_settle_usd": 150000,
+        "usd_hedge_error_bps": 0.005
+      },
+      "S3_CRASH_MINUS_35PCT": {
+        "covered_5x_long_clamped_payout": {
+          "long_sats": 0,
+          "protocol_fee_sats": 0,
+          "short_sats": 1200000,
+          "total_sats": 1200000
+        },
+        "covered_5x_long_liquidated": true,
+        "evidence_class": "executed",
+        "sats_conserved": true,
+        "spot_entry_usd": 100000,
+        "spot_settle_usd": 65000,
+        "symmetric_1x_hedge_payout": {
+          "long_sats": 461538,
+          "protocol_fee_sats": 0,
+          "short_sats": 1538462,
+          "total_sats": 2000000
+        },
+        "symmetric_1x_short_realized_usd": 1000.0003,
+        "symmetric_1x_usd_hedge_error_bps": 0.003
+      },
+      "S4_LIQUIDATION_BOUNDARY": {
+        "cet_20bit_compressed_count": 643,
+        "cet_20bit_compression_pct": 99.9387,
+        "cet_20bit_domain_outcomes": 1048576,
+        "cet_20bit_max_error_sats_sampled": 161,
+        "dust_clamp_check": {
+          "dust_absorbed_sats": 313,
+          "long_clamped_to_zero": true,
+          "long_output_sats": 0,
+          "miner_fee_sats": 5313,
+          "short_clamped_to_zero": false,
+          "short_output_sats": 199687,
+          "total_input_sats": 205000
+        },
+        "evidence_class": "executed",
+        "long_liq_price_usd": 90909,
+        "near_liq_price_90940_payout": {
+          "long_sats": 374,
+          "protocol_fee_sats": 0,
+          "short_sats": 199626,
+          "total_sats": 200000
+        },
+        "partial_liquidation_auction": {
+          "auction_discount_bps": 50,
+          "auction_fill_price_usd": 99500,
+          "auction_penalty_sats": 104170,
+          "current_margin_bps": 400,
+          "healthy": false,
+          "maintenance_margin_bps": 500,
+          "post_tranche_equity_sats": 1895830,
+          "post_tranche_margin_bps": 650,
+          "remaining_notional_usd": 29166,
+          "target_restore_margin_bps": 650,
+          "total_notional_usd": 50000,
+          "tranche_notional_usd": 20834
+        },
+        "payout_at_long_liq": {
+          "long_sats": 0,
+          "protocol_fee_sats": 0,
+          "short_sats": 200000,
+          "total_sats": 200000
+        },
+        "payout_at_short_liq": {
+          "long_sats": 200000,
+          "protocol_fee_sats": 0,
+          "short_sats": 0,
+          "total_sats": 200000
+        },
+        "portfolio_max_loss_sats": 100000,
+        "portfolio_worst_price_usd": 1,
+        "short_liq_price_usd": 111112
+      },
+      "S5_COOPERATIVE_ROLLOVER": {
+        "all_shrincs_sigs_under_600b": true,
+        "epoch1_mark_112500_settlement": {
+          "long_sats": 311111,
+          "protocol_fee_sats": 0,
+          "short_sats": 888889,
+          "total_sats": 1200000
+        },
+        "epoch2_mark_96000_settlement": {
+          "long_sats": 25000,
+          "protocol_fee_sats": 0,
+          "short_sats": 1041667,
+          "total_sats": 1066667
+        },
+        "escalated_reserve_sig_bytes": 596,
+        "escalated_reserve_slot": 2,
+        "escalated_reserve_tier": "reserve",
+        "evidence_class": "executed",
+        "final_long_free_sats": 448333,
+        "final_short_free_sats": 1141667,
+        "l1_cet_txs_required": 0,
+        "long_stranded_primary_slots": [
+          1
+        ],
+        "max_shrincs_sig_bytes": 596,
+        "protocol_fee_sats": 0,
+        "revocations_exchanged": 3,
+        "states_committed": 4
+      },
+      "S6_UNILATERAL_FORCE_CLOSE_ORACLE_CET": {
+        "attested_price_usd": 150000,
+        "buffer_txid_hex": "3bdce5f860a69bd4cc0fdb3843ee4eddc769fe95ffc32dc7a4385659aa4ecee9",
+        "cet_error_sats": 61,
+        "cet_payout": {
+          "long_sats": 533394,
+          "protocol_fee_sats": 0,
+          "short_sats": 666606,
+          "total_sats": 1200000
+        },
+        "channel_id_hex": "63e43cba4d6169ce5bb07cef1d79c41ddc020a0f92dfe9e1cfa6f8572c463da4",
+        "compressed_cet_count": 325,
+        "evidence_class": "executed",
+        "exact_payout": {
+          "long_sats": 533333,
+          "protocol_fee_sats": 0,
+          "short_sats": 666667,
+          "total_sats": 1200000
+        },
+        "final_channel_balances_sats": {
+          "fee_reserve_sats": 10000,
+          "long_sats": 723394,
+          "short_sats": 666606
+        },
+        "force_closed_state_num": 1,
+        "non_matching_cet_rejected": true,
+        "oracle_verification": {
+          "cet_index": 161,
+          "max_vote_sig_bytes": 564,
+          "price_usd": 150000,
+          "quorum_count": 3,
+          "verified": true,
+          "vote_sig_bytes": [
+            564,
+            564,
+            564
+          ]
+        },
+        "tapscript_vm_2of5_insufficient_quorum_rejected": true,
+        "tapscript_vm_non_matching_cet_rejected": true,
+        "tapscript_vm_winning_cet_accepted": true,
+        "tapscript_vm_winning_cet_peak_stack": 6,
+        "winning_cet_index": 161,
+        "winning_cet_range": {
+          "max_price_usd": 150527,
+          "min_price_usd": 149504,
+          "payout": {
+            "long_sats": 533394,
+            "protocol_fee_sats": 0,
+            "short_sats": 666606,
+            "total_sats": 1200000
+          },
+          "prefix_bits": "0010010010",
+          "prefix_len": 10
+        }
+      },
+      "S7_REVOKED_STATE_CHEAT_PENALTY": {
+        "cheater_delayed_csv_blocks": 10,
+        "cheater_role": "long",
+        "evidence_class": "executed",
+        "honest_total_recovered_sats": 1590000,
+        "latest_state_num": 3,
+        "penalty_csv_delay_blocks": 0,
+        "preimage_matches_onchain_lock": true,
+        "revoked_state_num": 1,
+        "slashed_cheater_sats": 1490000
+      },
+      "S8_ORACLE_AND_CHANNEL_EQUIVOCATION_SLASH": {
+        "channel_peer_equivocation": {
+          "bitvm_preimage_extracted": true,
+          "conflict_chain": 2,
+          "digit_a": 14,
+          "digit_b": 2,
+          "reused_leaf_height": 253,
+          "reused_leaf_index": 0
+        },
+        "evidence_class": "executed",
+        "oracle_equivocation": {
+          "conflict_chain": 0,
+          "digit_a": 8,
+          "digit_b": 6,
+          "price_a_usd": 150000,
+          "price_b_usd": 65000,
+          "reused_leaf_height": 253,
+          "reused_leaf_index": 0,
+          "tapscript_bytes": 259913,
+          "tapscript_peak_stack": 724,
+          "tapscript_vm_forged_preimage_rejected": true,
+          "tapscript_vm_real_slash_accepted": true,
+          "vm_ops_executed": 126820
+        }
+      }
+    },
+    "summary": {
+      "all_hot_path_sigs_under_600b": true,
+      "all_scenarios_passed": true,
+      "max_stateful_sig_bytes": 596,
+      "min_stateful_sig_bytes": 564,
+      "stateful_signatures_checked": 14,
+      "total_scenarios": 8
+    },
+    "upstream_shrincs_commit": "9a04e765197b8699ba694a9e4be7e29d257aae34",
+    "upstream_shrincs_reference_verified": true
+  },
+  "status": "PASS_SHRINCVM07_LN_DLC_SIMULATION_AND_NATIVE_CORE31"
+}

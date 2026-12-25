@@ -1,0 +1,74 @@
+{
+  "campaign": "SHRINCVM-07",
+  "baseline_commit": "fade733ab90ec3044bebc739e90282f155d65d00",
+  "pinned_sources": {
+    "shrincs_bip": "9a04e765197b8699ba694a9e4be7e29d257aae34",
+    "bitcoin_core_version": "31.1.0 (310100)",
+    "bitcoin_core_windows_x86_64_sha256": "f79eeb94e1379986df9f7be4c78c8fc8e18dc9be64a31cbaa8acad249d3db77a",
+    "rubin_state_scripts": [
+      "https://rubin.io/blog/2021/07/02/signing-5-bytes/",
+      "https://rubin.io/blog/2021/07/06/quantum-bitcoin/",
+      "https://rubin.io/bitcoin/2024/12/02/csfs-ctv-rekey-symmetry/",
+      "https://rubin.io/bitcoin/2025/03/05/csfs-fun/"
+    ],
+    "utxoref_commits": [
+      "df997c3",
+      "5bd12b0",
+      "1e703f2"
+    ],
+    "spartan_whir": "14d6da4211eda59e65cfd0af5e2dcd89d523edc3",
+    "plonky3": "458ef546a251ab4d9d73c453d24a414334786ca0",
+    "garbled_snark_verifier": "af374b4a5bb5a805ecaea749c61ff446986e8f10",
+    "satshedgezero_whir_prod": "c6e99c5"
+  },
+  "claims": [
+    {
+      "id": "SVM07-RUBIN-TAPROOT-STATE-SCRIPTS",
+      "module": "RUBIN_STATE_SCRIPTS",
+      "class": "executed",
+      "statement": "Recreated Jeremy Rubin's rubin.io Taproot state-script constructions (bitwise OP_SHA256 Lamport 16-bit state decoding & dual-preimage equivocation bonds, NUMS-keypath TapTree nesting, monotonic laddered multi-variable WOTS updates with anti-replay tag inequality) upgraded with SHRINCS CONTRACT_BITVM_600 / WALLET_SINGLE_UTXO_600 stateful PQ authorization and 21-leaf certified skewed TapTrees. Verified on isolated Bitcoin Core 31.1.0 regtest across 17 tx checks: Lamport state transition (600 vB), Lamport equivocation slash (202 vB), SHRINCS+WOTS laddered update (2,838 vB), depth-1 CSV settle (137 vB, 65 B CB), WOTS slash (750 vB), 64-round u4 SHA-256 SHRINCS equivocation slash (65,445 vB), 9/9 adversarial rejections, and explicit BIP-341 ECC key-path residual control (111 vB).",
+      "evidence": "research/shrincvm07/results/rubin_state.json",
+      "boundary": "On-chain equivocation bonds penalize detected reuse of bonded keys; BIP-341 Taproot outputs retain a secp256k1 key-path CRQC residual (explicitly demonstrated at 111 vB) until keypath-less outputs (e.g., BIP-360 P2MR) activate."
+    },
+    {
+      "id": "SVM07-ARK-SHRINCS-REGTEST",
+      "module": "ARK_PROTOCOL",
+      "class": "executed",
+      "statement": "Recreated Ark VTXO pools, binary transaction-tree unrolling, sequential connector chains, atomic 2-input connector-bound forfeits, multi-hop Out-of-Round (OOR) virtual spends anchored in ShrincsStateBatchV1, round-expiry CLTV sweeps, Arkade VHTLC boundary, and BitVM-SHRINCS double-forfeit equivocation slashing with skewed certified TapTrees and upstream-verified <600 B SHRINCS signatures. Verified on isolated Bitcoin Core 31.1.0 regtest across 24 tx checks (15 positive mined including 145 vB 2-hop & 3-hop OOR CSV exits, 236 vB atomic connector forfeit, 138 vB depth-1 expiry sweep, 65,420 vB double-forfeit SHRINCS equivocation slash, and 163 vB VHTLC claim; 9/9 negative controls rejected).",
+      "evidence": "research/shrincvm07/results/ark.json",
+      "boundary": "Unfunded isolated regtest prototype using synthetic keys; presigned VTXO tree edges rely on cooperative signing / 1-of-N setup assumptions until native Bitcoin covenants eliminate presigning."
+    },
+    {
+      "id": "SVM07-SATSHEDGEZERO-LN-DLC-SIMULATION",
+      "module": "LN_DLC_SATSHEDGEZERO",
+      "class": "executed",
+      "statement": "Ported the SatsHedgeZero synthetic-USD LN-DLC stack (exact round_half_even inverse BTC/USD payoff, ZeroFeePolicy, 1x covered short non-liquidation, adaptive dyadic CET compression 1,048,576 -> 643 CETs / 99.9387%, exact breakpoint max-loss, Dutch auction partial liquidation, 3-of-5 SHRINCS stateful PQ oracle confederation with 14/14 signatures in 564-596 B, DurableStateWAL crash-reserve escalation, 326-leaf Buffer TapTree, and revocation penalty) into SHRINCVM. Passed 8/8 hedging scenarios and 16/16 isolated Bitcoin Core 31.1.0 regtest checks (8/8 positive mined: Split 196 vB, 3-of-5 PQ CET 344 vB, Coop Close 196 vB, 0-delay Penalty Sweep 154 vB, Oracle SHRINCS Equivocation Slash 65,422 vB, CLTV Refund 230 vB; 8/8 negative controls rejected).",
+      "evidence": "research/shrincvm07/results/ln_dlc.json",
+      "boundary": "Economic price paths and oracle threshold assumptions (honest >=3-of-5 quorum) are synthetic simulation fixtures; BIP-341 Taproot presigning/key-path outputs retain the standard ECC residual boundary."
+    },
+    {
+      "id": "SVM07-UTXOREF-SHRINCS-BITVM",
+      "module": "UTXOREF_PROTOCOL",
+      "class": "executed",
+      "statement": "Recreated UTXORef V1 Sweep Referee and V2 protocol (signed freshness-bounded checkpoints, bilateral PNL netting, FundingSetV2/PayoutSetV2 Merkle roots, 304 B SettlementStatementV0, secret-safe PublicTraceV2, BVM-1 bound predicate, NUMS TaprootReserveVault, and skewed assertion TapTree) upgraded with upstream-verified SHRINCS stateful PQ signatures (CONTRACT_BITVM_600 & WALLET_SINGLE_UTXO_600 with crash-reserve escalation), outpoint-scoped DurableStateWAL, ShrincsStateBatchV1 lineage, and 64-round SHA-256 SHRINCS equivocation slashing. Verified on isolated Bitcoin Core 31.1.0 regtest across 17 tx checks (8/8 positive mined: 205 vB coop settlement, 244 vB gate fraud slash, 186 vB input-binding slash, 235 vB wire equivocation slash, 65,437 vB SHRINCS equivocation slash, 170 vB vault guardian spend, 146 vB recovery; 9/9 negative controls rejected).",
+      "evidence": "research/shrincvm07/results/utxoref.json",
+      "boundary": "Isolated synthetic regtest execution; on-chain fraud/equivocation slashing assumes at least one honest watcher confirming within CSV windows and does not replace durable signer storage."
+    },
+    {
+      "id": "SVM07-WHIR-VERIFIER-PORT-AND-BITVM",
+      "module": "WHIR_VERIFIER",
+      "class": "executed",
+      "statement": "Ported a zero-dependency WHIR IOPP verifier matching KoalaBear (p = 2^31 - 2^24 + 1), Quintic Trinomial F_{p^5} = F_p[X]/(X^5 + X^2 - 1), and Plonky3 Poseidon2 widths 16/24 DuplexChallenger + MerkleTreeMmcs. Differentially verified the pinned ethereum/spartan-whir@14d6da42 control proof bit-for-bit (1,896 B, 215 Fiat-Shamir events, 24/24 checks accepted, 14/14 adversarial mutations rejected), verified a self-contained multi-round PoW-grinding WHIR prover/verifier (23/23 checks accepted, 9/9 negative controls rejected), integrated 25 BitVM2 WHIR+SHRINCS chunks with 32 B WOTS commitments (safe: 244.016 b classical / 122.008 b Grover) and a 226-AND BitVM3 garbled KoalaBear sumcheck circuit, and executed 14 live isolated Bitcoin Core 31.1.0 regtest checks (137 vB depth-1 Take, 1,717 vB forged sumcheck slash, 1,716 vB non-canonical h0==P slash, 68,940 vB 64-round SHA-256 Merkle slash, 4/4 negative rejections, 111 vB BIP-341 residual control).",
+      "evidence": "research/shrincvm07/results/whir_verifier.json",
+      "boundary": "Pure-Tapscript regtest leaves verify representative WHIR sumcheck arithmetic and SHA-256 Merkle transitions; full multi-round Poseidon2-in-Tapscript compilation and cut-and-choose BitVM3 garbler amplification remain open."
+    },
+    {
+      "id": "SVM07-OPEN-PRODUCTION-AND-CONSENSUS-GATES",
+      "module": "SHRINCVM07_ALL",
+      "class": "open",
+      "statement": "Hardware-enclave monotonic NV storage qualification, native Bitcoin keypath-less outputs/covenants (BIP-360 P2MR + OP_CTV/OP_TEMPLATEHASH) to retire BIP-341 ECC key-path & presigning residuals, formal QROM multi-user proofs for SHRINCS v0.2.0, and live mainnet fee/mempool/censorship hardening remain open before production custody.",
+      "evidence": "research/shrincvm07/REPORT.md",
+      "boundary": "All keys, proofs, contracts, and regtest transactions in SHRINCVM-07 are public synthetic research artifacts with zero custody value."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# UTXORef on SHRINCVM (`protocols/utxoref`)
+
+Faithful recreation of the **UTXORef** protocol (`bitvm3/utxo_referee` V1 sweep referee, V2 signed-state BitVM assertion graph, Taproot reserve vault, and Settlement Statement V0 codec) upgraded to **SHRINCS stateful post-quantum signatures**, per-outpoint **`DurableStateWAL`** storage, **`ShrincsStateBatchV1`** continuity lineage, and **BitVM-SHRINCS Tapscript equivocation slashing**.
+
+## Protocol Mapping (`UTXO-Ref` -> `SHRINCVM`)
+
+| Layer | Upstream UTXORef Design | SHRINCVM Upgrade (`protocols/utxoref`) |
+|---|---|---|
+| **V1 Sweep Referee** (`types_v1.py`) | `CommitmentPackage`, `PayoutLeaf` (`UTXO_REFEREE_V1`), `PayoutMerkleTree` (`ZERO_HASH = SHA256(0^32)`), `SweepObject` 4 rules (epoch, membership + unique Merkle position, cap, exact residual). | Exact byte-for-byte serialization, proof verification, and per-sweep Merkle-position consumption. |
+| **V2 State Checkpoint** (`checkpoint_v2.py`) | Allowlisted Ed25519 checkpoint over canonical PNL state + snapshot freshness (`age <= 6` blocks) + deterministic PNL netting + unique `FundingSetV2`/`PayoutSetV2` Merkle roots + `CommitmentV2` + `SettlementStatementV0`. | Upgraded from Ed25519 to **SHRINCS stateful PQ** (`WALLET_SINGLE_UTXO_600` 548–660 B / `CONTRACT_BITVM_600` 564–596 B) verified by pinned upstream `shrincs_verify`, bound to explicit `anchorOutpoint`, with per-outpoint `DurableStateWAL` (`ContractScope`, `component_policy="stateful_only"`), crash-reserve escalation without hitting the 5,777 B stateless fallback, and `ShrincsStateBatchV1` continuity lineage. |
+| **BitVM Assertion Graph** (`bitvm_graph.py`) | Secret-safe `PublicTraceV2` (1 revealed preimage/wire, zero secret-pair leakage), BVM-1 `verifier-derived-inputs-terminal-one-v1` predicate policy, deterministic hash-to-curve NUMS internal key (custom keys forbidden), gate/input/output/wire-equivocation Tapscript disprove leaves, `OP_RETURN traceRoot` leaf, CSV cooperative settlement & longer CSV recovery, 3-step BVM-4 separated signing. | Adds **BitVM-SHRINCS `DISPROVE_SHRINCS_EQUIVOCATION`** (64-round `u4` SHA-256 Tapscript, ~67 kvB < 100 kvB standard) slashing bonded SHRINCS leaf-reuse double-references, plus Huffman-skewed BIP-341 TapTree placing cooperative settlement at depth 1 (`65 B` control block) certified via `certify_taptree_resources`. |
+| **Taproot Reserve Vault** (`bitvm_graph.py`) | Deterministic NUMS internal key, `immediate-operator-guardian` leaf, `recovery-operator-csv` leaf, live `gettxout` liveness + recovery risk-window accounting. | Exact script/NUMS parity exercised live against Bitcoin Core 31.1.0 regtest (`gettxout` pre/post-spend). |
+
+## Evidence & Honest Security Boundary
+
+- **Executed evidence:** All offline unit tests (`tests/test_shrincvm07_utxoref.py`) and live isolated Bitcoin Core 31.1.0 regtest scenarios (`research/shrincvm07/results/utxoref.json`, `-listen=0 -networkactive=0`, RPC port `19142`) use public synthetic keys and unfunded regtest coins.
+- **Residual L1 boundary (open):** While UTXORef state checkpoints are authenticated by stateful PQ SHRINCS signatures and bonded SHRINCS leaf reuse is slashed in stock Core 31.1 Tapscript, BIP-341 Taproot outputs (even with deterministic NUMS internal keys) and BIP-340 script-path co-signatures retain a secp256k1 ECDLP boundary against a CRQC until keypath-less BIP-360 P2MR / native PQ signature opcodes activate on L1.

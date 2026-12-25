@@ -1,0 +1,404 @@
+{
+  "boarding_verified": {
+    "all_upstream_shrincs_verified": true,
+    "count": 4,
+    "sig_bytes": [
+      548,
+      548,
+      548,
+      548
+    ]
+  },
+  "boundary_note": "All Ark SHRINCS stateful signatures (WALLET_SINGLE_UTXO_600 / CONTRACT_BITVM_600) are enforced by fsync'd DurableStateWAL per-VTXO/round scopes, verified by pinned upstream shrincs_verify, and economically slashable on-chain via Disprove_SHRINCS_EQUIVOCATION (~67 kvB < 100 kvB standard Tapscript 64-round u4 SHA-256). On unmodified Bitcoin Core 31.1.0, BIP-341 Tapscript cosigning and NUMS-keyed P2TR outputs retain the known secp256k1 residual boundary until keypath-less PQ/covenant output types (e.g. BIP-360 P2MR) activate.",
+  "campaign": "SHRINCVM-07",
+  "core_pin": {
+    "bitcoind_sha256": "f79eeb94e1379986df9f7be4c78c8fc8e18dc9be64a31cbaa8acad249d3db77a",
+    "connections_after": 0,
+    "connections_before": 0,
+    "networkactive_after": false,
+    "networkactive_before": false,
+    "rpc_port": 19122,
+    "version": "31.1",
+    "version_int": 310100
+  },
+  "evidence_class": "executed",
+  "exit_proof_and_claim_manifest": {
+    "alice_claim_manifest_id": "9dfb9746acc24b34482e097551a80461942f811fabda7a20ceb684d5556e4887",
+    "alice_claim_role": 2,
+    "alice_exit_chain_hops": 2,
+    "alice_exit_chain_ok": true,
+    "alice_merkle_root_reconstructed_ok": true,
+    "alice_path_commitment": "9affc607fcb85c618c58714d473a9b6b03cd5701f38443cd27fa6afe2ebafd02",
+    "erin_oor_exit_chain_hops": 3,
+    "erin_oor_exit_chain_ok": true
+  },
+  "protocol": "ark",
+  "shrincs_reference_pin": {
+    "asp_profile": "contract-bitvm-600",
+    "commit": "9a04e765197b8699ba694a9e4be7e29d257aae34",
+    "repository": "https://github.com/SHRINCS/shrincs-bip.git",
+    "user_profile": "wallet-single-utxo-600"
+  },
+  "skewed_taptree_metrics": {
+    "alice_leaf_vtxo": {
+      "balanced_control_block_bytes": 97,
+      "balanced_depth": 2,
+      "control_block_bytes_saved": 32,
+      "primary_leaf": "COOP_FORFEIT",
+      "skewed_control_block_bytes": 65,
+      "skewed_depth": 1
+    },
+    "all_resource_certificates_passed": true,
+    "bonded_sla_equivocation_tree": {
+      "balanced_primary_cb_bytes": 193,
+      "balanced_primary_depth": 5,
+      "equiv_peak_stack": 724,
+      "equiv_script_bytes": 259915,
+      "skewed_primary_cb_bytes": 65,
+      "skewed_primary_depth": 1,
+      "total_leaves": 32
+    },
+    "round1_root": {
+      "balanced_control_block_bytes": 97,
+      "balanced_depth": 2,
+      "control_block_bytes_saved": 32,
+      "primary_leaf": "ASP_EXPIRY_SWEEP",
+      "skewed_control_block_bytes": 65,
+      "skewed_depth": 1
+    }
+  },
+  "state_continuity_batch": {
+    "audit_ok": true,
+    "batch_merkle_root_hex": "9aad4c53e6de7978e6eab97a70ececbf8242f61be8ba10304d4c866e322585f2",
+    "edge_count": 2,
+    "wallet_id_hex": "d99cdc5374a325f04babc28597499528df90dfeb932e93fddb0edf0cf645f00d"
+  },
+  "status": "PASS_ARK_SHRINCVM_CORE31_REGTEST",
+  "summary": {
+    "atomic_forfeit_stripped_rejected": true,
+    "atomic_forfeit_with_connector_mined": true,
+    "atomic_forfeit_without_connector_rejected": true,
+    "expiry_sweep_depth1_mined": true,
+    "negative_controls_rejected": 9,
+    "oor_unilateral_csv_exit_mined": true,
+    "positive_txs_mined": 15,
+    "shrincs_equivocation_slash_mined": true,
+    "shrincs_equivocation_slash_vsize": 65420,
+    "total_tx_checks": 24,
+    "unilateral_csv_exit_mined": true,
+    "vhtlc_claim_mined": true
+  },
+  "transactions": [
+    {
+      "block_accepted": true,
+      "block_height": 111,
+      "height_before": 110,
+      "id": "S1_ROUND1_FUNDING_MINED",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 248,
+      "txid": "1af3ad3fff4c6541af28096848e0d201d3ee1c267645088aa100d91e24e9fa23",
+      "vsize": 197,
+      "weight": 788,
+      "wtxid": "3aa1b5c8feffd3c9131d5a3a87b96f81ad1da9450c3cc126ede8319379a48f92"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 112,
+      "height_before": 111,
+      "id": "S1_UNROLL_T1_ROOT_SPLIT",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 734,
+      "txid": "e24ce6765dc8ab91d97831b5215b43d60dba57e3ccaf5d9f868e0bf26b24d1ca",
+      "vsize": 287,
+      "weight": 1145,
+      "wtxid": "791040c3660d40d1132960880af5724a8d0ecaf63d16718bf7d612fd8b332194"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 113,
+      "height_before": 112,
+      "id": "S1_UNROLL_T2_LEFT_BRANCH",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 536,
+      "txid": "0e6f5c11a2b1d3a72cf388ea6abb628a71a93e3493a847b897566c7def8df8a4",
+      "vsize": 237,
+      "weight": 947,
+      "wtxid": "14ea060e17a8ed90d644356514c18b5771c25c932d0c98dd13235baefd23365f"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 114,
+      "height_before": 113,
+      "id": "S1_UNROLL_T3_OOR_BOB_TO_ERIN",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 405,
+      "txid": "bd24742a78f50e012508732800e570adf36415a473e3074f4f1d18e60455c293",
+      "vsize": 204,
+      "weight": 816,
+      "wtxid": "b4895d4dd78718c0b305f7bd5ea3ea8291c79cfbff5101d280b1e24358420074"
+    },
+    {
+      "height_before": 116,
+      "id": "S1_CTRL_PREMATURE_CSV_EXIT",
+      "mempool_allowed": false,
+      "mempool_reject_reason": "non-BIP68-final",
+      "total_bytes": 298,
+      "txid": "07ed78d1105063f1decbe99639095071fb549e4a176b65a14b5fc063192cfd20",
+      "vsize": 145,
+      "weight": 580,
+      "wtxid": "f9ecbac356e185c31a64dc1aa10949fa3f58bd6305011fb609ec1cc918da1e09"
+    },
+    {
+      "height_before": 120,
+      "id": "S1_CTRL_EXIT_DEST_SUBSTITUTION",
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)",
+      "total_bytes": 298,
+      "txid": "4fee1137f34c0699b80159ee24ca3ae7e09e724e5a6dc60678253757660611d2",
+      "vsize": 145,
+      "weight": 580,
+      "wtxid": "3014a3074f7fc251a715a99ef3bdd7bd835aa09c721dbb6b5d978bb4b41f31ee"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 121,
+      "height_before": 120,
+      "id": "S1_ALICE_POST_CSV_EXIT_MINED",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 298,
+      "txid": "07ed78d1105063f1decbe99639095071fb549e4a176b65a14b5fc063192cfd20",
+      "vsize": 145,
+      "weight": 580,
+      "wtxid": "f9ecbac356e185c31a64dc1aa10949fa3f58bd6305011fb609ec1cc918da1e09"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 122,
+      "height_before": 121,
+      "id": "S1_ERIN_OOR_POST_CSV_EXIT_MINED",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 298,
+      "txid": "34918d25244ce740f856a4ff734fa754d2abbe7bfdb6e72cbf81da254b76ab0b",
+      "vsize": 145,
+      "weight": 580,
+      "wtxid": "c9a8e2005dc432672c5ec986f3bde7804e25f5ba41991ee6008525a346c40103"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 123,
+      "height_before": 122,
+      "id": "S2_UNROLL_T2_RIGHT_BRANCH_CAROL",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 536,
+      "txid": "cdb959267bdcb82c38fa8c45a5cf1b67348deb81d02ec05122fc3c5a115ef7f4",
+      "vsize": 237,
+      "weight": 947,
+      "wtxid": "780824d033719e260c1f09d09b9e439d743bcf5bb0ca5a324443c7379c7c4b34"
+    },
+    {
+      "height_before": 123,
+      "id": "S2_CTRL_FORFEIT_WITHOUT_CONNECTOR",
+      "mempool_allowed": false,
+      "mempool_reject_reason": "missing-inputs",
+      "total_bytes": 538,
+      "txid": "8f3c59a5bf9b0c7832eb9b75a4cb0f7a3281af6f8b33229c7b23aef1d5e07936",
+      "vsize": 236,
+      "weight": 943,
+      "wtxid": "4643b12001b41008eb4c412373e4128d996393c5f7b9c1c0fd90b0b4d8e46cac"
+    },
+    {
+      "height_before": 123,
+      "id": "S2_CTRL_FORFEIT_CONNECTOR_STRIPPED",
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Invalid Schnorr signature)",
+      "total_bytes": 362,
+      "txid": "59bf61f27faec9d56c80c5ed8c68058c0b257ee22224ab545fbe645cff9f6c9b",
+      "vsize": 161,
+      "weight": 644,
+      "wtxid": "98593f2a363aa940742a6afe48324d5cf89a2554124319ed9251b94da70de437"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 124,
+      "height_before": 123,
+      "id": "S2_ROUND2_FUNDING_MINED",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 248,
+      "txid": "ec2ad9fca9fdb7ea1367ed14baebc9c7aeeee237d050ebc46077f8f720d05514",
+      "vsize": 197,
+      "weight": 788,
+      "wtxid": "81b291c28ef1afbface39005f5b5c2e46f0e6249d4aff5d4e846b71581179d7f"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 125,
+      "height_before": 124,
+      "id": "S2_ROUND2_CONNECTOR_MINED",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 231,
+      "txid": "865d62063d1814d7540dd1c984c2dcc4b1e9fa81ec477b53a94a21a7ede76df1",
+      "vsize": 129,
+      "weight": 513,
+      "wtxid": "726175b4bdbee822ede468de03d11c7f855cc9afa1c6d9397ace2ca11b33a699"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 126,
+      "height_before": 125,
+      "id": "S2_ATOMIC_FORFEIT_WITH_CONNECTOR_MINED",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 538,
+      "txid": "8f3c59a5bf9b0c7832eb9b75a4cb0f7a3281af6f8b33229c7b23aef1d5e07936",
+      "vsize": 236,
+      "weight": 943,
+      "wtxid": "4643b12001b41008eb4c412373e4128d996393c5f7b9c1c0fd90b0b4d8e46cac"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 127,
+      "height_before": 126,
+      "id": "S3_ROUND3_FUNDING_MINED",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 248,
+      "txid": "37904b09836ecb93482ce1b0e4284882537846dc541ad35d073ad26792f5a8a7",
+      "vsize": 197,
+      "weight": 788,
+      "wtxid": "01e9c1073cde924297ad0ba95b9ad2bd5cfa0106be27132879286e5dadeaeae7"
+    },
+    {
+      "height_before": 127,
+      "id": "S3_CTRL_PREMATURE_EXPIRY_SWEEP",
+      "mempool_allowed": false,
+      "mempool_reject_reason": "non-final",
+      "total_bytes": 268,
+      "txid": "478d93d1e0ff453368d47487b39be3ddc962f31bbc565f06a281f759917da0f7",
+      "vsize": 138,
+      "weight": 550,
+      "wtxid": "df7a1bd18e9c0f6aea9df159ea7b194c60122b387cbd3066c8d9e39b46ae911f"
+    },
+    {
+      "height_before": 127,
+      "id": "S3_CTRL_EARLY_LOCKTIME_CLTV_FAIL",
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Locktime requirement not satisfied)",
+      "total_bytes": 268,
+      "txid": "22cd3c3b26419cc0e456e68b138091cebf0d3382b68904f11dddd43a8a877d82",
+      "vsize": 138,
+      "weight": 550,
+      "wtxid": "4608f46b48124f72a61640c897b012848961b3a3506dc5ae3c400662d44c314c"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 135,
+      "height_before": 134,
+      "id": "S3_POST_EXPIRY_ASP_SWEEP_MINED",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 268,
+      "txid": "478d93d1e0ff453368d47487b39be3ddc962f31bbc565f06a281f759917da0f7",
+      "vsize": 138,
+      "weight": 550,
+      "wtxid": "df7a1bd18e9c0f6aea9df159ea7b194c60122b387cbd3066c8d9e39b46ae911f"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 137,
+      "height_before": 136,
+      "id": "S4_BONDED_ASP_EQUIV:ASSERT",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 7334,
+      "txid": "3b001ca90e4280e7913437c46fbf1af8a6b8e2a0ccf208c7fe1200f7bf2db020",
+      "vsize": 1904,
+      "weight": 7616,
+      "wtxid": "96e8c9672bd028ebc8a7d6d395c3cf58ffd4908a4f3108af7230de17b1df114d"
+    },
+    {
+      "height_before": 137,
+      "id": "S4_CTRL_FALSE_EQUIV_FORGED_PREIMAGE",
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)",
+      "total_bytes": 261397,
+      "txid": "a8a9bb3e387d853674e7151430be4ff964c1f99e1587ac6334ad6a76f2487f8f",
+      "vsize": 65420,
+      "weight": 261679,
+      "wtxid": "741b0876d17c4f45eae487686eb4ff584d46b58d7a25f266cd6cee80855c40ab"
+    },
+    {
+      "height_before": 137,
+      "id": "S4_CTRL_FALSE_EQUIV_REPLAY_NODE",
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)",
+      "total_bytes": 261395,
+      "txid": "a8a9bb3e387d853674e7151430be4ff964c1f99e1587ac6334ad6a76f2487f8f",
+      "vsize": 65420,
+      "weight": 261677,
+      "wtxid": "e6cd047a196c1033d2ed3ad0eadbe909488d05fecb0fd527d675cb9a43800391"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 138,
+      "height_before": 137,
+      "id": "S4_SHRINCS_DOUBLE_FORFEIT_SLASH_MINED",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 261396,
+      "txid": "a8a9bb3e387d853674e7151430be4ff964c1f99e1587ac6334ad6a76f2487f8f",
+      "vsize": 65420,
+      "weight": 261678,
+      "wtxid": "ccc57b151821be0b2add22efa179375ed781ca06f73eff170de4fa10cf4bf43c"
+    },
+    {
+      "height_before": 139,
+      "id": "S5_CTRL_VHTLC_WRONG_PREIMAGE",
+      "mempool_allowed": false,
+      "mempool_reject_reason": "mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation)",
+      "total_bytes": 367,
+      "txid": "2e039c4f5e2c9e68c6fb3c2291dc335ce2e7912b64aaf24ee01fa7874d4f3e2e",
+      "vsize": 163,
+      "weight": 649,
+      "wtxid": "c87d41197c3a2b6ec5e1f4557bcf22c66a22b7b3954608ea712bf7cc1df9f730"
+    },
+    {
+      "block_accepted": true,
+      "block_height": 140,
+      "height_before": 139,
+      "id": "S5_VHTLC_PREIMAGE_CLAIM_MINED",
+      "mempool_allowed": true,
+      "mempool_reject_reason": null,
+      "total_bytes": 367,
+      "txid": "2e039c4f5e2c9e68c6fb3c2291dc335ce2e7912b64aaf24ee01fa7874d4f3e2e",
+      "vsize": 163,
+      "weight": 649,
+      "wtxid": "0bf9392d4e05bed9fca1f92a242feae6a570666606f78280ce62497ba52e0c91"
+    }
+  ],
+  "vhtlc_boundary": {
+    "direction": "receive",
+    "fee_sats": 1000,
+    "htlc_sats": 50000,
+    "invoice_sats": 51000,
+    "swap_id": "rfq-ark07-01"
+  },
+  "wal_crash_reserve_escalation": {
+    "profile": "contract-bitvm-600",
+    "settled_reserve_slot": 2,
+    "settled_sig_bytes": 596,
+    "stranded_primary_slots": [
+      0,
+      1
+    ],
+    "upstream_verified": true
+  }
+}
