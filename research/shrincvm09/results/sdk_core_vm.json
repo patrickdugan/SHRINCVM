@@ -13,10 +13,10 @@
     "da_1bit_tamper_rejected_fail_closed": true,
     "da_blobs_verified_on_restart": 3,
     "disk_bytes_post_recovery": {
-      "da_disk_bytes": 18880,
+      "da_disk_bytes": 18874,
       "ledger_disk_bytes": 6049,
-      "total_disk_bytes": 49791,
-      "wal_disk_bytes": 24862
+      "total_disk_bytes": 49775,
+      "wal_disk_bytes": 24852
     },
     "drained_sig_bytes": 596,
     "drained_slot": 2,

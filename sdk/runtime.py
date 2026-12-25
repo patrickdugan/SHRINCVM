@@ -139,7 +139,7 @@ def _atomic_write_bytes(target: Path, data: bytes) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     tmp_name = f".{target.name}.{os.getpid()}.{threading.get_ident()}.{time.time_ns()}.tmp"
     tmp_path = target.parent / tmp_name
-    fd = os.open(str(tmp_path), os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+    fd = os.open(str(tmp_path), os.O_CREAT | os.O_EXCL | os.O_WRONLY | getattr(os, "O_BINARY", 0), 0o600)
     try:
         view = memoryview(data)
         written = 0
@@ -163,7 +163,7 @@ def _atomic_write_bytes(target: Path, data: bytes) -> None:
 def _append_fsync_line(path: Path, line_bytes: bytes) -> None:
     """Append one canonical JSONL line and `os.fsync` it to disk."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    fd = os.open(str(path), os.O_CREAT | os.O_APPEND | os.O_WRONLY, 0o600)
+    fd = os.open(str(path), os.O_CREAT | os.O_APPEND | os.O_WRONLY | getattr(os, "O_BINARY", 0), 0o600)
     try:
         view = memoryview(line_bytes)
         written = 0
