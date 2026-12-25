@@ -17,25 +17,49 @@
     "bundle07": "cc01367c73d5366877249c2256ee901b06a3f54784b3281d85202013328ae531",
     "bundle08": "444f1311f499c68391889da45893b4f1f5eb8af3e114dd9988480c4df12fbecb"
   },
-  "checkpoints": [],
+  "checkpoints": [
+    {
+      "id": "CHECKPOINT_0",
+      "commit": "0b035ce5a0538701bab1aeffb1e4c3b3df4ef887",
+      "description": "SDK scaffold, PI dependency graph, compatibility matrix"
+    },
+    {
+      "id": "CHECKPOINT_1",
+      "gate": "PI_GATE_1",
+      "integrated_agents": [
+        "wt1_core_vm",
+        "wt2_proof_backend"
+      ],
+      "pinned_receipts": {
+        "research/shrincvm09/results/sdk_core_vm.json": "d6b9d0d6222b7ac29186db9081cf95f571b27ba20ee477bc1476a6e169fe9b1c",
+        "research/shrincvm09/results/sdk_proof_backend.json": "fff36ffc13941c42a7e2a788fb6a1fd7b704444d53883bf97bfea1c8521e1233"
+      },
+      "verification": "23/23 Wave 1 tests PASS; bundle05/06/07/08 PASS; replay 34/34 PASS"
+    }
+  ],
   "agents": {
     "wt1_core_vm": {
       "wave": 1,
       "worktree_branch": "shrincvm09/wt1-core-vm",
-      "depends_on": ["baseline_6016a2ca"],
+      "depends_on": [
+        "baseline_6016a2ca"
+      ],
       "owned_outputs": [
         "sdk/types.py",
         "sdk/runtime.py",
         "research/shrincvm09/results/sdk_core_vm.json",
         "tests/test_shrincvm09_core_vm.py"
       ],
-      "status": "PENDING",
-      "qualified_commit": null
+      "status": "QUALIFIED_AND_MERGED",
+      "qualified_commit": "90781fd69fc8e221f91069f19949ef2708cdc6f3",
+      "summary": "sdk/types.py + sdk/runtime.py: typed AppTransition API, DurableDaStore, AppWal crash/restart recovery, 9 invariants, backpressure [202,202,202,429], 10/10 tests PASS"
     },
     "wt2_proof_backend": {
       "wave": 1,
       "worktree_branch": "shrincvm09/wt2-proof-backend",
-      "depends_on": ["baseline_6016a2ca"],
+      "depends_on": [
+        "baseline_6016a2ca"
+      ],
       "owned_outputs": [
         "sdk/proofs/contract.py",
         "sdk/proofs/whir_backend.py",
@@ -43,13 +67,17 @@
         "research/shrincvm09/results/sdk_proof_backend.json",
         "tests/test_shrincvm09_proof_backend.py"
       ],
-      "status": "PENDING",
-      "qualified_commit": null
+      "status": "QUALIFIED_AND_MERGED",
+      "qualified_commit": "d3588a09f20acfe5cdd17c035af51ec2447d770d",
+      "summary": "ProofAdmissionGate + WhirProofBackend (spartan control, multi-round PoW, r1_f6_4_p16 K={1,2,4} ladder) + BitVmProofBackend (BitVM2/3); 15/15 negative controls; 13/13 tests PASS"
     },
     "wt3_applications": {
       "wave": 2,
       "worktree_branch": "shrincvm09/wt3-applications",
-      "depends_on": ["wt1_core_vm", "wt2_proof_backend"],
+      "depends_on": [
+        "wt1_core_vm",
+        "wt2_proof_backend"
+      ],
       "owned_outputs": [
         "sdk/apps/rubin_app.py",
         "sdk/apps/ark_app.py",
@@ -60,13 +88,17 @@
         "research/shrincvm09/results/sdk_applications_regtest.json",
         "tests/test_shrincvm09_applications.py"
       ],
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "qualified_commit": null
     },
     "wt4_assurance": {
       "wave": 3,
       "worktree_branch": "shrincvm09/wt4-assurance",
-      "depends_on": ["wt1_core_vm", "wt2_proof_backend", "wt3_applications"],
+      "depends_on": [
+        "wt1_core_vm",
+        "wt2_proof_backend",
+        "wt3_applications"
+      ],
       "owned_outputs": [
         ".github/workflows/shrincvm09.yml",
         "sdk/assurance.py",
