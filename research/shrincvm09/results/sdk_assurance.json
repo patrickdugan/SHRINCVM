@@ -1,0 +1,2444 @@
+{
+  "campaign": "SHRINCVM-09",
+  "content_sha256": "8ab3a37377d7baa8fc0567d1324c752d8b9a4f01e90fd1cee70e4ac4dd04abea",
+  "deterministic_assurance": {
+    "boundary_flags": {
+      "custody_authorized": false,
+      "mainnet_allowed": false,
+      "stock_consensus_verifies_whir_proof": false,
+      "testnet4_deployment_approved": false
+    },
+    "boundary_note": "SHRINCVM-09 independent assurance confirms all 5 migrated SDK applications (rubin_state, ark, utxoref, ln_settlement, lightninger_beta) conform to ShrincsAppVm (9/9 invariants, <600 B upstream-verified SHRINCS stateful keys) and ProofAdmissionGate (WHIR r1_f6_4_p16 L1=100.36 b >= 100 b + 32 B untweaked WOTS BitVM2/3), all 6 prior frozen bundles (01/02/05/06/07/08) and 34/34 offline replays verify cleanly, hosted Core 31.1 CI runs with zero test suppression, and zero overclaims, closed traps, or scrub leaks exist. custody_authorized=False, mainnet_allowed=False, testnet4_deployment_approved=False, stock_consensus_verifies_whir_proof=False; BIP-341 111 vB secp256k1 key-path residual remains until BIP-360 P2MR.",
+    "campaign": "SHRINCVM-09",
+    "ci_zero_suppression_audit": {
+      "errors": [],
+      "frozen_workflows": {
+        ".github/workflows/bitvm05.yml": {
+          "errors": [],
+          "ok": true,
+          "scrub_violations": [],
+          "suppression_patterns_found": [],
+          "workflow": ".github/workflows/bitvm05.yml"
+        },
+        ".github/workflows/curriculum.yml": {
+          "errors": [],
+          "ok": true,
+          "scrub_violations": [],
+          "suppression_patterns_found": [],
+          "workflow": ".github/workflows/curriculum.yml"
+        },
+        ".github/workflows/shrincvm08.yml": {
+          "errors": [],
+          "ok": true,
+          "scrub_violations": [],
+          "suppression_patterns_found": [],
+          "workflow": ".github/workflows/shrincvm08.yml"
+        }
+      },
+      "local_provisioned_binary_verified": true,
+      "passed": true,
+      "pinned_core31_artifacts": {
+        "linux_archive_sha256": "b80d9c3e04da78fb6f0569685673418cf686fadba9042d926d13fb87ff503f9e",
+        "linux_binary_sha256": "986e63b3c8770f08d0059820ad3dd085d1ab9e1bea23946c243f858a06888a08",
+        "version": "31.1.0",
+        "version_int": 310100,
+        "windows_archive_sha256": "c99ef173471c58e6766d9eebd12e6c35349082eeed3939bc99eed58ef57db587",
+        "windows_binary_sha256": "f79eeb94e1379986df9f7be4c78c8fc8e18dc9be64a31cbaa8acad249d3db77a"
+      },
+      "shrincvm09_workflow": {
+        "errors": [],
+        "ok": true,
+        "scrub_violations": [],
+        "suppression_patterns_found": [],
+        "workflow": ".github/workflows/shrincvm09.yml"
+      }
+    },
+    "evidence_class": "executed",
+    "live_integration_consensus_invariants": {
+      "bip341_residual_block_accepted": true,
+      "bip341_residual_vsize_vb": 111,
+      "bip341_residual_weight_wu": 444,
+      "core_version_int": 310100,
+      "cross_app_all_sigs_under_600b": true,
+      "cross_app_all_upstream_verified": true,
+      "cross_app_batch_audit_ok": true,
+      "cross_app_da_blobs_verified_ok": true,
+      "cross_app_distinct_domains": 5,
+      "cross_app_distinct_protocols": 5,
+      "cross_app_equivocation_cross_domain": true,
+      "cross_app_equivocation_detected": true,
+      "cross_app_equivocation_domains": [
+        "SHRINCVM:v8:ark:asp:regtest:int09-ark",
+        "SHRINCVM:v8:ln_dlc:rogue_cross_app_reuse:regtest:int09-cross-domain-equiv"
+      ],
+      "cross_app_handlers_hosted": 5,
+      "cross_app_transitions_committed": 5,
+      "equivocation_slash_under_100kvb": true,
+      "forged_slash_preimage_rejected": true,
+      "negative_controls_rejected": 2,
+      "offline_isolated": true,
+      "positive_txs_mined": 4,
+      "premature_csv_rejected": true,
+      "rpc_port": 19322,
+      "take_control_block_bytes": 65,
+      "take_depth": 1,
+      "take_vsize_vb": 137,
+      "taptree_certificate_status": "CERTIFIED_ALL_LEAVES_WITHIN_CORE31_BOUNDS",
+      "total_tx_checks": 6
+    },
+    "module": "wt4_sdk_assurance_ci_and_classical_quantification",
+    "overclaim_traps_and_scrub_audit": {
+      "boundary_flag_checks": {
+        "research/shrincvm09/results/sdk_applications_regtest.json": true,
+        "research/shrincvm09/results/sdk_core_vm.json": true,
+        "research/shrincvm09/results/sdk_proof_backend.json": true
+      },
+      "closed_traps_checked": [
+        "CLOSED_TRAP_16B_UNTWEAKED_WOTS",
+        "CLOSED_TRAP_M_NEQ_2_POW_B",
+        "CLOSED_TRAP_L_IN_2_4",
+        "CLOSED_TRAP_U_LT_16",
+        "CLOSED_TRAP_SMGRID_IN_WOTS",
+        "CLOSED_TRAP_RELAXED_WHIR_R2_F6_4_P24",
+        "CLOSED_TRAP_COLD_SWAP_RUNG_K8_K16"
+      ],
+      "overclaim_and_trap_findings": [],
+      "overclaim_rules_checked": [
+        "PRODUCTION_CUSTODY_READY",
+        "HIDDEN_BIP341_RESIDUAL",
+        "STOCK_CONSENSUS_WHIR_OVERCLAIM"
+      ],
+      "passed": true,
+      "scrub_violations": []
+    },
+    "per_app_compatibility_and_classical_matrix": {
+      "aggregate_five_app_summary": {
+        "bip341_111vb_residual_control_vsize": 111,
+        "counts_by_class_implemented": {
+          "SHRINCS-native": 15,
+          "classical-required": 21,
+          "hybrid": 26
+        },
+        "distinct_repository_unsupported_gates": 9,
+        "hardware_monotonic_nv_qualified": false,
+        "implemented_operations_total": 62,
+        "primary_blockers_implemented": {
+          "BIP340_SCHNORR_AUTH_REQUIRED": 24,
+          "BIP341_KEYPATH_CRQC_RESIDUAL": 11,
+          "NO_COVENANT_PRESIGNING_REQUIRED": 12
+        },
+        "shares_of_implemented_pct": {
+          "SHRINCS-native": 24.19,
+          "classical-required": 33.87,
+          "hybrid": 41.94
+        },
+        "stock_consensus_verifies_whir_proof": false,
+        "tier1_unlock": {
+          "blockers_retired": 23,
+          "post_tier1_count": 38,
+          "post_tier1_share_pct": 61.29,
+          "remaining_direct_schnorr_blockers": 24,
+          "soft_forks": [
+            "BIP-360 P2MR",
+            "OP_CTV / OP_TEMPLATEHASH"
+          ],
+          "unlock_delta_pp": 37.1
+        },
+        "tier2_unlock": {
+          "blockers_retired": 24,
+          "cumulative_delta_pp": 75.81,
+          "post_tier2_count": 62,
+          "post_tier2_share_pct": 100.0,
+          "soft_forks": [
+            "BIP-360 P2MR",
+            "OP_CTV / OP_TEMPLATEHASH",
+            "BIP-363 OP_CHECKSHRINCS"
+          ],
+          "unlock_delta_pp": 38.71
+        }
+      },
+      "applications": {
+        "ark": {
+          "app_id": "ark",
+          "handler_class": "ArkApp",
+          "inventory_cross_link_subsystems": [
+            "protocols/ark"
+          ],
+          "live_core31_regtest_coverage": {
+            "host_calibrated_snapshot": {
+              "durable_storage_bytes": 670621,
+              "peak_ram_kib": 4635.273,
+              "proof_verify_ms": 41642.902,
+              "settlement_wall_ms": 203448.21
+            },
+            "l1_max_vsize": 65413,
+            "l1_min_vsize": 129,
+            "l1_negative_controls_rejected": 8,
+            "l1_total_vsize": 69829,
+            "l1_total_weight_wu": 279300,
+            "l1_tx_count": 15,
+            "negative_controls_rejected_total": 9,
+            "sdk_proof_negative_controls_rejected": 1,
+            "special_conformance": {
+              "atomic_forfeit_vsize": 236,
+              "depth1_expiry_sweep_vsize": 138,
+              "double_forfeit_shrincs_slash_vsize": 65413,
+              "oor_3hop_csv_exit_vsize": 145
+            },
+            "status": "PASS"
+          },
+          "operation_classification": {
+            "applicable_unsupported_gates": [
+              "UNSUP-01",
+              "UNSUP-02",
+              "UNSUP-03",
+              "UNSUP-04",
+              "UNSUP-05",
+              "UNSUP-06",
+              "UNSUP-08",
+              "UNSUP-09"
+            ],
+            "counts_by_class": {
+              "SHRINCS-native": 1,
+              "classical-required": 10,
+              "hybrid": 9,
+              "unsupported": 8
+            },
+            "implemented_total": 20,
+            "operations": [
+              {
+                "auth_class": "SHRINCS-native",
+                "blocker_code": "NONE",
+                "consensus_assumptions": [
+                  "CA-SIGNER-FRESHNESS-NV-BOUNDARY",
+                  "CA-WOTS-2R-MULTITARGET-FLOOR"
+                ],
+                "mechanism": "WAL-guarded <600 B SHRINCS stateful authorization for round boarding intents and SHA-256 ShrincsStateBatchV1 VTXO lineage anchors.",
+                "name": "Ark Scoped Stateful SHRINCS Signer, Boarding Intent & ShrincsStateBatchV1 Lineage",
+                "op_id": "ARK-SIGN-01",
+                "source_symbol": "protocols/ark/engine.py::ArkShrincsSigner.sign_scoped"
+              },
+              {
+                "auth_class": "classical-required",
+                "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-MISSING-COVENANTS"
+                ],
+                "mechanism": "<asp_xonly> OP_CHECKSIG spending ASP connector outputs bound into 2-input atomic Forfeit transactions.",
+                "name": "Ark Connector Single-Sig Schnorr Tapscript Leaf",
+                "op_id": "ARK-SCR-01",
+                "source_symbol": "protocols/ark/scripts.py::compile_single_sig_script"
+              },
+              {
+                "auth_class": "classical-required",
+                "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-MISSING-COVENANTS"
+                ],
+                "mechanism": "<pk_0> OP_CHECKSIGVERIFY ... <pk_{n-1}> OP_CHECKSIG authorizing presigned binary VTXO tree fanout branches.",
+                "name": "Ark N-of-N Tree Unrolling Cosign Schnorr Tapscript Leaf",
+                "op_id": "ARK-SCR-02",
+                "source_symbol": "protocols/ark/scripts.py::compile_n_of_n_cosign_script"
+              },
+              {
+                "auth_class": "classical-required",
+                "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-MISSING-OP-CHECKSHRINCS"
+                ],
+                "mechanism": "<user_xonly> OP_CHECKSIGVERIFY <asp_xonly> OP_CHECKSIG placed at depth 1 (65 B control block) for fast forfeit and OOR spends.",
+                "name": "Ark Cooperative 2-of-2 Forfeit & OOR Schnorr Tapscript Leaf",
+                "op_id": "ARK-SCR-03",
+                "source_symbol": "protocols/ark/scripts.py::compile_coop_2of2_script"
+              },
+              {
+                "auth_class": "classical-required",
+                "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP68-CSV",
+                  "CA-MISSING-OP-CHECKSHRINCS"
+                ],
+                "mechanism": "<exit_delta> OP_CHECKSEQUENCEVERIFY OP_DROP <owner_xonly> OP_CHECKSIG allowing unilateral VTXO exit without ASP cooperation.",
+                "name": "Ark Owner Unilateral CSV Exit Schnorr Tapscript Leaf",
+                "op_id": "ARK-SCR-04",
+                "source_symbol": "protocols/ark/scripts.py::compile_owner_csv_exit_script"
+              },
+              {
+                "auth_class": "classical-required",
+                "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP65-CLTV",
+                  "CA-MISSING-OP-CHECKSHRINCS"
+                ],
+                "mechanism": "<expiry_height> OP_CHECKLOCKTIMEVERIFY OP_DROP <asp_xonly> OP_CHECKSIG enabling single-tx liquidity reclamation after round expiry.",
+                "name": "Ark ASP Round-Expiry CLTV Sweep Schnorr Tapscript Leaf",
+                "op_id": "ARK-SCR-05",
+                "source_symbol": "protocols/ark/scripts.py::compile_asp_cltv_sweep_script"
+              },
+              {
+                "auth_class": "classical-required",
+                "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP65-CLTV",
+                  "CA-MISSING-OP-CHECKSHRINCS"
+                ],
+                "mechanism": "<refund_height> OP_CHECKLOCKTIMEVERIFY OP_DROP <sender_xonly> OP_CHECKSIG for expired VHTLC refund.",
+                "name": "Arkade VHTLC CLTV Sender Refund Schnorr Tapscript Leaf",
+                "op_id": "ARK-SCR-06",
+                "source_symbol": "protocols/ark/scripts.py::compile_vhtlc_refund_script"
+              },
+              {
+                "auth_class": "classical-required",
+                "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP341-KEYPATH-CRQC",
+                  "CA-BIP65-CLTV",
+                  "CA-MISSING-BIP360-P2MR",
+                  "CA-MISSING-COVENANTS"
+                ],
+                "mechanism": "Skewed BIP-341 NUMS P2TR tree combining exclusively Schnorr leaves (ASP expiry sweep, N-of-N tree unroll, coop round close).",
+                "name": "Ark Branch & Round Root BIP-341 TapTree (Pure Schnorr Output Container)",
+                "op_id": "ARK-SCR-07",
+                "source_symbol": "protocols/ark/scripts.py::build_branch_skewed_taptree"
+              },
+              {
+                "auth_class": "classical-required",
+                "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP341-KEYPATH-CRQC",
+                  "CA-MISSING-BIP360-P2MR",
+                  "CA-MISSING-COVENANTS"
+                ],
+                "mechanism": "Depth-0 BIP-341 NUMS P2TR output wrapping CONNECTOR_SPEND (<asp_xonly> OP_CHECKSIG).",
+                "name": "Ark Connector BIP-341 TapTree (Pure Schnorr Output Container)",
+                "op_id": "ARK-SCR-08",
+                "source_symbol": "protocols/ark/scripts.py::build_connector_taptree"
+              },
+              {
+                "auth_class": "hybrid",
+                "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP68-CSV",
+                  "CA-MISSING-OP-CHECKSHRINCS"
+                ],
+                "mechanism": "Commits 32-byte SHA-256(owner_shrincs_pk) into TapTree via <digest> OP_DROP, followed by CSV+2 and <asp_xonly> OP_CHECKSIG.",
+                "name": "Ark Forfeit Guard Tapscript (SHRINCS PK Digest Anchor + CSV + ASP Schnorr)",
+                "op_id": "ARK-SCR-09",
+                "source_symbol": "protocols/ark/scripts.py::compile_forfeit_guard_script"
+              },
+              {
+                "auth_class": "hybrid",
+                "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP341-KEYPATH-CRQC",
+                  "CA-BIP65-CLTV",
+                  "CA-BIP68-CSV",
+                  "CA-MISSING-BIP360-P2MR"
+                ],
+                "mechanism": "Skewed BIP-341 NUMS VTXO TapTree combining depth-1 COOP_FORFEIT, OWNER_CSV_EXIT, ASP_EXPIRY_SWEEP, and SHRINCS-anchored ASP_FORFEIT_GUARD plus Bark vtxo-claim-export v1 manifest.",
+                "name": "Ark Leaf VTXO Skewed BIP-341 TapTree & Bark Claim Manifest",
+                "op_id": "ARK-SCR-10",
+                "source_symbol": "protocols/ark/scripts.py::build_vtxo_skewed_taptree"
+              },
+              {
+                "auth_class": "hybrid",
+                "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP341-KEYPATH-CRQC",
+                  "CA-BIP65-CLTV",
+                  "CA-MISSING-BIP360-P2MR"
+                ],
+                "mechanism": "Combines 32-byte OP_SHA256 payment preimage verification with <receiver_xonly> OP_CHECKSIG inside a skewed BIP-341 VHTLC TapTree (163 vB mined).",
+                "name": "Arkade VHTLC Hashlock Claim Tapscript & Skewed VHTLC TapTree",
+                "op_id": "ARK-SCR-11",
+                "source_symbol": "protocols/ark/scripts.py::compile_vhtlc_claim_script"
+              },
+              {
+                "auth_class": "hybrid",
+                "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP341-KEYPATH-CRQC",
+                  "CA-MISSING-COVENANTS"
+                ],
+                "mechanism": "Verifies SHRINCS boarding intents then cosigns the full binary VTXO transaction tree and connector chain using BIP-340 N-of-N Schnorr.",
+                "name": "Ark Round Tree Finalization & Presigned N-of-N Cosigning",
+                "op_id": "ARK-ENG-01",
+                "source_symbol": "protocols/ark/engine.py::ArkProtocolEngine.finalize_round_from_anchor"
+              },
+              {
+                "auth_class": "hybrid",
+                "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-MISSING-COVENANTS",
+                  "CA-SIGNER-FRESHNESS-NV-BOUNDARY"
+                ],
+                "mechanism": "Pairs WAL-guarded stateful SHRINCS forfeit attestation with BIP-340 2-of-2 COOP_FORFEIT + ASP CONNECTOR_SPEND Schnorr signatures (236 vB mined).",
+                "name": "Ark Atomic 2-Input Connector-Bound Forfeit Creation & Verification",
+                "op_id": "ARK-ENG-02",
+                "source_symbol": "protocols/ark/engine.py::ArkProtocolEngine.create_atomic_forfeit"
+              },
+              {
+                "auth_class": "hybrid",
+                "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-SIGNER-FRESHNESS-NV-BOUNDARY"
+                ],
+                "mechanism": "Signs virtual OOR VTXO transfers with stateful SHRINCS + ShrincsStateBatchV1 lineage AND 2-of-2 BIP-340 COOP_FORFEIT Schnorr signatures.",
+                "name": "Ark Out-of-Round (OOR) Virtual Spend Execution",
+                "op_id": "ARK-ENG-03",
+                "source_symbol": "protocols/ark/engine.py::ArkProtocolEngine.spend_oor"
+              },
+              {
+                "auth_class": "hybrid",
+                "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+                "consensus_assumptions": [
+                  "CA-BIP341-KEYPATH-CRQC",
+                  "CA-BIP342-TAPSCRIPT-LIMITS",
+                  "CA-CORE31-MEMPOOL-STANDARDNESS",
+                  "CA-MISSING-BIP360-P2MR"
+                ],
+                "mechanism": "Extracts SHRINCS leaf-reuse equivocation from conflicting forfeit attestations and builds a BIP-341 TapTree bond hosting the permissionless 64-round SHA-256 DISPROVE_SHRINCS_EQUIVOCATION leaf.",
+                "name": "Ark Double-Forfeit BitVM2 SHRINCS Equivocation Slash Bundle (65,420 vB)",
+                "op_id": "ARK-ENG-04",
+                "source_symbol": "protocols/ark/engine.py::ArkProtocolEngine.build_double_forfeit_slash_bundle"
+              },
+              {
+                "auth_class": "hybrid",
+                "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP341-KEYPATH-CRQC"
+                ],
+                "mechanism": "Constructs VHTLC claim tx combining 32 B SHA-256 payment preimage with BIP-340 receiver Schnorr signature (163 vB mined).",
+                "name": "Arkade VHTLC Hashlock + Schnorr Claim Transaction Builder",
+                "op_id": "ARK-ENG-05",
+                "source_symbol": "protocols/ark/engine.py::ArkProtocolEngine.build_vhtlc_claim_tx"
+              },
+              {
+                "auth_class": "classical-required",
+                "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP341-KEYPATH-CRQC",
+                  "CA-BIP68-CSV"
+                ],
+                "mechanism": "Verifies BIP-340 Schnorr cosigned exit-chain hops and signs owner unilateral CSV exit claim tx (145 vB).",
+                "name": "Ark Unilateral CSV Exit Claim TX Builder & Exit-Chain Schnorr Verifier",
+                "op_id": "ARK-ENG-06",
+                "source_symbol": "protocols/ark/engine.py::ArkProtocolEngine.build_unilateral_exit_claim_tx"
+              },
+              {
+                "auth_class": "classical-required",
+                "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP341-KEYPATH-CRQC",
+                  "CA-BIP65-CLTV"
+                ],
+                "mechanism": "Signs ASP CLTV round expiry sweep (138 vB) via BIP-340 Schnorr and builds connector-stripped Schnorr forgery negative control.",
+                "name": "Ark ASP CLTV Expiry Sweep TX Builder & Connector-Stripped Forgery Control",
+                "op_id": "ARK-ENG-07",
+                "source_symbol": "protocols/ark/engine.py::ArkProtocolEngine.build_expiry_sweep_tx"
+              },
+              {
+                "auth_class": "hybrid",
+                "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP341-KEYPATH-CRQC",
+                  "CA-CORE31-MEMPOOL-STANDARDNESS",
+                  "CA-BIP65-CLTV",
+                  "CA-BIP68-CSV",
+                  "CA-MISSING-COVENANTS"
+                ],
+                "mechanism": "Executes full Ark round funding, 2-hop/3-hop OOR CSV exits, atomic connector forfeits, CLTV sweeps, VHTLC claims, and 65,420 vB BitVM2 double-forfeit SHRINCS equivocation slashing on Core 31.1 regtest.",
+                "name": "Live Core 31.1 Ark-SHRINCS Regtest Campaign (24 Tx Checks)",
+                "op_id": "ARK-REG-01",
+                "source_symbol": "protocols/ark/regtest.py::run_ark_regtest"
+              }
+            ],
+            "primary_blocker_counts_implemented": {
+              "BIP340_SCHNORR_AUTH_REQUIRED": 12,
+              "BIP341_KEYPATH_CRQC_RESIDUAL": 2,
+              "NONE": 1,
+              "NO_COVENANT_PRESIGNING_REQUIRED": 5
+            },
+            "shares_of_implemented_pct": {
+              "SHRINCS-native": 5.0,
+              "classical-required": 50.0,
+              "hybrid": 45.0
+            },
+            "shares_of_total_pct": {
+              "SHRINCS-native": 3.57,
+              "classical-required": 35.71,
+              "hybrid": 32.14,
+              "unsupported": 28.57
+            },
+            "total_including_unsupported": 28
+          },
+          "overall_conformant": true,
+          "proof_admission_gate_conformance": {
+            "backends_used": [
+              "WhirProofBackend",
+              "BitVmProofBackend"
+            ],
+            "cold_replay_verified": true,
+            "johnson_bound_l1_interactive_bits": 100.0,
+            "meets_strict_100b_floor": true,
+            "profiles_used": [
+              "whir_pow_multiround_v6_f22_p8",
+              "bitvm2_compacted_240_wots32"
+            ],
+            "proof_backend_modes_used": [
+              "whir_multiround_pow",
+              "bitvm2_dispute_dag"
+            ],
+            "proof_bytes": 275429,
+            "untweaked_wots_16b_rejected": true,
+            "wots_chain_bytes": 32
+          },
+          "protocol_id": "ark",
+          "residual_classical_security_assumptions": {
+            "a_bip341_keypath_crqc_residual": {
+              "assumption_id": "CA-BIP341-KEYPATH-CRQC",
+              "demonstrated_live_vsize_vb": 111,
+              "demonstrated_live_weight_wu": 444,
+              "detail": "CRQC-bypassable: Shor's algorithm extracts d_Q = dlog_G(Q) directly from the published output key Q (111 vB key-path bypass executed natively in SHRINCVM-05, SHRINCVM-06, rubin_state, and whir_verifier).",
+              "formula": "Q = P + H_TapTweak(P || m) * G",
+              "present": true,
+              "primary_blocker_ops": 2,
+              "retired_by": "Tier 1 (BIP-360 P2MR)",
+              "total_affected_ops": 10
+            },
+            "b_bip340_schnorr_l1_spend_dependency": {
+              "affected_l1_paths": "Connector single-sig, cooperative 2-of-2 forfeit & OOR, owner unilateral CSV exit, ASP CLTV expiry sweep, VHTLC claim/refund, and forfeit guard ASP OP_CHECKSIG.",
+              "assumption_id": "CA-BIP340-SCHNORR",
+              "present": true,
+              "primary_blocker_ops": 12,
+              "retired_by": "Tier 2 (+ BIP-363 OP_CHECKSHRINCS)",
+              "total_affected_ops": 18
+            },
+            "c_covenantless_presigning_setup_dependency": {
+              "assumption_id": "CA-MISSING-COVENANTS",
+              "present": true,
+              "primary_blocker_ops": 5,
+              "retired_by": "Tier 1 (OP_CTV / OP_TEMPLATEHASH)",
+              "setup_ceremonies": "N-of-N VTXO round tree unrolling cosignatures (ARK-SCR-02/07, ARK-ENG-01) and 2-input atomic Connector+Forfeit presigning (ARK-ENG-02).",
+              "total_affected_ops": 7
+            },
+            "d_offchain_whir_vs_l1_consensus_boundary": {
+              "l1_actually_enforces": "Round funding & 3-hop binary VTXO tree unrolling (197-287 vB), atomic 2-in Connector+Forfeit (236 vB), unilateral CSV exits (145 vB), depth-1 CLTV expiry sweep (138 vB), VHTLC OP_SHA256 claim (163 vB), and double-forfeit SHRINCS equivocation slash (65,413 vB < 100 kvB).",
+              "offchain_whir_modes": [
+                "whir_multiround_pow"
+              ],
+              "open_gate_id": "UNSUP-05",
+              "stock_consensus_verifies_whir_proof": false
+            },
+            "e_hardware_monotonic_nv_boundary": {
+              "hardware_monotonic_nv_qualified": false,
+              "open_gate_id": "UNSUP-06",
+              "residual_threat": "State-rollback vulnerability (orthogonal to CRQC): whole-disk VM/snapshot clones without an external monotonic hardware counter or authenticated quorum can induce leaf reuse (reproduced in SHRINCVM-01/06 negative controls).",
+              "software_mitigations": "DurableStateWAL fsync + O_CREAT|O_EXCL, AppWal hash-chain + vm_checkpoint.json, DurableDaStore byte-for-byte startup SHA-256 verification (SVC6), 3-site authenticated quorum, 596 B crash-reserve escalation, and on-chain ~65.4 kvB DISPROVE_SHRINCS_EQUIVOCATION bond slash."
+            },
+            "f_soft_fork_unlock_deltas": {
+              "baseline_core31": {
+                "implemented_ops": 20,
+                "native_ops": 1,
+                "native_share_pct": 5.0
+              },
+              "tier1_bip360_p2mr_plus_covenants": {
+                "keypath_blockers_retired": 2,
+                "post_tier1_pq_covenant_ops": 8,
+                "post_tier1_share_pct": 40.0,
+                "presigning_blockers_retired": 5,
+                "remaining_direct_schnorr_blockers": 12,
+                "soft_forks": [
+                  "BIP-360 P2MR",
+                  "OP_CTV / OP_TEMPLATEHASH"
+                ],
+                "total_blockers_retired": 7,
+                "unlock_delta_pp": 35.0
+              },
+              "tier2_plus_bip363_op_checkshrincs": {
+                "cumulative_delta_from_baseline_pp": 95.0,
+                "post_tier2_native_ops": 20,
+                "post_tier2_share_pct": 100.0,
+                "remaining_non_softfork_gates": [
+                  "UNSUP-04",
+                  "UNSUP-05",
+                  "UNSUP-06",
+                  "UNSUP-08",
+                  "UNSUP-09"
+                ],
+                "schnorr_blockers_retired": 12,
+                "soft_forks": [
+                  "BIP-360 P2MR",
+                  "OP_CTV / OP_TEMPLATEHASH",
+                  "BIP-363 OP_CHECKSHRINCS"
+                ],
+                "unlock_delta_pp": 60.0
+              }
+            }
+          },
+          "sdk_core_vm_conformance": {
+            "boundary_flags": {
+              "custody_authorized": false,
+              "mainnet_allowed": false,
+              "stock_consensus_verifies_whir_proof": false,
+              "testnet4_deployment_approved": false
+            },
+            "crash_reserve_escalation_exercised_live": false,
+            "crash_reserve_escalation_supported_by_vm": true,
+            "da_integrity_fail_closed": true,
+            "invariants_all_9_enforced": true,
+            "invariants_enforced_count": 9,
+            "optional_schema_fields": [
+              "connector_outpoint",
+              "exit_hops",
+              "expiry_height",
+              "proof_backend",
+              "vhtlc_swap_id"
+            ],
+            "required_schema_fields": [
+              "amount_sat",
+              "commitment_hex",
+              "owner",
+              "round_id",
+              "vtxo_id"
+            ],
+            "shrinx_sig_bytes_range": {
+              "all_under_600_bytes": true,
+              "all_upstream_verified": true,
+              "count": 7,
+              "max": 580,
+              "min": 548
+            },
+            "transition_handler_protocol_ok": true,
+            "typed_state_schema_version": 1
+          }
+        },
+        "lightninger_beta": {
+          "app_id": "lightninger_beta",
+          "handler_class": "LightningerBetaApp",
+          "inventory_cross_link_subsystems": [
+            "protocols/whir_verifier",
+            "protocols/ln_dlc"
+          ],
+          "live_core31_regtest_coverage": {
+            "host_calibrated_snapshot": {
+              "durable_storage_bytes": 884639,
+              "peak_ram_kib": 3264.982,
+              "proof_verify_ms": 83748.063,
+              "settlement_wall_ms": 104880.427
+            },
+            "l1_max_vsize": 193,
+            "l1_min_vsize": 153,
+            "l1_negative_controls_rejected": 1,
+            "l1_total_vsize": 1877,
+            "l1_total_weight_wu": 7508,
+            "l1_tx_count": 10,
+            "negative_controls_rejected_total": 18,
+            "sdk_proof_negative_controls_rejected": 17,
+            "special_conformance": {
+              "allowed_rungs": [
+                1,
+                2,
+                4
+              ],
+              "channel_id": "CH_BETA_SEQ_01",
+              "cold_replay_batches_passed": 3,
+              "controls_passed": 17,
+              "controls_total": 17,
+              "crash_reserve_escalated_sig_bytes": 596,
+              "cross_linked_inventory_paths": {
+                "protocols/ln_dlc": 13,
+                "protocols/whir_verifier": 7
+              },
+              "l1_anchor_vbyte_amortization_ratio": 4.0,
+              "sequential_steps_committed": 8,
+              "target_campaign": "SatsHedgeZero LIGHTNINGER-BETA-01 @ beb17f4",
+              "whir_bandwidth_compression_ratio": 2.724,
+              "whir_profile": "r1_f6_4_p16"
+            },
+            "status": "PASS"
+          },
+          "operation_classification": {
+            "applicable_unsupported_gates": [
+              "UNSUP-01",
+              "UNSUP-02",
+              "UNSUP-03",
+              "UNSUP-05",
+              "UNSUP-06",
+              "UNSUP-08",
+              "UNSUP-09"
+            ],
+            "counts_by_class": {
+              "SHRINCS-native": 4,
+              "classical-required": 2,
+              "hybrid": 3,
+              "unsupported": 7
+            },
+            "implemented_total": 9,
+            "operations": [
+              {
+                "auth_class": "SHRINCS-native",
+                "blocker_code": "NONE",
+                "consensus_assumptions": [],
+                "mechanism": "Deterministic satoshi conservation, causal state/nullifier root chaining (seq 0->8), and canonical zero-effect sentinel pad validation (INV-8).",
+                "name": "Predicate 1: Sequential State Validity, Satoshi Conservation & Canonical Sentinel Pad (AB1/AB5/AB6)",
+                "op_id": "BETA-PRED-01",
+                "source_symbol": "sdk/apps/lightninger_beta.py::LightningerBetaApp.verify_batch_four_predicates"
+              },
+              {
+                "auth_class": "SHRINCS-native",
+                "blocker_code": "NONE",
+                "consensus_assumptions": [
+                  "CA-SIGNER-FRESHNESS-NV-BOUNDARY",
+                  "CA-WOTS-2R-MULTITARGET-FLOOR"
+                ],
+                "mechanism": "Long + short <600 B SHRINCS FXMSS signatures (564-596 B) verified by pinned upstream shrincs_verify with 596 B crash-reserve escalation (zero 5,777 B cliff).",
+                "name": "Predicate 2: Dual-Party <600 B SHRINCS Stateful PQ Participant Co-Signing & Crash-Reserve Escalation (AB2/SVC7)",
+                "op_id": "BETA-PRED-02",
+                "source_symbol": "sdk/apps/lightninger_beta.py::LightningerBetaApp.run_live_regtest"
+              },
+              {
+                "auth_class": "SHRINCS-native",
+                "blocker_code": "NONE",
+                "consensus_assumptions": [
+                  "CA-SIGNER-FRESHNESS-NV-BOUNDARY",
+                  "CA-WOTS-2R-MULTITARGET-FLOOR"
+                ],
+                "mechanism": "3-of-5 stateful SHRINCS oracle price votes with strict anti-equivocation conflict rejection.",
+                "name": "Predicate 3: 3-of-5 PQ SHRINCS Oracle Quorum & Anti-Equivocation Verification (AB3)",
+                "op_id": "BETA-PRED-03",
+                "source_symbol": "sdk/apps/lightninger_beta.py::LightningerBetaApp.verify_batch_four_predicates"
+              },
+              {
+                "auth_class": "SHRINCS-native",
+                "blocker_code": "NONE",
+                "consensus_assumptions": [],
+                "mechanism": "Off-chain KoalaBear/Quintic/Poseidon2 WHIR IOPP zero-cold-swap ladder (K in {1,2,4}) + DurableDaStore byte-for-byte SHA-256 verification (stock_consensus_verifies_whir_proof=False).",
+                "name": "Predicate 4: Off-Chain WHIR r1_f6_4_p16 (JohnsonBound L1=100.36 b, K={1,2,4}) Proof & DA Admission + 3/3 Cold Replay (AB4/AB7/SVC5/SVC6)",
+                "op_id": "BETA-PRED-04",
+                "source_symbol": "sdk/proofs/whir_backend.py::WhirProofBackend.verify"
+              },
+              {
+                "auth_class": "hybrid",
+                "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP341-KEYPATH-CRQC",
+                  "CA-MISSING-OP-CHECKSHRINCS"
+                ],
+                "mechanism": "Commits 64 B (32 B state root + 32 B WHIR proof SHA-256) in standard OP_RETURN output funded by a P2TR wallet input (BIP-340 Schnorr spend; L1 does not verify WHIR proof).",
+                "name": "L1 OP_RETURN Batch State & WHIR Proof Root Anchoring (193 vB; 4.0x vByte Amortization at K=4)",
+                "op_id": "BETA-L1-OPRET-01",
+                "source_symbol": "sdk/demos.py::Core31RegtestContext.mine_op_return_anchor"
+              },
+              {
+                "auth_class": "hybrid",
+                "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+                "consensus_assumptions": [
+                  "CA-BIP341-KEYPATH-CRQC",
+                  "CA-MISSING-BIP360-P2MR",
+                  "CA-BIP68-CSV"
+                ],
+                "mechanism": "Hosts OP_SHA256 revocation hashlock + CSV(6) delayed close inside a BIP-341 P2TR output Q = P + H(P||m)G (inherits 111 vB CRQC key-path bypass until BIP-360 P2MR).",
+                "name": "L1 Commitment Local Skewed BIP-341 TapTree (REVOCATION_PENALTY + DELAYED_TO_LOCAL)",
+                "op_id": "BETA-L1-TREE-01",
+                "source_symbol": "protocols/ln_dlc/scripts.py::build_commitment_local_taptree"
+              },
+              {
+                "auth_class": "hybrid",
+                "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-MISSING-COVENANTS",
+                  "CA-BIP68-CSV"
+                ],
+                "mechanism": "Without OP_CTV/OP_TEMPLATEHASH, binding L1 final payout outputs (533,333/666,667 sats) to the off-chain seq=8 WHIR-proven state requires presigned Schnorr setup or a BitVM2 bridge.",
+                "name": "L1 Unilateral CSV(6) Close Payout-Vector Binding (Covenant-Less Presigning Setup)",
+                "op_id": "BETA-L1-PRESIGN-01",
+                "source_symbol": "sdk/apps/lightninger_beta.py::LightningerBetaApp.run_live_regtest"
+              },
+              {
+                "auth_class": "classical-required",
+                "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP341-KEYPATH-CRQC",
+                  "CA-MISSING-OP-CHECKSHRINCS"
+                ],
+                "mechanism": "Spends 2-of-2 BIP-340 Schnorr CHANNEL_2OF2 Tapscript (OP_CHECKSIG + OP_CHECKSIGADD) into the CSV(6) close TapTree.",
+                "name": "L1 2-of-2 Channel Funding TapTree & CSV(6) Assertion Spend (153 vB)",
+                "op_id": "BETA-L1-FUND-01",
+                "source_symbol": "protocols/ln_dlc/scripts.py::build_channel_funding_taptree"
+              },
+              {
+                "auth_class": "classical-required",
+                "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP341-KEYPATH-CRQC",
+                  "CA-BIP68-CSV",
+                  "CA-MISSING-OP-CHECKSHRINCS"
+                ],
+                "mechanism": "Enforces 6-block CSV timelock + BIP-340 Schnorr OP_CHECKSIG on Core 31.1 (premature 3-block spend rejected with non-BIP68-final).",
+                "name": "L1 Optimistic CSV(6) Delayed Close Final Payout Spend (180 vB; 533,333 / 666,667 sats)",
+                "op_id": "BETA-L1-CSV6-01",
+                "source_symbol": "sdk/apps/lightninger_beta.py::LightningerBetaApp.run_live_regtest"
+              }
+            ],
+            "primary_blocker_counts_implemented": {
+              "BIP340_SCHNORR_AUTH_REQUIRED": 3,
+              "BIP341_KEYPATH_CRQC_RESIDUAL": 1,
+              "NONE": 4,
+              "NO_COVENANT_PRESIGNING_REQUIRED": 1
+            },
+            "shares_of_implemented_pct": {
+              "SHRINCS-native": 44.44,
+              "classical-required": 22.22,
+              "hybrid": 33.33
+            },
+            "shares_of_total_pct": {
+              "SHRINCS-native": 25.0,
+              "classical-required": 12.5,
+              "hybrid": 18.75,
+              "unsupported": 43.75
+            },
+            "total_including_unsupported": 16
+          },
+          "overall_conformant": true,
+          "proof_admission_gate_conformance": {
+            "backends_used": [
+              "WhirProofBackend"
+            ],
+            "cold_replay_verified": true,
+            "johnson_bound_l1_interactive_bits": 100.36,
+            "meets_strict_100b_floor": true,
+            "profiles_used": [
+              "r1_f6_4_p16"
+            ],
+            "proof_backend_modes_used": [
+              "whir_batch_ladder"
+            ],
+            "proof_bytes": 21280,
+            "untweaked_wots_16b_rejected": true,
+            "wots_chain_bytes": 32
+          },
+          "protocol_id": "whir",
+          "residual_classical_security_assumptions": {
+            "a_bip341_keypath_crqc_residual": {
+              "assumption_id": "CA-BIP341-KEYPATH-CRQC",
+              "demonstrated_live_vsize_vb": 111,
+              "demonstrated_live_weight_wu": 444,
+              "detail": "CRQC-bypassable: Shor's algorithm extracts d_Q = dlog_G(Q) directly from the published output key Q (111 vB key-path bypass executed natively in SHRINCVM-05, SHRINCVM-06, rubin_state, and whir_verifier).",
+              "formula": "Q = P + H_TapTweak(P || m) * G",
+              "present": true,
+              "primary_blocker_ops": 1,
+              "retired_by": "Tier 1 (BIP-360 P2MR)",
+              "total_affected_ops": 4
+            },
+            "b_bip340_schnorr_l1_spend_dependency": {
+              "affected_l1_paths": "Wallet-funded OP_RETURN anchor P2TR inputs (193 vB), 2-of-2 CHANNEL_2OF2 assertion spend (153 vB), and DELAYED_TO_LOCAL CSV(6) final payout spend (180 vB).",
+              "assumption_id": "CA-BIP340-SCHNORR",
+              "present": true,
+              "primary_blocker_ops": 3,
+              "retired_by": "Tier 2 (+ BIP-363 OP_CHECKSHRINCS)",
+              "total_affected_ops": 4
+            },
+            "c_covenantless_presigning_setup_dependency": {
+              "assumption_id": "CA-MISSING-COVENANTS",
+              "present": true,
+              "primary_blocker_ops": 1,
+              "retired_by": "Tier 1 (OP_CTV / OP_TEMPLATEHASH)",
+              "setup_ceremonies": "Unilateral CSV(6) close final payout vector binding to seq=8 WHIR-proven state (533,333/666,667 sats) without native L1 covenants (BETA-L1-PRESIGN-01).",
+              "total_affected_ops": 1
+            },
+            "d_offchain_whir_vs_l1_consensus_boundary": {
+              "l1_actually_enforces": "Standard 193 vB OP_RETURN batch state/proof root anchors (4.0x vByte amortization from 193.0 to 48.25 vB/settlement at K=4) plus 2-of-2 channel CSV(6) close assertion (153 vB) and delayed final payout (180 vB; 533,333/666,667 sats). Unmodified Core 31.1 does NOT verify WHIR proofs on L1.",
+              "offchain_whir_modes": [
+                "whir_batch_ladder"
+              ],
+              "open_gate_id": "UNSUP-05",
+              "stock_consensus_verifies_whir_proof": false
+            },
+            "e_hardware_monotonic_nv_boundary": {
+              "hardware_monotonic_nv_qualified": false,
+              "open_gate_id": "UNSUP-06",
+              "residual_threat": "State-rollback vulnerability (orthogonal to CRQC): whole-disk VM/snapshot clones without an external monotonic hardware counter or authenticated quorum can induce leaf reuse (reproduced in SHRINCVM-01/06 negative controls).",
+              "software_mitigations": "DurableStateWAL fsync + O_CREAT|O_EXCL, AppWal hash-chain + vm_checkpoint.json, DurableDaStore byte-for-byte startup SHA-256 verification (SVC6), 3-site authenticated quorum, 596 B crash-reserve escalation, and on-chain ~65.4 kvB DISPROVE_SHRINCS_EQUIVOCATION bond slash."
+            },
+            "f_soft_fork_unlock_deltas": {
+              "baseline_core31": {
+                "implemented_ops": 9,
+                "native_ops": 4,
+                "native_share_pct": 44.44
+              },
+              "tier1_bip360_p2mr_plus_covenants": {
+                "keypath_blockers_retired": 1,
+                "post_tier1_pq_covenant_ops": 6,
+                "post_tier1_share_pct": 66.67,
+                "presigning_blockers_retired": 1,
+                "remaining_direct_schnorr_blockers": 3,
+                "soft_forks": [
+                  "BIP-360 P2MR",
+                  "OP_CTV / OP_TEMPLATEHASH"
+                ],
+                "total_blockers_retired": 2,
+                "unlock_delta_pp": 22.23
+              },
+              "tier2_plus_bip363_op_checkshrincs": {
+                "cumulative_delta_from_baseline_pp": 55.56,
+                "post_tier2_native_ops": 9,
+                "post_tier2_share_pct": 100.0,
+                "remaining_non_softfork_gates": [
+                  "UNSUP-05",
+                  "UNSUP-06",
+                  "UNSUP-08",
+                  "UNSUP-09"
+                ],
+                "schnorr_blockers_retired": 3,
+                "soft_forks": [
+                  "BIP-360 P2MR",
+                  "OP_CTV / OP_TEMPLATEHASH",
+                  "BIP-363 OP_CHECKSHRINCS"
+                ],
+                "unlock_delta_pp": 33.33
+              }
+            }
+          },
+          "sdk_core_vm_conformance": {
+            "boundary_flags": {
+              "custody_authorized": false,
+              "mainnet_allowed": false,
+              "stock_consensus_verifies_whir_proof": false,
+              "testnet4_deployment_approved": false
+            },
+            "crash_reserve_escalation_exercised_live": true,
+            "crash_reserve_escalation_supported_by_vm": true,
+            "da_integrity_fail_closed": true,
+            "invariants_all_9_enforced": true,
+            "invariants_enforced_count": 9,
+            "optional_schema_fields": [
+              "active_slots",
+              "batch_id",
+              "batch_k",
+              "l1_anchor_txid",
+              "oracle_member_index",
+              "pad_slots",
+              "slot_index"
+            ],
+            "required_schema_fields": [
+              "channel_label",
+              "long_sats",
+              "mark_price_usd",
+              "new_nullifier_root_hex",
+              "new_seq",
+              "new_state_root_hex",
+              "old_nullifier_root_hex",
+              "old_seq",
+              "old_state_root_hex",
+              "short_sats",
+              "whir_profile"
+            ],
+            "shrinx_sig_bytes_range": {
+              "all_under_600_bytes": true,
+              "all_upstream_verified": true,
+              "count": 49,
+              "max": 596,
+              "min": 564
+            },
+            "transition_handler_protocol_ok": true,
+            "typed_state_schema_version": 1
+          }
+        },
+        "ln_settlement": {
+          "app_id": "ln_settlement",
+          "handler_class": "LnSettlementApp",
+          "inventory_cross_link_subsystems": [
+            "protocols/ln_dlc"
+          ],
+          "live_core31_regtest_coverage": {
+            "host_calibrated_snapshot": {
+              "durable_storage_bytes": 760031,
+              "peak_ram_kib": 6048.426,
+              "proof_verify_ms": 36098.442,
+              "settlement_wall_ms": 71813.678
+            },
+            "l1_max_vsize": 65421,
+            "l1_min_vsize": 153,
+            "l1_negative_controls_rejected": 8,
+            "l1_total_vsize": 68599,
+            "l1_total_weight_wu": 274385,
+            "l1_tx_count": 8,
+            "negative_controls_rejected_total": 10,
+            "sdk_proof_negative_controls_rejected": 2,
+            "special_conformance": {
+              "compressed_cet_count": 325,
+              "covered_1x_short_non_liquidation": true,
+              "crash_reserve_escalated_sig_bytes": 596,
+              "oracle_shrincs_equiv_slash_vsize": 65421
+            },
+            "status": "PASS"
+          },
+          "operation_classification": {
+            "applicable_unsupported_gates": [
+              "UNSUP-01",
+              "UNSUP-02",
+              "UNSUP-03",
+              "UNSUP-04",
+              "UNSUP-05",
+              "UNSUP-06",
+              "UNSUP-07",
+              "UNSUP-08",
+              "UNSUP-09"
+            ],
+            "counts_by_class": {
+              "SHRINCS-native": 3,
+              "classical-required": 4,
+              "hybrid": 6,
+              "unsupported": 9
+            },
+            "implemented_total": 13,
+            "operations": [
+              {
+                "auth_class": "SHRINCS-native",
+                "blocker_code": "NONE",
+                "consensus_assumptions": [
+                  "CA-SIGNER-FRESHNESS-NV-BOUNDARY",
+                  "CA-WOTS-2R-MULTITARGET-FLOOR"
+                ],
+                "mechanism": "3-of-5 CONTRACT_BITVM_600 SHRINCS stateful oracle quorum (DurableStateWAL + crash-reserve escalation, 564-596 B sigs) releasing HMAC-SHA256 CET hashlock preimages with equivocation detection.",
+                "name": "3-of-5 SHRINCS Stateful PQ Oracle Confederation & Hashlock Preimage Matrix",
+                "op_id": "LNDLC-ORC-01",
+                "source_symbol": "protocols/ln_dlc/oracle.py::PqOracleConfederation.attest_price"
+              },
+              {
+                "auth_class": "SHRINCS-native",
+                "blocker_code": "NONE",
+                "consensus_assumptions": [
+                  "CA-SIGNER-FRESHNESS-NV-BOUNDARY",
+                  "CA-WOTS-2R-MULTITARGET-FLOOR"
+                ],
+                "mechanism": "WAL-guarded stateful SHRINCS channel commitment signing, SHA-256 per-commitment revocation preimage disclosure, embedded DLC lifecycle, and peer SHRINCS leaf-reuse detection.",
+                "name": "Off-Chain Two-Party SHRINCS Channel Commitments, Revocations & Equivocation Detection",
+                "op_id": "LNDLC-CH-01",
+                "source_symbol": "protocols/ln_dlc/channel.py::PeerChannelSigner.sign_state_message"
+              },
+              {
+                "auth_class": "SHRINCS-native",
+                "blocker_code": "NONE",
+                "consensus_assumptions": [
+                  "CA-BIP342-TAPSCRIPT-LIMITS"
+                ],
+                "mechanism": "Pure BIP-342 Tapscript checking >= t-of-n SHA-256 oracle preimage openings via OP_SHA256 + OP_EQUAL + OP_ADD + OP_WITHIN (ZERO OP_CHECKSIG).",
+                "name": "Pure 3-of-5 OP_SHA256 CET Hash-Quorum Tapscript Predicate",
+                "op_id": "LNDLC-SCR-01",
+                "source_symbol": "protocols/ln_dlc/scripts.py::compile_cet_hash_quorum_pure"
+              },
+              {
+                "auth_class": "hybrid",
+                "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP342-TAPSCRIPT-LIMITS",
+                  "CA-BIP65-CLTV",
+                  "CA-MISSING-COVENANTS"
+                ],
+                "mechanism": "CLTV(maturity) + 3-of-5 OP_SHA256 PQ oracle hash-quorum gate + 2-of-2 presigned BIP-340 Schnorr CET authorization.",
+                "name": "On-Chain CET Hash-Quorum + 2-of-2 Presigned Schnorr Tapscript Leaf (344 vB)",
+                "op_id": "LNDLC-SCR-02",
+                "source_symbol": "protocols/ln_dlc/scripts.py::compile_cet_hash_quorum_leaf"
+              },
+              {
+                "auth_class": "hybrid",
+                "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP342-TAPSCRIPT-LIMITS",
+                  "CA-MISSING-OP-CHECKSHRINCS"
+                ],
+                "mechanism": "0-delay OP_SHA256 <rev_hash> OP_EQUALVERIFY <honest_pk> OP_CHECKSIG sweeping revoked Lightning commitment outputs.",
+                "name": "LN-DLC Immediate Revocation Penalty Tapscript Leaf (154 vB)",
+                "op_id": "LNDLC-SCR-03",
+                "source_symbol": "protocols/ln_dlc/scripts.py::compile_revocation_penalty_leaf"
+              },
+              {
+                "auth_class": "hybrid",
+                "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP341-KEYPATH-CRQC",
+                  "CA-BIP65-CLTV",
+                  "CA-MISSING-BIP360-P2MR",
+                  "CA-MISSING-COVENANTS"
+                ],
+                "mechanism": "BIP-341 NUMS TapTree hosting arbitrarily many compressed PQ hash-quorum CET leaves plus CLTV refund fallback.",
+                "name": "326-Leaf DLC Buffer BIP-341 TapTree (Compressed CETs + CLTV Refund)",
+                "op_id": "LNDLC-SCR-04",
+                "source_symbol": "protocols/ln_dlc/scripts.py::build_dlc_buffer_taptree"
+              },
+              {
+                "auth_class": "hybrid",
+                "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP341-KEYPATH-CRQC",
+                  "CA-BIP68-CSV",
+                  "CA-MISSING-BIP360-P2MR"
+                ],
+                "mechanism": "Skewed BIP-341 NUMS TapTree pairing depth-1 OP_SHA256+Schnorr REVOCATION_PENALTY with CSV+Schnorr DELAYED_TO_LOCAL.",
+                "name": "LN-DLC Commitment Local Skewed BIP-341 TapTree",
+                "op_id": "LNDLC-SCR-05",
+                "source_symbol": "protocols/ln_dlc/scripts.py::build_commitment_local_taptree"
+              },
+              {
+                "auth_class": "hybrid",
+                "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP341-KEYPATH-CRQC",
+                  "CA-BIP342-TAPSCRIPT-LIMITS",
+                  "CA-CORE31-MEMPOOL-STANDARDNESS",
+                  "CA-BIP68-CSV",
+                  "CA-MISSING-BIP360-P2MR",
+                  "CA-MISSING-COVENANTS"
+                ],
+                "mechanism": "BitVM2 ASSERT_WOTS (WOTS+Schnorr) + skewed Assert TapTree pairing depth-1 TAKE_TIMELOCK (CSV+Schnorr) with permissionless 64-round SHA-256 DISPROVE_SHRINCS_EQUIVOCATION.",
+                "name": "LN-DLC Oracle/Peer SHRINCS Equivocation Bond TapTrees (65,422 vB)",
+                "op_id": "LNDLC-SCR-06",
+                "source_symbol": "protocols/ln_dlc/scripts.py::build_equivocation_bond_trees"
+              },
+              {
+                "auth_class": "classical-required",
+                "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-MISSING-OP-CHECKSHRINCS"
+                ],
+                "mechanism": "<pk0> OP_CHECKSIGVERIFY <pk1> OP_CHECKSIG for channel split and cooperative close.",
+                "name": "LN-DLC Cooperative 2-of-2 Mutual Close / Split Schnorr Tapscript Leaf (196 vB)",
+                "op_id": "LNDLC-SCR-07",
+                "source_symbol": "protocols/ln_dlc/scripts.py::compile_coop_2of2_leaf"
+              },
+              {
+                "auth_class": "classical-required",
+                "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP65-CLTV",
+                  "CA-MISSING-COVENANTS"
+                ],
+                "mechanism": "<refund_height> OP_CHECKLOCKTIMEVERIFY OP_DROP <pk0> OP_CHECKSIGVERIFY <pk1> OP_CHECKSIG.",
+                "name": "LN-DLC Unattested Oracle CLTV Refund 2-of-2 Schnorr Tapscript Leaf (230 vB)",
+                "op_id": "LNDLC-SCR-08",
+                "source_symbol": "protocols/ln_dlc/scripts.py::compile_refund_cltv_leaf"
+              },
+              {
+                "auth_class": "classical-required",
+                "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP68-CSV",
+                  "CA-MISSING-OP-CHECKSHRINCS"
+                ],
+                "mechanism": "<csv_delay> OP_CHECKSEQUENCEVERIFY OP_DROP <local_pk> OP_CHECKSIG delaying unilateral force-close self-claim.",
+                "name": "LN-DLC Delayed Force-Close Local Output CSV + Schnorr Tapscript Leaf",
+                "op_id": "LNDLC-SCR-09",
+                "source_symbol": "protocols/ln_dlc/scripts.py::compile_delayed_to_local_leaf"
+              },
+              {
+                "auth_class": "classical-required",
+                "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP341-KEYPATH-CRQC",
+                  "CA-MISSING-BIP360-P2MR",
+                  "CA-MISSING-OP-CHECKSHRINCS"
+                ],
+                "mechanism": "Depth-0 BIP-341 NUMS P2TR funding output wrapping 2-of-2 Schnorr COOP_2OF2.",
+                "name": "LN-DLC 2-of-2 Channel Funding BIP-341 TapTree",
+                "op_id": "LNDLC-SCR-10",
+                "source_symbol": "protocols/ln_dlc/scripts.py::build_channel_funding_taptree"
+              },
+              {
+                "auth_class": "hybrid",
+                "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP341-KEYPATH-CRQC",
+                  "CA-CORE31-MEMPOOL-STANDARDNESS",
+                  "CA-BIP65-CLTV",
+                  "CA-BIP68-CSV",
+                  "CA-MISSING-COVENANTS"
+                ],
+                "mechanism": "Executes live Core 31.1 Channel Split (196 vB), 3-of-5 PQ Oracle CET (344 vB), Coop Close (196 vB), 0-delay Penalty Sweep (154 vB), Oracle SHRINCS Equivocation Slash (65,422 vB), and CLTV Refund (230 vB).",
+                "name": "Live Core 31.1 LN-DLC Regtest Suite (Flows 1-5, 16 Tx Checks)",
+                "op_id": "LNDLC-REG-01",
+                "source_symbol": "protocols/ln_dlc/regtest.py::run_ln_dlc_regtest"
+              }
+            ],
+            "primary_blocker_counts_implemented": {
+              "BIP340_SCHNORR_AUTH_REQUIRED": 4,
+              "BIP341_KEYPATH_CRQC_RESIDUAL": 3,
+              "NONE": 3,
+              "NO_COVENANT_PRESIGNING_REQUIRED": 3
+            },
+            "shares_of_implemented_pct": {
+              "SHRINCS-native": 23.08,
+              "classical-required": 30.77,
+              "hybrid": 46.15
+            },
+            "shares_of_total_pct": {
+              "SHRINCS-native": 13.64,
+              "classical-required": 18.18,
+              "hybrid": 27.27,
+              "unsupported": 40.91
+            },
+            "total_including_unsupported": 22
+          },
+          "overall_conformant": true,
+          "proof_admission_gate_conformance": {
+            "backends_used": [
+              "WhirProofBackend",
+              "BitVmProofBackend"
+            ],
+            "cold_replay_verified": true,
+            "johnson_bound_l1_interactive_bits": 100.0,
+            "meets_strict_100b_floor": true,
+            "profiles_used": [
+              "whir_pow_multiround_v6_f22_p8",
+              "bitvm3_oblivious_240_half_gates",
+              "bitvm2_compacted_240_wots32"
+            ],
+            "proof_backend_modes_used": [
+              "whir_multiround_pow",
+              "bitvm3_garbled_circuit",
+              "bitvm2_dispute_dag"
+            ],
+            "proof_bytes": 312047,
+            "untweaked_wots_16b_rejected": true,
+            "wots_chain_bytes": 32
+          },
+          "protocol_id": "ln_dlc",
+          "residual_classical_security_assumptions": {
+            "a_bip341_keypath_crqc_residual": {
+              "assumption_id": "CA-BIP341-KEYPATH-CRQC",
+              "demonstrated_live_vsize_vb": 111,
+              "demonstrated_live_weight_wu": 444,
+              "detail": "CRQC-bypassable: Shor's algorithm extracts d_Q = dlog_G(Q) directly from the published output key Q (111 vB key-path bypass executed natively in SHRINCVM-05, SHRINCVM-06, rubin_state, and whir_verifier).",
+              "formula": "Q = P + H_TapTweak(P || m) * G",
+              "present": true,
+              "primary_blocker_ops": 3,
+              "retired_by": "Tier 1 (BIP-360 P2MR)",
+              "total_affected_ops": 5
+            },
+            "b_bip340_schnorr_l1_spend_dependency": {
+              "affected_l1_paths": "2-of-2 funding & coop close, revocation penalty sweep OP_CHECKSIG, delayed local CSV claim, and CET/refund 2-of-2 Tapscript output bindings.",
+              "assumption_id": "CA-BIP340-SCHNORR",
+              "present": true,
+              "primary_blocker_ops": 4,
+              "retired_by": "Tier 2 (+ BIP-363 OP_CHECKSHRINCS)",
+              "total_affected_ops": 10
+            },
+            "c_covenantless_presigning_setup_dependency": {
+              "assumption_id": "CA-MISSING-COVENANTS",
+              "present": true,
+              "primary_blocker_ops": 3,
+              "retired_by": "Tier 1 (OP_CTV / OP_TEMPLATEHASH)",
+              "setup_ceremonies": "Channel commitment Split/Buffer transactions, 325 compressed CET payout templates (LNDLC-SCR-02), and unattested-oracle CLTV refund transaction (LNDLC-SCR-08).",
+              "total_affected_ops": 5
+            },
+            "d_offchain_whir_vs_l1_consensus_boundary": {
+              "l1_actually_enforces": "2-of-2 coop close (196 vB), Split/Buffer force-close (196 vB), 3-of-5 OP_SHA256 PQ CET hash-quorum settlement (344 vB, 325 compressed ranges), 0-delay OP_SHA256 revocation penalty (154 vB), CLTV refund (230 vB), and oracle SHRINCS equivocation slash (65,421 vB < 100 kvB).",
+              "offchain_whir_modes": [
+                "whir_multiround_pow"
+              ],
+              "open_gate_id": "UNSUP-05",
+              "stock_consensus_verifies_whir_proof": false
+            },
+            "e_hardware_monotonic_nv_boundary": {
+              "hardware_monotonic_nv_qualified": false,
+              "open_gate_id": "UNSUP-06",
+              "residual_threat": "State-rollback vulnerability (orthogonal to CRQC): whole-disk VM/snapshot clones without an external monotonic hardware counter or authenticated quorum can induce leaf reuse (reproduced in SHRINCVM-01/06 negative controls).",
+              "software_mitigations": "DurableStateWAL fsync + O_CREAT|O_EXCL, AppWal hash-chain + vm_checkpoint.json, DurableDaStore byte-for-byte startup SHA-256 verification (SVC6), 3-site authenticated quorum, 596 B crash-reserve escalation, and on-chain ~65.4 kvB DISPROVE_SHRINCS_EQUIVOCATION bond slash."
+            },
+            "f_soft_fork_unlock_deltas": {
+              "baseline_core31": {
+                "implemented_ops": 13,
+                "native_ops": 3,
+                "native_share_pct": 23.08
+              },
+              "tier1_bip360_p2mr_plus_covenants": {
+                "keypath_blockers_retired": 3,
+                "post_tier1_pq_covenant_ops": 9,
+                "post_tier1_share_pct": 69.23,
+                "presigning_blockers_retired": 3,
+                "remaining_direct_schnorr_blockers": 4,
+                "soft_forks": [
+                  "BIP-360 P2MR",
+                  "OP_CTV / OP_TEMPLATEHASH"
+                ],
+                "total_blockers_retired": 6,
+                "unlock_delta_pp": 46.15
+              },
+              "tier2_plus_bip363_op_checkshrincs": {
+                "cumulative_delta_from_baseline_pp": 76.92,
+                "post_tier2_native_ops": 13,
+                "post_tier2_share_pct": 100.0,
+                "remaining_non_softfork_gates": [
+                  "UNSUP-04",
+                  "UNSUP-05",
+                  "UNSUP-06",
+                  "UNSUP-07",
+                  "UNSUP-08",
+                  "UNSUP-09"
+                ],
+                "schnorr_blockers_retired": 4,
+                "soft_forks": [
+                  "BIP-360 P2MR",
+                  "OP_CTV / OP_TEMPLATEHASH",
+                  "BIP-363 OP_CHECKSHRINCS"
+                ],
+                "unlock_delta_pp": 30.77
+              }
+            }
+          },
+          "sdk_core_vm_conformance": {
+            "boundary_flags": {
+              "custody_authorized": false,
+              "mainnet_allowed": false,
+              "stock_consensus_verifies_whir_proof": false,
+              "testnet4_deployment_approved": false
+            },
+            "crash_reserve_escalation_exercised_live": true,
+            "crash_reserve_escalation_supported_by_vm": true,
+            "da_integrity_fail_closed": true,
+            "invariants_all_9_enforced": true,
+            "invariants_enforced_count": 9,
+            "optional_schema_fields": [
+              "cet_index",
+              "mark_price_usd",
+              "oracle_member_index",
+              "proof_backend",
+              "refund_height",
+              "revoked_state_num"
+            ],
+            "required_schema_fields": [
+              "capacity_sat",
+              "channel_seq",
+              "dlc_locked_sats",
+              "long_sats",
+              "protocol_fee_bps",
+              "short_sats"
+            ],
+            "shrinx_sig_bytes_range": {
+              "all_under_600_bytes": true,
+              "all_upstream_verified": true,
+              "count": 7,
+              "max": 596,
+              "min": 564
+            },
+            "transition_handler_protocol_ok": true,
+            "typed_state_schema_version": 1
+          }
+        },
+        "rubin_state": {
+          "app_id": "rubin_state",
+          "handler_class": "RubinStateApp",
+          "inventory_cross_link_subsystems": [
+            "protocols/rubin_state"
+          ],
+          "live_core31_regtest_coverage": {
+            "host_calibrated_snapshot": {
+              "durable_storage_bytes": 629850,
+              "peak_ram_kib": 4302.869,
+              "proof_verify_ms": 83247.671,
+              "settlement_wall_ms": 146029.403
+            },
+            "l1_max_vsize": 65445,
+            "l1_min_vsize": 137,
+            "l1_negative_controls_rejected": 9,
+            "l1_total_vsize": 71877,
+            "l1_total_weight_wu": 287502,
+            "l1_tx_count": 7,
+            "negative_controls_rejected_total": 11,
+            "sdk_proof_negative_controls_rejected": 2,
+            "special_conformance": {
+              "shrincs_equivocation_slash_vsize": 65445,
+              "skewed_depth1_settle_csv_vsize": 137,
+              "skewed_settle_cb_bytes": 65
+            },
+            "status": "PASS"
+          },
+          "operation_classification": {
+            "applicable_unsupported_gates": [
+              "UNSUP-01",
+              "UNSUP-02",
+              "UNSUP-03",
+              "UNSUP-04",
+              "UNSUP-05",
+              "UNSUP-06",
+              "UNSUP-08"
+            ],
+            "counts_by_class": {
+              "SHRINCS-native": 4,
+              "classical-required": 0,
+              "hybrid": 4,
+              "unsupported": 7
+            },
+            "implemented_total": 8,
+            "operations": [
+              {
+                "auth_class": "SHRINCS-native",
+                "blocker_code": "NONE",
+                "consensus_assumptions": [],
+                "mechanism": "Pure SHA-256 bitwise Lamport one-time state signatures with dual-preimage equivocation extraction and reuse forgery negative control.",
+                "name": "Bitwise OP_SHA256 Lamport 16-Bit State Sign, Verify & Equivocation Extraction",
+                "op_id": "RUBIN-LAMP-01",
+                "source_symbol": "protocols/rubin_state/lamport_state.py::LamportStateKeypair.sign"
+              },
+              {
+                "auth_class": "SHRINCS-native",
+                "blocker_code": "NONE",
+                "consensus_assumptions": [
+                  "CA-BIP342-TAPSCRIPT-LIMITS"
+                ],
+                "mechanism": "Permissionless pure OP_SHA256 Tapscript verifying both preimage_0 and preimage_1 for a reused bit slot (ZERO OP_CHECKSIG; 202 vB mined on Core 31.1).",
+                "name": "Permissionless Lamport Dual-Preimage Equivocation Slashing Tapscript (202 vB)",
+                "op_id": "RUBIN-LAMP-02",
+                "source_symbol": "protocols/rubin_state/lamport_state.py::compile_rubin_lamport_equivocation_slash"
+              },
+              {
+                "auth_class": "hybrid",
+                "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP342-TAPSCRIPT-LIMITS",
+                  "CA-MISSING-COVENANTS"
+                ],
+                "mechanism": "Decodes 16-bit integer state via pure OP_SHA256 Lamport preimages and enforces <auth_xonly> OP_CHECKSIGVERIFY when binding the spend to specific L1 outputs (600 vB on Core 31.1).",
+                "name": "Rubin Lamport State Transition Tapscript (OP_SHA256 Decode + Schnorr TX Binding)",
+                "op_id": "RUBIN-LAMP-03",
+                "source_symbol": "protocols/rubin_state/lamport_state.py::compile_rubin_lamport_state_script"
+              },
+              {
+                "auth_class": "SHRINCS-native",
+                "blocker_code": "NONE",
+                "consensus_assumptions": [
+                  "CA-WOTS-2R-MULTITARGET-FLOOR"
+                ],
+                "mechanism": "6-key untweaked 32 B OP_SHA256 WOTS signing over old/new sequence, balances, and anti-replay state tags.",
+                "name": "WOTS Multi-Variable State Transition Signer & Verifier",
+                "op_id": "RUBIN-SM-01",
+                "source_symbol": "protocols/rubin_state/taproot_state_machine.py::WotsStateTransitionSigner.sign_transition"
+              },
+              {
+                "auth_class": "SHRINCS-native",
+                "blocker_code": "NONE",
+                "consensus_assumptions": [
+                  "CA-SIGNER-FRESHNESS-NV-BOUNDARY",
+                  "CA-WOTS-2R-MULTITARGET-FLOOR"
+                ],
+                "mechanism": "Authorizes state transitions with CONTRACT_BITVM_600 / WALLET_SINGLE_UTXO_600 stateful SHRINCS signatures guarded by DurableStateWAL crash-reserve escalation.",
+                "name": "SHRINCS Stateful State-Machine Controller (DurableStateWAL + Upstream Verify)",
+                "op_id": "RUBIN-SM-02",
+                "source_symbol": "protocols/rubin_state/taproot_state_machine.py::RubinShrincsStateController.advance_state"
+              },
+              {
+                "auth_class": "hybrid",
+                "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP342-TAPSCRIPT-LIMITS",
+                  "CA-WOTS-2R-MULTITARGET-FLOOR",
+                  "CA-MISSING-COVENANTS"
+                ],
+                "mechanism": "Verifies 6-key OP_SHA256 WOTS openings, monotonic seq_new > seq_old, balance conservation, tag inequality, plus <auth_xonly> OP_CHECKSIG TX binding (2,838 vB on Core 31.1).",
+                "name": "WOTS Monotonic + Conservation + Anti-Replay State Transition Tapscript (2,838 vB)",
+                "op_id": "RUBIN-SM-03",
+                "source_symbol": "protocols/rubin_state/taproot_state_machine.py::compile_wots_state_transition_script"
+              },
+              {
+                "auth_class": "hybrid",
+                "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP341-KEYPATH-CRQC",
+                  "CA-BIP342-TAPSCRIPT-LIMITS",
+                  "CA-BIP68-CSV",
+                  "CA-MISSING-BIP360-P2MR",
+                  "CA-MISSING-COVENANTS"
+                ],
+                "mechanism": "Certified skewed BIP-341 NUMS TapTree combining depth-1 SETTLE_STATE_CSV (Schnorr+CSV via compile_take_timelock_script), hybrid WOTS/Lamport updates, and permissionless WOTS/Lamport/SHRINCS equivocation slashes.",
+                "name": "21-Leaf Skewed Rubin-SHRINCS Taproot State Machine Tree",
+                "op_id": "RUBIN-SM-04",
+                "source_symbol": "protocols/rubin_state/taproot_state_machine.py::build_rubin_shrincs_state_taptree"
+              },
+              {
+                "auth_class": "hybrid",
+                "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP341-KEYPATH-CRQC",
+                  "CA-BIP342-TAPSCRIPT-LIMITS",
+                  "CA-CORE31-MEMPOOL-STANDARDNESS",
+                  "CA-BIP68-CSV"
+                ],
+                "mechanism": "Executes 17 tx checks on isolated Core 31.1 regtest including Lamport/WOTS/SHRINCS slashes, hybrid state transitions, classical CSV settlement (137 vB), and classical S7 BIP-341 key-path bypass (111 vB).",
+                "name": "Live Core 31.1 Rubin State Scripts Regtest Suite (Scenarios 1-7 incl. S7 Keypath Control)",
+                "op_id": "RUBIN-REG-01",
+                "source_symbol": "protocols/rubin_state/regtest_runner.py::run_rubin_state_regtest"
+              }
+            ],
+            "primary_blocker_counts_implemented": {
+              "BIP340_SCHNORR_AUTH_REQUIRED": 0,
+              "BIP341_KEYPATH_CRQC_RESIDUAL": 2,
+              "NONE": 4,
+              "NO_COVENANT_PRESIGNING_REQUIRED": 2
+            },
+            "shares_of_implemented_pct": {
+              "SHRINCS-native": 50.0,
+              "classical-required": 0.0,
+              "hybrid": 50.0
+            },
+            "shares_of_total_pct": {
+              "SHRINCS-native": 26.67,
+              "classical-required": 0.0,
+              "hybrid": 26.67,
+              "unsupported": 46.67
+            },
+            "total_including_unsupported": 15
+          },
+          "overall_conformant": true,
+          "proof_admission_gate_conformance": {
+            "backends_used": [
+              "WhirProofBackend",
+              "BitVmProofBackend"
+            ],
+            "cold_replay_verified": true,
+            "johnson_bound_l1_interactive_bits": 100.0,
+            "meets_strict_100b_floor": true,
+            "profiles_used": [
+              "whir_pow_multiround_v6_f22_p8",
+              "bitvm2_compacted_240_wots32"
+            ],
+            "proof_backend_modes_used": [
+              "whir_multiround_pow",
+              "bitvm2_dispute_dag"
+            ],
+            "proof_bytes": 275315,
+            "untweaked_wots_16b_rejected": true,
+            "wots_chain_bytes": 32
+          },
+          "protocol_id": "rubin_state",
+          "residual_classical_security_assumptions": {
+            "a_bip341_keypath_crqc_residual": {
+              "assumption_id": "CA-BIP341-KEYPATH-CRQC",
+              "demonstrated_live_vsize_vb": 111,
+              "demonstrated_live_weight_wu": 444,
+              "detail": "CRQC-bypassable: Shor's algorithm extracts d_Q = dlog_G(Q) directly from the published output key Q (111 vB key-path bypass executed natively in SHRINCVM-05, SHRINCVM-06, rubin_state, and whir_verifier).",
+              "formula": "Q = P + H_TapTweak(P || m) * G",
+              "present": true,
+              "primary_blocker_ops": 2,
+              "retired_by": "Tier 1 (BIP-360 P2MR)",
+              "total_affected_ops": 2
+            },
+            "b_bip340_schnorr_l1_spend_dependency": {
+              "affected_l1_paths": "Lamport & WOTS update tx-binding OP_CHECKSIG; depth-1 SETTLE_STATE_CSV operator OP_CHECKSIG; ASSERT_WOTS bond funding OP_CHECKSIG.",
+              "assumption_id": "CA-BIP340-SCHNORR",
+              "present": true,
+              "primary_blocker_ops": 0,
+              "retired_by": "Tier 2 (+ BIP-363 OP_CHECKSHRINCS)",
+              "total_affected_ops": 4
+            },
+            "c_covenantless_presigning_setup_dependency": {
+              "assumption_id": "CA-MISSING-COVENANTS",
+              "present": true,
+              "primary_blocker_ops": 2,
+              "retired_by": "Tier 1 (OP_CTV / OP_TEMPLATEHASH)",
+              "setup_ceremonies": "Lamport & WOTS state-update downstream output binding (RUBIN-LAMP-03, RUBIN-SM-03) and BitVM2 Assert->Disprove/Take graph setup.",
+              "total_affected_ops": 3
+            },
+            "d_offchain_whir_vs_l1_consensus_boundary": {
+              "l1_actually_enforces": "BIP-342 OP_SHA256 16-bit Lamport & laddered WOTS state scripts (600-2,838 vB), depth-1 CSV(10) settle (137 vB), Lamport (202 vB), WOTS (750 vB), and 64-round u4 SHA-256 SHRINCS equivocation slash (65,445 vB < 100 kvB).",
+              "offchain_whir_modes": [
+                "whir_multiround_pow"
+              ],
+              "open_gate_id": "UNSUP-05",
+              "stock_consensus_verifies_whir_proof": false
+            },
+            "e_hardware_monotonic_nv_boundary": {
+              "hardware_monotonic_nv_qualified": false,
+              "open_gate_id": "UNSUP-06",
+              "residual_threat": "State-rollback vulnerability (orthogonal to CRQC): whole-disk VM/snapshot clones without an external monotonic hardware counter or authenticated quorum can induce leaf reuse (reproduced in SHRINCVM-01/06 negative controls).",
+              "software_mitigations": "DurableStateWAL fsync + O_CREAT|O_EXCL, AppWal hash-chain + vm_checkpoint.json, DurableDaStore byte-for-byte startup SHA-256 verification (SVC6), 3-site authenticated quorum, 596 B crash-reserve escalation, and on-chain ~65.4 kvB DISPROVE_SHRINCS_EQUIVOCATION bond slash."
+            },
+            "f_soft_fork_unlock_deltas": {
+              "baseline_core31": {
+                "implemented_ops": 8,
+                "native_ops": 4,
+                "native_share_pct": 50.0
+              },
+              "tier1_bip360_p2mr_plus_covenants": {
+                "keypath_blockers_retired": 2,
+                "post_tier1_pq_covenant_ops": 8,
+                "post_tier1_share_pct": 100.0,
+                "presigning_blockers_retired": 2,
+                "remaining_direct_schnorr_blockers": 0,
+                "soft_forks": [
+                  "BIP-360 P2MR",
+                  "OP_CTV / OP_TEMPLATEHASH"
+                ],
+                "total_blockers_retired": 4,
+                "unlock_delta_pp": 50.0
+              },
+              "tier2_plus_bip363_op_checkshrincs": {
+                "cumulative_delta_from_baseline_pp": 50.0,
+                "post_tier2_native_ops": 8,
+                "post_tier2_share_pct": 100.0,
+                "remaining_non_softfork_gates": [
+                  "UNSUP-04",
+                  "UNSUP-05",
+                  "UNSUP-06",
+                  "UNSUP-08"
+                ],
+                "schnorr_blockers_retired": 0,
+                "soft_forks": [
+                  "BIP-360 P2MR",
+                  "OP_CTV / OP_TEMPLATEHASH",
+                  "BIP-363 OP_CHECKSHRINCS"
+                ],
+                "unlock_delta_pp": 0.0
+              }
+            }
+          },
+          "sdk_core_vm_conformance": {
+            "boundary_flags": {
+              "custody_authorized": false,
+              "mainnet_allowed": false,
+              "stock_consensus_verifies_whir_proof": false,
+              "testnet4_deployment_approved": false
+            },
+            "crash_reserve_escalation_exercised_live": false,
+            "crash_reserve_escalation_supported_by_vm": true,
+            "da_integrity_fail_closed": true,
+            "invariants_all_9_enforced": true,
+            "invariants_enforced_count": 9,
+            "optional_schema_fields": [
+              "csv_blocks",
+              "proof_backend",
+              "slash_kind",
+              "taptree_merkle_root_hex"
+            ],
+            "required_schema_fields": [
+              "bal_a_sat",
+              "bal_b_sat",
+              "capacity_sat",
+              "max_state",
+              "next_state_num",
+              "prev_state_num",
+              "settle_tag_hex",
+              "state_digest_hex",
+              "update_tag_hex"
+            ],
+            "shrinx_sig_bytes_range": {
+              "all_under_600_bytes": true,
+              "all_upstream_verified": true,
+              "count": 4,
+              "max": 564,
+              "min": 548
+            },
+            "transition_handler_protocol_ok": true,
+            "typed_state_schema_version": 1
+          }
+        },
+        "utxoref": {
+          "app_id": "utxoref",
+          "handler_class": "UtxoRefApp",
+          "inventory_cross_link_subsystems": [
+            "protocols/utxoref"
+          ],
+          "live_core31_regtest_coverage": {
+            "host_calibrated_snapshot": {
+              "durable_storage_bytes": 691761,
+              "peak_ram_kib": 3894.876,
+              "proof_verify_ms": 35999.029,
+              "settlement_wall_ms": 86083.421
+            },
+            "l1_max_vsize": 65436,
+            "l1_min_vsize": 146,
+            "l1_negative_controls_rejected": 7,
+            "l1_total_vsize": 68292,
+            "l1_total_weight_wu": 273153,
+            "l1_tx_count": 7,
+            "negative_controls_rejected_total": 11,
+            "sdk_proof_negative_controls_rejected": 4,
+            "special_conformance": {
+              "coop_csv_settlement_vsize": 205,
+              "shrincs_equiv_slash_vsize": 65436,
+              "skewed_settlement_cb_bytes": 65,
+              "statement_v0_bytes": 304
+            },
+            "status": "PASS"
+          },
+          "operation_classification": {
+            "applicable_unsupported_gates": [
+              "UNSUP-01",
+              "UNSUP-02",
+              "UNSUP-03",
+              "UNSUP-04",
+              "UNSUP-05",
+              "UNSUP-06",
+              "UNSUP-08"
+            ],
+            "counts_by_class": {
+              "SHRINCS-native": 3,
+              "classical-required": 5,
+              "hybrid": 4,
+              "unsupported": 7
+            },
+            "implemented_total": 12,
+            "operations": [
+              {
+                "auth_class": "SHRINCS-native",
+                "blocker_code": "NONE",
+                "consensus_assumptions": [],
+                "mechanism": "Pure SHA-256 domain-separated Merkle inclusion proof and conservation verifier for UTXORef V1 sweep payouts.",
+                "name": "UTXORef V1 Payout Merkle Proof & Anti-Double-Claim Sweep Verifier",
+                "op_id": "UTXOREF-V1-01",
+                "source_symbol": "protocols/utxoref/types_v1.py::verify_sweep"
+              },
+              {
+                "auth_class": "SHRINCS-native",
+                "blocker_code": "NONE",
+                "consensus_assumptions": [
+                  "CA-SIGNER-FRESHNESS-NV-BOUNDARY",
+                  "CA-WOTS-2R-MULTITARGET-FLOOR"
+                ],
+                "mechanism": "Per-outpoint DurableStateWAL + upstream-verified SHRINCS stateful checkpoint signing (CONTRACT_BITVM_600 / WALLET_SINGLE_UTXO_600), ShrincsStateBatchV1 lineage, SHA-256 V2 commitment, and 304 B SettlementStatementV0.",
+                "name": "Outpoint-Scoped SHRINCS Checkpoint Signer, Verifier, Commitment & 304 B Statement",
+                "op_id": "UTXOREF-V2-01",
+                "source_symbol": "protocols/utxoref/checkpoint_v2.py::OutpointScopedUtxoRefSigner.sign_state_checkpoint"
+              },
+              {
+                "auth_class": "SHRINCS-native",
+                "blocker_code": "NONE",
+                "consensus_assumptions": [],
+                "mechanism": "Pure SHA-256 BitVM wire bit-commitments, BVM-1 bound-predicate trace verification, secret-safe public trace auditing, and OP_RETURN trace commitment script.",
+                "name": "UTXORef V2 SHA-256 BitVM Wire Secrets, Public Trace Verification & Watcher Fraud Detection",
+                "op_id": "UTXOREF-BVM-01",
+                "source_symbol": "protocols/utxoref/bitvm_graph.py::verify_public_trace_v2"
+              },
+              {
+                "auth_class": "hybrid",
+                "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP342-TAPSCRIPT-LIMITS",
+                  "CA-MISSING-COVENANTS"
+                ],
+                "mechanism": "Verifies SHA-256 wire bit preimages proving an invalid BVM-1 gate or input-binding row AND authenticates challenger payout via <challenger_xonly> OP_CHECKSIG (186-244 vB mined).",
+                "name": "UTXORef V2 Gate/Input Reveal Disprove Tapscript (SHA-256 Preimages + Challenger Schnorr)",
+                "op_id": "UTXOREF-BVM-02",
+                "source_symbol": "protocols/utxoref/bitvm_graph.py::build_reveal_disprove_script"
+              },
+              {
+                "auth_class": "hybrid",
+                "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP342-TAPSCRIPT-LIMITS",
+                  "CA-MISSING-COVENANTS"
+                ],
+                "mechanism": "Verifies both SHA-256 preimages (bit=0 and bit=1) for a single equivocated BitVM wire AND enforces <challenger_xonly> OP_CHECKSIG (235 vB mined).",
+                "name": "UTXORef V2 Wire Equivocation Disprove Tapscript (Dual SHA-256 + Challenger Schnorr)",
+                "op_id": "UTXOREF-BVM-03",
+                "source_symbol": "protocols/utxoref/bitvm_graph.py::build_wire_equivocation_script"
+              },
+              {
+                "auth_class": "hybrid",
+                "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP341-KEYPATH-CRQC",
+                  "CA-BIP342-TAPSCRIPT-LIMITS",
+                  "CA-BIP68-CSV",
+                  "CA-MISSING-BIP360-P2MR",
+                  "CA-MISSING-COVENANTS"
+                ],
+                "mechanism": "NUMS BIP-341 assertion TapTree combining 2-of-2 Schnorr coop settlement, CSV recovery, hybrid gate/wire disproves, and permissionless 65,437 vB DISPROVE_SHRINCS_EQUIVOCATION.",
+                "name": "UTXORef V2 Skewed Assertion TapTree, Graph Builder & Disprove Spend Builder",
+                "op_id": "UTXOREF-BVM-04",
+                "source_symbol": "protocols/utxoref/bitvm_graph.py::build_bitvm_assertion_template_v2"
+              },
+              {
+                "auth_class": "classical-required",
+                "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+                "consensus_assumptions": [
+                  "CA-BIP341-KEYPATH-CRQC",
+                  "CA-MISSING-BIP360-P2MR"
+                ],
+                "mechanism": "Deterministically derives secp256k1 x-only NUMS internal keys via SHA-256 try-and-increment on-curve lift_x for BIP-341 Taproot outputs.",
+                "name": "UTXORef V2 Hash-to-Curve secp256k1 NUMS Internal Key Derivation",
+                "op_id": "UTXOREF-BVM-05",
+                "source_symbol": "protocols/utxoref/bitvm_graph.py::derive_assertion_nums_xonly"
+              },
+              {
+                "auth_class": "classical-required",
+                "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-MISSING-OP-CHECKSHRINCS"
+                ],
+                "mechanism": "<operator_xonly> OP_CHECKSIGVERIFY <challenger_xonly> OP_CHECKSIG for mutual settlement.",
+                "name": "UTXORef V2 Cooperative 2-of-2 Schnorr Settlement Tapscript Leaf (205 vB)",
+                "op_id": "UTXOREF-BVM-06",
+                "source_symbol": "protocols/utxoref/bitvm_graph.py::build_cooperative_settlement_script"
+              },
+              {
+                "auth_class": "classical-required",
+                "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP68-CSV",
+                  "CA-MISSING-OP-CHECKSHRINCS"
+                ],
+                "mechanism": "<csv_blocks> OP_CHECKSEQUENCEVERIFY OP_DROP <recovery_xonly> OP_CHECKSIG.",
+                "name": "UTXORef V2 Emergency Recovery CSV + Schnorr Tapscript Leaf (146 vB)",
+                "op_id": "UTXOREF-BVM-07",
+                "source_symbol": "protocols/utxoref/bitvm_graph.py::build_emergency_recovery_script"
+              },
+              {
+                "auth_class": "classical-required",
+                "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-MISSING-COVENANTS"
+                ],
+                "mechanism": "Two-round BIP-340 Schnorr presigning ceremony binding settlement transaction outputs prior to assertion funding.",
+                "name": "UTXORef V2 BVM-4 Bilateral Schnorr Presigning Ceremony (Challenger + Operator)",
+                "op_id": "UTXOREF-BVM-08",
+                "source_symbol": "protocols/utxoref/bitvm_graph.py::challenger_sign_assertion_graph_v2"
+              },
+              {
+                "auth_class": "classical-required",
+                "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP341-KEYPATH-CRQC",
+                  "CA-BIP68-CSV",
+                  "CA-MISSING-BIP360-P2MR",
+                  "CA-MISSING-OP-CHECKSHRINCS"
+                ],
+                "mechanism": "NUMS BIP-341 Taproot vault with Schnorr guardian spend (170 vB) and CSV + Schnorr emergency recovery (146 vB).",
+                "name": "UTXORef V2 TaprootReserveVault Template & On-Chain Verification (Guardian + Recovery)",
+                "op_id": "UTXOREF-BVM-09",
+                "source_symbol": "protocols/utxoref/bitvm_graph.py::build_reserve_vault_template"
+              },
+              {
+                "auth_class": "hybrid",
+                "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+                "consensus_assumptions": [
+                  "CA-BIP340-SCHNORR",
+                  "CA-BIP341-KEYPATH-CRQC",
+                  "CA-CORE31-MEMPOOL-STANDARDNESS",
+                  "CA-BIP68-CSV",
+                  "CA-MISSING-COVENANTS"
+                ],
+                "mechanism": "Executes live Core 31.1 cooperative settlement (205 vB), gate/input/wire fraud slashes (186-244 vB), 65,437 vB SHRINCS equivocation slash, and TaprootReserveVault guardian/recovery spends.",
+                "name": "Live Core 31.1 UTXORef V2 Regtest Suite (17 Tx Checks)",
+                "op_id": "UTXOREF-REG-01",
+                "source_symbol": "protocols/utxoref/regtest_runner.py::run_utxoref_regtest_suite"
+              }
+            ],
+            "primary_blocker_counts_implemented": {
+              "BIP340_SCHNORR_AUTH_REQUIRED": 5,
+              "BIP341_KEYPATH_CRQC_RESIDUAL": 3,
+              "NONE": 3,
+              "NO_COVENANT_PRESIGNING_REQUIRED": 1
+            },
+            "shares_of_implemented_pct": {
+              "SHRINCS-native": 25.0,
+              "classical-required": 41.67,
+              "hybrid": 33.33
+            },
+            "shares_of_total_pct": {
+              "SHRINCS-native": 15.79,
+              "classical-required": 26.32,
+              "hybrid": 21.05,
+              "unsupported": 36.84
+            },
+            "total_including_unsupported": 19
+          },
+          "overall_conformant": true,
+          "proof_admission_gate_conformance": {
+            "backends_used": [
+              "WhirProofBackend",
+              "BitVmProofBackend"
+            ],
+            "cold_replay_verified": true,
+            "johnson_bound_l1_interactive_bits": 100.0,
+            "meets_strict_100b_floor": true,
+            "profiles_used": [
+              "spartan_whir_control_direct",
+              "whir_pow_multiround_v6_f22_p8",
+              "bitvm2_compacted_240_wots32"
+            ],
+            "proof_backend_modes_used": [
+              "whir_control_spartan",
+              "whir_multiround_pow",
+              "bitvm2_dispute_dag"
+            ],
+            "proof_bytes": 316005,
+            "untweaked_wots_16b_rejected": true,
+            "wots_chain_bytes": 32
+          },
+          "protocol_id": "utxoref",
+          "residual_classical_security_assumptions": {
+            "a_bip341_keypath_crqc_residual": {
+              "assumption_id": "CA-BIP341-KEYPATH-CRQC",
+              "demonstrated_live_vsize_vb": 111,
+              "demonstrated_live_weight_wu": 444,
+              "detail": "CRQC-bypassable: Shor's algorithm extracts d_Q = dlog_G(Q) directly from the published output key Q (111 vB key-path bypass executed natively in SHRINCVM-05, SHRINCVM-06, rubin_state, and whir_verifier).",
+              "formula": "Q = P + H_TapTweak(P || m) * G",
+              "present": true,
+              "primary_blocker_ops": 3,
+              "retired_by": "Tier 1 (BIP-360 P2MR)",
+              "total_affected_ops": 4
+            },
+            "b_bip340_schnorr_l1_spend_dependency": {
+              "affected_l1_paths": "Cooperative 2-of-2 CSV(6) settlement, challenger-signed gate/input/wire disproves, emergency CSV(20) recovery, and TaprootReserveVault operator+guardian/recovery leaves.",
+              "assumption_id": "CA-BIP340-SCHNORR",
+              "present": true,
+              "primary_blocker_ops": 5,
+              "retired_by": "Tier 2 (+ BIP-363 OP_CHECKSHRINCS)",
+              "total_affected_ops": 8
+            },
+            "c_covenantless_presigning_setup_dependency": {
+              "assumption_id": "CA-MISSING-COVENANTS",
+              "present": true,
+              "primary_blocker_ops": 1,
+              "retired_by": "Tier 1 (OP_CTV / OP_TEMPLATEHASH)",
+              "setup_ceremonies": "BVM-4 bilateral challenger+operator Schnorr presigning ceremony over assertion/settlement graph outputs (UTXOREF-BVM-08) and NUMS reserve-vault spending templates.",
+              "total_affected_ops": 5
+            },
+            "d_offchain_whir_vs_l1_consensus_boundary": {
+              "l1_actually_enforces": "Skewed NUMS assertion TapTree depth-1 CSV(6) settlement (205 vB), SHA-256 gate-fraud (244 vB) & input-fraud (186 vB) disproves, TaprootReserveVault guardian spend (170 vB), CSV(20) emergency recovery (146 vB), and 64-round u4 SHA-256 SHRINCS equivocation slash (65,436 vB < 100 kvB).",
+              "offchain_whir_modes": [
+                "whir_control_spartan",
+                "whir_multiround_pow"
+              ],
+              "open_gate_id": "UNSUP-05",
+              "stock_consensus_verifies_whir_proof": false
+            },
+            "e_hardware_monotonic_nv_boundary": {
+              "hardware_monotonic_nv_qualified": false,
+              "open_gate_id": "UNSUP-06",
+              "residual_threat": "State-rollback vulnerability (orthogonal to CRQC): whole-disk VM/snapshot clones without an external monotonic hardware counter or authenticated quorum can induce leaf reuse (reproduced in SHRINCVM-01/06 negative controls).",
+              "software_mitigations": "DurableStateWAL fsync + O_CREAT|O_EXCL, AppWal hash-chain + vm_checkpoint.json, DurableDaStore byte-for-byte startup SHA-256 verification (SVC6), 3-site authenticated quorum, 596 B crash-reserve escalation, and on-chain ~65.4 kvB DISPROVE_SHRINCS_EQUIVOCATION bond slash."
+            },
+            "f_soft_fork_unlock_deltas": {
+              "baseline_core31": {
+                "implemented_ops": 12,
+                "native_ops": 3,
+                "native_share_pct": 25.0
+              },
+              "tier1_bip360_p2mr_plus_covenants": {
+                "keypath_blockers_retired": 3,
+                "post_tier1_pq_covenant_ops": 7,
+                "post_tier1_share_pct": 58.33,
+                "presigning_blockers_retired": 1,
+                "remaining_direct_schnorr_blockers": 5,
+                "soft_forks": [
+                  "BIP-360 P2MR",
+                  "OP_CTV / OP_TEMPLATEHASH"
+                ],
+                "total_blockers_retired": 4,
+                "unlock_delta_pp": 33.33
+              },
+              "tier2_plus_bip363_op_checkshrincs": {
+                "cumulative_delta_from_baseline_pp": 75.0,
+                "post_tier2_native_ops": 12,
+                "post_tier2_share_pct": 100.0,
+                "remaining_non_softfork_gates": [
+                  "UNSUP-04",
+                  "UNSUP-05",
+                  "UNSUP-06",
+                  "UNSUP-08"
+                ],
+                "schnorr_blockers_retired": 5,
+                "soft_forks": [
+                  "BIP-360 P2MR",
+                  "OP_CTV / OP_TEMPLATEHASH",
+                  "BIP-363 OP_CHECKSHRINCS"
+                ],
+                "unlock_delta_pp": 41.67
+              }
+            }
+          },
+          "sdk_core_vm_conformance": {
+            "boundary_flags": {
+              "custody_authorized": false,
+              "mainnet_allowed": false,
+              "stock_consensus_verifies_whir_proof": false,
+              "testnet4_deployment_approved": false
+            },
+            "crash_reserve_escalation_exercised_live": false,
+            "crash_reserve_escalation_supported_by_vm": true,
+            "da_integrity_fail_closed": true,
+            "invariants_all_9_enforced": true,
+            "invariants_enforced_count": 9,
+            "optional_schema_fields": [
+              "fraud_kind",
+              "proof_backend",
+              "statement_v0_bytes",
+              "statement_v0_digest_hex",
+              "vault_binding_hash_hex",
+              "whir_proof_sha256"
+            ],
+            "required_schema_fields": [
+              "body_hash_hex",
+              "epoch_id",
+              "freshness_age_blocks",
+              "max_age_blocks",
+              "payout_total_sat"
+            ],
+            "shrinx_sig_bytes_range": {
+              "all_under_600_bytes": true,
+              "all_upstream_verified": true,
+              "count": 3,
+              "max": 564,
+              "min": 564
+            },
+            "transition_handler_protocol_ok": true,
+            "typed_state_schema_version": 1
+          }
+        }
+      },
+      "apps_count": 5,
+      "apps_evaluated": [
+        "rubin_state",
+        "ark",
+        "utxoref",
+        "ln_settlement",
+        "lightninger_beta"
+      ],
+      "passed": true,
+      "repo_105_path_inventory_cross_check": {
+        "ast_verification_passed": true,
+        "counts_by_class": {
+          "SHRINCS-native": 43,
+          "classical-required": 23,
+          "hybrid": 30,
+          "unsupported": 9
+        },
+        "total_paths": 105
+      }
+    },
+    "prior_bundles_and_campaign_receipts": {
+      "fetch_core31_check": {
+        "errors": [],
+        "local_provisioned_binary_verified": true,
+        "ok": true,
+        "version": "31.1.0",
+        "version_int": 310100
+      },
+      "offline_replay_py": {
+        "cases_passed": 34,
+        "cases_total": 34,
+        "matched_files": {
+          "research/shrincvm01/results/authority.json": true,
+          "research/shrincvm01/results/dispute.json": true,
+          "research/shrincvm01/results/resources.json": true,
+          "research/shrincvm01/results/summary.json": true
+        },
+        "ok": true
+      },
+      "passed": true,
+      "prior_bundles": {
+        "bundles": [
+          {
+            "archive": "research/shrincvm01/bundle/shrincvm01-replay.zip",
+            "bundle_id": "bundle01",
+            "errors": [],
+            "files_manifested": 36,
+            "mode": "verify_archive",
+            "ok": true,
+            "sha256": "d840f39764d2c8f81c148b0301a56456b99585d4008c065d317e0b0c475c9888"
+          },
+          {
+            "archive": "research/shrincvm02/bundle/shrincvm02-replay.zip",
+            "bundle_id": "bundle02",
+            "errors": [],
+            "files_manifested": 57,
+            "mode": "verify_archive",
+            "ok": true,
+            "sha256": "d3c3f877dbd4e51ab3a05c94d522a7c922db18d141a5609af76c13429f7dd618"
+          },
+          {
+            "archive": "research/shrincvm05/bundle/shrincvm05-replay.zip",
+            "bundle_id": "bundle05",
+            "errors": [],
+            "files_manifested": 28,
+            "mode": "check_tree",
+            "ok": true,
+            "sha256": "94fa7a8295fe305575bcf5a8b184c3938a6a91b4242295f95a2ba373b5f30288"
+          },
+          {
+            "archive": "research/shrincvm06/bundle/shrincvm06-replay.zip",
+            "bundle_id": "bundle06",
+            "errors": [],
+            "files_manifested": 28,
+            "mode": "check_tree",
+            "ok": true,
+            "sha256": "24b67498e0e6ce84cd3326b39a53fa79f076769f2f555fe2183929545ec67734"
+          },
+          {
+            "archive": "research/shrincvm07/bundle/shrincvm07-replay.zip",
+            "bundle_id": "bundle07",
+            "errors": [],
+            "files_manifested": 51,
+            "mode": "verify_archive",
+            "ok": true,
+            "sha256": "cc01367c73d5366877249c2256ee901b06a3f54784b3281d85202013328ae531"
+          },
+          {
+            "archive": "research/shrincvm08/bundle/shrincvm08-replay.zip",
+            "bundle_id": "bundle08",
+            "errors": [],
+            "files_manifested": 37,
+            "mode": "check_tree",
+            "ok": true,
+            "sha256": "444f1311f499c68391889da45893b4f1f5eb8af3e114dd9988480c4df12fbecb"
+          }
+        ],
+        "bundles_total": 6,
+        "bundles_verified": 6,
+        "ok": true
+      },
+      "sdk_campaign_receipts": {
+        "ok": true,
+        "receipts_total": 3,
+        "receipts_verified": 3,
+        "sdk_applications_regtest": {
+          "errors": [],
+          "ok": true,
+          "overall_summary": {
+            "all_shrinx_sigs_under_600_bytes": true,
+            "all_upstream_shrincs_verified": true,
+            "apps_passed": 5,
+            "apps_total": 5,
+            "bip341_111vb_residual_control_mined": true,
+            "lightninger_beta01_controls_passed": 17,
+            "lightninger_beta01_controls_total": 17,
+            "total_l1_negative_controls_rejected": 33,
+            "total_negative_controls_rejected": 59,
+            "total_positive_l1_txs_mined": 47,
+            "total_sdk_proof_negative_controls_rejected": 26
+          },
+          "path": "research/shrincvm09/results/sdk_applications_regtest.json",
+          "scrub_leaks": 0,
+          "sha256": "1550e36cddecff6c7e144604166d33906684d098c4ff1e0b51d391e478d12225"
+        },
+        "sdk_core_vm": {
+          "errors": [],
+          "ok": true,
+          "path": "research/shrincvm09/results/sdk_core_vm.json",
+          "sha256": "b2aa41ccc0ba1ce5233ed21bdf3d4ecaed12bde3cea8542479896682ad3b01da"
+        },
+        "sdk_proof_backend": {
+          "errors": [],
+          "ok": true,
+          "path": "research/shrincvm09/results/sdk_proof_backend.json",
+          "sha256": "fff36ffc13941c42a7e2a788fb6a1fd7b704444d53883bf97bfea1c8521e1233"
+        }
+      }
+    },
+    "schema_version": 1,
+    "status": "PASS_SHRINCVM09_SDK_ASSURANCE",
+    "summary": {
+      "all_five_apps_conformant": true,
+      "all_gates_passed": true,
+      "apps_evaluated_count": 5,
+      "ci_zero_suppression_verified": true,
+      "custody_authorized": false,
+      "five_app_counts_by_class_implemented": {
+        "SHRINCS-native": 15,
+        "classical-required": 21,
+        "hybrid": 26
+      },
+      "five_app_implemented_operations_total": 62,
+      "five_app_tier1_blockers_retired": 23,
+      "five_app_tier1_post_share_pct": 61.29,
+      "five_app_tier2_blockers_retired": 24,
+      "five_app_tier2_post_share_pct": 100.0,
+      "lightninger_beta01_controls_passed": 17,
+      "lightninger_beta01_controls_total": 17,
+      "local_core31_pin_verified": true,
+      "mainnet_allowed": false,
+      "offline_replay_cases_passed": 34,
+      "offline_replay_cases_total": 34,
+      "overclaim_and_trap_findings_count": 0,
+      "prior_frozen_bundles_total": 6,
+      "prior_frozen_bundles_verified": 6,
+      "repo_105_path_ast_verified": true,
+      "scrub_violations_count": 0,
+      "sdk_campaign_receipts_total": 3,
+      "sdk_campaign_receipts_verified": 3,
+      "stock_consensus_verifies_whir_proof": false,
+      "testnet4_deployment_approved": false,
+      "wt3_negative_controls_rejected": 59,
+      "wt3_positive_l1_txs_mined": 47
+    }
+  },
+  "live_regtest_integration_execution": {
+    "bip341_residual_control": {
+      "block_accepted": true,
+      "txid": "6a7711cd00dd11d6a0ac8a08991f96e00c0155138af65b0b1700caf4dfd7d08e",
+      "vsize_vb": 111,
+      "weight_wu": 444
+    },
+    "core_pin": {
+      "bitcoind_sha256": "f79eeb94e1379986df9f7be4c78c8fc8e18dc9be64a31cbaa8acad249d3db77a",
+      "connections_after": 0,
+      "connections_before": 0,
+      "networkactive_after": false,
+      "networkactive_before": false,
+      "rpc_port": 19322,
+      "version": "31.1",
+      "version_int": 310100
+    },
+    "cross_app_equivocation_slash": {
+      "assert_txid": "7d964db997b1bb586d6e761d56c810ab82d34a67ed361d84d598cf355cca31e4",
+      "assert_vsize_vb": 1905,
+      "chain_index": 1,
+      "cross_domain": true,
+      "domain_a": "SHRINCVM:v8:ark:asp:regtest:int09-ark",
+      "domain_b": "SHRINCVM:v8:ln_dlc:rogue_cross_app_reuse:regtest:int09-cross-domain-equiv",
+      "forged_preimage_reject_reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)",
+      "slash_txid": "9a17dde1385bb2499dab6fe449e7001b448ab07614d5e441e14843fcbc2a5338",
+      "slash_under_100kvb": true,
+      "slash_vsize_vb": 65414,
+      "slash_weight_wu": 261655,
+      "step_prev": 9
+    },
+    "cross_app_vm": {
+      "all_sigs_under_600_bytes": true,
+      "all_upstream_verified": true,
+      "apps_hosted": [
+        "rubin_state",
+        "ark",
+        "utxoref",
+        "ln_settlement",
+        "lightninger_beta"
+      ],
+      "batch_committed_count": 5,
+      "batch_final_root_hex": "1e2898abcbcb3cb93be43535f17ee5334494eb7e6465241d7bb67262c394adaf",
+      "batch_initial_root_hex": "03dc20c14333f03c8d0e7aaf464814da83f143da77efcc107aef9490781cf252",
+      "batch_merkle_root_hex": "dbe560b597e9eab2bec2d455624784b1540b79caae6aa34a3285863360406d21",
+      "da_blobs_verified": 10,
+      "domain_wires": {
+        "ark": "SHRINCVM:v8:ark:asp:regtest:int09-ark",
+        "lightninger_beta": "SHRINCVM:v8:whir:batch_operator:regtest:int09-beta",
+        "ln_settlement": "SHRINCVM:v8:ln_dlc:channel_long:regtest:int09-ln",
+        "rubin_state": "SHRINCVM:v8:rubin_state:state_operator:regtest:int09-rubin",
+        "utxoref": "SHRINCVM:v8:utxoref:checkpoint_signer:regtest:int09-utxoref"
+      },
+      "protocol_ids": {
+        "ark": "ark",
+        "lightninger_beta": "whir",
+        "ln_settlement": "ln_dlc",
+        "rubin_state": "rubin_state",
+        "utxoref": "utxoref"
+      },
+      "transitions": {
+        "ark": {
+          "domain_wire": "SHRINCVM:v8:ark:asp:regtest:int09-ark",
+          "envelope_sha256": "fc7200272cdbfa0092ae07e6de790d6fb5359c136bdd1b1ac241ffbcfa37cdac",
+          "epoch": 2,
+          "protocol_id": "ark",
+          "signature_bytes": 564,
+          "slot": 0,
+          "tier": "primary",
+          "upstream_verified": true
+        },
+        "lightninger_beta": {
+          "domain_wire": "SHRINCVM:v8:whir:batch_operator:regtest:int09-beta",
+          "envelope_sha256": "31d2ed0107448fcdbc9af5cf176faf044101ecaa6d69d1bdec0f94078eb6b3e1",
+          "epoch": 5,
+          "protocol_id": "whir",
+          "signature_bytes": 564,
+          "slot": 0,
+          "tier": "primary",
+          "upstream_verified": true
+        },
+        "ln_settlement": {
+          "domain_wire": "SHRINCVM:v8:ln_dlc:channel_long:regtest:int09-ln",
+          "envelope_sha256": "fd23bf7d81be26ca97ae5b3a2e387ff821409016065b0f00542e0847d9f504f3",
+          "epoch": 4,
+          "protocol_id": "ln_dlc",
+          "signature_bytes": 564,
+          "slot": 0,
+          "tier": "primary",
+          "upstream_verified": true
+        },
+        "rubin_state": {
+          "domain_wire": "SHRINCVM:v8:rubin_state:state_operator:regtest:int09-rubin",
+          "envelope_sha256": "04859cfc35a55dc1a8fe0ab71ee44b5ff34bb722d34b2270ee4241c7a585f213",
+          "epoch": 1,
+          "protocol_id": "rubin_state",
+          "signature_bytes": 564,
+          "slot": 0,
+          "tier": "primary",
+          "upstream_verified": true
+        },
+        "utxoref": {
+          "domain_wire": "SHRINCVM:v8:utxoref:checkpoint_signer:regtest:int09-utxoref",
+          "envelope_sha256": "c62b3c7a9ea8b697b76256b29fad79379216e42f0c2be455623572c361327cd6",
+          "epoch": 3,
+          "protocol_id": "utxoref",
+          "signature_bytes": 564,
+          "slot": 0,
+          "tier": "primary",
+          "upstream_verified": true
+        }
+      }
+    },
+    "deterministic_consensus_invariants": {
+      "bip341_residual_block_accepted": true,
+      "bip341_residual_vsize_vb": 111,
+      "bip341_residual_weight_wu": 444,
+      "core_version_int": 310100,
+      "cross_app_all_sigs_under_600b": true,
+      "cross_app_all_upstream_verified": true,
+      "cross_app_batch_audit_ok": true,
+      "cross_app_da_blobs_verified_ok": true,
+      "cross_app_distinct_domains": 5,
+      "cross_app_distinct_protocols": 5,
+      "cross_app_equivocation_cross_domain": true,
+      "cross_app_equivocation_detected": true,
+      "cross_app_equivocation_domains": [
+        "SHRINCVM:v8:ark:asp:regtest:int09-ark",
+        "SHRINCVM:v8:ln_dlc:rogue_cross_app_reuse:regtest:int09-cross-domain-equiv"
+      ],
+      "cross_app_handlers_hosted": 5,
+      "cross_app_transitions_committed": 5,
+      "equivocation_slash_under_100kvb": true,
+      "forged_slash_preimage_rejected": true,
+      "negative_controls_rejected": 2,
+      "offline_isolated": true,
+      "positive_txs_mined": 4,
+      "premature_csv_rejected": true,
+      "rpc_port": 19322,
+      "take_control_block_bytes": 65,
+      "take_depth": 1,
+      "take_vsize_vb": 137,
+      "taptree_certificate_status": "CERTIFIED_ALL_LEAVES_WITHIN_CORE31_BOUNDS",
+      "total_tx_checks": 6
+    },
+    "evidence_class": "executed",
+    "settlement_take_depth1": {
+      "control_block_bytes": 65,
+      "premature_csv_reject_reason": "non-BIP68-final",
+      "take_txid": "a81c8e185af020931286f8de7641468a749b84e708c58cdac0d24a23cac14934",
+      "take_vsize_vb": 137,
+      "take_weight_wu": 548
+    },
+    "status": "PASS_LIVE_CROSS_APP_CORE31_INTEGRATION",
+    "transactions": [
+      {
+        "height_before": 121,
+        "id": "ASSURANCE_CTRL_PREMATURE_CSV_TAKE",
+        "mempool_allowed": false,
+        "mempool_reject_reason": "non-BIP68-final",
+        "total_bytes": 266,
+        "txid": "a81c8e185af020931286f8de7641468a749b84e708c58cdac0d24a23cac14934",
+        "vsize": 137,
+        "weight": 548,
+        "wtxid": "f5ed77ed92d36e720f95faf1ed4580554b6e05f5ec0ec16504d0b6fb99a03634"
+      },
+      {
+        "block_accepted": true,
+        "block_height": 127,
+        "height_before": 126,
+        "id": "ASSURANCE_DEPTH1_TAKE_SETTLE_MINED",
+        "mempool_allowed": true,
+        "mempool_reject_reason": null,
+        "total_bytes": 266,
+        "txid": "a81c8e185af020931286f8de7641468a749b84e708c58cdac0d24a23cac14934",
+        "vsize": 137,
+        "weight": 548,
+        "wtxid": "f5ed77ed92d36e720f95faf1ed4580554b6e05f5ec0ec16504d0b6fb99a03634"
+      },
+      {
+        "block_accepted": true,
+        "block_height": 129,
+        "height_before": 128,
+        "id": "ASSURANCE_CROSS_APP_EQUIV_ASSERT_MINED",
+        "mempool_allowed": true,
+        "mempool_reject_reason": null,
+        "total_bytes": 7337,
+        "txid": "7d964db997b1bb586d6e761d56c810ab82d34a67ed361d84d598cf355cca31e4",
+        "vsize": 1905,
+        "weight": 7619,
+        "wtxid": "75592c70ffa0ff51f779a948bd6e686e02db5311300e3b5e52be262dd10ca7f5"
+      },
+      {
+        "height_before": 129,
+        "id": "ASSURANCE_CTRL_FORGED_EQUIV_PREIMAGE",
+        "mempool_allowed": false,
+        "mempool_reject_reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)",
+        "total_bytes": 261372,
+        "txid": "9a17dde1385bb2499dab6fe449e7001b448ab07614d5e441e14843fcbc2a5338",
+        "vsize": 65414,
+        "weight": 261654,
+        "wtxid": "728726cd5a00471c12606bd1087b6fe18bcb741d0b096c5a3eaa010d71f6dfbd"
+      },
+      {
+        "block_accepted": true,
+        "block_height": 130,
+        "height_before": 129,
+        "id": "ASSURANCE_CROSS_APP_EQUIV_SLASH_MINED",
+        "mempool_allowed": true,
+        "mempool_reject_reason": null,
+        "total_bytes": 261373,
+        "txid": "9a17dde1385bb2499dab6fe449e7001b448ab07614d5e441e14843fcbc2a5338",
+        "vsize": 65414,
+        "weight": 261655,
+        "wtxid": "e9ba4a8f3d9b186bb824bf5beb09dbee99ae6a9c2ff3a73625f60e180bf78455"
+      },
+      {
+        "block_accepted": true,
+        "block_height": 132,
+        "height_before": 131,
+        "id": "ASSURANCE_CTRL_BIP341_KEYPATH_RESIDUAL_BYPASS",
+        "mempool_allowed": true,
+        "mempool_reject_reason": null,
+        "total_bytes": 162,
+        "txid": "6a7711cd00dd11d6a0ac8a08991f96e00c0155138af65b0b1700caf4dfd7d08e",
+        "vsize": 111,
+        "weight": 444,
+        "wtxid": "27c0de74b0f896914d85bad3fb6576a437298716eef9465a275e5bb75201212e"
+      }
+    ]
+  },
+  "module": "wt4_sdk_assurance_ci_and_classical_quantification",
+  "schema_version": 1,
+  "status": "PASS_SHRINCVM09_SDK_ASSURANCE"
+}
