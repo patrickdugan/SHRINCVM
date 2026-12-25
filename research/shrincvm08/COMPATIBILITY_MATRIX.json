@@ -1,0 +1,91 @@
+{
+  "campaign": "SHRINCVM-08",
+  "baseline_commit": "22a7b65201477dabf6bcc587bf8e92be780b0922",
+  "integration_branch": "research/shrincvm-08-unified-qualification",
+  "frozen_bundles": {
+    "bundle01": "d840f39764d2c8f81c148b0301a56456b99585d4008c065d317e0b0c475c9888",
+    "bundle02": "d3c3f877dbd4e51ab3a05c94d522a7c922db18d141a5609af76c13429f7dd618",
+    "bundle05": "94fa7a8295fe305575bcf5a8b184c3938a6a91b4242295f95a2ba373b5f30288",
+    "bundle06": "24b67498e0e6ce84cd3326b39a53fa79f076769f2f555fe2183929545ec67734",
+    "bundle07": "cc01367c73d5366877249c2256ee901b06a3f54784b3281d85202013328ae531"
+  },
+  "checkpoints": [],
+  "modules": {
+    "wt1_authorization_inventory": {
+      "wave": 1,
+      "worktree_branch": "shrincvm08/wt1-inventory",
+      "depends_on": ["baseline_22a7b652"],
+      "owned_outputs": [
+        "unified/inventory.py",
+        "research/shrincvm08/AUTHORIZATION_INVENTORY.md",
+        "research/shrincvm08/results/authorization_inventory.json",
+        "tests/test_shrincvm08_inventory.py"
+      ],
+      "status": "PENDING",
+      "qualified_commit": null
+    },
+    "wt2_unified_lifecycle": {
+      "wave": 1,
+      "worktree_branch": "shrincvm08/wt2-lifecycle",
+      "depends_on": ["baseline_22a7b652"],
+      "owned_outputs": [
+        "unified/errors.py",
+        "unified/domain.py",
+        "unified/lifecycle.py",
+        "unified/README.md",
+        "research/shrincvm08/results/unified_lifecycle.json",
+        "tests/test_shrincvm08_lifecycle.py"
+      ],
+      "status": "PENDING",
+      "qualified_commit": null
+    },
+    "wt3_protocol_composition": {
+      "wave": 2,
+      "worktree_branch": "shrincvm08/wt3-composition",
+      "depends_on": ["wt1_authorization_inventory", "wt2_unified_lifecycle"],
+      "owned_outputs": [
+        "unified/adapters.py",
+        "unified/journey.py",
+        "unified/demo.py",
+        "research/shrincvm08/results/unified_journey_regtest.json",
+        "tests/test_shrincvm08_composition.py"
+      ],
+      "status": "PENDING",
+      "qualified_commit": null
+    },
+    "wt4_proof_economics": {
+      "wave": 2,
+      "worktree_branch": "shrincvm08/wt4-economics",
+      "depends_on": ["wt1_authorization_inventory", "wt2_unified_lifecycle"],
+      "owned_outputs": [
+        "unified/benchmarks.py",
+        "research/shrincvm08/run_benchmarks.py",
+        "research/shrincvm08/BENCHMARK_FRONTIER.md",
+        "research/shrincvm08/results/proof_economics.json",
+        "tests/test_shrincvm08_economics.py"
+      ],
+      "status": "PENDING",
+      "qualified_commit": null
+    },
+    "wt5_independent_assurance": {
+      "wave": 3,
+      "worktree_branch": "shrincvm08/wt5-assurance",
+      "depends_on": [
+        "wt1_authorization_inventory",
+        "wt2_unified_lifecycle",
+        "wt3_protocol_composition",
+        "wt4_proof_economics"
+      ],
+      "owned_outputs": [
+        "tools/fetch_core31.py",
+        ".github/workflows/curriculum.yml",
+        ".github/workflows/shrincvm08.yml",
+        "research/shrincvm08/ASSURANCE_AUDIT.md",
+        "research/shrincvm08/results/assurance_audit.json",
+        "tests/test_shrincvm08_assurance.py"
+      ],
+      "status": "PENDING",
+      "qualified_commit": null
+    }
+  }
+}
