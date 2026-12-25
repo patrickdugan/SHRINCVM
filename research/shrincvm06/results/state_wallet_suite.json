@@ -1,0 +1,200 @@
+{
+  "asymmetric_profiles": [
+    {
+      "cache_integrity_verified": true,
+      "cached_vs_uncached_speedup_x": 35.44,
+      "description": "Consumer fresh-address wallet: 4 hot leaves (548/564/580/596 B for spend + 3 RBFs) + 16 crash-reserve leaves (660 B).",
+      "max_p2mr_vsize": 282,
+      "max_sig_bytes": 660,
+      "min_p2mr_vsize": 254,
+      "min_sig_bytes": 548,
+      "name": "wallet-single-utxo-600",
+      "param_byte": 1,
+      "primary_leaves": 4,
+      "primary_sig_bytes_range": [
+        548,
+        596
+      ],
+      "profile_id": 1,
+      "reserve_leaves": 16,
+      "reserve_sig_bytes_range": [
+        660,
+        660
+      ],
+      "shape_byte": 2,
+      "tested_slot_signature_bytes": {
+        "0": 548,
+        "1": 564,
+        "19": 660,
+        "3": 596,
+        "4": 660
+      },
+      "total_leaves": 20,
+      "tree_cache_bytes": 624,
+      "upstream_shrincs_verify_all_passed": true
+    },
+    {
+      "cache_integrity_verified": true,
+      "cached_vs_uncached_speedup_x": 17.31,
+      "description": "Per-contract BitVM subtree: 2 primary leaves (564 B) + 8 crash-reserve leaves (596 B); all 10 leaves < 600 B.",
+      "max_p2mr_vsize": 266,
+      "max_sig_bytes": 596,
+      "min_p2mr_vsize": 258,
+      "min_sig_bytes": 564,
+      "name": "contract-bitvm-600",
+      "param_byte": 2,
+      "primary_leaves": 2,
+      "primary_sig_bytes_range": [
+        564,
+        564
+      ],
+      "profile_id": 2,
+      "reserve_leaves": 8,
+      "reserve_sig_bytes_range": [
+        596,
+        596
+      ],
+      "shape_byte": 2,
+      "tested_slot_signature_bytes": {
+        "0": 564,
+        "1": 564,
+        "2": 596,
+        "9": 596
+      },
+      "total_leaves": 10,
+      "tree_cache_bytes": 304,
+      "upstream_shrincs_verify_all_passed": true
+    },
+    {
+      "cache_integrity_verified": true,
+      "cached_vs_uncached_speedup_x": 64.44,
+      "description": "Active multi-spend wallet address: 4 primary leaves (580 B) + 32 crash/RBF reserve leaves (628 B).",
+      "max_p2mr_vsize": 274,
+      "max_sig_bytes": 628,
+      "min_p2mr_vsize": 262,
+      "min_sig_bytes": 580,
+      "name": "wallet-active-600",
+      "param_byte": 3,
+      "primary_leaves": 4,
+      "primary_sig_bytes_range": [
+        580,
+        580
+      ],
+      "profile_id": 3,
+      "reserve_leaves": 32,
+      "reserve_sig_bytes_range": [
+        628,
+        628
+      ],
+      "shape_byte": 2,
+      "tested_slot_signature_bytes": {
+        "0": 580,
+        "1": 580,
+        "3": 580,
+        "35": 628,
+        "4": 628
+      },
+      "total_leaves": 36,
+      "tree_cache_bytes": 1136,
+      "upstream_shrincs_verify_all_passed": true
+    }
+  ],
+  "bds_traversal": {
+    "all_auth_paths_bit_exact": true,
+    "bds_state_bytes": 92,
+    "depth": 4,
+    "full_tree_cache_bytes": 496,
+    "leaves_verified": 16,
+    "max_leaf_computations_per_advance": 3
+  },
+  "campaign": "SHRINCVM-06",
+  "derivation_and_restore": {
+    "adversarial_bxmss_depth24_dos_rejected": true,
+    "forged_op_return_rejected": true,
+    "legacy_spend_forced_stateless_bytes": 5777,
+    "masked_authenticated_op_return_bytes": 44,
+    "post_6conf_stateful_resume_bytes": 548,
+    "restored_receive_blocked_before_6_confs": true,
+    "reverse_lookup_zero_witness_overhead_ok": true
+  },
+  "evidence_class": "executed",
+  "merkle_offload_and_compression": {
+    "counter_compression_10k_compressed_bytes": 52,
+    "counter_compression_10k_raw_bytes": 10000,
+    "counter_compression_ratio": 192.31,
+    "device_nv_storage_bytes": 32,
+    "literal_hashes_in_proof0": 0,
+    "max_keys_supported": 4294967296,
+    "pack_size": 32,
+    "proof0_wire_bytes": 100,
+    "sparse_zero_pointers_in_proof0": 27,
+    "stale_host_proof_rejected": true,
+    "tree_height": 27
+  },
+  "module": "STATE_WALLET_SUITE",
+  "ordered_state_continuity_attacks_caught": {
+    "cross_wallet_substitution": "CROSS_WALLET_SUBSTITUTION",
+    "duplicate_leaf_reuse": "DUPLICATE_LEAF_REUSE_IN_BATCH",
+    "omission": "OMISSION_OR_EXTRA_EDGE",
+    "reordering": "EPOCH_REORDER_OR_GAP",
+    "rollback": "NON_MONOTONIC_OR_ROLLBACK_COUNTER",
+    "root_discontinuity": "STATE_ROOT_DISCONTINUITY"
+  },
+  "psbt_all_or_none": {
+    "partial_psbt_rejected": true,
+    "unsupported_method_rejected_before_burn": true,
+    "valid_bundle_preflight_ok": true
+  },
+  "redundant_quorum": {
+    "resolved_counter_under_1_rollback_and_1_forged_dos": 2,
+    "sites": 3,
+    "stateful_preserved": true,
+    "tampered_sites_rejected": [
+      "remote-cloud"
+    ]
+  },
+  "shrimps_3tier_advisor": {
+    "evidence_class": "derived",
+    "source": "Delving Bitcoin #2355 / Blockstream SHRIMPS (2026-03-27)",
+    "tier1_primary_device": {
+      "scheme": "SHRINCS stateful (WALLET_SINGLE_UTXO_600)",
+      "sig_bytes_range": [
+        548,
+        596
+      ]
+    },
+    "tier2_backup_devices": {
+      "n_dev": 1024,
+      "n_dsig": 1,
+      "per_key_state_bits_per_device": 1,
+      "q10_overrun_security_bits": {
+        "10": 128.0,
+        "11": 128.0,
+        "12": 125.1,
+        "13": 120.4,
+        "14": 115.0,
+        "15": 108.9
+      },
+      "q_s_budget": 1024,
+      "scheme": "SHRIMPS compact path",
+      "sig_bytes": 2708,
+      "sign_compressions_millions": 2.4
+    },
+    "tier3_emergency_fallback": {
+      "scheme": "SHRINCS stateless SLH-DSA (2^40)",
+      "sig_bytes": 5777
+    }
+  },
+  "status": "PASS",
+  "wal_and_crash_controls": {
+    "avoided_stateless_fallback_on_crash": true,
+    "checkpoint_after_crash_seq": 3,
+    "concurrent_lock_blocked": true,
+    "crash_after_reserve_escalated_to_reserve_slot": 2,
+    "cross_contract_reuse_blocked": true,
+    "idempotent_cache_hit": true,
+    "primary_sig_bytes": 564,
+    "reserve_sig_bytes": 596,
+    "stale_checkpoint_rollback_blocked": true
+  }
+}

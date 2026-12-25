@@ -1,0 +1,118 @@
+{
+  "balanced_267_global_max_vsize": 69194,
+  "campaign": "SHRINCVM-06",
+  "compacted_267_leaf_taptree": {
+    "balanced_take_control_block_bytes": 321,
+    "balanced_take_depth": 9,
+    "certificate_status": "CERTIFIED_ALL_LEAVES_WITHIN_CORE31_BOUNDS",
+    "global_max_peak_stack": 725,
+    "global_max_push_bytes": 32,
+    "global_max_worst_case_vsize": 69170,
+    "named_leaves": [
+      {
+        "control_block_bytes": 129,
+        "leaf_name": "DISPROVE_EQUIVOCATION",
+        "max_push_bytes": 32,
+        "merkle_depth": 3,
+        "passes_all_bounds": true,
+        "peak_stack": 143,
+        "script_bytes": 11939,
+        "worst_case_vsize": 3726,
+        "worst_case_witness_items": 142
+      },
+      {
+        "control_block_bytes": 129,
+        "leaf_name": "DISPROVE_EXEC_STEP_1",
+        "max_push_bytes": 32,
+        "merkle_depth": 3,
+        "passes_all_bounds": true,
+        "peak_stack": 75,
+        "script_bytes": 6251,
+        "worst_case_vsize": 2006,
+        "worst_case_witness_items": 74
+      },
+      {
+        "control_block_bytes": 129,
+        "leaf_name": "DISPROVE_SHRINCS_EQUIVOCATION",
+        "max_push_bytes": 32,
+        "merkle_depth": 3,
+        "passes_all_bounds": true,
+        "peak_stack": 724,
+        "script_bytes": 259919,
+        "worst_case_vsize": 65431,
+        "worst_case_witness_items": 104
+      },
+      {
+        "control_block_bytes": 481,
+        "leaf_name": "DISPROVE_SHRINCS_F_000",
+        "max_push_bytes": 32,
+        "merkle_depth": 14,
+        "passes_all_bounds": true,
+        "peak_stack": 724,
+        "script_bytes": 265624,
+        "worst_case_vsize": 67236,
+        "worst_case_witness_items": 142
+      },
+      {
+        "control_block_bytes": 225,
+        "leaf_name": "DISPROVE_SHRINCS_GRIND_SUM",
+        "max_push_bytes": 32,
+        "merkle_depth": 6,
+        "passes_all_bounds": true,
+        "peak_stack": 724,
+        "script_bytes": 272288,
+        "worst_case_vsize": 69170,
+        "worst_case_witness_items": 218
+      },
+      {
+        "control_block_bytes": 225,
+        "leaf_name": "DISPROVE_SHRINCS_H",
+        "max_push_bytes": 32,
+        "merkle_depth": 6,
+        "passes_all_bounds": true,
+        "peak_stack": 724,
+        "script_bytes": 271598,
+        "worst_case_vsize": 68971,
+        "worst_case_witness_items": 212
+      },
+      {
+        "control_block_bytes": 161,
+        "leaf_name": "DISPROVE_SHRINCS_ROOT",
+        "max_push_bytes": 32,
+        "merkle_depth": 4,
+        "passes_all_bounds": true,
+        "peak_stack": 73,
+        "script_bytes": 5994,
+        "worst_case_vsize": 1941,
+        "worst_case_witness_items": 72
+      },
+      {
+        "control_block_bytes": 65,
+        "leaf_name": "TAKE_TIMELOCK",
+        "max_push_bytes": 32,
+        "merkle_depth": 1,
+        "passes_all_bounds": true,
+        "peak_stack": 2,
+        "script_bytes": 37,
+        "worst_case_vsize": 137,
+        "worst_case_witness_items": 3
+      }
+    ],
+    "skewed_take_control_block_bytes": 65,
+    "skewed_take_depth": 1,
+    "take_vbytes_saved": 64,
+    "take_witness_bytes_saved": 256,
+    "total_leaves_certified": 267
+  },
+  "evidence_class": "executed",
+  "module": "TAPTREE_AND_RESOURCE_CERTIFICATE",
+  "status": "PASS",
+  "unpruned_507_leaf_comparison": {
+    "balanced_take_control_block_bytes": 321,
+    "balanced_take_depth": 9,
+    "skewed_take_control_block_bytes": 65,
+    "skewed_take_depth": 1,
+    "take_vbytes_saved": 64,
+    "take_witness_bytes_saved": 256
+  }
+}

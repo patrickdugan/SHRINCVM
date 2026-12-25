@@ -1,0 +1,339 @@
+{
+  "bitvm2_active_240_compaction": {
+    "chunk_reduction_pct": 47.14,
+    "compacted_chunks": 268,
+    "unpruned_chunks": 507,
+    "wots_f_slots_after": 240,
+    "wots_f_slots_before": 480
+  },
+  "bitvm3_240_oblivious_verifier": {
+    "and_gate_reduction_pct": 38.06,
+    "baseline_shrincvm05_and_gates": 11434868,
+    "baseline_shrincvm05_half_gates_mib": 348.96,
+    "modular_cursor_step_netlist": {
+      "and_gates": 22839,
+      "digest_sha256": "5a3231e6f177c9221e2069e43d070d14e7d411a9695ecf459ac40810962f8880",
+      "half_gates_table_bytes": 730848,
+      "inv_gates": 2,
+      "name": "wots_c_oblivious_240_step",
+      "num_inputs": 532,
+      "num_outputs": 266,
+      "num_wires": 122636,
+      "total_gates": 122104,
+      "xor_gates": 99263
+    },
+    "oblivious_negatives_rejected": 8,
+    "real_leaves_verified": 4,
+    "shrincvm06_and_gates": 7082362,
+    "shrincvm06_control_and_gates": 1181402,
+    "shrincvm06_half_gates_bytes": 226635584,
+    "shrincvm06_half_gates_mib": 216.14,
+    "shrincvm06_inv_gates": 22806,
+    "shrincvm06_sha_and_gates": 5900960,
+    "shrincvm06_sha_blocks": 260,
+    "shrincvm06_xor_gates": 27995191,
+    "table_mib_saved": 132.83
+  },
+  "bitvm3_garbled_state_leaf_increment": {
+    "circuit_stats": {
+      "and_gates": 45918,
+      "digest_sha256": "c067a341241250f35785397713c0d9f973ce88627da127be4b57884faeafbfe3",
+      "half_gates_table_bytes": 1469376,
+      "inv_gates": 514,
+      "name": "state_leaf_increment_slot00",
+      "num_inputs": 768,
+      "num_outputs": 257,
+      "num_wires": 245693,
+      "total_gates": 244925,
+      "xor_gates": 198493
+    },
+    "derived_height27_full_root_envelope": {
+      "and_gates_est": 2498608,
+      "evidence_class": "derived",
+      "half_gates_table_mib_est": 76.25,
+      "max_keys": 4294967296,
+      "sha_blocks_full_root_update": 110,
+      "tree_height": 27
+    },
+    "equivocation_status": "EQUIVOCATION_SLASH",
+    "honest_new_hash_matches": true,
+    "honest_status": "HONEST_MATCH",
+    "honest_valid_bit": 1,
+    "recovered_delta_matches_secret": true,
+    "rollback_status": "HONEST_MATCH",
+    "rollback_valid_bit": 0
+  },
+  "campaign": "SHRINCVM-06",
+  "discrete_parameter_frontier": {
+    "closed_trap_negative_controls": {
+      "bxmss_depth_20_dos": {
+        "safe": false,
+        "violations": [
+          "KEYGEN_DOS_BXMSS_DEPTH:20>12"
+        ],
+        "warnings": [],
+        "wots_security_model": {
+          "chain_bytes": 32,
+          "effective_classical_bits": 237.876,
+          "effective_grover_bits": 118.938,
+          "evidence_class": "derived",
+          "multitarget_loss_classical_bits": 17.124,
+          "rom_2_over_r_loss_bits": 1.0,
+          "total_chain_links": 142800,
+          "tweaked": false
+        }
+      },
+      "fts_L_2": {
+        "safe": false,
+        "violations": [
+          "CLOSED_TRAP_FTS_MIDDLE_ROUNDS:L=2"
+        ],
+        "warnings": [],
+        "wots_security_model": {
+          "chain_bytes": 32,
+          "effective_classical_bits": 237.876,
+          "effective_grover_bits": 118.938,
+          "evidence_class": "derived",
+          "multitarget_loss_classical_bits": 17.124,
+          "rom_2_over_r_loss_bits": 1.0,
+          "total_chain_links": 142800,
+          "tweaked": false
+        }
+      },
+      "fts_L_4": {
+        "safe": false,
+        "violations": [
+          "CLOSED_TRAP_FTS_MIDDLE_ROUNDS:L=4"
+        ],
+        "warnings": [],
+        "wots_security_model": {
+          "chain_bytes": 32,
+          "effective_classical_bits": 237.876,
+          "effective_grover_bits": 118.938,
+          "evidence_class": "derived",
+          "multitarget_loss_classical_bits": 17.124,
+          "rom_2_over_r_loss_bits": 1.0,
+          "total_chain_links": 142800,
+          "tweaked": false
+        }
+      },
+      "fts_U_8": {
+        "safe": false,
+        "violations": [
+          "CLOSED_TRAP_FTS_SMALL_U:U=8<16"
+        ],
+        "warnings": [],
+        "wots_security_model": {
+          "chain_bytes": 32,
+          "effective_classical_bits": 237.876,
+          "effective_grover_bits": 118.938,
+          "evidence_class": "derived",
+          "multitarget_loss_classical_bits": 17.124,
+          "rom_2_over_r_loss_bits": 1.0,
+          "total_chain_links": 142800,
+          "tweaked": false
+        }
+      },
+      "non_power_of_two_M_640": {
+        "safe": false,
+        "violations": [
+          "CLOSED_TRAP_NON_POWER_OF_TWO_FTS_RING:M=640"
+        ],
+        "warnings": [],
+        "wots_security_model": {
+          "chain_bytes": 32,
+          "effective_classical_bits": 237.876,
+          "effective_grover_bits": 118.938,
+          "evidence_class": "derived",
+          "multitarget_loss_classical_bits": 17.124,
+          "rom_2_over_r_loss_bits": 1.0,
+          "total_chain_links": 142800,
+          "tweaked": false
+        }
+      },
+      "smgrid_in_wots": {
+        "safe": false,
+        "violations": [
+          "CLOSED_TRAP_SMGRID_IN_WOTS_CHAINS"
+        ],
+        "warnings": [],
+        "wots_security_model": {
+          "chain_bytes": 32,
+          "effective_classical_bits": 237.876,
+          "effective_grover_bits": 118.938,
+          "evidence_class": "derived",
+          "multitarget_loss_classical_bits": 17.124,
+          "rom_2_over_r_loss_bits": 1.0,
+          "total_chain_links": 142800,
+          "tweaked": false
+        }
+      }
+    },
+    "evidence_class": "derived",
+    "frontier_points": [
+      {
+        "all_assert_txs_standard_lt_100kvb": true,
+        "chain_bytes": 32,
+        "chained_assert_tx_count": 37,
+        "chains_per_16b_field": 35,
+        "config_id": "unpruned_480_w16_32B_checksum",
+        "evidence_class": "derived",
+        "max_chains_per_assert_tx_stack_bound": 480,
+        "num_wots_f_slots": 480,
+        "peak_single_assert_vsize": 21885,
+        "salted_root_commitment": false,
+        "security_audit": {
+          "safe": true,
+          "violations": [],
+          "warnings": [],
+          "wots_security_model": {
+            "chain_bytes": 32,
+            "effective_classical_bits": 236.987,
+            "effective_grover_bits": 118.493,
+            "evidence_class": "derived",
+            "multitarget_loss_classical_bits": 18.013,
+            "rom_2_over_r_loss_bits": 1.0,
+            "total_chain_links": 264600,
+            "tweaked": false
+          }
+        },
+        "total_chained_assert_vsize": 809378,
+        "total_untweaked_hash_links": 264600,
+        "total_wots_chains": 17640,
+        "w": 16
+      },
+      {
+        "all_assert_txs_standard_lt_100kvb": true,
+        "chain_bytes": 32,
+        "chained_assert_tx_count": 23,
+        "chains_per_16b_field": 35,
+        "config_id": "compacted_240_w16_32B_checksum",
+        "evidence_class": "derived",
+        "max_chains_per_assert_tx_stack_bound": 480,
+        "num_wots_f_slots": 240,
+        "peak_single_assert_vsize": 21408,
+        "salted_root_commitment": false,
+        "security_audit": {
+          "safe": true,
+          "violations": [],
+          "warnings": [],
+          "wots_security_model": {
+            "chain_bytes": 32,
+            "effective_classical_bits": 237.71,
+            "effective_grover_bits": 118.855,
+            "evidence_class": "derived",
+            "multitarget_loss_classical_bits": 17.29,
+            "rom_2_over_r_loss_bits": 1.0,
+            "total_chain_links": 160200,
+            "tweaked": false
+          }
+        },
+        "total_chained_assert_vsize": 491782,
+        "total_untweaked_hash_links": 160200,
+        "total_wots_chains": 10680,
+        "w": 16
+      },
+      {
+        "all_assert_txs_standard_lt_100kvb": true,
+        "chain_bytes": 32,
+        "chained_assert_tx_count": 23,
+        "chains_per_16b_field": 35,
+        "config_id": "compacted_240_w16_32B_salted_root",
+        "evidence_class": "derived",
+        "max_chains_per_assert_tx_stack_bound": 480,
+        "num_wots_f_slots": 240,
+        "peak_single_assert_vsize": 21407,
+        "salted_root_commitment": true,
+        "security_audit": {
+          "safe": true,
+          "violations": [],
+          "warnings": [],
+          "wots_security_model": {
+            "chain_bytes": 32,
+            "effective_classical_bits": 237.702,
+            "effective_grover_bits": 118.851,
+            "evidence_class": "derived",
+            "multitarget_loss_classical_bits": 17.298,
+            "rom_2_over_r_loss_bits": 1.0,
+            "total_chain_links": 161160,
+            "tweaked": false
+          }
+        },
+        "total_chained_assert_vsize": 491566,
+        "total_untweaked_hash_links": 161160,
+        "total_wots_chains": 10744,
+        "w": 16
+      },
+      {
+        "all_assert_txs_standard_lt_100kvb": true,
+        "chain_bytes": 32,
+        "chained_assert_tx_count": 43,
+        "chains_per_16b_field": 68,
+        "config_id": "compacted_240_w4_32B_checksum",
+        "evidence_class": "derived",
+        "max_chains_per_assert_tx_stack_bound": 480,
+        "num_wots_f_slots": 240,
+        "peak_single_assert_vsize": 16020,
+        "salted_root_commitment": false,
+        "security_audit": {
+          "safe": true,
+          "violations": [],
+          "warnings": [],
+          "wots_security_model": {
+            "chain_bytes": 32,
+            "effective_classical_bits": 239.085,
+            "effective_grover_bits": 119.543,
+            "evidence_class": "derived",
+            "multitarget_loss_classical_bits": 15.915,
+            "rom_2_over_r_loss_bits": 1.0,
+            "total_chain_links": 61776,
+            "tweaked": false
+          }
+        },
+        "total_chained_assert_vsize": 688699,
+        "total_untweaked_hash_links": 61776,
+        "total_wots_chains": 20592,
+        "w": 4
+      },
+      {
+        "all_assert_txs_standard_lt_100kvb": true,
+        "chain_bytes": 16,
+        "chained_assert_tx_count": 23,
+        "chains_per_16b_field": 35,
+        "config_id": "NEGATIVE_CTRL_compacted_240_w16_16B_untweaked",
+        "evidence_class": "derived",
+        "max_chains_per_assert_tx_stack_bound": 480,
+        "num_wots_f_slots": 240,
+        "peak_single_assert_vsize": 19280,
+        "salted_root_commitment": false,
+        "security_audit": {
+          "safe": false,
+          "violations": [
+            "WOTS_CHAIN_TRUNCATION_UNSAFE:16B_untweaked_gives_109.7b_classical/54.9b_grover(<128/64)"
+          ],
+          "warnings": [
+            "UNTWEAKED_WOTS_BELOW_32B:prefer_full_32B_OP_SHA256_without_OP_CAT"
+          ],
+          "wots_security_model": {
+            "chain_bytes": 16,
+            "effective_classical_bits": 109.71,
+            "effective_grover_bits": 54.855,
+            "evidence_class": "derived",
+            "multitarget_loss_classical_bits": 17.29,
+            "rom_2_over_r_loss_bits": 1.0,
+            "total_chain_links": 160200,
+            "tweaked": false
+          }
+        },
+        "total_chained_assert_vsize": 442898,
+        "total_untweaked_hash_links": 160200,
+        "total_wots_chains": 10680,
+        "w": 16
+      }
+    ],
+    "method": "Exact discrete point evaluation (zero linear shadow-price extrapolation)"
+  },
+  "evidence_class": "executed",
+  "module": "BITVM_COMPACTION_AND_CIRCUITS",
+  "status": "PASS"
+}

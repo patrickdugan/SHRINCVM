@@ -1,0 +1,86 @@
+{
+  "campaign": "SHRINCVM-06",
+  "baseline_commit": "1c79ec7daf1ec27fcbb5d4042ab3ea16397d08d5",
+  "shrincvm05_commit": "40fa08d1fbc5c744c146b5dc82355185da3e5ddb",
+  "pinned_sources": {
+    "shrincs_bip": "9a04e765197b8699ba694a9e4be7e29d257aae34",
+    "shrincs_golf_handoff": "c3d4f57b",
+    "bitcoin_core_version": "31.1.0 (310100)",
+    "bitcoin_core_windows_x86_64_sha256": "f79eeb94e1379986df9f7be4c78c8fc8e18dc9be64a31cbaa8acad249d3db77a",
+    "literature_bibliography": "state/bibliography.json"
+  },
+  "claims": [
+    {
+      "id": "SVM06-STATE-ASYMMETRIC-FXMSS-600B",
+      "module": "STATE_WALLET_SUITE",
+      "class": "executed",
+      "statement": "Curated asymmetric shallow/deep FXMSS wallet and BitVM contract profiles (wallet-single-utxo-600: 4 primary 548-596 B + 16 reserve 660 B; contract-bitvm-600: 2 primary 564 B + 8 reserve 596 B; wallet-active-600: 4 primary 580 B + 32 reserve 628 B) generate, sign, and verify 100% compatibly with unmodified upstream shrincs_verify (BIP-363 v0.2.0 @ 9a04e765), achieving 17.31x-64.44x signing speedups with verified public tree caches (304-1,136 B) and bit-exact 92 B O(h) BDS traversal across 16/16 BXMSS-4 leaves.",
+      "evidence": "research/shrincvm06/results/state_wallet_suite.json",
+      "boundary": "Domain-separated with FXMSS_SHAPE_ASYMMETRIC=2 on the signer side; unmodified upstream shrincs_verify inspects only (leaf_height, leaf_index) and sf_root. Public tree caches store zero secret key material and verify against sf_root on load."
+    },
+    {
+      "id": "SVM06-STATE-WAL-CRASH-QUORUM-OFFLOAD",
+      "module": "STATE_WALLET_SUITE",
+      "class": "executed",
+      "statement": "The zero-dependency /state wallet suite enforces contract-scoped Store-then-Sign fsync WAL leases with O_CREAT|O_EXCL lockfiles, escalating crash-stranded primary leaves to asymmetric reserve leaves (596 B) without falling back to the 5,777 B stateless branch, blocking cross-contract reuse and stale-checkpoint rollback, verifying 3-site authenticated quorum recovery under 1 rollback + 1 forged DoS site, implementing Delving #3583/#3666/#3810/#3864 seed-bound derivation, 44 B masked HMAC OP_RETURN recovery with 6-confirmation gating, Feistel O(1) reverse lookup (rejecting adversarial BXMSS depth-24 DoS), PSBT all-or-none preflight, height-27 packed sparse Merkle host offload (32 B device NV anchor for 2^32 keys, 100 B initial proof, 192.31x counter compression), and catching 6/6 ordered state-continuity chain tamper modes.",
+      "evidence": "research/shrincvm06/results/state_wallet_suite.json",
+      "boundary": "Filesystem fsync WAL and authenticated multi-site quorum are host/software primitives tested on synthetic local storage; physical flash wear, hardware rollback/fault-injection resistance, and secure-element monotonic NV qualification remain open."
+    },
+    {
+      "id": "SVM06-BITVM2-ACTIVE-240-COMPACTION",
+      "module": "BITVM_COMPACTION_AND_CIRCUITS",
+      "class": "executed",
+      "statement": "Exploiting WOTS+C's exact constant-sum invariant (sum(15 - d_c) = 240) compacts the BitVM2-SHRINCS stateful DAG from 480 fixed WOTS_F slots (507 total chunks) to 240 ordered active-step slots plus a WOTS_SCHEDULE_240 consistency check (268 total chunks, -47.14% chunks) while keeping full 32 B untweaked OP_SHA256 WOTS chains.",
+      "evidence": "research/shrincvm06/results/bitvm_compaction_and_circuits.json",
+      "boundary": "Applies to the stateful SHRINCS verification track; stateless SLH-DSA fallback (2,872 SHA-256 blocks) remains isolated on a separate delayed recovery policy."
+    },
+    {
+      "id": "SVM06-BITVM3-240-OBLIVIOUS-VERIFIER",
+      "module": "BITVM_COMPACTION_AND_CIRCUITS",
+      "class": "executed",
+      "statement": "Using the pigeonhole chain-window invariant (active step t in 0..239 must belong to chain c in [t//15, 31 - (239-t)//15], width <= 17), the zero-host-shortcut BooleanShrincs240Verifier verifies 4/4 real stateful leaves and rejects 8/8 oblivious adversarial negatives in 7,082,362 AND + 27,995,191 XOR + 22,806 INV gates (260 SHA-256 blocks), cutting Half-Gates garbled table size from SHRINCVM-05's 348.96 MiB (11,434,868 AND) to 216.14 MiB (-38.06% AND gates, -132.83 MiB saved). Separately, the garbled monotonic state-leaf increment netlist (45,918 AND, 1,469,376 B table) verifies honest increments, rejects rollbacks/exhausted counters (255), and recovers secret Delta on input-label equivocation.",
+      "evidence": "research/shrincvm06/results/bitvm_compaction_and_circuits.json",
+      "boundary": "Full 216.14 MiB garbled table size and 76.25 MiB derived height-27 full Merkle root update envelope (2,498,608 AND, 110 SHA blocks) are computed from exact executed AND counts (32 B/AND). Cut-and-choose / DV-SNARK garbler-cheating amplification remains outside this single-shot circuit fixture."
+    },
+    {
+      "id": "SVM06-SKEWED-TAPTREE-AND-RESOURCE-CERT",
+      "module": "TAPTREE_AND_RESOURCE_CERTIFICATE",
+      "class": "executed",
+      "statement": "Weighted asymmetric TapTree placement puts TAKE_TIMELOCK at Merkle depth 1 (65 B control block vs 321 B balanced depth 9), saving 256 witness bytes (64 vB) per happy-path settlement across both 267-leaf and 507-leaf trees. The universal compile-time resource certificate verifies all 267/267 leaves within Bitcoin Core 31.1 bounds: global_max_push_bytes = 32 <= 520, global_max_peak_stack = 725 <= 1000, and global_max_worst_case_vsize = 69,170 < 100,000 vB.",
+      "evidence": "research/shrincvm06/results/taptree_certificate.json",
+      "boundary": "Worst-case vSize bounds assume single-input, single-output Taproot settlement/disprove transaction templates matching run_native_core31.py."
+    },
+    {
+      "id": "SVM06-NATIVE-CORE31-EQUIVOCATION-SLASH",
+      "module": "NATIVE_CORE31_STATE_ENFORCEMENT",
+      "class": "executed",
+      "statement": "On unmodified, isolated Bitcoin Core 31.1.0 regtest (12/12 tx checks, networkactive=false, 0 peers), skewed depth-1 TAKE_TIMELOCK settles at 137 vB (548 WU, 65 B control block) using a crash-escalated 596 B contract-bitvm-600 reserve signature; Disprove_SHRINCS_EQUIVOCATION slashes real (sf_root, leaf_height=253, leaf_index=0) WOTS+C reuse in a single 65,421 vB pure-Tapscript 64-round SHA-256 transaction; compacted active-240 Disprove_WOTS_F slashes at 67,130 vB; and 4/4 negative controls (premature Take, forged preimage, replayed node_a, Take destination substitution) reject natively.",
+      "evidence": "research/shrincvm06/results/native_core31_shrincvm06.json",
+      "boundary": "On-chain equivocation slashing is economic defense-in-depth for bonded BitVM operators; it penalizes detected reuse after the fact and does not replace durable Store-then-Sign storage against unbonded forgery prior to confirmation."
+    },
+    {
+      "id": "SVM06-BIP341-ECC-RESIDUAL-BOUNDARY",
+      "module": "NATIVE_CORE31_STATE_ENFORCEMENT",
+      "class": "executed",
+      "statement": "Scenario 4 (S4_CTRL_BIP341_KEYPATH_BYPASS, 111 vB, mined block 127) re-confirms natively on Bitcoin Core 31.1 that BIP-341 P2TR outputs retain a secp256k1 key-path bypassable by a CRQC even with NUMS internal keys.",
+      "evidence": "research/shrincvm06/results/native_core31_shrincvm06.json",
+      "boundary": "Full post-quantum consensus finality requires a keypath-less output class (e.g., BIP-360 P2MR) plus keypath-less covenant linking (e.g., OP_CTV / OP_TEMPLATEHASH) to retire presigned ECC setup keys."
+    },
+    {
+      "id": "SVM06-DISCRETE-FRONTIER-AND-CLOSED-TRAPS",
+      "module": "BITVM_COMPACTION_AND_CIRCUITS",
+      "class": "derived",
+      "statement": "Exact discrete parameter-frontier evaluation (zero linear shadow-price extrapolation) establishes that compacted_240_w16_32B_checksum reduces chained BitVM2 Assert cost from 37 txs / 809,378 vB (unpruned 480) to 23 txs / 491,782 vB (-39.24% total vB, peak 21,408 vB < 100 kvB) at 237.710 b classical / 118.855 b Grover security (including exact 2/R ROM floor + untweaked multi-target loss), while explicitly rejecting 16 B untweaked OP_SHA256 WOTS truncation (109.710 b classical / 54.855 b Grover) and all 6 closed Yukon/Delving traps (M=640, L=2, L=4, U=8, SmGrid-in-WOTS, BXMSS depth 20).",
+      "evidence": "research/shrincvm06/results/bitvm_compaction_and_circuits.json",
+      "boundary": "Derived from deterministic script/witness byte formulas and the conservative 2/R + multi-target security bound without fee-market price extrapolation; SHRIMPS 3-tier backup numbers in state_wallet_suite.json are likewise derived from published Blockstream/Delving #2355 parameters."
+    },
+    {
+      "id": "SVM06-OPEN-HARDWARE-AND-QROM-GATES",
+      "module": "STATE_WALLET_SUITE",
+      "class": "open",
+      "statement": "Certified hardware-enclave monotonic NV storage / flash-wear qualification, formal QROM multi-user security proofs for BIP-363 v0.2.0 / asymmetric FXMSS parameterizations, live mainnet fee-market / censorship economics, and production wallet/custody hardening remain open.",
+      "evidence": "state/SURVEY.md",
+      "boundary": "All keys, wallets, Merkle state roots, and regtest transactions in SHRINCVM-06 and /state are synthetic research fixtures with zero custody value."
+    }
+  ]
+}

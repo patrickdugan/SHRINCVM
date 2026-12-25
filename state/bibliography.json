@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "collated_date": "2026-12-25",
+  "scope": "Primary Delving Bitcoin threads, Blockstream Research publications, BIP specifications, Yukon (shrincs.golf) receipts, and BitVM ZK proof research informing SHRINCS ~600-byte wallet state management.",
+  "entries": [
+    {
+      "id": "EPRINT-2025-2203",
+      "venue": "IACR ePrint / Blockstream Research",
+      "date": "2025-12",
+      "title": "Hash-based Signature Schemes for Bitcoin",
+      "url": "https://eprint.iacr.org/2025/2203",
+      "key_contribution": "Foundational SHA-256 hash-based signature analysis for Bitcoin; NIST Category 1 Grover depth analysis; original SHRINCS hybrid stateful/stateless appendix construction."
+    },
+    {
+      "id": "DELVING-2158",
+      "venue": "Delving Bitcoin / Blockstream Blog",
+      "date": "2025-12-11",
+      "title": "SHRINCS: 324-byte stateful post-quantum signatures with static backups",
+      "url": "https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158",
+      "companion_url": "https://blog.blockstream.com/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/",
+      "key_contribution": "Unbalanced XMSS (UXMSS) + WOTS+C stateful path paired with stateless SPHINCS+ fallback under one public key; static seed restore sets state=LOST and degrades safely to stateless."
+    },
+    {
+      "id": "BS-LIQUID-SIMPLICITY-2026",
+      "venue": "Blockstream Blog",
+      "date": "2026-03-03",
+      "title": "Blockstream Research Demonstrates Quantum-Resistant Transaction Signing on Liquid Using Simplicity Smart Contracts",
+      "url": "https://blog.blockstream.com/blockstream-research-demonstrates-quantum-resistant-transaction-signing-on-liquid-using-simplicity-smart-contracts/",
+      "key_contribution": "First production-sidechain transactions verified with stateful and stateless SHRINCS-variant signatures via Simplicity smart contracts on Liquid mainnet."
+    },
+    {
+      "id": "DELVING-2355",
+      "venue": "Delving Bitcoin / Blockstream Blog",
+      "date": "2026-03-27",
+      "title": "SHRIMPS: 2.5 KB post-quantum signatures across multiple stateful devices",
+      "url": "https://delvingbitcoin.org/t/shrimps-2-5-kb-post-quantum-signatures-across-multiple-stateful-devices/2355",
+      "companion_url": "https://blog.blockstream.com/shrimps-2-5-kb-post-quantum-signatures-across-multiple-stateful-devices/",
+      "key_contribution": "Multi-device compact stateful signatures (2,564 B for n_dev=2^10, n_dsig=1) with gradual security degradation beyond q_s and 3-tier SHRINCS+SHRIMPS composition."
+    },
+    {
+      "id": "BS-LIQUID-ROADMAP-2026",
+      "venue": "Blockstream Blog",
+      "date": "2026-05-06",
+      "title": "Liquid Network Roadmap: 0-Conf, Quantum Readiness and BitVM",
+      "url": "https://blog.blockstream.com/liquid-network-roadmap-0-conf-quantum-readiness-and-bitvm/",
+      "key_contribution": "Connects Elements/Liquid quantum-readiness workstreams with Simplicity and BitVM dispute infrastructure."
+    },
+    {
+      "id": "BS-OP-CHECKSHRINCS-2026",
+      "venue": "Blockstream Blog",
+      "date": "2026-05-12",
+      "title": "OP_CHECKSHRINCS: A Hash-Based Signature Opcode for Post-Quantum Bitcoin",
+      "url": "https://blog.blockstream.com/op_checkshrincs-a-hash-based-signature-opcode-for-post-quantum-bitcoin/",
+      "key_contribution": "Comparative Bitcoin TPS and failure-mode analysis across Schnorr (6.55 TPS), ML-DSA, SLH-DSA (0.36 TPS), SHRINCS, SHRIMPS, and SNARK aggregation."
+    },
+    {
+      "id": "DELVING-2514",
+      "venue": "Delving Bitcoin / IACR ePrint 2025/1844",
+      "date": "2026-05-18",
+      "title": "Bird of Prey 2: non-malleable Schnorr + PQ signatures",
+      "url": "https://delvingbitcoin.org/t/bird-of-prey-2-non-malleable-schnorr-pq-signatures/2514",
+      "key_contribution": "Non-black-box hybrid Schnorr+PQ combiner saving 32 B and preserving strong unforgeability; evaluated and explicitly deferred by SHRINCS BIP in favor of black-box concatenation."
+    },
+    {
+      "id": "BS-PARAMS-2026",
+      "venue": "Blockstream Blog",
+      "date": "2026-08-06",
+      "title": "Searching for SHRINCS Parameters",
+      "url": "https://blog.blockstream.com/searching-for-shrincs-parameters/",
+      "companion_url": "https://blockstreamresearch.github.io/SPHINCS-Parameters/site/stateless.html",
+      "key_contribution": "25,935-candidate parameter sweep selecting C1 (h=45, d=5, k=10, a=13, w=16) = 5,776 B stateless fallback (26% smaller than SLH-DSA-128s at 2^40 budget)."
+    },
+    {
+      "id": "DELVING-2795",
+      "venue": "Delving Bitcoin / Blockstream Blog",
+      "date": "2026-08-11",
+      "title": "Libshrincs: A C implementation with a machine-checked security proof",
+      "url": "https://delvingbitcoin.org/t/libshrincs-a-c-implementation-with-a-machine-checked-security-proof/2795",
+      "companion_url": "https://blog.blockstream.com/libshrincs-a-c-implementation-with-a-machine-checked-security-proof/",
+      "key_contribution": "Handwritten C WOTS+C verified with VST + Rocq/SSProve; highlights SHRINCS composition requirement of non-rollback state enforcement."
+    },
+    {
+      "id": "BS-HWW-BENCH-2026",
+      "venue": "Blockstream Blog",
+      "date": "2026-08-19",
+      "title": "Are hardware wallets ready to produce post-quantum signatures?",
+      "url": "https://blog.blockstream.com/hardware-wallets-post-quantum-signatures/",
+      "key_contribution": "Cold-mode keygen and signing benchmarks for SLH-DSA, SPHINCS+ 2^40, UXMSS, and XMSS across Jade Plus, Trezor Safe 3/5/7, Ledger Nano, and BitBox02 Nova."
+    },
+    {
+      "id": "DELVING-3128",
+      "venue": "Delving Bitcoin",
+      "date": "2026-11-27",
+      "title": "Handling PQ signatures on the stack",
+      "url": "https://delvingbitcoin.org/t/handling-pq-signatures-on-the-stack/3128",
+      "key_contribution": "Analyzes lifting BIP-342's 520 B stack-element ceiling (vs SHRINCS 548 B minimum) via leaf version 0xC2, varops budgets, opcode limits, or isolated sig stacks."
+    },
+    {
+      "id": "DELVING-3139",
+      "venue": "Delving Bitcoin",
+      "date": "2026-11-30",
+      "title": "Introducing NAEST: Watch-Only Wallets and Stealth Addresses for Post-Quantum Bitcoin",
+      "url": "https://delvingbitcoin.org/t/introducing-naest-watch-only-wallets-and-stealth-addresses-for-post-quantum-bitcoin/3139",
+      "key_contribution": "Contrasts nested AES/VOLE-in-the-Head watch-only derivation (7.2–8.6 KB) against SHRINCS stateless SLH-DSA (5,777 B) and notes incompatibility with SHRINCS stateful keys."
+    },
+    {
+      "id": "BS-SHRINCSPLUS-2026",
+      "venue": "Blockstream Blog",
+      "date": "2026-12-03",
+      "title": "shrincspl.us: Help Shrink Bitcoin's Post-Quantum Signatures",
+      "url": "https://blog.blockstream.com/shrincspl-us-challenge/",
+      "key_contribution": "Public Yukon (shrincs.golf) formal-verification challenge for stateless hash-based signatures under Lean 4 proofs and RISC-V cycle constraints."
+    },
+    {
+      "id": "DELVING-3454",
+      "venue": "Delving Bitcoin",
+      "date": "2026-12-09",
+      "title": "Reducing the stateless SHRINCS signature size: constructions, trade-offs, and open research",
+      "url": "https://delvingbitcoin.org/t/reducing-the-stateless-shrincs-signature-size-constructions-trade-offs-and-open-research/3454",
+      "key_contribution": "Evaluates mixed-layer stateless SHRINCS (5,131 B at 2^40; 3,607 B at 2^20; 3,013 B at 2^12) and shows why shrinking stateless budget re-introduces soft state tracking."
+    },
+    {
+      "id": "SHRINCS-BIP-V020",
+      "venue": "SHRINCS BIP Draft (BIP-363)",
+      "date": "2026-12-10",
+      "title": "SHRINCS: A Compact Hash-Based Signature Scheme (v0.2.0) and State Management Guide",
+      "url": "https://github.com/SHRINCS/shrincs-bip/blob/9a04e765197b8699ba694a9e4be7e29d257aae34/SHRINCS.md",
+      "companion_url": "https://github.com/SHRINCS/shrincs-bip/blob/9a04e765197b8699ba694a9e4be7e29d257aae34/docs/state.md",
+      "commit_pin": "9a04e765197b8699ba694a9e4be7e29d257aae34",
+      "key_contribution": "Normative v0.2.0 spec (48 B PK, 548–4,619 B tree-shape-agnostic FXMSS stateful sigs, 5,777 B stateless fallback) plus practical wallet guide (Store-then-Sign, packed sparse Merkle offloading p=32, Z[i] pointers, authenticated n-site redundancy, compression)."
+    },
+    {
+      "id": "BS-HWW-361X-2026",
+      "venue": "Blockstream Blog",
+      "date": "2026-12-11",
+      "title": "Making hash-based signatures up to 361x faster on hardware wallets",
+      "url": "https://blog.blockstream.com/making-hash-based-signatures-up-to-361x-faster-on-hardware-wallets/",
+      "key_contribution": "Jade Plus (ESP32-S3) benchmarks: midstate caching + held SHA peripheral + dual core + leaf/BDS caching cut SHRINCS stateful signing to 64 ms (UXMSS, 4,112 B cache) and 101 ms (BXMSS-10, 749 B BDS cache)."
+    },
+    {
+      "id": "DELVING-3583",
+      "venue": "Delving Bitcoin",
+      "date": "2026-12-12",
+      "title": "Deriving SHRINCS keys from a BIP39 seed phrase",
+      "url": "https://delvingbitcoin.org/t/deriving-shrincs-keys-from-a-bip39-seed-phrase/3583",
+      "key_contribution": "Establishes deterministic seed-derivation requirements: restore never restores counters; sf_structure is part of key identity; ESP32-P4 keygen costs 0.70–1.94 s."
+    },
+    {
+      "id": "DELVING-3666",
+      "venue": "Delving Bitcoin",
+      "date": "2026-12-14",
+      "title": "SHRINCS: subaccounts for stateful signatures after a seed restore",
+      "url": "https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666",
+      "key_contribution": "Per-restore random subaccount derivation, masked OP_RETURN on-chain backup, 6-confirmation wait, stateless drain of old subaccounts + stateful ~600 B resume in new subaccount; review upgrades ID entropy to 256 bits generated solely by signer."
+    },
+    {
+      "id": "DELVING-3748",
+      "venue": "Delving Bitcoin",
+      "date": "2026-12-16",
+      "title": "A case for standardizing the Taproot annex: BitVM watchtower proofs",
+      "url": "https://delvingbitcoin.org/t/a-case-for-standardizing-the-taproot-annex-bitvm-watchtower-proofs/3748",
+      "key_contribution": "Quantifies PQ proof growth pressure on BitVM2 Winternitz commitments (8,914 vB for 128 B Groth16) and watchtower challenge architecture."
+    },
+    {
+      "id": "DELVING-3754",
+      "venue": "Delving Bitcoin",
+      "date": "2026-12-16",
+      "title": "CRABS: An idea for dealerless coalition signatures for SHRINCS",
+      "url": "https://delvingbitcoin.org/t/crabs-an-idea-for-dealerless-coalition-signatures-for-shrincs/3754",
+      "key_contribution": "Surveys distributed multi-signer SHRINCS via KLL OTS coalition partitioning, PRAWNS threshold PRFs (2t > n + f), and SHRINCS-MPC."
+    },
+    {
+      "id": "DELVING-3808",
+      "venue": "Delving Bitcoin",
+      "date": "2026-12-18",
+      "title": "SHRINCS SF+SL Key Review",
+      "url": "https://delvingbitcoin.org/t/shrincs-sf-sl-key-review/3808",
+      "key_contribution": "Evaluates stateful vs stateless wallet adoption economics: online custodians with transactional lease DBs can use stateful SF; offline static-backup cold HSMs use SL."
+    },
+    {
+      "id": "DELVING-3809",
+      "venue": "Delving Bitcoin",
+      "date": "2026-12-18",
+      "title": "SHRINCS Signing Performance on Hardware Wallets",
+      "url": "https://delvingbitcoin.org/t/shrincs-signing-performance-on-hardware-wallets/3809",
+      "key_contribution": "Foundation Passport Prime (ARM NEON x4 + <50 KB full tree cache) achieves 2.55–2.61 ms stateful signing (701x speedup) vs 4.65 s stateless signing."
+    },
+    {
+      "id": "DELVING-3810",
+      "venue": "Delving Bitcoin",
+      "date": "2026-12-18",
+      "title": "SHRINCS/SLH-DSA: How to 'Splain your RandGen",
+      "url": "https://delvingbitcoin.org/t/shrincs-slh-dsa-how-to-splain-your-randgen/3810",
+      "key_contribution": "Keyed 128-bit permutation in pk_seed encodes (account, change, child, shape, depth) + zero-check for zero-witness-overhead reverse key lookup with mandatory depth-policy validation."
+    },
+    {
+      "id": "DELVING-3833",
+      "venue": "Delving Bitcoin",
+      "date": "2026-12-19",
+      "title": "SoK: Waystone, Hashcover, and HSM support",
+      "url": "https://delvingbitcoin.org/t/sok-waystone-hashcover-and-hsm-support/3833",
+      "key_contribution": "Documents commercial HSM BIP-340 Schnorr lag and custom firmware / NIST SP 800-208 monotonic-counter requirements for institutional PQ migration."
+    },
+    {
+      "id": "DELVING-3864",
+      "venue": "Delving Bitcoin",
+      "date": "2026-12-20",
+      "title": "[BIP Draft] PSBT: sign all methods or none",
+      "url": "https://delvingbitcoin.org/t/bip-draft-psbt-sign-all-methods-or-none/3864",
+      "key_contribution": "Proposes PSBT_GLOBAL_SIGN_ALL_METHODS_OR_NONE atomic multi-method signing per device fingerprint, preventing partial stateful burns in hybrid ECC+SHRINCS transactions."
+    },
+    {
+      "id": "DELVING-3881",
+      "venue": "Delving Bitcoin",
+      "date": "2026-12-21",
+      "title": "Fixed-SHRINCS-key with HD-ECC keys: good combo for HD and PQ?",
+      "url": "https://delvingbitcoin.org/t/fixed-shrincs-key-with-hd-ecc-keys-good-combo-for-hd-and-pq/3881",
+      "key_contribution": "Analyzes salted P2MR SHRINCS leaves paired with HD ECC keys and highlights cross-input stateful reuse hazards during multi-UTXO sweeps."
+    },
+    {
+      "id": "DELVING-3977",
+      "venue": "Delving Bitcoin",
+      "date": "2026-12-23",
+      "title": "How much of the UTXO set could pay for its own SHRINCS spend?",
+      "url": "https://delvingbitcoin.org/t/how-much-of-the-utxo-set-could-pay-for-its-own-shrincs-spend/3977",
+      "key_contribution": "Exact Waystone/BIP-360 P2MR spend weight model (W = 468 + S, v = ceil(W/4): 254 vB for 548 B stateful vs 1,562 vB for 5,777 B stateless) over 161.9M mainnet UTXOs."
+    },
+    {
+      "id": "BS-LAMPORT-STATE-2024",
+      "venue": "Blockstream Blog",
+      "date": "2024-07-03",
+      "title": "Script State From Lamport Signatures",
+      "url": "https://blog.blockstream.com/script-state-from-lamport-signatures/",
+      "key_contribution": "Foundational analysis of one-time hash-based signatures (Lamport/Winternitz) carrying authenticated state across Bitcoin transactions and BitVM equivocation slashing."
+    },
+    {
+      "id": "YUKON-SHRINCS-GOLF-2026",
+      "venue": "patrickdugan/shrincs.golf",
+      "date": "2026-12",
+      "title": "Crossing 2752B Exhaustion, SHRINCS-LOWERBOUND-01, and FRAMEUP-05 Gate 4",
+      "url": "https://github.com/patrickdugan/shrincs.golf/blob/c3d4f57b0f047b59801f08a1523634cdf4b6c99b/research/crossing-2752b-exhaustion/README.md",
+      "commit_pin": "c3d4f57b0f047b59801f08a1523634cdf4b6c99b",
+      "key_contribution": "Proves statelessness tax (64.8% work / 67.5% bits), asymmetric shallow/deep tree packing, WOTS+C constant-sum Schur-concavity, exact 2/R ROM chain floor, closed traps (M != 2^B, L=2/4, U<16, SmGrid in WOTS), and universal rejection-path resource bounds."
+    },
+    {
+      "id": "SHRINCVM-05-BITVM",
+      "venue": "patrickdugan/SHRINCVM",
+      "date": "2026-12",
+      "title": "SHRINCVM-05: End-to-End SHRINCS-BitVM (C08-C11) with Native Core 31.1 Tapscript SHA-256",
+      "url": "https://github.com/patrickdugan/SHRINCVM/blob/40fa08d1fbc5c744c146b5dc82355185da3e5ddb/research/shrincvm05/REPORT.md",
+      "commit_pin": "40fa08d1fbc5c744c146b5dc82355185da3e5ddb",
+      "key_contribution": "Zero-host-shortcut Boolean/Half-Gates SHRINCS verifier (11.43M AND / 349.0 MiB) and 23/23 native Core 31.1 Tapscript SHA-256 fraud proofs (<70 kvB)."
+    },
+    {
+      "id": "WHIR-BITVM-2026",
+      "venue": "zk-rusto-no-bitcoino / garbled-snark-verifier",
+      "date": "2026-12",
+      "title": "Transparent Spartan-WHIR BitVM3 Verifier, Ordered Batch Continuity (WHIR-SHARD-02), and Trace Bisection (TRACE-03)",
+      "url": "https://github.com/patrickdugan/garbled-snark-verifier",
+      "key_contribution": "Demonstrates ordered content-addressed state continuity commitments, O(1) garbled continuity-edge fraud gadgets (991 non-free gates), and bisected BitVM3 verification with cut-and-choose and Delta equivocation recovery."
+    }
+  ]
+}
