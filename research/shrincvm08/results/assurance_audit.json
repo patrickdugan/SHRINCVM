@@ -1,0 +1,3919 @@
+{
+  "boundary_note": "Independent assurance confirms all 105 SHRINCVM authorization paths have explicit evidence-backed conformance verdicts, all 5 frozen historical bundles (01/02/05/06/07) and 178 live Core 31.1.0 regtest tx checks verify cleanly, CI provisions pinned Core 31.1 reproducibly with zero test suppression, and zero overclaims or closed-trap endorsements exist. Production mainnet custody remains explicitly NOT qualified (open gates UNSUP-01..UNSUP-09: BIP-360 P2MR, covenants, OP_CHECKSHRINCS, hardware monotonic NV, BitVM3 amplification, and formal QROM multi-user proofs).",
+  "campaign": "SHRINCVM-08",
+  "campaign08_receipts": {
+    "passed": true,
+    "receipts": {
+      "authorization_inventory": {
+        "errors": [],
+        "ok": true,
+        "path": "research/shrincvm08/results/authorization_inventory.json",
+        "sha256": "e0d5d965556a5d74f441d4c7ac23128cfc7b5bc2dcf27ca3781cf0692899fc71"
+      },
+      "proof_economics": {
+        "errors": [],
+        "ok": true,
+        "path": "research/shrincvm08/results/proof_economics.json",
+        "sha256": "698893bb82ccad6a95a395cebac25314f8042fe2094e663095ac95beb8238b55"
+      },
+      "unified_journey_regtest": {
+        "errors": [],
+        "ok": true,
+        "path": "research/shrincvm08/results/unified_journey_regtest.json",
+        "sha256": "667a0f8ab03bba34d6ce281bfe139d8f818c8d1242e7267f96fa3e9d4f936443"
+      },
+      "unified_lifecycle": {
+        "errors": [],
+        "ok": true,
+        "path": "research/shrincvm08/results/unified_lifecycle.json",
+        "sha256": "17adbf8fc8b8128383a300727290f5a87c79654683606f93fb4282afb1f52b61"
+      }
+    },
+    "receipts_total": 4,
+    "receipts_verified": 4
+  },
+  "ci_provisioning_and_workflows": {
+    "errors": [],
+    "local_provisioned_binary_verified": true,
+    "passed": true,
+    "pinned_core31_artifacts": {
+      "linux_archive_sha256": "b80d9c3e04da78fb6f0569685673418cf686fadba9042d926d13fb87ff503f9e",
+      "linux_binary_sha256": "986e63b3c8770f08d0059820ad3dd085d1ab9e1bea23946c243f858a06888a08",
+      "linux_posix_compat_bridge": "bitcoin-31.1/bin/bitcoind.exe -> bitcoind",
+      "version": "31.1.0",
+      "version_int": 310100,
+      "windows_archive_sha256": "c99ef173471c58e6766d9eebd12e6c35349082eeed3939bc99eed58ef57db587",
+      "windows_binary_sha256": "f79eeb94e1379986df9f7be4c78c8fc8e18dc9be64a31cbaa8acad249d3db77a"
+    },
+    "workflows": {
+      ".github/workflows/curriculum.yml": {
+        "errors": [],
+        "ok": true,
+        "provisions_core31": true,
+        "suppression_patterns_found": []
+      },
+      ".github/workflows/shrincvm08.yml": {
+        "errors": [],
+        "ok": true,
+        "provisions_core31": true,
+        "suppression_patterns_found": []
+      }
+    }
+  },
+  "claims_and_boundary_audit": {
+    "artifacts_audited_count": 14,
+    "bip341_residual_explicitly_disclosed": {
+      "research/shrincvm08/AUTHORIZATION_INVENTORY.md": true,
+      "research/shrincvm08/BENCHMARK_FRONTIER.md": true,
+      "research/shrincvm08/results/unified_journey_regtest.json": true
+    },
+    "claims_by_evidence_class": {
+      "derived": 4,
+      "executed": 22,
+      "model-only": 5,
+      "open": 7,
+      "proposed": 0
+    },
+    "claims_files_audited": [
+      "research/shrincvm01/claims.json",
+      "research/shrincvm02/claims.json",
+      "research/shrincvm05/claims.json",
+      "research/shrincvm06/claims.json",
+      "research/shrincvm07/claims.json"
+    ],
+    "closed_traps_checked": [
+      "CLOSED_TRAP_16B_UNTWEAKED_WOTS",
+      "CLOSED_TRAP_M_NEQ_2_POW_B",
+      "CLOSED_TRAP_L_IN_2_4",
+      "CLOSED_TRAP_U_LT_16",
+      "CLOSED_TRAP_SMGRID_IN_WOTS"
+    ],
+    "overclaim_and_boundary_findings": [],
+    "passed": true,
+    "scrub_violations": [],
+    "total_claims_audited": 38
+  },
+  "conformance_105_paths": {
+    "ast_inventory_passed": true,
+    "counts_by_verdict": {
+      "CONFORMANT_CLASSICAL_BOUNDARY": 23,
+      "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL": 30,
+      "CONFORMANT_SHRINCS_NATIVE": 43,
+      "NON_CONFORMANT_BLOCKED_UNSUPPORTED": 9
+    },
+    "expected_counts_by_verdict": {
+      "CONFORMANT_CLASSICAL_BOUNDARY": 23,
+      "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL": 30,
+      "CONFORMANT_SHRINCS_NATIVE": 43,
+      "NON_CONFORMANT_BLOCKED_UNSUPPORTED": 9
+    },
+    "missing_evidence_files": [],
+    "passed": true,
+    "paths_lacking_evidence_or_blocker": [],
+    "total_paths": 105,
+    "unclassified_paths": [],
+    "verdicts": [
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-01",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-WOTS-2R-MULTITARGET-FLOOR"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm01/results/reference.json"
+        ],
+        "evidence_tests": [
+          "tests/test_reference_pins.py"
+        ],
+        "migration_blocker": null,
+        "name": "Pinned Upstream SHRINCS v0.2.0 Reference Keygen/Sign/Verify",
+        "path_id": "SRC-REF-01",
+        "source_file": "src/shrincvm/reference.py",
+        "subsystem": "src/shrincvm",
+        "symbol": "verify_reference",
+        "target_architecture": "SHRINCS-native (host cryptographic oracle; direct L1 target is BIP-363 OP_CHECKSHRINCS or P2MR+covenant BitVM2)."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-02",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm02/results/reference_integration.json"
+        ],
+        "evidence_tests": [
+          "tests/test_transcript.py",
+          "tests/test_integration_review.py"
+        ],
+        "migration_blocker": null,
+        "name": "Canonical 20-Field SHRINCS Authorization Transcript Codec",
+        "path_id": "SRC-TRANS-01",
+        "source_file": "src/shrincvm/transcript.py",
+        "subsystem": "src/shrincvm",
+        "symbol": "Transcript.encode",
+        "target_architecture": "SHRINCS-native canonical signing message format."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-01",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under model-only evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-SIGNER-FRESHNESS-NV-BOUNDARY"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "model-only",
+        "evidence_receipts": [
+          "research/shrincvm01/results/authority.json"
+        ],
+        "evidence_tests": [
+          "tests/test_authority.py"
+        ],
+        "migration_blocker": null,
+        "name": "Single-Process Hash-Chained Public Burn Journal",
+        "path_id": "SRC-AUTH-01",
+        "source_file": "src/shrincvm/authority.py",
+        "subsystem": "src/shrincvm",
+        "symbol": "LeafJournal.burn",
+        "target_architecture": "SHRINCS-native (superseded in production by state/storage.py DurableStateWAL + hardware monotonic NV)."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-02",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-SIGNER-FRESHNESS-NV-BOUNDARY"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm02/results/reference_integration.json"
+        ],
+        "evidence_tests": [
+          "tests/test_transcript.py",
+          "tests/test_integration_review.py"
+        ],
+        "migration_blocker": null,
+        "name": "Guarded Store-then-Sign SHRINCS Signer Wrapper",
+        "path_id": "SRC-SIGN-01",
+        "source_file": "src/shrincvm/signing.py",
+        "subsystem": "src/shrincvm",
+        "symbol": "GuardedSigner.sign",
+        "target_architecture": "SHRINCS-native (upgraded to DurableStateWAL + asymmetric FXMSS in state/wallet.py)."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-02",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-WOTS-2R-MULTITARGET-FLOOR"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm02/results/reference_integration.json"
+        ],
+        "evidence_tests": [
+          "tests/test_transcript.py",
+          "tests/test_integration_review.py"
+        ],
+        "migration_blocker": null,
+        "name": "SHRINCS Transcript Admission Verification Gate",
+        "path_id": "SRC-INT-01",
+        "source_file": "src/shrincvm/integration.py",
+        "subsystem": "src/shrincvm",
+        "symbol": "AdmissionGate.admit",
+        "target_architecture": "SHRINCS-native host admission gate."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-01",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under model-only evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [],
+        "ecc_assumption_present": false,
+        "evidence_class": "model-only",
+        "evidence_receipts": [
+          "research/shrincvm01/results/dispute.json"
+        ],
+        "evidence_tests": [
+          "tests/test_dispute.py"
+        ],
+        "migration_blocker": null,
+        "name": "Committed SHA-256 TraceTree Dispute Challenge & Settlement",
+        "path_id": "SRC-DISP-01",
+        "source_file": "src/shrincvm/dispute.py",
+        "subsystem": "src/shrincvm",
+        "symbol": "Dispute.challenge_step",
+        "target_architecture": "SHRINCS-native hash-committed dispute state transition."
+      },
+      {
+        "auth_class": "hybrid",
+        "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+        "campaign_origin": "SHRINCVM-01",
+        "conformance_rationale": "Conformant as hybrid Core 31.1 path combining PQ SHRINCS/OP_SHA256 logic with explicit residual classical assumption (BIP341_KEYPATH_CRQC_RESIDUAL); BIP-341 CRQC key-path control executed at 111 vB.",
+        "conformance_verdict": "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC"
+        ],
+        "crqc_keypath_control_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "model-only",
+        "evidence_receipts": [
+          "research/shrincvm01/results/dispute.json",
+          "research/shrincvm05/results/native_core31_receipt.json"
+        ],
+        "evidence_tests": [
+          "tests/test_dispute.py",
+          "tests/test_bitvm_tapscript.py"
+        ],
+        "migration_blocker": "Models hybrid PQ/ECC spend policy semantics mirroring BIP-341 PQ-OR-ECC key-path residual.",
+        "name": "Boolean Spend Policy Gate (pq_required / pq_and_ecc / pq_or_ecc)",
+        "path_id": "SRC-DISP-02",
+        "residual_classical_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC"
+        ],
+        "residual_classical_summary": "BIP-340 secp256k1 Schnorr Signatures; BIP-341 Taproot Key-Path CRQC Residual (Even Under NUMS)",
+        "source_file": "src/shrincvm/dispute.py",
+        "subsystem": "src/shrincvm",
+        "symbol": "accepts_spend",
+        "target_architecture": "Enforce strict pq_required policy at consensus layer via BIP-360 P2MR."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-02",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-SIGNER-FRESHNESS-NV-BOUNDARY"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm02/results/reference_integration.json"
+        ],
+        "evidence_tests": [
+          "tests/test_transcript.py",
+          "tests/test_integration_review.py"
+        ],
+        "migration_blocker": null,
+        "name": "SHRINCVM-02 Transcript & Admission Campaign Runner",
+        "path_id": "SRC-EXP02-01",
+        "source_file": "src/shrincvm/experiment02.py",
+        "subsystem": "src/shrincvm",
+        "symbol": "run_campaign",
+        "target_architecture": "SHRINCS-native host regression suite."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-05",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-WOTS-2R-MULTITARGET-FLOOR"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm05/results/c08_boolean_verifier.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "evidence_tests": [
+          "tests/test_bitvm_bool_verifier.py",
+          "tests/test_shrincvm08_economics.py"
+        ],
+        "migration_blocker": null,
+        "name": "Full Static Boolean Stateful SHRINCS Verifier Circuit (501 SHA-256 Blocks)",
+        "path_id": "SRC-BVM-BOOL-01",
+        "source_file": "src/shrincvm/bitvm/bool_verifier.py",
+        "subsystem": "src/shrincvm",
+        "symbol": "verify_stateful_boolean",
+        "target_architecture": "SHRINCS-native oblivious Boolean verifier (compacted to 7.08M AND in state/bitvm_bridge.py)."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-05",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm05/results/c09_witness_protocols.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "evidence_tests": [
+          "tests/test_bitvm_c09_protocols.py",
+          "tests/test_shrincvm08_economics.py"
+        ],
+        "migration_blocker": null,
+        "name": "BitVM3 Free-XOR + Half-Gates Garbler & Label Equivocation Slashing",
+        "path_id": "SRC-BVM-GARB-01",
+        "source_file": "src/shrincvm/bitvm/garble.py",
+        "subsystem": "src/shrincvm",
+        "symbol": "Garbler.garble",
+        "target_architecture": "SHRINCS-native BitVM3 garbled verifier (cut-and-choose amplification tracked separately as UNSUP-07)."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-05",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-WOTS-2R-MULTITARGET-FLOOR"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm05/results/c09_witness_protocols.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "evidence_tests": [
+          "tests/test_bitvm_c09_protocols.py",
+          "tests/test_shrincvm08_economics.py"
+        ],
+        "migration_blocker": null,
+        "name": "BitVM2 Untweaked OP_SHA256 WOTS Sign/Verify/Equivocation & 507-Chunk DAG",
+        "path_id": "SRC-BVM-CHUNK-01",
+        "source_file": "src/shrincvm/bitvm/chunked_protocol.py",
+        "subsystem": "src/shrincvm",
+        "symbol": "WotsKeypair.sign",
+        "target_architecture": "SHRINCS-native hash-based BitVM2 assertion & zero-secret watcher fraud detection."
+      },
+      {
+        "auth_class": "classical-required",
+        "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "campaign_origin": "SHRINCVM-05",
+        "conformance_rationale": "Explicitly bounded classical-required path under unmodified Core 31.1 (BIP340_SCHNORR_AUTH_REQUIRED); documented with concrete target PQ migration architecture.",
+        "conformance_verdict": "CONFORMANT_CLASSICAL_BOUNDARY",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR"
+        ],
+        "consensus_blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "consensus_blocker_detail": "Bitcoin Core 31.1 consensus requires secp256k1 BIP-340 Schnorr for OP_CHECKSIG and Taproot key-path spending.",
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "evidence_tests": [
+          "tests/test_bitvm_tapscript.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Bitcoin Core 31.1 consensus requires secp256k1 BIP-340 Schnorr for OP_CHECKSIG and Taproot key-path spending.",
+        "name": "BIP-340 secp256k1 Schnorr Keygen, Sign, and Verify",
+        "path_id": "SRC-BVM-TAP-01",
+        "source_file": "src/shrincvm/bitvm/taproot.py",
+        "subsystem": "src/shrincvm",
+        "symbol": "schnorr_sign",
+        "target_architecture": "Retire BIP-340 Schnorr in favor of BIP-360 P2MR + OP_CTV/OP_TEMPLATEHASH and/or native OP_CHECKSHRINCS."
+      },
+      {
+        "auth_class": "classical-required",
+        "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+        "campaign_origin": "SHRINCVM-05",
+        "conformance_rationale": "Explicitly bounded classical-required path under unmodified Core 31.1 (BIP341_KEYPATH_CRQC_RESIDUAL); documented with concrete target PQ migration architecture.",
+        "conformance_verdict": "CONFORMANT_CLASSICAL_BOUNDARY",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-MISSING-BIP360-P2MR"
+        ],
+        "consensus_blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+        "consensus_blocker_detail": "BIP-341 requires secp256k1 point tweaking Q = P + H(P||m)*G, exposing every P2TR output to CRQC key-path bypass.",
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "evidence_tests": [
+          "tests/test_bitvm_tapscript.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "BIP-341 requires secp256k1 point tweaking Q = P + H(P||m)*G, exposing every P2TR output to CRQC key-path bypass.",
+        "name": "BIP-341 Taproot Output Key Tweak, Key-Path Sign & TapTree Builder",
+        "path_id": "SRC-BVM-TAP-02",
+        "source_file": "src/shrincvm/bitvm/taproot.py",
+        "subsystem": "src/shrincvm",
+        "symbol": "tweak_pubkey",
+        "target_architecture": "Replace P2TR output tweaking with keypath-less BIP-360 Pay-to-Merkle-Root (P2MR) outputs."
+      },
+      {
+        "auth_class": "classical-required",
+        "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "campaign_origin": "SHRINCVM-05",
+        "conformance_rationale": "Explicitly bounded classical-required path under unmodified Core 31.1 (BIP340_SCHNORR_AUTH_REQUIRED); documented with concrete target PQ migration architecture.",
+        "conformance_verdict": "CONFORMANT_CLASSICAL_BOUNDARY",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC"
+        ],
+        "consensus_blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "consensus_blocker_detail": "Sighash computation directly feeds secp256k1 BIP-340 Schnorr signatures on Core 31.1.",
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "evidence_tests": [
+          "tests/test_bitvm_tapscript.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Sighash computation directly feeds secp256k1 BIP-340 Schnorr signatures on Core 31.1.",
+        "name": "BIP-341/342 Taproot Sighash Digest Computation",
+        "path_id": "SRC-BVM-TAP-03",
+        "source_file": "src/shrincvm/bitvm/taproot.py",
+        "subsystem": "src/shrincvm",
+        "symbol": "taproot_sighash",
+        "target_architecture": "Bind sighash digests to BIP-363 OP_CHECKSHRINCS or replace interactive signing with OP_CTV/OP_TEMPLATEHASH."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-05",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-BIP342-TAPSCRIPT-LIMITS",
+          "CA-CORE31-MEMPOOL-STANDARDNESS",
+          "CA-WOTS-2R-MULTITARGET-FLOOR"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "evidence_tests": [
+          "tests/test_bitvm_tapscript.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": null,
+        "name": "Permissionless BitVM2 Disprove SHRINCS WOTS+C F-Chain Tapscript (67,146 vB)",
+        "path_id": "SRC-BVM-TS-01",
+        "source_file": "src/shrincvm/bitvm/tapscript_compiler.py",
+        "subsystem": "src/shrincvm",
+        "symbol": "compile_disprove_shrincs_f",
+        "target_architecture": "SHRINCS-native permissionless Tapscript leaf (compactable via OP_CAT; hosted directly under BIP-360 P2MR)."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-05",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-BIP342-TAPSCRIPT-LIMITS",
+          "CA-CORE31-MEMPOOL-STANDARDNESS",
+          "CA-WOTS-2R-MULTITARGET-FLOOR"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "evidence_tests": [
+          "tests/test_bitvm_tapscript.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": null,
+        "name": "Permissionless BitVM2 Disprove SHRINCS FXMSS Merkle H-Node Tapscript (68,944 vB)",
+        "path_id": "SRC-BVM-TS-02",
+        "source_file": "src/shrincvm/bitvm/tapscript_compiler.py",
+        "subsystem": "src/shrincvm",
+        "symbol": "compile_disprove_shrincs_h",
+        "target_architecture": "SHRINCS-native permissionless Tapscript leaf (compactable via OP_CAT; hosted directly under BIP-360 P2MR)."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-05",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-BIP342-TAPSCRIPT-LIMITS",
+          "CA-CORE31-MEMPOOL-STANDARDNESS",
+          "CA-WOTS-2R-MULTITARGET-FLOOR"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "evidence_tests": [
+          "tests/test_bitvm_tapscript.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": null,
+        "name": "Permissionless BitVM2 Disprove SHRINCS H_grind + Sum=240 Tapscript (69,143 vB)",
+        "path_id": "SRC-BVM-TS-03",
+        "source_file": "src/shrincvm/bitvm/tapscript_compiler.py",
+        "subsystem": "src/shrincvm",
+        "symbol": "compile_disprove_shrincs_grind_sum",
+        "target_architecture": "SHRINCS-native permissionless Tapscript leaf (compactable via OP_CAT; hosted directly under BIP-360 P2MR)."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-05",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-BIP342-TAPSCRIPT-LIMITS",
+          "CA-WOTS-2R-MULTITARGET-FLOOR"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "evidence_tests": [
+          "tests/test_bitvm_tapscript.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": null,
+        "name": "Permissionless BitVM2 Disprove SHRINCS sf_root Mismatch Tapscript (1,932 vB)",
+        "path_id": "SRC-BVM-TS-04",
+        "source_file": "src/shrincvm/bitvm/tapscript_compiler.py",
+        "subsystem": "src/shrincvm",
+        "symbol": "compile_disprove_shrincs_root",
+        "target_architecture": "SHRINCS-native permissionless Tapscript leaf hosted directly under BIP-360 P2MR."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-05",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-BIP342-TAPSCRIPT-LIMITS",
+          "CA-WOTS-2R-MULTITARGET-FLOOR"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "evidence_tests": [
+          "tests/test_bitvm_tapscript.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": null,
+        "name": "Permissionless BitVM2 Disprove Execution Step MUL 2 Tapscript (1,999 vB)",
+        "path_id": "SRC-BVM-TS-05",
+        "source_file": "src/shrincvm/bitvm/tapscript_compiler.py",
+        "subsystem": "src/shrincvm",
+        "symbol": "compile_disprove_exec_step",
+        "target_architecture": "SHRINCS-native permissionless Tapscript leaf hosted directly under BIP-360 P2MR."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-05",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-BIP342-TAPSCRIPT-LIMITS",
+          "CA-WOTS-2R-MULTITARGET-FLOOR"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "evidence_tests": [
+          "tests/test_bitvm_tapscript.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": null,
+        "name": "Permissionless BitVM2 Disprove WOTS Equivocation Tapscript (3,717 vB)",
+        "path_id": "SRC-BVM-TS-06",
+        "source_file": "src/shrincvm/bitvm/tapscript_compiler.py",
+        "subsystem": "src/shrincvm",
+        "symbol": "compile_disprove_equivocation",
+        "target_architecture": "SHRINCS-native permissionless WOTS slashing leaf hosted directly under BIP-360 P2MR."
+      },
+      {
+        "auth_class": "hybrid",
+        "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+        "campaign_origin": "SHRINCVM-05",
+        "conformance_rationale": "Conformant as hybrid Core 31.1 path combining PQ SHRINCS/OP_SHA256 logic with explicit residual classical assumption (NO_COVENANT_PRESIGNING_REQUIRED); BIP-341 CRQC key-path control executed at 111 vB.",
+        "conformance_verdict": "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP342-TAPSCRIPT-LIMITS",
+          "CA-MISSING-COVENANTS"
+        ],
+        "crqc_keypath_control_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "evidence_tests": [
+          "tests/test_bitvm_tapscript.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Requires <operator_xonly> OP_CHECKSIG for transaction-output binding because Core 31.1 lacks OP_CTV / OP_TEMPLATEHASH.",
+        "name": "BitVM2 Assert Tapscript (OP_SHA256 WOTS Commitments + Operator Schnorr)",
+        "path_id": "SRC-BVM-TS-07",
+        "residual_classical_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-MISSING-COVENANTS"
+        ],
+        "residual_classical_summary": "BIP-340 secp256k1 Schnorr Signatures; Absence of Native Covenants (OP_CTV / OP_TEMPLATEHASH / OP_CSFS)",
+        "source_file": "src/shrincvm/bitvm/tapscript_compiler.py",
+        "subsystem": "src/shrincvm",
+        "symbol": "compile_assert_wots_script",
+        "target_architecture": "Replace operator Schnorr gate with BIP-360 P2MR + OP_CTV/OP_TEMPLATEHASH covenant binding to the exact Assert output."
+      },
+      {
+        "auth_class": "classical-required",
+        "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+        "campaign_origin": "SHRINCVM-05",
+        "conformance_rationale": "Explicitly bounded classical-required path under unmodified Core 31.1 (NO_COVENANT_PRESIGNING_REQUIRED); documented with concrete target PQ migration architecture.",
+        "conformance_verdict": "CONFORMANT_CLASSICAL_BOUNDARY",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP68-CSV",
+          "CA-MISSING-COVENANTS"
+        ],
+        "consensus_blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+        "consensus_blocker_detail": "Honest BitVM2 Take settlement relies on presigned BIP-340 Schnorr committee/claimant signature due to missing Bitcoin covenants.",
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "evidence_tests": [
+          "tests/test_bitvm_tapscript.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Honest BitVM2 Take settlement relies on presigned BIP-340 Schnorr committee/claimant signature due to missing Bitcoin covenants.",
+        "name": "BitVM2 Honest Take Timelock Tapscript (CSV + Presigned Committee Schnorr)",
+        "path_id": "SRC-BVM-TS-08",
+        "source_file": "src/shrincvm/bitvm/tapscript_compiler.py",
+        "subsystem": "src/shrincvm",
+        "symbol": "compile_take_timelock_script",
+        "target_architecture": "Replace presigned Schnorr Take with CSV + OP_CTV/OP_TEMPLATEHASH output-template lock inside BIP-360 P2MR."
+      },
+      {
+        "auth_class": "hybrid",
+        "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+        "campaign_origin": "SHRINCVM-05",
+        "conformance_rationale": "Conformant as hybrid Core 31.1 path combining PQ SHRINCS/OP_SHA256 logic with explicit residual classical assumption (BIP341_KEYPATH_CRQC_RESIDUAL); BIP-341 CRQC key-path control executed at 111 vB.",
+        "conformance_verdict": "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-BIP342-TAPSCRIPT-LIMITS",
+          "CA-CORE31-MEMPOOL-STANDARDNESS",
+          "CA-BIP68-CSV",
+          "CA-MISSING-BIP360-P2MR",
+          "CA-MISSING-COVENANTS"
+        ],
+        "crqc_keypath_control_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "evidence_tests": [
+          "tests/test_bitvm_tapscript.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Enclosing P2TR outputs retain BIP-341 key-path CRQC residual (Scenario 7, 111 vB) and Assert/Take linking requires presigned Schnorr.",
+        "name": "End-to-End Native Bitcoin Core 31.1 BitVM2-SHRINCS Contract Graph Suite",
+        "path_id": "SRC-BVM-NAT-01",
+        "residual_classical_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-MISSING-BIP360-P2MR",
+          "CA-MISSING-COVENANTS"
+        ],
+        "residual_classical_summary": "BIP-340 secp256k1 Schnorr Signatures; BIP-341 Taproot Key-Path CRQC Residual (Even Under NUMS); Absence of Keypath-Less BIP-360 P2MR Output Class; Absence of Native Covenants (OP_CTV / OP_TEMPLATEHASH / OP_CSFS)",
+        "source_file": "src/shrincvm/bitvm/native_bitvm.py",
+        "subsystem": "src/shrincvm",
+        "symbol": "run_native_bitvm_suite",
+        "target_architecture": "BIP-360 P2MR output containers + OP_CTV/OP_TEMPLATEHASH covenant linking over the existing pure-SHA-256 Disprove leaves."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-06",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-WOTS-2R-MULTITARGET-FLOOR"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm06/results/state_wallet_suite.json",
+          "research/shrincvm08/results/unified_lifecycle.json"
+        ],
+        "evidence_tests": [
+          "tests/test_state_wallet.py",
+          "tests/test_shrincvm08_lifecycle.py"
+        ],
+        "migration_blocker": null,
+        "name": "Asymmetric Shallow/Deep FXMSS, BXMSS, and UXMSS Keygen & Stateful/Stateless Signing",
+        "path_id": "STATE-PROF-01",
+        "source_file": "state/profiles.py",
+        "subsystem": "state",
+        "symbol": "fxmss_profile_keygen",
+        "target_architecture": "SHRINCS-native PQ signature engine (direct L1 spend target: BIP-363 OP_CHECKSHRINCS)."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-06",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-WOTS-2R-MULTITARGET-FLOOR"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm06/results/state_wallet_suite.json",
+          "research/shrincvm08/results/unified_lifecycle.json"
+        ],
+        "evidence_tests": [
+          "tests/test_state_wallet.py",
+          "tests/test_shrincvm08_lifecycle.py"
+        ],
+        "migration_blocker": null,
+        "name": "FXMSS Configuration & Yukon 2/R / Untweaked Multi-Target Security Auditor",
+        "path_id": "STATE-PROF-02",
+        "source_file": "state/profiles.py",
+        "subsystem": "state",
+        "symbol": "audit_configuration_safety",
+        "target_architecture": "SHRINCS-native cryptographic parameter safety gate."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-06",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-SIGNER-FRESHNESS-NV-BOUNDARY"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm06/results/state_wallet_suite.json",
+          "research/shrincvm08/results/unified_lifecycle.json"
+        ],
+        "evidence_tests": [
+          "tests/test_state_wallet.py",
+          "tests/test_shrincvm08_lifecycle.py"
+        ],
+        "migration_blocker": null,
+        "name": "Seed-Bound SHRINCS Key Derivation, Feistel Reverse Lookup & Masked OP_RETURN Recovery",
+        "path_id": "STATE-DERIV-01",
+        "source_file": "state/derivation.py",
+        "subsystem": "state",
+        "symbol": "DeterministicKeyDeriver.derive_seed48",
+        "target_architecture": "SHRINCS-native deterministic HD derivation and stateless-recovery policy engine."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-06",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-SIGNER-FRESHNESS-NV-BOUNDARY"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm06/results/state_wallet_suite.json",
+          "research/shrincvm08/results/unified_lifecycle.json"
+        ],
+        "evidence_tests": [
+          "tests/test_state_wallet.py",
+          "tests/test_shrincvm08_lifecycle.py"
+        ],
+        "migration_blocker": null,
+        "name": "Contract-Scoped Durable Store-then-Sign Fsync WAL & Exclusive Lock",
+        "path_id": "STATE-STOR-01",
+        "source_file": "state/storage.py",
+        "subsystem": "state",
+        "symbol": "DurableStateWAL.reserve_for_sign",
+        "target_architecture": "SHRINCS-native durable WAL paired with future hardware secure-element monotonic NV counter."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-06",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-SIGNER-FRESHNESS-NV-BOUNDARY"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm06/results/state_wallet_suite.json",
+          "research/shrincvm08/results/unified_lifecycle.json"
+        ],
+        "evidence_tests": [
+          "tests/test_state_wallet.py",
+          "tests/test_shrincvm08_lifecycle.py"
+        ],
+        "migration_blocker": null,
+        "name": "Authenticated Multi-Site State Quorum (Rollback & Forged-Site Resilience)",
+        "path_id": "STATE-STOR-02",
+        "source_file": "state/storage.py",
+        "subsystem": "state",
+        "symbol": "RedundantStateQuorum.commit_all_sites",
+        "target_architecture": "SHRINCS-native multi-site quorum state freshness."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-06",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm06/results/state_wallet_suite.json",
+          "research/shrincvm08/results/unified_lifecycle.json"
+        ],
+        "evidence_tests": [
+          "tests/test_state_wallet.py",
+          "tests/test_shrincvm08_lifecycle.py"
+        ],
+        "migration_blocker": null,
+        "name": "Public FXMSS Tree Cache & O(h) BDS Auth-Path Integrity Verification",
+        "path_id": "STATE-CACHE-01",
+        "source_file": "state/caching.py",
+        "subsystem": "state",
+        "symbol": "FxmsTreeCache.verify_cache_integrity",
+        "target_architecture": "SHRINCS-native signing acceleration cache."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-06",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-SIGNER-FRESHNESS-NV-BOUNDARY"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm06/results/state_wallet_suite.json",
+          "research/shrincvm08/results/unified_lifecycle.json"
+        ],
+        "evidence_tests": [
+          "tests/test_state_wallet.py",
+          "tests/test_shrincvm08_lifecycle.py"
+        ],
+        "migration_blocker": null,
+        "name": "Height-27 Packed Sparse Merkle Host State Offload & 32 B Streaming Anchor",
+        "path_id": "STATE-OFFLOAD-01",
+        "source_file": "state/merkle_offload.py",
+        "subsystem": "state",
+        "symbol": "StreamingHardwareStateAnchor.verify_and_advance_stream",
+        "target_architecture": "SHRINCS-native constant-RAM device anchor (awaiting physical secure-element NV silicon qualification)."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-06",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-SIGNER-FRESHNESS-NV-BOUNDARY",
+          "CA-WOTS-2R-MULTITARGET-FLOOR"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm06/results/state_wallet_suite.json",
+          "research/shrincvm08/results/unified_lifecycle.json"
+        ],
+        "evidence_tests": [
+          "tests/test_state_wallet.py",
+          "tests/test_shrincvm08_lifecycle.py"
+        ],
+        "migration_blocker": null,
+        "name": "Turnkey ~600 B SHRINCS Wallet Lifecycle & Leaf-Reuse Equivocation Detector",
+        "path_id": "STATE-WAL-01",
+        "source_file": "state/wallet.py",
+        "subsystem": "state",
+        "symbol": "ShrincsWalletStateManager.sign_spend",
+        "target_architecture": "SHRINCS-native single-wallet PQ signing lifecycle."
+      },
+      {
+        "auth_class": "hybrid",
+        "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "campaign_origin": "SHRINCVM-06",
+        "conformance_rationale": "Conformant as hybrid Core 31.1 path combining PQ SHRINCS/OP_SHA256 logic with explicit residual classical assumption (BIP340_SCHNORR_AUTH_REQUIRED); BIP-341 CRQC key-path control executed at 111 vB.",
+        "conformance_verdict": "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-SIGNER-FRESHNESS-NV-BOUNDARY"
+        ],
+        "crqc_keypath_control_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm06/results/state_wallet_suite.json",
+          "research/shrincvm08/results/unified_lifecycle.json"
+        ],
+        "evidence_tests": [
+          "tests/test_state_wallet.py",
+          "tests/test_shrincvm08_lifecycle.py"
+        ],
+        "migration_blocker": "Coordinates hybrid transitional PSBTs containing classical BIP-340 inputs alongside SHRINCS inputs.",
+        "name": "PSBT All-or-None Multi-Method Coordinator (SHRINCS + Classical Schnorr)",
+        "path_id": "STATE-WAL-02",
+        "residual_classical_assumptions": [
+          "CA-BIP340-SCHNORR"
+        ],
+        "residual_classical_summary": "BIP-340 secp256k1 Schnorr Signatures",
+        "source_file": "state/wallet.py",
+        "subsystem": "state",
+        "symbol": "PsbtAllOrNoneCoordinator.preflight_validate",
+        "target_architecture": "Pure PQ PSBT signing once all spend inputs migrate to BIP-360 P2MR / BIP-363 SHRINCS outputs."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-06",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm06/results/bitvm_compaction_and_circuits.json",
+          "research/shrincvm06/results/taptree_certificate.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm06_bitvm.py",
+          "tests/test_shrincvm08_economics.py"
+        ],
+        "migration_blocker": null,
+        "name": "ShrincsStateBatchV1 Ordered Lineage Commit, Audit & Garbled Monotonic Increment",
+        "path_id": "STATE-BVM-01",
+        "source_file": "state/bitvm_bridge.py",
+        "subsystem": "state",
+        "symbol": "commit_state_batch",
+        "target_architecture": "SHRINCS-native state lineage & garbled monotonic counter proof."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-06",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-WOTS-2R-MULTITARGET-FLOOR",
+          "CA-CORE31-MEMPOOL-STANDARDNESS"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm06/results/bitvm_compaction_and_circuits.json",
+          "research/shrincvm06/results/taptree_certificate.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm06_bitvm.py",
+          "tests/test_shrincvm08_economics.py"
+        ],
+        "migration_blocker": null,
+        "name": "Active-240 Compacted BitVM2 DAG & Oblivious 7.08M-AND BooleanShrincs240Verifier",
+        "path_id": "STATE-BVM-02",
+        "source_file": "state/bitvm_bridge.py",
+        "subsystem": "state",
+        "symbol": "BooleanShrincs240Verifier.verify",
+        "target_architecture": "SHRINCS-native compacted BitVM2/BitVM3 SHRINCS verifier."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-06",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-BIP342-TAPSCRIPT-LIMITS",
+          "CA-CORE31-MEMPOOL-STANDARDNESS",
+          "CA-WOTS-2R-MULTITARGET-FLOOR"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm06/results/bitvm_compaction_and_circuits.json",
+          "research/shrincvm06/results/taptree_certificate.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm06_bitvm.py",
+          "tests/test_shrincvm08_economics.py"
+        ],
+        "migration_blocker": null,
+        "name": "Permissionless 64-Round SHA-256 DISPROVE_SHRINCS_EQUIVOCATION Tapscript Leaf",
+        "path_id": "STATE-BVM-03",
+        "source_file": "state/bitvm_bridge.py",
+        "subsystem": "state",
+        "symbol": "compile_disprove_shrincs_equivocation",
+        "target_architecture": "SHRINCS-native universal equivocation slashing leaf (compactable via OP_CAT; keypath-free under BIP-360 P2MR)."
+      },
+      {
+        "auth_class": "hybrid",
+        "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+        "campaign_origin": "SHRINCVM-06",
+        "conformance_rationale": "Conformant as hybrid Core 31.1 path combining PQ SHRINCS/OP_SHA256 logic with explicit residual classical assumption (BIP341_KEYPATH_CRQC_RESIDUAL); BIP-341 CRQC key-path control executed at 111 vB.",
+        "conformance_verdict": "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL",
+        "consensus_assumptions": [
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-BIP342-TAPSCRIPT-LIMITS",
+          "CA-CORE31-MEMPOOL-STANDARDNESS",
+          "CA-MISSING-BIP360-P2MR"
+        ],
+        "crqc_keypath_control_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm06/results/bitvm_compaction_and_circuits.json",
+          "research/shrincvm06/results/taptree_certificate.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm06_bitvm.py",
+          "tests/test_shrincvm08_economics.py"
+        ],
+        "migration_blocker": "BIP-341 output container embeds secp256k1 tweaked key Q = P + H(P||m)*G, leaving key-path CRQC residual.",
+        "name": "Skewed Asymmetric BIP-341 TapTree Builder & Core 31.1 Resource Certifier",
+        "path_id": "STATE-BVM-04",
+        "residual_classical_assumptions": [
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-MISSING-BIP360-P2MR"
+        ],
+        "residual_classical_summary": "BIP-341 Taproot Key-Path CRQC Residual (Even Under NUMS); Absence of Keypath-Less BIP-360 P2MR Output Class",
+        "source_file": "state/bitvm_bridge.py",
+        "subsystem": "state",
+        "symbol": "build_asymmetric_taptree",
+        "target_architecture": "Retain identical Huffman-skewed Merkle tree and resource certifier directly over keypath-less BIP-360 P2MR outputs."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_rubin_state.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": null,
+        "name": "Bitwise OP_SHA256 Lamport 16-Bit State Sign, Verify & Equivocation Extraction",
+        "path_id": "RUBIN-LAMP-01",
+        "source_file": "protocols/rubin_state/lamport_state.py",
+        "subsystem": "protocols/rubin_state",
+        "symbol": "LamportStateKeypair.sign",
+        "target_architecture": "SHRINCS-native hash-based one-time state commitment primitive."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-BIP342-TAPSCRIPT-LIMITS"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_rubin_state.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": null,
+        "name": "Permissionless Lamport Dual-Preimage Equivocation Slashing Tapscript (202 vB)",
+        "path_id": "RUBIN-LAMP-02",
+        "source_file": "protocols/rubin_state/lamport_state.py",
+        "subsystem": "protocols/rubin_state",
+        "symbol": "compile_rubin_lamport_equivocation_slash",
+        "target_architecture": "SHRINCS-native permissionless hash-slashing leaf hosted inside BIP-360 P2MR."
+      },
+      {
+        "auth_class": "hybrid",
+        "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Conformant as hybrid Core 31.1 path combining PQ SHRINCS/OP_SHA256 logic with explicit residual classical assumption (NO_COVENANT_PRESIGNING_REQUIRED); BIP-341 CRQC key-path control executed at 111 vB.",
+        "conformance_verdict": "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP342-TAPSCRIPT-LIMITS",
+          "CA-MISSING-COVENANTS"
+        ],
+        "crqc_keypath_control_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_rubin_state.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Requires <auth_xonly> OP_CHECKSIGVERIFY for L1 output binding because Core 31.1 lacks OP_CTV / OP_TEMPLATEHASH.",
+        "name": "Rubin Lamport State Transition Tapscript (OP_SHA256 Decode + Schnorr TX Binding)",
+        "path_id": "RUBIN-LAMP-03",
+        "residual_classical_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-MISSING-COVENANTS"
+        ],
+        "residual_classical_summary": "BIP-340 secp256k1 Schnorr Signatures; Absence of Native Covenants (OP_CTV / OP_TEMPLATEHASH / OP_CSFS)",
+        "source_file": "protocols/rubin_state/lamport_state.py",
+        "subsystem": "protocols/rubin_state",
+        "symbol": "compile_rubin_lamport_state_script",
+        "target_architecture": "Pair pure OP_SHA256 Lamport decoding with OP_CTV/OP_TEMPLATEHASH covenant output binding inside BIP-360 P2MR."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-WOTS-2R-MULTITARGET-FLOOR"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_rubin_state.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": null,
+        "name": "WOTS Multi-Variable State Transition Signer & Verifier",
+        "path_id": "RUBIN-SM-01",
+        "source_file": "protocols/rubin_state/taproot_state_machine.py",
+        "subsystem": "protocols/rubin_state",
+        "symbol": "WotsStateTransitionSigner.sign_transition",
+        "target_architecture": "SHRINCS-native hash-based state-transition signatures."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-SIGNER-FRESHNESS-NV-BOUNDARY",
+          "CA-WOTS-2R-MULTITARGET-FLOOR"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_rubin_state.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": null,
+        "name": "SHRINCS Stateful State-Machine Controller (DurableStateWAL + Upstream Verify)",
+        "path_id": "RUBIN-SM-02",
+        "source_file": "protocols/rubin_state/taproot_state_machine.py",
+        "subsystem": "protocols/rubin_state",
+        "symbol": "RubinShrincsStateController.advance_state",
+        "target_architecture": "SHRINCS-native PQ state controller."
+      },
+      {
+        "auth_class": "hybrid",
+        "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Conformant as hybrid Core 31.1 path combining PQ SHRINCS/OP_SHA256 logic with explicit residual classical assumption (NO_COVENANT_PRESIGNING_REQUIRED); BIP-341 CRQC key-path control executed at 111 vB.",
+        "conformance_verdict": "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP342-TAPSCRIPT-LIMITS",
+          "CA-WOTS-2R-MULTITARGET-FLOOR",
+          "CA-MISSING-COVENANTS"
+        ],
+        "crqc_keypath_control_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_rubin_state.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Requires <auth_xonly> OP_CHECKSIG to bind output templates on unmodified Bitcoin Core 31.1.",
+        "name": "WOTS Monotonic + Conservation + Anti-Replay State Transition Tapscript (2,838 vB)",
+        "path_id": "RUBIN-SM-03",
+        "residual_classical_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-MISSING-COVENANTS"
+        ],
+        "residual_classical_summary": "BIP-340 secp256k1 Schnorr Signatures; Absence of Native Covenants (OP_CTV / OP_TEMPLATEHASH / OP_CSFS)",
+        "source_file": "protocols/rubin_state/taproot_state_machine.py",
+        "subsystem": "protocols/rubin_state",
+        "symbol": "compile_wots_state_transition_script",
+        "target_architecture": "Replace Schnorr TX binding with OP_CTV/OP_TEMPLATEHASH covenant verification inside BIP-360 P2MR."
+      },
+      {
+        "auth_class": "hybrid",
+        "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Conformant as hybrid Core 31.1 path combining PQ SHRINCS/OP_SHA256 logic with explicit residual classical assumption (BIP341_KEYPATH_CRQC_RESIDUAL); BIP-341 CRQC key-path control executed at 111 vB.",
+        "conformance_verdict": "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-BIP342-TAPSCRIPT-LIMITS",
+          "CA-BIP68-CSV",
+          "CA-MISSING-BIP360-P2MR",
+          "CA-MISSING-COVENANTS"
+        ],
+        "crqc_keypath_control_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_rubin_state.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "BIP-341 NUMS output retains key-path CRQC residual; depth-1 SETTLE_STATE_CSV and update binding use BIP-340 Schnorr.",
+        "name": "21-Leaf Skewed Rubin-SHRINCS Taproot State Machine Tree",
+        "path_id": "RUBIN-SM-04",
+        "residual_classical_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-MISSING-BIP360-P2MR",
+          "CA-MISSING-COVENANTS"
+        ],
+        "residual_classical_summary": "BIP-340 secp256k1 Schnorr Signatures; BIP-341 Taproot Key-Path CRQC Residual (Even Under NUMS); Absence of Keypath-Less BIP-360 P2MR Output Class; Absence of Native Covenants (OP_CTV / OP_TEMPLATEHASH / OP_CSFS)",
+        "source_file": "protocols/rubin_state/taproot_state_machine.py",
+        "subsystem": "protocols/rubin_state",
+        "symbol": "build_rubin_shrincs_state_taptree",
+        "target_architecture": "Keypath-less BIP-360 P2MR tree with OP_CTV/OP_TEMPLATEHASH settlement & update leaves plus pure PQ slashing leaves."
+      },
+      {
+        "auth_class": "hybrid",
+        "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Conformant as hybrid Core 31.1 path combining PQ SHRINCS/OP_SHA256 logic with explicit residual classical assumption (BIP341_KEYPATH_CRQC_RESIDUAL); BIP-341 CRQC key-path control executed at 111 vB.",
+        "conformance_verdict": "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-BIP342-TAPSCRIPT-LIMITS",
+          "CA-CORE31-MEMPOOL-STANDARDNESS",
+          "CA-BIP68-CSV"
+        ],
+        "crqc_keypath_control_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_rubin_state.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Includes classical SETTLE_STATE_CSV (137 vB) and demonstrates BIP-341 key-path bypass (111 vB) under Core 31.1.",
+        "name": "Live Core 31.1 Rubin State Scripts Regtest Suite (Scenarios 1-7 incl. S7 Keypath Control)",
+        "path_id": "RUBIN-REG-01",
+        "residual_classical_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC"
+        ],
+        "residual_classical_summary": "BIP-340 secp256k1 Schnorr Signatures; BIP-341 Taproot Key-Path CRQC Residual (Even Under NUMS)",
+        "source_file": "protocols/rubin_state/regtest_runner.py",
+        "subsystem": "protocols/rubin_state",
+        "symbol": "run_rubin_state_regtest",
+        "target_architecture": "Migrate regtest suite to BIP-360 P2MR + covenant-native state transitions when activated."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-SIGNER-FRESHNESS-NV-BOUNDARY",
+          "CA-WOTS-2R-MULTITARGET-FLOOR"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ark.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ark.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": null,
+        "name": "Ark Scoped Stateful SHRINCS Signer, Boarding Intent & ShrincsStateBatchV1 Lineage",
+        "path_id": "ARK-SIGN-01",
+        "source_file": "protocols/ark/engine.py",
+        "subsystem": "protocols/ark",
+        "symbol": "ArkShrincsSigner.sign_scoped",
+        "target_architecture": "SHRINCS-native off-chain Ark participant authorization and lineage commitment."
+      },
+      {
+        "auth_class": "classical-required",
+        "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Explicitly bounded classical-required path under unmodified Core 31.1 (BIP340_SCHNORR_AUTH_REQUIRED); documented with concrete target PQ migration architecture.",
+        "conformance_verdict": "CONFORMANT_CLASSICAL_BOUNDARY",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-MISSING-COVENANTS"
+        ],
+        "consensus_blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "consensus_blocker_detail": "Connector output spend directly requires BIP-340 Schnorr OP_CHECKSIG under Core 31.1.",
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ark.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ark.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Connector output spend directly requires BIP-340 Schnorr OP_CHECKSIG under Core 31.1.",
+        "name": "Ark Connector Single-Sig Schnorr Tapscript Leaf",
+        "path_id": "ARK-SCR-01",
+        "source_file": "protocols/ark/scripts.py",
+        "subsystem": "protocols/ark",
+        "symbol": "compile_single_sig_script",
+        "target_architecture": "Replace connector chains with covenant-native Ark (OP_CTV / OP_TEMPLATEHASH) + OP_CHECKSHRINCS inside BIP-360 P2MR."
+      },
+      {
+        "auth_class": "classical-required",
+        "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Explicitly bounded classical-required path under unmodified Core 31.1 (NO_COVENANT_PRESIGNING_REQUIRED); documented with concrete target PQ migration architecture.",
+        "conformance_verdict": "CONFORMANT_CLASSICAL_BOUNDARY",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-MISSING-COVENANTS"
+        ],
+        "consensus_blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+        "consensus_blocker_detail": "Interactive N-of-N VTXO tree presigning requires BIP-340 Schnorr because Core 31.1 lacks OP_CTV / OP_TEMPLATEHASH.",
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ark.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ark.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Interactive N-of-N VTXO tree presigning requires BIP-340 Schnorr because Core 31.1 lacks OP_CTV / OP_TEMPLATEHASH.",
+        "name": "Ark N-of-N Tree Unrolling Cosign Schnorr Tapscript Leaf",
+        "path_id": "ARK-SCR-02",
+        "source_file": "protocols/ark/scripts.py",
+        "subsystem": "protocols/ark",
+        "symbol": "compile_n_of_n_cosign_script",
+        "target_architecture": "Replace N-of-N presigned tree edges with non-interactive OP_CTV / OP_TEMPLATEHASH fanout covenants inside BIP-360 P2MR."
+      },
+      {
+        "auth_class": "classical-required",
+        "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Explicitly bounded classical-required path under unmodified Core 31.1 (BIP340_SCHNORR_AUTH_REQUIRED); documented with concrete target PQ migration architecture.",
+        "conformance_verdict": "CONFORMANT_CLASSICAL_BOUNDARY",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-MISSING-OP-CHECKSHRINCS"
+        ],
+        "consensus_blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "consensus_blocker_detail": "Cooperative VTXO forfeiture and OOR transfer execution directly validate 2-of-2 BIP-340 Schnorr on Core 31.1.",
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ark.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ark.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Cooperative VTXO forfeiture and OOR transfer execution directly validate 2-of-2 BIP-340 Schnorr on Core 31.1.",
+        "name": "Ark Cooperative 2-of-2 Forfeit & OOR Schnorr Tapscript Leaf",
+        "path_id": "ARK-SCR-03",
+        "source_file": "protocols/ark/scripts.py",
+        "subsystem": "protocols/ark",
+        "symbol": "compile_coop_2of2_script",
+        "target_architecture": "2-of-2 BIP-363 OP_CHECKSHRINCS (or P2MR covenant + BitVM2) cooperative spend inside BIP-360 P2MR."
+      },
+      {
+        "auth_class": "classical-required",
+        "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Explicitly bounded classical-required path under unmodified Core 31.1 (BIP340_SCHNORR_AUTH_REQUIRED); documented with concrete target PQ migration architecture.",
+        "conformance_verdict": "CONFORMANT_CLASSICAL_BOUNDARY",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP68-CSV",
+          "CA-MISSING-OP-CHECKSHRINCS"
+        ],
+        "consensus_blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "consensus_blocker_detail": "Unilateral VTXO owner claim enforces BIP-340 Schnorr OP_CHECKSIG under Core 31.1.",
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ark.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ark.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Unilateral VTXO owner claim enforces BIP-340 Schnorr OP_CHECKSIG under Core 31.1.",
+        "name": "Ark Owner Unilateral CSV Exit Schnorr Tapscript Leaf",
+        "path_id": "ARK-SCR-04",
+        "source_file": "protocols/ark/scripts.py",
+        "subsystem": "protocols/ark",
+        "symbol": "compile_owner_csv_exit_script",
+        "target_architecture": "CSV + BIP-363 OP_CHECKSHRINCS owner claim inside BIP-360 P2MR."
+      },
+      {
+        "auth_class": "classical-required",
+        "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Explicitly bounded classical-required path under unmodified Core 31.1 (BIP340_SCHNORR_AUTH_REQUIRED); documented with concrete target PQ migration architecture.",
+        "conformance_verdict": "CONFORMANT_CLASSICAL_BOUNDARY",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP65-CLTV",
+          "CA-MISSING-OP-CHECKSHRINCS"
+        ],
+        "consensus_blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "consensus_blocker_detail": "ASP round-expiry sweep directly requires BIP-340 Schnorr OP_CHECKSIG under Core 31.1.",
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ark.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ark.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "ASP round-expiry sweep directly requires BIP-340 Schnorr OP_CHECKSIG under Core 31.1.",
+        "name": "Ark ASP Round-Expiry CLTV Sweep Schnorr Tapscript Leaf",
+        "path_id": "ARK-SCR-05",
+        "source_file": "protocols/ark/scripts.py",
+        "subsystem": "protocols/ark",
+        "symbol": "compile_asp_cltv_sweep_script",
+        "target_architecture": "CLTV + BIP-363 OP_CHECKSHRINCS ASP sweep inside BIP-360 P2MR."
+      },
+      {
+        "auth_class": "classical-required",
+        "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Explicitly bounded classical-required path under unmodified Core 31.1 (BIP340_SCHNORR_AUTH_REQUIRED); documented with concrete target PQ migration architecture.",
+        "conformance_verdict": "CONFORMANT_CLASSICAL_BOUNDARY",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP65-CLTV",
+          "CA-MISSING-OP-CHECKSHRINCS"
+        ],
+        "consensus_blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "consensus_blocker_detail": "VHTLC timeout refund enforces BIP-340 Schnorr OP_CHECKSIG under Core 31.1.",
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ark.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ark.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "VHTLC timeout refund enforces BIP-340 Schnorr OP_CHECKSIG under Core 31.1.",
+        "name": "Arkade VHTLC CLTV Sender Refund Schnorr Tapscript Leaf",
+        "path_id": "ARK-SCR-06",
+        "source_file": "protocols/ark/scripts.py",
+        "subsystem": "protocols/ark",
+        "symbol": "compile_vhtlc_refund_script",
+        "target_architecture": "CLTV + BIP-363 OP_CHECKSHRINCS sender refund inside BIP-360 P2MR."
+      },
+      {
+        "auth_class": "classical-required",
+        "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Explicitly bounded classical-required path under unmodified Core 31.1 (NO_COVENANT_PRESIGNING_REQUIRED); documented with concrete target PQ migration architecture.",
+        "conformance_verdict": "CONFORMANT_CLASSICAL_BOUNDARY",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-BIP65-CLTV",
+          "CA-MISSING-BIP360-P2MR",
+          "CA-MISSING-COVENANTS"
+        ],
+        "consensus_blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+        "consensus_blocker_detail": "Both BIP-341 P2TR output and all three branch leaves rely exclusively on secp256k1 ECC.",
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ark.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ark.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Both BIP-341 P2TR output and all three branch leaves rely exclusively on secp256k1 ECC.",
+        "name": "Ark Branch & Round Root BIP-341 TapTree (Pure Schnorr Output Container)",
+        "path_id": "ARK-SCR-07",
+        "source_file": "protocols/ark/scripts.py",
+        "subsystem": "protocols/ark",
+        "symbol": "build_branch_skewed_taptree",
+        "target_architecture": "BIP-360 P2MR + OP_CTV/OP_TEMPLATEHASH covenant fanout tree."
+      },
+      {
+        "auth_class": "classical-required",
+        "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Explicitly bounded classical-required path under unmodified Core 31.1 (BIP340_SCHNORR_AUTH_REQUIRED); documented with concrete target PQ migration architecture.",
+        "conformance_verdict": "CONFORMANT_CLASSICAL_BOUNDARY",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-MISSING-BIP360-P2MR",
+          "CA-MISSING-COVENANTS"
+        ],
+        "consensus_blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "consensus_blocker_detail": "Connector output container and spend leaf are exclusively secp256k1 ECC.",
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ark.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ark.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Connector output container and spend leaf are exclusively secp256k1 ECC.",
+        "name": "Ark Connector BIP-341 TapTree (Pure Schnorr Output Container)",
+        "path_id": "ARK-SCR-08",
+        "source_file": "protocols/ark/scripts.py",
+        "subsystem": "protocols/ark",
+        "symbol": "build_connector_taptree",
+        "target_architecture": "Retire connector outputs via covenant-native Ark or host OP_CHECKSHRINCS connector inside BIP-360 P2MR."
+      },
+      {
+        "auth_class": "hybrid",
+        "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Conformant as hybrid Core 31.1 path combining PQ SHRINCS/OP_SHA256 logic with explicit residual classical assumption (BIP340_SCHNORR_AUTH_REQUIRED); BIP-341 CRQC key-path control executed at 111 vB.",
+        "conformance_verdict": "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP68-CSV",
+          "CA-MISSING-OP-CHECKSHRINCS"
+        ],
+        "crqc_keypath_control_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ark.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ark.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Anchors PQ key digest via OP_DROP while actual spend validation still enforces classical ASP Schnorr.",
+        "name": "Ark Forfeit Guard Tapscript (SHRINCS PK Digest Anchor + CSV + ASP Schnorr)",
+        "path_id": "ARK-SCR-09",
+        "residual_classical_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-MISSING-OP-CHECKSHRINCS"
+        ],
+        "residual_classical_summary": "BIP-340 secp256k1 Schnorr Signatures; Absence of Native OP_CHECKSHRINCS (BIP-363) Consensus Opcode",
+        "source_file": "protocols/ark/scripts.py",
+        "subsystem": "protocols/ark",
+        "symbol": "compile_forfeit_guard_script",
+        "target_architecture": "Validate SHRINCS key directly via BIP-363 OP_CHECKSHRINCS inside BIP-360 P2MR."
+      },
+      {
+        "auth_class": "hybrid",
+        "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Conformant as hybrid Core 31.1 path combining PQ SHRINCS/OP_SHA256 logic with explicit residual classical assumption (BIP341_KEYPATH_CRQC_RESIDUAL); BIP-341 CRQC key-path control executed at 111 vB.",
+        "conformance_verdict": "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-BIP65-CLTV",
+          "CA-BIP68-CSV",
+          "CA-MISSING-BIP360-P2MR"
+        ],
+        "crqc_keypath_control_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ark.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ark.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "BIP-341 P2TR container exposes CRQC key-path bypass and all leaf spend routes use classical Schnorr.",
+        "name": "Ark Leaf VTXO Skewed BIP-341 TapTree & Bark Claim Manifest",
+        "path_id": "ARK-SCR-10",
+        "residual_classical_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-MISSING-BIP360-P2MR"
+        ],
+        "residual_classical_summary": "BIP-340 secp256k1 Schnorr Signatures; BIP-341 Taproot Key-Path CRQC Residual (Even Under NUMS); Absence of Keypath-Less BIP-360 P2MR Output Class",
+        "source_file": "protocols/ark/scripts.py",
+        "subsystem": "protocols/ark",
+        "symbol": "build_vtxo_skewed_taptree",
+        "target_architecture": "BIP-360 P2MR VTXO tree with OP_CHECKSHRINCS + covenant exits."
+      },
+      {
+        "auth_class": "hybrid",
+        "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Conformant as hybrid Core 31.1 path combining PQ SHRINCS/OP_SHA256 logic with explicit residual classical assumption (BIP340_SCHNORR_AUTH_REQUIRED); BIP-341 CRQC key-path control executed at 111 vB.",
+        "conformance_verdict": "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-BIP65-CLTV",
+          "CA-MISSING-BIP360-P2MR"
+        ],
+        "crqc_keypath_control_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ark.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ark.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Hashlock preimage check is PQ-safe, but receiver claim authorization and TapTree output require secp256k1 Schnorr / BIP-341.",
+        "name": "Arkade VHTLC Hashlock Claim Tapscript & Skewed VHTLC TapTree",
+        "path_id": "ARK-SCR-11",
+        "residual_classical_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-MISSING-BIP360-P2MR"
+        ],
+        "residual_classical_summary": "BIP-340 secp256k1 Schnorr Signatures; BIP-341 Taproot Key-Path CRQC Residual (Even Under NUMS); Absence of Keypath-Less BIP-360 P2MR Output Class",
+        "source_file": "protocols/ark/scripts.py",
+        "subsystem": "protocols/ark",
+        "symbol": "compile_vhtlc_claim_script",
+        "target_architecture": "OP_SHA256 payment hashlock + OP_CHECKSHRINCS receiver authentication inside BIP-360 P2MR."
+      },
+      {
+        "auth_class": "hybrid",
+        "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Conformant as hybrid Core 31.1 path combining PQ SHRINCS/OP_SHA256 logic with explicit residual classical assumption (NO_COVENANT_PRESIGNING_REQUIRED); BIP-341 CRQC key-path control executed at 111 vB.",
+        "conformance_verdict": "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-MISSING-COVENANTS"
+        ],
+        "crqc_keypath_control_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ark.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ark.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Binary VTXO tree edges require interactive N-of-N BIP-340 Schnorr presigning on unmodified Core 31.1.",
+        "name": "Ark Round Tree Finalization & Presigned N-of-N Cosigning",
+        "path_id": "ARK-ENG-01",
+        "residual_classical_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-MISSING-COVENANTS"
+        ],
+        "residual_classical_summary": "BIP-340 secp256k1 Schnorr Signatures; BIP-341 Taproot Key-Path CRQC Residual (Even Under NUMS); Absence of Native Covenants (OP_CTV / OP_TEMPLATEHASH / OP_CSFS)",
+        "source_file": "protocols/ark/engine.py",
+        "subsystem": "protocols/ark",
+        "symbol": "ArkProtocolEngine.finalize_round_from_anchor",
+        "target_architecture": "Non-interactive OP_CTV / OP_TEMPLATEHASH covenant VTXO tree fanout inside BIP-360 P2MR."
+      },
+      {
+        "auth_class": "hybrid",
+        "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Conformant as hybrid Core 31.1 path combining PQ SHRINCS/OP_SHA256 logic with explicit residual classical assumption (NO_COVENANT_PRESIGNING_REQUIRED); BIP-341 CRQC key-path control executed at 111 vB.",
+        "conformance_verdict": "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-MISSING-COVENANTS",
+          "CA-SIGNER-FRESHNESS-NV-BOUNDARY"
+        ],
+        "crqc_keypath_control_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ark.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ark.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Atomic forfeit tx execution requires 2-of-2 + connector BIP-340 Schnorr signatures on Core 31.1.",
+        "name": "Ark Atomic 2-Input Connector-Bound Forfeit Creation & Verification",
+        "path_id": "ARK-ENG-02",
+        "residual_classical_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-MISSING-COVENANTS"
+        ],
+        "residual_classical_summary": "BIP-340 secp256k1 Schnorr Signatures; Absence of Native Covenants (OP_CTV / OP_TEMPLATEHASH / OP_CSFS)",
+        "source_file": "protocols/ark/engine.py",
+        "subsystem": "protocols/ark",
+        "symbol": "ArkProtocolEngine.create_atomic_forfeit",
+        "target_architecture": "Covenant-bound OP_CHECKSHRINCS forfeit transactions inside BIP-360 P2MR."
+      },
+      {
+        "auth_class": "hybrid",
+        "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Conformant as hybrid Core 31.1 path combining PQ SHRINCS/OP_SHA256 logic with explicit residual classical assumption (BIP340_SCHNORR_AUTH_REQUIRED); BIP-341 CRQC key-path control executed at 111 vB.",
+        "conformance_verdict": "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-SIGNER-FRESHNESS-NV-BOUNDARY"
+        ],
+        "crqc_keypath_control_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ark.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ark.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "OOR virtual transactions rely on 2-of-2 BIP-340 Schnorr cosigning for L1 unilateral exit validity.",
+        "name": "Ark Out-of-Round (OOR) Virtual Spend Execution",
+        "path_id": "ARK-ENG-03",
+        "residual_classical_assumptions": [
+          "CA-BIP340-SCHNORR"
+        ],
+        "residual_classical_summary": "BIP-340 secp256k1 Schnorr Signatures",
+        "source_file": "protocols/ark/engine.py",
+        "subsystem": "protocols/ark",
+        "symbol": "ArkProtocolEngine.spend_oor",
+        "target_architecture": "OP_CHECKSHRINCS 2-of-2 OOR spends inside BIP-360 P2MR."
+      },
+      {
+        "auth_class": "hybrid",
+        "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Conformant as hybrid Core 31.1 path combining PQ SHRINCS/OP_SHA256 logic with explicit residual classical assumption (BIP341_KEYPATH_CRQC_RESIDUAL); BIP-341 CRQC key-path control executed at 111 vB.",
+        "conformance_verdict": "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL",
+        "consensus_assumptions": [
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-BIP342-TAPSCRIPT-LIMITS",
+          "CA-CORE31-MEMPOOL-STANDARDNESS",
+          "CA-MISSING-BIP360-P2MR"
+        ],
+        "crqc_keypath_control_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ark.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ark.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Disprove leaf is pure OP_SHA256, but enclosing equivocation bond container uses BIP-341 P2TR + classical Take fallback.",
+        "name": "Ark Double-Forfeit BitVM2 SHRINCS Equivocation Slash Bundle (65,420 vB)",
+        "path_id": "ARK-ENG-04",
+        "residual_classical_assumptions": [
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-MISSING-BIP360-P2MR"
+        ],
+        "residual_classical_summary": "BIP-341 Taproot Key-Path CRQC Residual (Even Under NUMS); Absence of Keypath-Less BIP-360 P2MR Output Class",
+        "source_file": "protocols/ark/engine.py",
+        "subsystem": "protocols/ark",
+        "symbol": "ArkProtocolEngine.build_double_forfeit_slash_bundle",
+        "target_architecture": "Host unchanged permissionless DISPROVE_SHRINCS_EQUIVOCATION leaf inside keypath-less BIP-360 P2MR bond."
+      },
+      {
+        "auth_class": "hybrid",
+        "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Conformant as hybrid Core 31.1 path combining PQ SHRINCS/OP_SHA256 logic with explicit residual classical assumption (BIP340_SCHNORR_AUTH_REQUIRED); BIP-341 CRQC key-path control executed at 111 vB.",
+        "conformance_verdict": "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC"
+        ],
+        "crqc_keypath_control_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ark.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ark.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Receiver claim witness requires BIP-340 Schnorr signature on Core 31.1.",
+        "name": "Arkade VHTLC Hashlock + Schnorr Claim Transaction Builder",
+        "path_id": "ARK-ENG-05",
+        "residual_classical_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC"
+        ],
+        "residual_classical_summary": "BIP-340 secp256k1 Schnorr Signatures; BIP-341 Taproot Key-Path CRQC Residual (Even Under NUMS)",
+        "source_file": "protocols/ark/engine.py",
+        "subsystem": "protocols/ark",
+        "symbol": "ArkProtocolEngine.build_vhtlc_claim_tx",
+        "target_architecture": "OP_SHA256 preimage + OP_CHECKSHRINCS receiver claim inside BIP-360 P2MR."
+      },
+      {
+        "auth_class": "classical-required",
+        "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Explicitly bounded classical-required path under unmodified Core 31.1 (BIP340_SCHNORR_AUTH_REQUIRED); documented with concrete target PQ migration architecture.",
+        "conformance_verdict": "CONFORMANT_CLASSICAL_BOUNDARY",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-BIP68-CSV"
+        ],
+        "consensus_blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "consensus_blocker_detail": "Exit-chain verification and owner exit claim directly rely on BIP-340 Schnorr signatures.",
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ark.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ark.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Exit-chain verification and owner exit claim directly rely on BIP-340 Schnorr signatures.",
+        "name": "Ark Unilateral CSV Exit Claim TX Builder & Exit-Chain Schnorr Verifier",
+        "path_id": "ARK-ENG-06",
+        "source_file": "protocols/ark/engine.py",
+        "subsystem": "protocols/ark",
+        "symbol": "ArkProtocolEngine.build_unilateral_exit_claim_tx",
+        "target_architecture": "BIP-360 P2MR + OP_CTV/OP_TEMPLATEHASH exit chain + OP_CHECKSHRINCS owner claim."
+      },
+      {
+        "auth_class": "classical-required",
+        "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Explicitly bounded classical-required path under unmodified Core 31.1 (BIP340_SCHNORR_AUTH_REQUIRED); documented with concrete target PQ migration architecture.",
+        "conformance_verdict": "CONFORMANT_CLASSICAL_BOUNDARY",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-BIP65-CLTV"
+        ],
+        "consensus_blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "consensus_blocker_detail": "ASP expiry sweep directly requires BIP-340 Schnorr OP_CHECKSIG on Core 31.1.",
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ark.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ark.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "ASP expiry sweep directly requires BIP-340 Schnorr OP_CHECKSIG on Core 31.1.",
+        "name": "Ark ASP CLTV Expiry Sweep TX Builder & Connector-Stripped Forgery Control",
+        "path_id": "ARK-ENG-07",
+        "source_file": "protocols/ark/engine.py",
+        "subsystem": "protocols/ark",
+        "symbol": "ArkProtocolEngine.build_expiry_sweep_tx",
+        "target_architecture": "BIP-360 P2MR + CLTV + OP_CHECKSHRINCS ASP sweep."
+      },
+      {
+        "auth_class": "hybrid",
+        "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Conformant as hybrid Core 31.1 path combining PQ SHRINCS/OP_SHA256 logic with explicit residual classical assumption (NO_COVENANT_PRESIGNING_REQUIRED); BIP-341 CRQC key-path control executed at 111 vB.",
+        "conformance_verdict": "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-CORE31-MEMPOOL-STANDARDNESS",
+          "CA-BIP65-CLTV",
+          "CA-BIP68-CSV",
+          "CA-MISSING-COVENANTS"
+        ],
+        "crqc_keypath_control_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ark.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ark.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Requires presigned secp256k1 Schnorr VTXO tree / forfeit transactions and BIP-341 P2TR outputs on Core 31.1.",
+        "name": "Live Core 31.1 Ark-SHRINCS Regtest Campaign (24 Tx Checks)",
+        "path_id": "ARK-REG-01",
+        "residual_classical_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-MISSING-COVENANTS"
+        ],
+        "residual_classical_summary": "BIP-340 secp256k1 Schnorr Signatures; BIP-341 Taproot Key-Path CRQC Residual (Even Under NUMS); Absence of Native Covenants (OP_CTV / OP_TEMPLATEHASH / OP_CSFS)",
+        "source_file": "protocols/ark/regtest.py",
+        "subsystem": "protocols/ark",
+        "symbol": "run_ark_regtest",
+        "target_architecture": "Covenant-native P2MR Ark with pure PQ SHRINCS authorization."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-SIGNER-FRESHNESS-NV-BOUNDARY",
+          "CA-WOTS-2R-MULTITARGET-FLOOR"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ln_dlc.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ln_dlc.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": null,
+        "name": "3-of-5 SHRINCS Stateful PQ Oracle Confederation & Hashlock Preimage Matrix",
+        "path_id": "LNDLC-ORC-01",
+        "source_file": "protocols/ln_dlc/oracle.py",
+        "subsystem": "protocols/ln_dlc",
+        "symbol": "PqOracleConfederation.attest_price",
+        "target_architecture": "SHRINCS-native PQ oracle attestation replacing classical Schnorr adaptor signatures."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-SIGNER-FRESHNESS-NV-BOUNDARY",
+          "CA-WOTS-2R-MULTITARGET-FLOOR"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ln_dlc.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ln_dlc.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": null,
+        "name": "Off-Chain Two-Party SHRINCS Channel Commitments, Revocations & Equivocation Detection",
+        "path_id": "LNDLC-CH-01",
+        "source_file": "protocols/ln_dlc/channel.py",
+        "subsystem": "protocols/ln_dlc",
+        "symbol": "PeerChannelSigner.sign_state_message",
+        "target_architecture": "SHRINCS-native off-chain Lightning-DLC state channel engine."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-BIP342-TAPSCRIPT-LIMITS"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ln_dlc.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ln_dlc.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": null,
+        "name": "Pure 3-of-5 OP_SHA256 CET Hash-Quorum Tapscript Predicate",
+        "path_id": "LNDLC-SCR-01",
+        "source_file": "protocols/ln_dlc/scripts.py",
+        "subsystem": "protocols/ln_dlc",
+        "symbol": "compile_cet_hash_quorum_pure",
+        "target_architecture": "SHRINCS-native PQ oracle settlement predicate (pair directly with OP_CTV/OP_TEMPLATEHASH CET output inside BIP-360 P2MR)."
+      },
+      {
+        "auth_class": "hybrid",
+        "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Conformant as hybrid Core 31.1 path combining PQ SHRINCS/OP_SHA256 logic with explicit residual classical assumption (NO_COVENANT_PRESIGNING_REQUIRED); BIP-341 CRQC key-path control executed at 111 vB.",
+        "conformance_verdict": "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP342-TAPSCRIPT-LIMITS",
+          "CA-BIP65-CLTV",
+          "CA-MISSING-COVENANTS"
+        ],
+        "crqc_keypath_control_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ln_dlc.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ln_dlc.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Oracle outcome selection is pure OP_SHA256, but binding each CET to exact long/short payout outputs requires 2-of-2 presigned Schnorr on Core 31.1.",
+        "name": "On-Chain CET Hash-Quorum + 2-of-2 Presigned Schnorr Tapscript Leaf (344 vB)",
+        "path_id": "LNDLC-SCR-02",
+        "residual_classical_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-MISSING-COVENANTS"
+        ],
+        "residual_classical_summary": "BIP-340 secp256k1 Schnorr Signatures; Absence of Native Covenants (OP_CTV / OP_TEMPLATEHASH / OP_CSFS)",
+        "source_file": "protocols/ln_dlc/scripts.py",
+        "subsystem": "protocols/ln_dlc",
+        "symbol": "compile_cet_hash_quorum_leaf",
+        "target_architecture": "CLTV + 3-of-5 OP_SHA256 + OP_CTV/OP_TEMPLATEHASH CET payout commitment inside BIP-360 P2MR (zero Schnorr)."
+      },
+      {
+        "auth_class": "hybrid",
+        "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Conformant as hybrid Core 31.1 path combining PQ SHRINCS/OP_SHA256 logic with explicit residual classical assumption (BIP340_SCHNORR_AUTH_REQUIRED); BIP-341 CRQC key-path control executed at 111 vB.",
+        "conformance_verdict": "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP342-TAPSCRIPT-LIMITS",
+          "CA-MISSING-OP-CHECKSHRINCS"
+        ],
+        "crqc_keypath_control_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ln_dlc.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ln_dlc.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Revocation secret check is PQ-safe OP_SHA256, but honest-peer sweep authorization uses BIP-340 Schnorr.",
+        "name": "LN-DLC Immediate Revocation Penalty Tapscript Leaf (154 vB)",
+        "path_id": "LNDLC-SCR-03",
+        "residual_classical_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-MISSING-OP-CHECKSHRINCS"
+        ],
+        "residual_classical_summary": "BIP-340 secp256k1 Schnorr Signatures; Absence of Native OP_CHECKSHRINCS (BIP-363) Consensus Opcode",
+        "source_file": "protocols/ln_dlc/scripts.py",
+        "subsystem": "protocols/ln_dlc",
+        "symbol": "compile_revocation_penalty_leaf",
+        "target_architecture": "OP_SHA256 revocation preimage + BIP-363 OP_CHECKSHRINCS inside BIP-360 P2MR."
+      },
+      {
+        "auth_class": "hybrid",
+        "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Conformant as hybrid Core 31.1 path combining PQ SHRINCS/OP_SHA256 logic with explicit residual classical assumption (BIP341_KEYPATH_CRQC_RESIDUAL); BIP-341 CRQC key-path control executed at 111 vB.",
+        "conformance_verdict": "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-BIP65-CLTV",
+          "CA-MISSING-BIP360-P2MR",
+          "CA-MISSING-COVENANTS"
+        ],
+        "crqc_keypath_control_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ln_dlc.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ln_dlc.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "BIP-341 P2TR buffer container exposes CRQC key-path bypass and CET/refund leaves require 2-of-2 Schnorr presigning.",
+        "name": "326-Leaf DLC Buffer BIP-341 TapTree (Compressed CETs + CLTV Refund)",
+        "path_id": "LNDLC-SCR-04",
+        "residual_classical_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-MISSING-BIP360-P2MR",
+          "CA-MISSING-COVENANTS"
+        ],
+        "residual_classical_summary": "BIP-340 secp256k1 Schnorr Signatures; BIP-341 Taproot Key-Path CRQC Residual (Even Under NUMS); Absence of Keypath-Less BIP-360 P2MR Output Class; Absence of Native Covenants (OP_CTV / OP_TEMPLATEHASH / OP_CSFS)",
+        "source_file": "protocols/ln_dlc/scripts.py",
+        "subsystem": "protocols/ln_dlc",
+        "symbol": "build_dlc_buffer_taptree",
+        "target_architecture": "Keypath-less BIP-360 P2MR buffer tree over covenant-locked CET leaves."
+      },
+      {
+        "auth_class": "hybrid",
+        "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Conformant as hybrid Core 31.1 path combining PQ SHRINCS/OP_SHA256 logic with explicit residual classical assumption (BIP341_KEYPATH_CRQC_RESIDUAL); BIP-341 CRQC key-path control executed at 111 vB.",
+        "conformance_verdict": "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-BIP68-CSV",
+          "CA-MISSING-BIP360-P2MR"
+        ],
+        "crqc_keypath_control_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ln_dlc.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ln_dlc.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "BIP-341 P2TR output retains CRQC key-path residual and both leaves authenticate via BIP-340 Schnorr.",
+        "name": "LN-DLC Commitment Local Skewed BIP-341 TapTree",
+        "path_id": "LNDLC-SCR-05",
+        "residual_classical_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-MISSING-BIP360-P2MR"
+        ],
+        "residual_classical_summary": "BIP-340 secp256k1 Schnorr Signatures; BIP-341 Taproot Key-Path CRQC Residual (Even Under NUMS); Absence of Keypath-Less BIP-360 P2MR Output Class",
+        "source_file": "protocols/ln_dlc/scripts.py",
+        "subsystem": "protocols/ln_dlc",
+        "symbol": "build_commitment_local_taptree",
+        "target_architecture": "BIP-360 P2MR commitment tree with OP_CHECKSHRINCS."
+      },
+      {
+        "auth_class": "hybrid",
+        "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Conformant as hybrid Core 31.1 path combining PQ SHRINCS/OP_SHA256 logic with explicit residual classical assumption (BIP341_KEYPATH_CRQC_RESIDUAL); BIP-341 CRQC key-path control executed at 111 vB.",
+        "conformance_verdict": "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-BIP342-TAPSCRIPT-LIMITS",
+          "CA-CORE31-MEMPOOL-STANDARDNESS",
+          "CA-BIP68-CSV",
+          "CA-MISSING-BIP360-P2MR",
+          "CA-MISSING-COVENANTS"
+        ],
+        "crqc_keypath_control_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ln_dlc.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ln_dlc.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Equivocation slash leaf is pure OP_SHA256, but bond output container uses BIP-341 P2TR and Assert/Take require Schnorr.",
+        "name": "LN-DLC Oracle/Peer SHRINCS Equivocation Bond TapTrees (65,422 vB)",
+        "path_id": "LNDLC-SCR-06",
+        "residual_classical_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-MISSING-BIP360-P2MR",
+          "CA-MISSING-COVENANTS"
+        ],
+        "residual_classical_summary": "BIP-340 secp256k1 Schnorr Signatures; BIP-341 Taproot Key-Path CRQC Residual (Even Under NUMS); Absence of Keypath-Less BIP-360 P2MR Output Class; Absence of Native Covenants (OP_CTV / OP_TEMPLATEHASH / OP_CSFS)",
+        "source_file": "protocols/ln_dlc/scripts.py",
+        "subsystem": "protocols/ln_dlc",
+        "symbol": "build_equivocation_bond_trees",
+        "target_architecture": "BIP-360 P2MR + OP_CTV/OP_TEMPLATEHASH equivocation bond hosting unchanged DISPROVE_SHRINCS_EQUIVOCATION."
+      },
+      {
+        "auth_class": "classical-required",
+        "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Explicitly bounded classical-required path under unmodified Core 31.1 (BIP340_SCHNORR_AUTH_REQUIRED); documented with concrete target PQ migration architecture.",
+        "conformance_verdict": "CONFORMANT_CLASSICAL_BOUNDARY",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-MISSING-OP-CHECKSHRINCS"
+        ],
+        "consensus_blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "consensus_blocker_detail": "2-of-2 channel split and mutual close directly require BIP-340 Schnorr OP_CHECKSIG on Core 31.1.",
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ln_dlc.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ln_dlc.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "2-of-2 channel split and mutual close directly require BIP-340 Schnorr OP_CHECKSIG on Core 31.1.",
+        "name": "LN-DLC Cooperative 2-of-2 Mutual Close / Split Schnorr Tapscript Leaf (196 vB)",
+        "path_id": "LNDLC-SCR-07",
+        "source_file": "protocols/ln_dlc/scripts.py",
+        "subsystem": "protocols/ln_dlc",
+        "symbol": "compile_coop_2of2_leaf",
+        "target_architecture": "2-of-2 BIP-363 OP_CHECKSHRINCS inside BIP-360 P2MR."
+      },
+      {
+        "auth_class": "classical-required",
+        "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Explicitly bounded classical-required path under unmodified Core 31.1 (NO_COVENANT_PRESIGNING_REQUIRED); documented with concrete target PQ migration architecture.",
+        "conformance_verdict": "CONFORMANT_CLASSICAL_BOUNDARY",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP65-CLTV",
+          "CA-MISSING-COVENANTS"
+        ],
+        "consensus_blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+        "consensus_blocker_detail": "Presigned CLTV refund fallback enforces 2-of-2 BIP-340 Schnorr on Core 31.1.",
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ln_dlc.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ln_dlc.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Presigned CLTV refund fallback enforces 2-of-2 BIP-340 Schnorr on Core 31.1.",
+        "name": "LN-DLC Unattested Oracle CLTV Refund 2-of-2 Schnorr Tapscript Leaf (230 vB)",
+        "path_id": "LNDLC-SCR-08",
+        "source_file": "protocols/ln_dlc/scripts.py",
+        "subsystem": "protocols/ln_dlc",
+        "symbol": "compile_refund_cltv_leaf",
+        "target_architecture": "CLTV + OP_CTV/OP_TEMPLATEHASH refund covenant inside BIP-360 P2MR."
+      },
+      {
+        "auth_class": "classical-required",
+        "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Explicitly bounded classical-required path under unmodified Core 31.1 (BIP340_SCHNORR_AUTH_REQUIRED); documented with concrete target PQ migration architecture.",
+        "conformance_verdict": "CONFORMANT_CLASSICAL_BOUNDARY",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP68-CSV",
+          "CA-MISSING-OP-CHECKSHRINCS"
+        ],
+        "consensus_blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "consensus_blocker_detail": "Delayed self-claim directly validates BIP-340 Schnorr OP_CHECKSIG on Core 31.1.",
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ln_dlc.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ln_dlc.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Delayed self-claim directly validates BIP-340 Schnorr OP_CHECKSIG on Core 31.1.",
+        "name": "LN-DLC Delayed Force-Close Local Output CSV + Schnorr Tapscript Leaf",
+        "path_id": "LNDLC-SCR-09",
+        "source_file": "protocols/ln_dlc/scripts.py",
+        "subsystem": "protocols/ln_dlc",
+        "symbol": "compile_delayed_to_local_leaf",
+        "target_architecture": "CSV + BIP-363 OP_CHECKSHRINCS inside BIP-360 P2MR."
+      },
+      {
+        "auth_class": "classical-required",
+        "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Explicitly bounded classical-required path under unmodified Core 31.1 (BIP340_SCHNORR_AUTH_REQUIRED); documented with concrete target PQ migration architecture.",
+        "conformance_verdict": "CONFORMANT_CLASSICAL_BOUNDARY",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-MISSING-BIP360-P2MR",
+          "CA-MISSING-OP-CHECKSHRINCS"
+        ],
+        "consensus_blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "consensus_blocker_detail": "Channel funding UTXO relies exclusively on BIP-341 P2TR + 2-of-2 BIP-340 Schnorr.",
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ln_dlc.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ln_dlc.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Channel funding UTXO relies exclusively on BIP-341 P2TR + 2-of-2 BIP-340 Schnorr.",
+        "name": "LN-DLC 2-of-2 Channel Funding BIP-341 TapTree",
+        "path_id": "LNDLC-SCR-10",
+        "source_file": "protocols/ln_dlc/scripts.py",
+        "subsystem": "protocols/ln_dlc",
+        "symbol": "build_channel_funding_taptree",
+        "target_architecture": "BIP-360 P2MR 2-of-2 OP_CHECKSHRINCS channel funding output."
+      },
+      {
+        "auth_class": "hybrid",
+        "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Conformant as hybrid Core 31.1 path combining PQ SHRINCS/OP_SHA256 logic with explicit residual classical assumption (NO_COVENANT_PRESIGNING_REQUIRED); BIP-341 CRQC key-path control executed at 111 vB.",
+        "conformance_verdict": "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-CORE31-MEMPOOL-STANDARDNESS",
+          "CA-BIP65-CLTV",
+          "CA-BIP68-CSV",
+          "CA-MISSING-COVENANTS"
+        ],
+        "crqc_keypath_control_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/ln_dlc.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_ln_dlc.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Combines PQ oracle hash-quorum and SHRINCS equivocation slashing with classical 2-of-2 Schnorr channel funding/CET presigning.",
+        "name": "Live Core 31.1 LN-DLC Regtest Suite (Flows 1-5, 16 Tx Checks)",
+        "path_id": "LNDLC-REG-01",
+        "residual_classical_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-MISSING-COVENANTS"
+        ],
+        "residual_classical_summary": "BIP-340 secp256k1 Schnorr Signatures; BIP-341 Taproot Key-Path CRQC Residual (Even Under NUMS); Absence of Native Covenants (OP_CTV / OP_TEMPLATEHASH / OP_CSFS)",
+        "source_file": "protocols/ln_dlc/regtest.py",
+        "subsystem": "protocols/ln_dlc",
+        "symbol": "run_ln_dlc_regtest",
+        "target_architecture": "P2MR + covenant CET templates + native OP_CHECKSHRINCS channel funding."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/utxoref.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_utxoref.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": null,
+        "name": "UTXORef V1 Payout Merkle Proof & Anti-Double-Claim Sweep Verifier",
+        "path_id": "UTXOREF-V1-01",
+        "source_file": "protocols/utxoref/types_v1.py",
+        "subsystem": "protocols/utxoref",
+        "symbol": "verify_sweep",
+        "target_architecture": "SHRINCS-native hash-only payout inclusion verifier."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-SIGNER-FRESHNESS-NV-BOUNDARY",
+          "CA-WOTS-2R-MULTITARGET-FLOOR"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/utxoref.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_utxoref.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": null,
+        "name": "Outpoint-Scoped SHRINCS Checkpoint Signer, Verifier, Commitment & 304 B Statement",
+        "path_id": "UTXOREF-V2-01",
+        "source_file": "protocols/utxoref/checkpoint_v2.py",
+        "subsystem": "protocols/utxoref",
+        "symbol": "OutpointScopedUtxoRefSigner.sign_state_checkpoint",
+        "target_architecture": "SHRINCS-native off-chain checkpoint authorization and deterministic settlement statement."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/utxoref.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_utxoref.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": null,
+        "name": "UTXORef V2 SHA-256 BitVM Wire Secrets, Public Trace Verification & Watcher Fraud Detection",
+        "path_id": "UTXOREF-BVM-01",
+        "source_file": "protocols/utxoref/bitvm_graph.py",
+        "subsystem": "protocols/utxoref",
+        "symbol": "verify_public_trace_v2",
+        "target_architecture": "SHRINCS-native hash-committed BitVM referee trace verification."
+      },
+      {
+        "auth_class": "hybrid",
+        "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Conformant as hybrid Core 31.1 path combining PQ SHRINCS/OP_SHA256 logic with explicit residual classical assumption (BIP340_SCHNORR_AUTH_REQUIRED); BIP-341 CRQC key-path control executed at 111 vB.",
+        "conformance_verdict": "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP342-TAPSCRIPT-LIMITS",
+          "CA-MISSING-COVENANTS"
+        ],
+        "crqc_keypath_control_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/utxoref.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_utxoref.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Wire fraud predicate is pure OP_SHA256, but challenger payout routing enforces BIP-340 Schnorr OP_CHECKSIG.",
+        "name": "UTXORef V2 Gate/Input Reveal Disprove Tapscript (SHA-256 Preimages + Challenger Schnorr)",
+        "path_id": "UTXOREF-BVM-02",
+        "residual_classical_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-MISSING-COVENANTS"
+        ],
+        "residual_classical_summary": "BIP-340 secp256k1 Schnorr Signatures; Absence of Native Covenants (OP_CTV / OP_TEMPLATEHASH / OP_CSFS)",
+        "source_file": "protocols/utxoref/bitvm_graph.py",
+        "subsystem": "protocols/utxoref",
+        "symbol": "build_reveal_disprove_script",
+        "target_architecture": "Pure OP_SHA256 fraud disprove + permissionless payout / OP_CTV slash routing inside BIP-360 P2MR."
+      },
+      {
+        "auth_class": "hybrid",
+        "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Conformant as hybrid Core 31.1 path combining PQ SHRINCS/OP_SHA256 logic with explicit residual classical assumption (BIP340_SCHNORR_AUTH_REQUIRED); BIP-341 CRQC key-path control executed at 111 vB.",
+        "conformance_verdict": "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP342-TAPSCRIPT-LIMITS",
+          "CA-MISSING-COVENANTS"
+        ],
+        "crqc_keypath_control_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/utxoref.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_utxoref.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Equivocation check is pure OP_SHA256, but challenger authorization enforces BIP-340 Schnorr OP_CHECKSIG.",
+        "name": "UTXORef V2 Wire Equivocation Disprove Tapscript (Dual SHA-256 + Challenger Schnorr)",
+        "path_id": "UTXOREF-BVM-03",
+        "residual_classical_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-MISSING-COVENANTS"
+        ],
+        "residual_classical_summary": "BIP-340 secp256k1 Schnorr Signatures; Absence of Native Covenants (OP_CTV / OP_TEMPLATEHASH / OP_CSFS)",
+        "source_file": "protocols/utxoref/bitvm_graph.py",
+        "subsystem": "protocols/utxoref",
+        "symbol": "build_wire_equivocation_script",
+        "target_architecture": "Permissionless dual-preimage slash inside BIP-360 P2MR."
+      },
+      {
+        "auth_class": "hybrid",
+        "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Conformant as hybrid Core 31.1 path combining PQ SHRINCS/OP_SHA256 logic with explicit residual classical assumption (BIP341_KEYPATH_CRQC_RESIDUAL); BIP-341 CRQC key-path control executed at 111 vB.",
+        "conformance_verdict": "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-BIP342-TAPSCRIPT-LIMITS",
+          "CA-BIP68-CSV",
+          "CA-MISSING-BIP360-P2MR",
+          "CA-MISSING-COVENANTS"
+        ],
+        "crqc_keypath_control_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/utxoref.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_utxoref.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Assertion output container uses BIP-341 NUMS P2TR (CRQC key-path residual) and settlement graph relies on presigned Schnorr.",
+        "name": "UTXORef V2 Skewed Assertion TapTree, Graph Builder & Disprove Spend Builder",
+        "path_id": "UTXOREF-BVM-04",
+        "residual_classical_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-MISSING-BIP360-P2MR",
+          "CA-MISSING-COVENANTS"
+        ],
+        "residual_classical_summary": "BIP-340 secp256k1 Schnorr Signatures; BIP-341 Taproot Key-Path CRQC Residual (Even Under NUMS); Absence of Keypath-Less BIP-360 P2MR Output Class; Absence of Native Covenants (OP_CTV / OP_TEMPLATEHASH / OP_CSFS)",
+        "source_file": "protocols/utxoref/bitvm_graph.py",
+        "subsystem": "protocols/utxoref",
+        "symbol": "build_bitvm_assertion_template_v2",
+        "target_architecture": "BIP-360 P2MR assertion container + OP_CTV/OP_TEMPLATEHASH settlement & permissionless hash-only disproves."
+      },
+      {
+        "auth_class": "classical-required",
+        "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Explicitly bounded classical-required path under unmodified Core 31.1 (BIP341_KEYPATH_CRQC_RESIDUAL); documented with concrete target PQ migration architecture.",
+        "conformance_verdict": "CONFORMANT_CLASSICAL_BOUNDARY",
+        "consensus_assumptions": [
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-MISSING-BIP360-P2MR"
+        ],
+        "consensus_blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+        "consensus_blocker_detail": "Only required because BIP-341 mandates a secp256k1 internal key P; still leaves tweaked Q = P + H(P||m)*G vulnerable to CRQC.",
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/utxoref.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_utxoref.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Only required because BIP-341 mandates a secp256k1 internal key P; still leaves tweaked Q = P + H(P||m)*G vulnerable to CRQC.",
+        "name": "UTXORef V2 Hash-to-Curve secp256k1 NUMS Internal Key Derivation",
+        "path_id": "UTXOREF-BVM-05",
+        "source_file": "protocols/utxoref/bitvm_graph.py",
+        "subsystem": "protocols/utxoref",
+        "symbol": "derive_assertion_nums_xonly",
+        "target_architecture": "Eliminate NUMS internal keys entirely via keypath-less BIP-360 P2MR."
+      },
+      {
+        "auth_class": "classical-required",
+        "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Explicitly bounded classical-required path under unmodified Core 31.1 (BIP340_SCHNORR_AUTH_REQUIRED); documented with concrete target PQ migration architecture.",
+        "conformance_verdict": "CONFORMANT_CLASSICAL_BOUNDARY",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-MISSING-OP-CHECKSHRINCS"
+        ],
+        "consensus_blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "consensus_blocker_detail": "Cooperative settlement directly enforces 2-of-2 BIP-340 Schnorr OP_CHECKSIG on Core 31.1.",
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/utxoref.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_utxoref.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Cooperative settlement directly enforces 2-of-2 BIP-340 Schnorr OP_CHECKSIG on Core 31.1.",
+        "name": "UTXORef V2 Cooperative 2-of-2 Schnorr Settlement Tapscript Leaf (205 vB)",
+        "path_id": "UTXOREF-BVM-06",
+        "source_file": "protocols/utxoref/bitvm_graph.py",
+        "subsystem": "protocols/utxoref",
+        "symbol": "build_cooperative_settlement_script",
+        "target_architecture": "2-of-2 BIP-363 OP_CHECKSHRINCS inside BIP-360 P2MR."
+      },
+      {
+        "auth_class": "classical-required",
+        "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Explicitly bounded classical-required path under unmodified Core 31.1 (BIP340_SCHNORR_AUTH_REQUIRED); documented with concrete target PQ migration architecture.",
+        "conformance_verdict": "CONFORMANT_CLASSICAL_BOUNDARY",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP68-CSV",
+          "CA-MISSING-OP-CHECKSHRINCS"
+        ],
+        "consensus_blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "consensus_blocker_detail": "Emergency recovery branch enforces BIP-340 Schnorr OP_CHECKSIG on Core 31.1.",
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/utxoref.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_utxoref.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Emergency recovery branch enforces BIP-340 Schnorr OP_CHECKSIG on Core 31.1.",
+        "name": "UTXORef V2 Emergency Recovery CSV + Schnorr Tapscript Leaf (146 vB)",
+        "path_id": "UTXOREF-BVM-07",
+        "source_file": "protocols/utxoref/bitvm_graph.py",
+        "subsystem": "protocols/utxoref",
+        "symbol": "build_emergency_recovery_script",
+        "target_architecture": "CSV + BIP-363 OP_CHECKSHRINCS inside BIP-360 P2MR."
+      },
+      {
+        "auth_class": "classical-required",
+        "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Explicitly bounded classical-required path under unmodified Core 31.1 (NO_COVENANT_PRESIGNING_REQUIRED); documented with concrete target PQ migration architecture.",
+        "conformance_verdict": "CONFORMANT_CLASSICAL_BOUNDARY",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-MISSING-COVENANTS"
+        ],
+        "consensus_blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+        "consensus_blocker_detail": "Interactive BVM-4 presigning requires BIP-340 Schnorr because Core 31.1 lacks OP_CTV / OP_TEMPLATEHASH.",
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/utxoref.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_utxoref.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Interactive BVM-4 presigning requires BIP-340 Schnorr because Core 31.1 lacks OP_CTV / OP_TEMPLATEHASH.",
+        "name": "UTXORef V2 BVM-4 Bilateral Schnorr Presigning Ceremony (Challenger + Operator)",
+        "path_id": "UTXOREF-BVM-08",
+        "source_file": "protocols/utxoref/bitvm_graph.py",
+        "subsystem": "protocols/utxoref",
+        "symbol": "challenger_sign_assertion_graph_v2",
+        "target_architecture": "Eliminate BVM-4 presigning ceremony with OP_CTV / OP_TEMPLATEHASH settlement covenants inside BIP-360 P2MR."
+      },
+      {
+        "auth_class": "classical-required",
+        "blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Explicitly bounded classical-required path under unmodified Core 31.1 (BIP340_SCHNORR_AUTH_REQUIRED); documented with concrete target PQ migration architecture.",
+        "conformance_verdict": "CONFORMANT_CLASSICAL_BOUNDARY",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-BIP68-CSV",
+          "CA-MISSING-BIP360-P2MR",
+          "CA-MISSING-OP-CHECKSHRINCS"
+        ],
+        "consensus_blocker_code": "BIP340_SCHNORR_AUTH_REQUIRED",
+        "consensus_blocker_detail": "Reserve vault output container, guardian authorization, and recovery path are exclusively secp256k1 ECC.",
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/utxoref.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_utxoref.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Reserve vault output container, guardian authorization, and recovery path are exclusively secp256k1 ECC.",
+        "name": "UTXORef V2 TaprootReserveVault Template & On-Chain Verification (Guardian + Recovery)",
+        "path_id": "UTXOREF-BVM-09",
+        "source_file": "protocols/utxoref/bitvm_graph.py",
+        "subsystem": "protocols/utxoref",
+        "symbol": "build_reserve_vault_template",
+        "target_architecture": "BIP-360 P2MR reserve vault with OP_CHECKSHRINCS guardian/recovery + OP_CTV vault covenants."
+      },
+      {
+        "auth_class": "hybrid",
+        "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Conformant as hybrid Core 31.1 path combining PQ SHRINCS/OP_SHA256 logic with explicit residual classical assumption (BIP341_KEYPATH_CRQC_RESIDUAL); BIP-341 CRQC key-path control executed at 111 vB.",
+        "conformance_verdict": "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-CORE31-MEMPOOL-STANDARDNESS",
+          "CA-BIP68-CSV",
+          "CA-MISSING-COVENANTS"
+        ],
+        "crqc_keypath_control_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/utxoref.json",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_utxoref.py",
+          "tests/test_shrincvm08_composition.py"
+        ],
+        "migration_blocker": "Combines PQ SHRINCS checkpoints and equivocation slashing with BIP-340 BVM-4 presigning and BIP-341 NUMS outputs.",
+        "name": "Live Core 31.1 UTXORef V2 Regtest Suite (17 Tx Checks)",
+        "path_id": "UTXOREF-REG-01",
+        "residual_classical_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-MISSING-COVENANTS"
+        ],
+        "residual_classical_summary": "BIP-340 secp256k1 Schnorr Signatures; BIP-341 Taproot Key-Path CRQC Residual (Even Under NUMS); Absence of Native Covenants (OP_CTV / OP_TEMPLATEHASH / OP_CSFS)",
+        "source_file": "protocols/utxoref/regtest_runner.py",
+        "subsystem": "protocols/utxoref",
+        "symbol": "run_utxoref_regtest_suite",
+        "target_architecture": "Keypath-less BIP-360 P2MR + covenant-native settlement graph."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_whir_verifier.py",
+          "tests/test_shrincvm08_composition.py",
+          "tests/test_shrincvm08_economics.py"
+        ],
+        "migration_blocker": null,
+        "name": "Zero-Dependency KoalaBear + Quintic + Poseidon2 WHIR IOPP & Spartan-WHIR Verifier",
+        "path_id": "WHIR-CORE-01",
+        "source_file": "protocols/whir_verifier/whir.py",
+        "subsystem": "protocols/whir_verifier",
+        "symbol": "verify_whir_opening_core",
+        "target_architecture": "SHRINCS-native PQ SNARK/IOPP verifier (zero elliptic-curve pairings or discrete-log commitments)."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_whir_verifier.py",
+          "tests/test_shrincvm08_composition.py",
+          "tests/test_shrincvm08_economics.py"
+        ],
+        "migration_blocker": null,
+        "name": "Plonky3 Poseidon2 Pruned Merkle Multiproof & SHA-256 WHIR Commitment Tree",
+        "path_id": "WHIR-POSEIDON-01",
+        "source_file": "protocols/whir_verifier/merkle.py",
+        "subsystem": "protocols/whir_verifier",
+        "symbol": "verify_pruned_merkle_multiproof",
+        "target_architecture": "SHRINCS-native PQ Merkle proof verification."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_whir_verifier.py",
+          "tests/test_shrincvm08_composition.py",
+          "tests/test_shrincvm08_economics.py"
+        ],
+        "migration_blocker": null,
+        "name": "Poseidon2 Permutation & DuplexChallenger Fiat-Shamir PoW Grinding/Checking",
+        "path_id": "WHIR-POSEIDON-02",
+        "source_file": "protocols/whir_verifier/poseidon2.py",
+        "subsystem": "protocols/whir_verifier",
+        "symbol": "DuplexChallenger.check_witness",
+        "target_architecture": "SHRINCS-native hash-based Fiat-Shamir PoW check."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-BIP342-TAPSCRIPT-LIMITS",
+          "CA-WOTS-2R-MULTITARGET-FLOOR"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_whir_verifier.py",
+          "tests/test_shrincvm08_composition.py",
+          "tests/test_shrincvm08_economics.py"
+        ],
+        "migration_blocker": null,
+        "name": "Permissionless WHIR KoalaBear Sumcheck-Add Disprove Tapscript & BitVM3 Garbled Circuit",
+        "path_id": "WHIR-BVM-01",
+        "source_file": "protocols/whir_verifier/bitvm_bridge.py",
+        "subsystem": "protocols/whir_verifier",
+        "symbol": "compile_disprove_whir_sumcheck_add",
+        "target_architecture": "SHRINCS-native WHIR BitVM2/3 sumcheck verification predicate hosted under BIP-360 P2MR."
+      },
+      {
+        "auth_class": "SHRINCS-native",
+        "blocker_code": "NONE",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Pure post-quantum SHRINCS or OP_SHA256 hash-based path with zero secp256k1/ECC dependency; verified under executed evidence.",
+        "conformance_verdict": "CONFORMANT_SHRINCS_NATIVE",
+        "consensus_assumptions": [
+          "CA-BIP342-TAPSCRIPT-LIMITS",
+          "CA-CORE31-MEMPOOL-STANDARDNESS",
+          "CA-WOTS-2R-MULTITARGET-FLOOR"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_whir_verifier.py",
+          "tests/test_shrincvm08_composition.py",
+          "tests/test_shrincvm08_economics.py"
+        ],
+        "migration_blocker": null,
+        "name": "Permissionless WHIR 64-Round SHA-256 Merkle Disprove Tapscript & BitVM2 DAG Audit",
+        "path_id": "WHIR-BVM-02",
+        "source_file": "protocols/whir_verifier/bitvm_bridge.py",
+        "subsystem": "protocols/whir_verifier",
+        "symbol": "compile_disprove_whir_merkle_sha256",
+        "target_architecture": "SHRINCS-native WHIR Merkle disprove leaf (compactable via OP_CAT; hosted directly under BIP-360 P2MR)."
+      },
+      {
+        "auth_class": "hybrid",
+        "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Conformant as hybrid Core 31.1 path combining PQ SHRINCS/OP_SHA256 logic with explicit residual classical assumption (BIP341_KEYPATH_CRQC_RESIDUAL); BIP-341 CRQC key-path control executed at 111 vB.",
+        "conformance_verdict": "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-BIP342-TAPSCRIPT-LIMITS",
+          "CA-BIP68-CSV",
+          "CA-MISSING-BIP360-P2MR",
+          "CA-MISSING-COVENANTS"
+        ],
+        "crqc_keypath_control_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_whir_verifier.py",
+          "tests/test_shrincvm08_composition.py",
+          "tests/test_shrincvm08_economics.py"
+        ],
+        "migration_blocker": "BIP-341 NUMS output retains key-path CRQC residual (S5, 111 vB) and depth-1 TAKE_TIMELOCK requires presigned committee Schnorr.",
+        "name": "64-Leaf Skewed WHIR-BitVM2 BIP-341 TapTree",
+        "path_id": "WHIR-BVM-03",
+        "residual_classical_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-MISSING-BIP360-P2MR",
+          "CA-MISSING-COVENANTS"
+        ],
+        "residual_classical_summary": "BIP-340 secp256k1 Schnorr Signatures; BIP-341 Taproot Key-Path CRQC Residual (Even Under NUMS); Absence of Keypath-Less BIP-360 P2MR Output Class; Absence of Native Covenants (OP_CTV / OP_TEMPLATEHASH / OP_CSFS)",
+        "source_file": "protocols/whir_verifier/bitvm_bridge.py",
+        "subsystem": "protocols/whir_verifier",
+        "symbol": "build_whir_skewed_taptree",
+        "target_architecture": "Keypath-less BIP-360 P2MR TapTree with OP_CTV/OP_TEMPLATEHASH Take leaf."
+      },
+      {
+        "auth_class": "hybrid",
+        "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Conformant as hybrid Core 31.1 path combining PQ SHRINCS/OP_SHA256 logic with explicit residual classical assumption (BIP341_KEYPATH_CRQC_RESIDUAL); BIP-341 CRQC key-path control executed at 111 vB.",
+        "conformance_verdict": "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL",
+        "consensus_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-CORE31-MEMPOOL-STANDARDNESS",
+          "CA-BIP68-CSV"
+        ],
+        "crqc_keypath_control_receipts": [
+          "research/shrincvm05/results/native_core31_receipt.json",
+          "research/shrincvm06/results/native_core31_shrincvm06.json",
+          "research/shrincvm07/results/rubin_state.json",
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "crqc_keypath_control_vsize_vb": 111,
+        "ecc_assumption_present": true,
+        "evidence_class": "executed",
+        "evidence_receipts": [
+          "research/shrincvm07/results/whir_verifier.json",
+          "research/shrincvm08/results/unified_journey_regtest.json",
+          "research/shrincvm08/results/proof_economics.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm07_whir_verifier.py",
+          "tests/test_shrincvm08_composition.py",
+          "tests/test_shrincvm08_economics.py"
+        ],
+        "migration_blocker": "Requires classical Take Schnorr presigning and BIP-341 P2TR output container (CRQC bypass demonstrated in S5 at 111 vB).",
+        "name": "Live Core 31.1 WHIR-BitVM-SHRINCS Regtest Campaign (14 Tx Checks incl. S5 Keypath Control)",
+        "path_id": "WHIR-REG-01",
+        "residual_classical_assumptions": [
+          "CA-BIP340-SCHNORR",
+          "CA-BIP341-KEYPATH-CRQC"
+        ],
+        "residual_classical_summary": "BIP-340 secp256k1 Schnorr Signatures; BIP-341 Taproot Key-Path CRQC Residual (Even Under NUMS)",
+        "source_file": "protocols/whir_verifier/regtest.py",
+        "subsystem": "protocols/whir_verifier",
+        "symbol": "run_whir_regtest_campaign",
+        "target_architecture": "BIP-360 P2MR + OP_CTV/OP_TEMPLATEHASH WHIR-BitVM verifier."
+      },
+      {
+        "auth_class": "unsupported",
+        "blocker_code": "NO_OP_CHECKSHRINCS",
+        "campaign_origin": "SHRINCVM-03",
+        "conformance_rationale": "Non-conformant / blocked on unmodified Core 31.1 (NO_OP_CHECKSHRINCS); gated by soft_fork: Activate BIP-363 OP_CHECKSHRINCS soft fork inside keypath-less BIP-360 P2MR outputs.",
+        "conformance_verdict": "NON_CONFORMANT_BLOCKED_UNSUPPORTED",
+        "consensus_assumptions": [
+          "CA-MISSING-OP-CHECKSHRINCS",
+          "CA-BIP342-TAPSCRIPT-LIMITS"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "open",
+        "evidence_receipts": [
+          "research/shrincvm08/results/authorization_inventory.json",
+          "docs/SECURITY_ASSUMPTIONS.md",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm08_inventory.py",
+          "tests/test_shrincvm08_assurance.py"
+        ],
+        "migration_blocker": "Unmodified Bitcoin Core 31.1 has no OP_CHECKSHRINCS opcode and enforces a 520 B single-push Tapscript limit.",
+        "name": "Native L1 OP_CHECKSHRINCS / BIP-363 Consensus Opcode Verification",
+        "path_id": "UNSUP-01",
+        "quantified_blocker_metric": "BIP-342 520 B push ceiling < 548-5,777 B SHRINCS sigs; 0 native SHRINCS opcodes in Core 31.1",
+        "required_gate_category": "soft_fork",
+        "required_gate_summary": "Activate BIP-363 OP_CHECKSHRINCS soft fork inside keypath-less BIP-360 P2MR outputs.",
+        "source_file": null,
+        "subsystem": "consensus_and_deployment",
+        "symbol": null,
+        "target_architecture": "Activate BIP-363 OP_CHECKSHRINCS soft fork (with relaxed witness item sizing for SHRINCS signatures) inside BIP-360 P2MR."
+      },
+      {
+        "auth_class": "unsupported",
+        "blocker_code": "BIP341_KEYPATH_CRQC_RESIDUAL",
+        "campaign_origin": "SHRINCVM-05",
+        "conformance_rationale": "Non-conformant / blocked on unmodified Core 31.1 (BIP341_KEYPATH_CRQC_RESIDUAL); gated by soft_fork: Activate keypath-less BIP-360 Pay-to-Merkle-Root (P2MR) soft fork.",
+        "conformance_verdict": "NON_CONFORMANT_BLOCKED_UNSUPPORTED",
+        "consensus_assumptions": [
+          "CA-BIP341-KEYPATH-CRQC",
+          "CA-MISSING-BIP360-P2MR"
+        ],
+        "ecc_assumption_present": true,
+        "evidence_class": "open",
+        "evidence_receipts": [
+          "research/shrincvm08/results/authorization_inventory.json",
+          "docs/SECURITY_ASSUMPTIONS.md",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm08_inventory.py",
+          "tests/test_shrincvm08_assurance.py"
+        ],
+        "migration_blocker": "BIP-360 P2MR is not activated in unmodified Bitcoin Core 31.1.0.",
+        "name": "Keypath-Less BIP-360 Pay-to-Merkle-Root (P2MR) Output Class",
+        "path_id": "UNSUP-02",
+        "quantified_blocker_metric": "111 vB CRQC key-path bypass demonstrated on all Core 31.1 P2TR outputs (even under NUMS)",
+        "required_gate_category": "soft_fork",
+        "required_gate_summary": "Activate keypath-less BIP-360 Pay-to-Merkle-Root (P2MR) soft fork.",
+        "source_file": null,
+        "subsystem": "consensus_and_deployment",
+        "symbol": null,
+        "target_architecture": "Activate BIP-360 P2MR soft fork so every skewed TapTree in SHRINCVM eliminates the 111 vB CRQC key-path bypass."
+      },
+      {
+        "auth_class": "unsupported",
+        "blocker_code": "NO_COVENANT_PRESIGNING_REQUIRED",
+        "campaign_origin": "SHRINCVM-05",
+        "conformance_rationale": "Non-conformant / blocked on unmodified Core 31.1 (NO_COVENANT_PRESIGNING_REQUIRED); gated by soft_fork: Activate OP_CTV / OP_TEMPLATEHASH (+ optional OP_CSFS) combined with BIP-360 P2MR.",
+        "conformance_verdict": "NON_CONFORMANT_BLOCKED_UNSUPPORTED",
+        "consensus_assumptions": [
+          "CA-MISSING-COVENANTS",
+          "CA-BIP340-SCHNORR"
+        ],
+        "ecc_assumption_present": true,
+        "evidence_class": "open",
+        "evidence_receipts": [
+          "research/shrincvm08/results/authorization_inventory.json",
+          "docs/SECURITY_ASSUMPTIONS.md",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm08_inventory.py",
+          "tests/test_shrincvm08_assurance.py"
+        ],
+        "migration_blocker": "Bitcoin Core 31.1 lacks OP_CTV, OP_TEMPLATEHASH, OP_TXHASH, and OP_CSFS.",
+        "name": "Covenant-Native Transaction Introspection (OP_CTV / OP_TEMPLATEHASH / OP_CSFS)",
+        "path_id": "UNSUP-03",
+        "quantified_blocker_metric": "14 non-native paths require presigned secp256k1 Schnorr graphs due to zero introspection opcodes",
+        "required_gate_category": "soft_fork",
+        "required_gate_summary": "Activate OP_CTV / OP_TEMPLATEHASH (+ optional OP_CSFS) combined with BIP-360 P2MR.",
+        "source_file": null,
+        "subsystem": "consensus_and_deployment",
+        "symbol": null,
+        "target_architecture": "Activate OP_CTV / OP_TEMPLATEHASH (+ optional OP_CSFS) with BIP-360 P2MR to retire presigned BitVM2 Take/Assert, Ark VTXO trees, Rubin state bindings, LN-DLC CETs, and UTXORef BVM-4 graphs."
+      },
+      {
+        "auth_class": "unsupported",
+        "blocker_code": "NO_OP_CAT_TWEAKED_HASH",
+        "campaign_origin": "SHRINCVM-06",
+        "conformance_rationale": "Non-conformant / blocked on unmodified Core 31.1 (NO_OP_CAT_TWEAKED_HASH); gated by soft_fork: Activate BIP-347 OP_CAT soft fork for tweaked WOTS+C chains and >50x Tapscript compression.",
+        "conformance_verdict": "NON_CONFORMANT_BLOCKED_UNSUPPORTED",
+        "consensus_assumptions": [
+          "CA-MISSING-OP-CAT",
+          "CA-WOTS-2R-MULTITARGET-FLOOR",
+          "CA-CORE31-MEMPOOL-STANDARDNESS"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "open",
+        "evidence_receipts": [
+          "research/shrincvm08/results/authorization_inventory.json",
+          "docs/SECURITY_ASSUMPTIONS.md",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm08_inventory.py",
+          "tests/test_shrincvm08_assurance.py"
+        ],
+        "migration_blocker": "OP_CAT (BIP-347) is disabled in Bitcoin Core 31.1, forcing untweaked 32 B WOTS and ~65-69 kvB 64-round u4 SHA-256 Tapscripts.",
+        "name": "OP_CAT Tweaked WOTS+C / Lamport Chains & Compact Native Merkle Folding in Tapscript",
+        "path_id": "UNSUP-04",
+        "quantified_blocker_metric": "65,420-69,143 vB u4 SHA-256 Tapscripts and untweaked 32 B WOTS floor required without OP_CAT",
+        "required_gate_category": "soft_fork",
+        "required_gate_summary": "Activate BIP-347 OP_CAT soft fork for tweaked WOTS+C chains and >50x Tapscript compression.",
+        "source_file": null,
+        "subsystem": "consensus_and_deployment",
+        "symbol": null,
+        "target_architecture": "Activate BIP-347 OP_CAT to cut SHA-256 disprove scripts by >50x and eliminate untweaked multi-target WOTS security loss."
+      },
+      {
+        "auth_class": "unsupported",
+        "blocker_code": "NO_TAPSCRIPT_POSEIDON2_ARITH",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Non-conformant / blocked on unmodified Core 31.1 (NO_TAPSCRIPT_POSEIDON2_ARITH); gated by soft_fork_or_bitvm_circuit: Chunked BitVM2/3 Poseidon2 sub-circuits or 64-bit script arithmetic + OP_MUL/OP_CAT soft fork.",
+        "conformance_verdict": "NON_CONFORMANT_BLOCKED_UNSUPPORTED",
+        "consensus_assumptions": [
+          "CA-BIP342-TAPSCRIPT-LIMITS",
+          "CA-CORE31-MEMPOOL-STANDARDNESS"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "open",
+        "evidence_receipts": [
+          "research/shrincvm08/results/authorization_inventory.json",
+          "docs/SECURITY_ASSUMPTIONS.md",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm08_inventory.py",
+          "tests/test_shrincvm08_assurance.py"
+        ],
+        "migration_blocker": "BIP-342 4-byte signed CScriptNum lacks OP_MUL / 31-bit field multiplication and standardness caps single txs at 100 kvB.",
+        "name": "Full Multi-Round Poseidon2 & Quintic Extension WHIR Verifier Inside Bitcoin Tapscript",
+        "path_id": "UNSUP-05",
+        "quantified_blocker_metric": "BIP-342 4-byte CScriptNum lacks OP_MUL / 31-bit field mul; Core 31.1 100 kvB standardness ceiling",
+        "required_gate_category": "soft_fork_or_bitvm_circuit",
+        "required_gate_summary": "Chunked BitVM2/3 Poseidon2 sub-circuits or 64-bit script arithmetic + OP_MUL/OP_CAT soft fork.",
+        "source_file": null,
+        "subsystem": "consensus_and_deployment",
+        "symbol": null,
+        "target_architecture": "Either BitVM2/BitVM3 chunked garbled Poseidon2 sub-circuits (with cut-and-choose DV-SNARK) or future 64-bit arithmetic + OP_MUL/OP_CAT Tapscript upgrade."
+      },
+      {
+        "auth_class": "unsupported",
+        "blocker_code": "NO_HARDWARE_MONOTONIC_NV",
+        "campaign_origin": "SHRINCVM-06",
+        "conformance_rationale": "Non-conformant / blocked on unmodified Core 31.1 (NO_HARDWARE_MONOTONIC_NV); gated by hardware_qualification: Qualify physical secure-element / TPM monotonic NV counters and flash-wear resilience.",
+        "conformance_verdict": "NON_CONFORMANT_BLOCKED_UNSUPPORTED",
+        "consensus_assumptions": [
+          "CA-SIGNER-FRESHNESS-NV-BOUNDARY"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "open",
+        "evidence_receipts": [
+          "research/shrincvm08/results/authorization_inventory.json",
+          "docs/SECURITY_ASSUMPTIONS.md",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm08_inventory.py",
+          "tests/test_shrincvm08_assurance.py"
+        ],
+        "migration_blocker": "Current WAL and 32 B streaming anchor are host-software implementations without physical secure-element / TPM hardware qualification.",
+        "name": "Hardware Secure-Element / TPM Monotonic NV Counter Qualification for Stateful SHRINCS",
+        "path_id": "UNSUP-06",
+        "quantified_blocker_metric": "32 B streaming Merkle anchor & fsync WAL are host-software primitives; whole-disk snapshot rollback open",
+        "required_gate_category": "hardware_qualification",
+        "required_gate_summary": "Qualify physical secure-element / TPM monotonic NV counters and flash-wear resilience.",
+        "source_file": null,
+        "subsystem": "consensus_and_deployment",
+        "symbol": null,
+        "target_architecture": "Hardware enclave / HSM monotonic NV counter paired with authenticated multi-site quorum and on-chain equivocation slashing."
+      },
+      {
+        "auth_class": "unsupported",
+        "blocker_code": "UNBUILT_BITVM3_AMPLIFICATION",
+        "campaign_origin": "SHRINCVM-05",
+        "conformance_rationale": "Non-conformant / blocked on unmodified Core 31.1 (UNBUILT_BITVM3_AMPLIFICATION); gated by proof_and_security_gate: Implement and verify cut-and-choose or DV-SNARK garbler honesty amplification protocol.",
+        "conformance_verdict": "NON_CONFORMANT_BLOCKED_UNSUPPORTED",
+        "consensus_assumptions": [
+          "CA-CORE31-MEMPOOL-STANDARDNESS"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "open",
+        "evidence_receipts": [
+          "research/shrincvm08/results/authorization_inventory.json",
+          "docs/SECURITY_ASSUMPTIONS.md",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm08_inventory.py",
+          "tests/test_shrincvm08_assurance.py"
+        ],
+        "migration_blocker": "Single-shot Free-XOR/Half-Gates garbler fixture in src/shrincvm/bitvm/garble.py and state/bitvm_bridge.py lacks full cut-and-choose or DV-SNARK setup protocol.",
+        "name": "Cut-and-Choose / DV-SNARK BitVM3 Garbler-Cheating Soundness Amplification",
+        "path_id": "UNSUP-07",
+        "quantified_blocker_metric": "Single-shot 216.14 MiB Free-XOR + Half-Gates table lacks N-instance cut-and-choose / DV-SNARK soundness",
+        "required_gate_category": "proof_and_security_gate",
+        "required_gate_summary": "Implement and verify cut-and-choose or DV-SNARK garbler honesty amplification protocol.",
+        "source_file": null,
+        "subsystem": "consensus_and_deployment",
+        "symbol": null,
+        "target_architecture": "N-instance cut-and-choose or SNARK-attested garbled-circuit setup protocol anchored on P2MR + covenants."
+      },
+      {
+        "auth_class": "unsupported",
+        "blocker_code": "UNQUALIFIED_MAINNET_CUSTODY",
+        "campaign_origin": "SHRINCVM-01",
+        "conformance_rationale": "Non-conformant / blocked on unmodified Core 31.1 (UNQUALIFIED_MAINNET_CUSTODY); gated by proof_and_security_gate: Complete peer-reviewed QROM proofs, mainnet fee/censorship audit, and hardware custody qualification.",
+        "conformance_verdict": "NON_CONFORMANT_BLOCKED_UNSUPPORTED",
+        "consensus_assumptions": [
+          "CA-WOTS-2R-MULTITARGET-FLOOR",
+          "CA-BIP68-CSV",
+          "CA-SIGNER-FRESHNESS-NV-BOUNDARY"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "open",
+        "evidence_receipts": [
+          "research/shrincvm08/results/authorization_inventory.json",
+          "docs/SECURITY_ASSUMPTIONS.md",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm08_inventory.py",
+          "tests/test_shrincvm08_assurance.py"
+        ],
+        "migration_blocker": "All SHRINCVM keys, proofs, and regtest transactions are unfunded synthetic research fixtures without formal QROM proof or mainnet fee/censorship qualification.",
+        "name": "Formal QROM Multi-User Security Proofs & Production Mainnet Custody Deployment",
+        "path_id": "UNSUP-08",
+        "quantified_blocker_metric": "0 mainnet satoshis custodied; synthetic regtest fixtures only; formal QROM multi-user proofs open",
+        "required_gate_category": "proof_and_security_gate",
+        "required_gate_summary": "Complete peer-reviewed QROM proofs, mainnet fee/censorship audit, and hardware custody qualification.",
+        "source_file": null,
+        "subsystem": "consensus_and_deployment",
+        "symbol": null,
+        "target_architecture": "Formal peer-reviewed QROM proofs + adversarial fee-bumping/anchor economics + hardware-backed custody audit."
+      },
+      {
+        "auth_class": "unsupported",
+        "blocker_code": "DEFERRED_THRESHOLD_AND_ASSETS",
+        "campaign_origin": "SHRINCVM-07",
+        "conformance_rationale": "Non-conformant / blocked on unmodified Core 31.1 (DEFERRED_THRESHOLD_AND_ASSETS); gated by protocol_deferred: Multi-sig OP_CHECKSHRINCS / PQ proof aggregation and dedicated asset-layer integration.",
+        "conformance_verdict": "NON_CONFORMANT_BLOCKED_UNSUPPORTED",
+        "consensus_assumptions": [
+          "CA-MISSING-OP-CHECKSHRINCS"
+        ],
+        "ecc_assumption_present": false,
+        "evidence_class": "open",
+        "evidence_receipts": [
+          "research/shrincvm08/results/authorization_inventory.json",
+          "docs/SECURITY_ASSUMPTIONS.md",
+          "research/shrincvm08/results/unified_journey_regtest.json"
+        ],
+        "evidence_tests": [
+          "tests/test_shrincvm08_inventory.py",
+          "tests/test_shrincvm08_assurance.py"
+        ],
+        "migration_blocker": "Hash-based SHRINCS signatures are non-aggregatable; BIP-448 rebinding and Taproot Assets/RGB collateral are out of scope / explicitly rejected in v0.",
+        "name": "Multi-Party Threshold SHRINCS (MuSig-Equivalent), BIP-448 Rebinding & Non-BTC LN-DLC Collateral",
+        "path_id": "UNSUP-09",
+        "quantified_blocker_metric": "Non-aggregatable hash signatures (no MuSig-equiv); BIP-448 rebinding & Taproot Assets/RGB deferred",
+        "required_gate_category": "protocol_deferred",
+        "required_gate_summary": "Multi-sig OP_CHECKSHRINCS / PQ proof aggregation and dedicated asset-layer integration.",
+        "source_file": null,
+        "subsystem": "consensus_and_deployment",
+        "symbol": null,
+        "target_architecture": "Multi-signature PQ policy via OP_CHECKSHRINCS or succinct PQ proof aggregation (WHIR/lattice) plus dedicated asset-protocol integration."
+      }
+    ]
+  },
+  "content_sha256": "5194c4f3e33c88fb52f8d31951c4d6834dc3cebad3dd5c9fc093139c13be61e6",
+  "core31_regtest_receipts": {
+    "bip341_111vb_controls_verified": 6,
+    "expected_totals_by_campaign": {
+      "SHRINCVM-05": 23,
+      "SHRINCVM-06": 12,
+      "SHRINCVM-07": 88,
+      "SHRINCVM-08_WT3": 38,
+      "SHRINCVM-08_WT4": 17
+    },
+    "grand_total_core31_tx_checks": 178,
+    "passed": true,
+    "receipts": [
+      {
+        "bip341_111vb_control_verified": true,
+        "campaign": "SHRINCVM-05",
+        "errors": [],
+        "expected_tx_checks": 23,
+        "label": "shrincvm05_bitvm2_native",
+        "offline_isolated": true,
+        "ok": true,
+        "path": "research/shrincvm05/results/native_core31_receipt.json",
+        "receipt_sha256": "09f2682bb9c2e7f8d44a41f757e3297f3cac2a114f2fcf6a27c0bf0d52659370",
+        "tx_checks": 23,
+        "version_int": 310100
+      },
+      {
+        "bip341_111vb_control_verified": true,
+        "campaign": "SHRINCVM-06",
+        "errors": [],
+        "expected_tx_checks": 12,
+        "label": "shrincvm06_state_equivocation",
+        "offline_isolated": true,
+        "ok": true,
+        "path": "research/shrincvm06/results/native_core31_shrincvm06.json",
+        "receipt_sha256": "9dd6a5cf04875e840297c0ee529fa94a209fc0b55f1d58c2fabddc59ce6ad2fb",
+        "tx_checks": 12,
+        "version_int": 310100
+      },
+      {
+        "bip341_111vb_control_verified": true,
+        "campaign": "SHRINCVM-07",
+        "errors": [],
+        "expected_tx_checks": 17,
+        "label": "shrincvm07_rubin_state",
+        "offline_isolated": true,
+        "ok": true,
+        "path": "research/shrincvm07/results/rubin_state.json",
+        "receipt_sha256": "327c0850aa9b1a72108e994ba22559271a27fa58ce6c2d9792d757a7ef1a2858",
+        "tx_checks": 17,
+        "version_int": 310100
+      },
+      {
+        "bip341_111vb_control_verified": false,
+        "campaign": "SHRINCVM-07",
+        "errors": [],
+        "expected_tx_checks": 24,
+        "label": "shrincvm07_ark",
+        "offline_isolated": true,
+        "ok": true,
+        "path": "research/shrincvm07/results/ark.json",
+        "receipt_sha256": "fbfaa771ed7d7a8934c4859d4ec018b3cdd244d5b5ddf01b9aab3d27f1bc2ad7",
+        "tx_checks": 24,
+        "version_int": 310100
+      },
+      {
+        "bip341_111vb_control_verified": false,
+        "campaign": "SHRINCVM-07",
+        "errors": [],
+        "expected_tx_checks": 16,
+        "label": "shrincvm07_ln_dlc",
+        "offline_isolated": true,
+        "ok": true,
+        "path": "research/shrincvm07/results/ln_dlc.json",
+        "receipt_sha256": "e3d97d817304d67975fc0b6daf245d949f087b3adda89a5178a3d55868b8f23d",
+        "tx_checks": 16,
+        "version_int": 310100
+      },
+      {
+        "bip341_111vb_control_verified": false,
+        "campaign": "SHRINCVM-07",
+        "errors": [],
+        "expected_tx_checks": 17,
+        "label": "shrincvm07_utxoref",
+        "offline_isolated": true,
+        "ok": true,
+        "path": "research/shrincvm07/results/utxoref.json",
+        "receipt_sha256": "bde82ab07d9dc8a3b37c6088f0f18b0482f251a6e9fc9e5b6bffb6f6d213c59a",
+        "tx_checks": 17,
+        "version_int": 310100
+      },
+      {
+        "bip341_111vb_control_verified": true,
+        "campaign": "SHRINCVM-07",
+        "errors": [],
+        "expected_tx_checks": 14,
+        "label": "shrincvm07_whir_verifier",
+        "offline_isolated": true,
+        "ok": true,
+        "path": "research/shrincvm07/results/whir_verifier.json",
+        "receipt_sha256": "fea2fe06554485abe62d140a04f4cd6d49ac82c290649a67649f47ac653e2568",
+        "tx_checks": 14,
+        "version_int": 310100
+      },
+      {
+        "bip341_111vb_control_verified": true,
+        "campaign": "SHRINCVM-08_WT3",
+        "errors": [],
+        "expected_tx_checks": 38,
+        "label": "shrincvm08_unified_journeys",
+        "offline_isolated": true,
+        "ok": true,
+        "path": "research/shrincvm08/results/unified_journey_regtest.json",
+        "receipt_sha256": "667a0f8ab03bba34d6ce281bfe139d8f818c8d1242e7267f96fa3e9d4f936443",
+        "tx_checks": 38,
+        "version_int": 310100
+      },
+      {
+        "bip341_111vb_control_verified": true,
+        "campaign": "SHRINCVM-08_WT4",
+        "errors": [],
+        "expected_tx_checks": 17,
+        "label": "shrincvm08_proof_economics_dim8",
+        "offline_isolated": true,
+        "ok": true,
+        "path": "research/shrincvm08/results/proof_economics.json",
+        "receipt_sha256": "698893bb82ccad6a95a395cebac25314f8042fe2094e663095ac95beb8238b55",
+        "tx_checks": 17,
+        "version_int": 310100
+      }
+    ],
+    "receipts_total": 9,
+    "receipts_verified": 9,
+    "shrincvm08_combined_tx_checks": 55,
+    "totals_by_campaign": {
+      "SHRINCVM-05": 23,
+      "SHRINCVM-06": 12,
+      "SHRINCVM-07": 88,
+      "SHRINCVM-08_WT3": 38,
+      "SHRINCVM-08_WT4": 17
+    }
+  },
+  "evidence_class": "executed",
+  "frozen_bundles": {
+    "bundles": [
+      {
+        "archive": "research/shrincvm01/bundle/shrincvm01-replay.zip",
+        "bundle_id": "bundle01",
+        "errors": [],
+        "files_manifested": 36,
+        "mode": "verify_archive",
+        "ok": true,
+        "sha256": "d840f39764d2c8f81c148b0301a56456b99585d4008c065d317e0b0c475c9888"
+      },
+      {
+        "archive": "research/shrincvm02/bundle/shrincvm02-replay.zip",
+        "bundle_id": "bundle02",
+        "errors": [],
+        "files_manifested": 57,
+        "mode": "verify_archive",
+        "ok": true,
+        "sha256": "d3c3f877dbd4e51ab3a05c94d522a7c922db18d141a5609af76c13429f7dd618"
+      },
+      {
+        "archive": "research/shrincvm05/bundle/shrincvm05-replay.zip",
+        "bundle_id": "bundle05",
+        "errors": [],
+        "files_manifested": 28,
+        "mode": "check_tree",
+        "ok": true,
+        "sha256": "94fa7a8295fe305575bcf5a8b184c3938a6a91b4242295f95a2ba373b5f30288"
+      },
+      {
+        "archive": "research/shrincvm06/bundle/shrincvm06-replay.zip",
+        "bundle_id": "bundle06",
+        "errors": [],
+        "files_manifested": 28,
+        "mode": "check_tree",
+        "ok": true,
+        "sha256": "24b67498e0e6ce84cd3326b39a53fa79f076769f2f555fe2183929545ec67734"
+      },
+      {
+        "archive": "research/shrincvm07/bundle/shrincvm07-replay.zip",
+        "bundle_id": "bundle07",
+        "errors": [],
+        "files_manifested": 51,
+        "mode": "check_tree",
+        "ok": true,
+        "sha256": "cc01367c73d5366877249c2256ee901b06a3f54784b3281d85202013328ae531"
+      }
+    ],
+    "bundles_total": 5,
+    "bundles_verified": 5,
+    "passed": true
+  },
+  "module": "wt5_independent_assurance",
+  "offline_replays": {
+    "campaign06_run_campaign": {
+      "executed": true,
+      "expected_files": [
+        "research/shrincvm06/results/state_wallet_suite.json",
+        "research/shrincvm06/results/bitvm_compaction_and_circuits.json",
+        "research/shrincvm06/results/taptree_certificate.json"
+      ],
+      "matched_count": 3,
+      "ok": true,
+      "returncode": 0
+    },
+    "passed": true,
+    "replay_py": {
+      "cases_passed": 34,
+      "cases_total": 34,
+      "matched_files": {
+        "research/shrincvm01/results/authority.json": true,
+        "research/shrincvm01/results/dispute.json": true,
+        "research/shrincvm01/results/resources.json": true,
+        "research/shrincvm01/results/summary.json": true
+      },
+      "ok": true
+    }
+  },
+  "schema_version": 1,
+  "status": "PASS_INDEPENDENT_ASSURANCE_AUDIT",
+  "summary": {
+    "all_gates_passed": true,
+    "bip341_111vb_controls_verified": 6,
+    "campaign06_offline_replay_verified": true,
+    "campaign08_receipts_verified": 4,
+    "ci_zero_test_suppression_verified": true,
+    "claims_audited_total": 38,
+    "conformance_verdict_counts": {
+      "CONFORMANT_CLASSICAL_BOUNDARY": 23,
+      "CONFORMANT_HYBRID_WITH_ECC_RESIDUAL": 30,
+      "CONFORMANT_SHRINCS_NATIVE": 43,
+      "NON_CONFORMANT_BLOCKED_UNSUPPORTED": 9
+    },
+    "core31_regtest_receipts_verified": 9,
+    "core31_regtest_tx_checks_by_campaign": {
+      "SHRINCVM-05": 23,
+      "SHRINCVM-06": 12,
+      "SHRINCVM-07": 88,
+      "SHRINCVM-08_WT3": 38,
+      "SHRINCVM-08_WT4": 17
+    },
+    "core31_regtest_tx_checks_grand_total": 178,
+    "frozen_bundles_total": 5,
+    "frozen_bundles_verified": 5,
+    "local_core31_provisioner_verified": true,
+    "offline_replay_cases_passed": 34,
+    "offline_replay_cases_total": 34,
+    "overclaim_findings_count": 0,
+    "paths_lacking_evidence_or_blocker_count": 0,
+    "production_custody_qualified": false,
+    "scrub_violations_count": 0,
+    "total_paths_evaluated": 105,
+    "unclassified_paths_count": 0
+  }
+}
