@@ -10,7 +10,7 @@ permissions:
 jobs:
   replay:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,6 +18,10 @@ jobs:
           python-version: '3.12'
       - name: Pinned reference acquisition
         run: python -B tools/fetch_reference.py
+      - name: Pinned Bitcoin Core 31.1 acquisition and verification
+        run: |
+          python -B tools/fetch_core31.py
+          python -B tools/fetch_core31.py --check
       - name: Threat-model unit checks
         run: python -B -m unittest discover -s tests -v
       - name: Offline receipt replay

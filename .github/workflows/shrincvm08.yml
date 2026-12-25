@@ -1,0 +1,51 @@
+name: SHRINCVM-08 Unified Qualification & Assurance
+
+on:
+  push:
+    branches: ['research/shrincvm-08*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  shrincvm08_qualification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pinned SHRINCS reference acquisition
+        run: python -B tools/fetch_reference.py
+      - name: Pinned Bitcoin Core 31.1 acquisition and verification
+        run: |
+          python -B tools/fetch_core31.py
+          python -B tools/fetch_core31.py --check
+      - name: Run SHRINCVM-08 unified test suites (live Core 31.1, zero skipped tests)
+        run: |
+          python -B -m unittest \
+            tests/test_shrincvm08_inventory.py \
+            tests/test_shrincvm08_lifecycle.py \
+            tests/test_shrincvm08_composition.py \
+            tests/test_shrincvm08_economics.py \
+            tests/test_shrincvm08_assurance.py \
+            -v
+      - name: Verify SHRINCVM-08 unified journey receipt
+        run: python -B -m unified.demo --verify-receipt
+      - name: Verify SHRINCVM-08 independent assurance audit receipt
+        run: python -B -m unified.assurance --check
+      - name: Verify offline replay and frozen historical bundles (01/02/05/06/07)
+        run: |
+          python -B tools/replay.py --check
+          python -B tools/bundle.py --verify research/shrincvm01/bundle/shrincvm01-replay.zip
+          python -B tools/bundle02.py --verify research/shrincvm02/bundle/shrincvm02-replay.zip
+          python -B tools/bundle05.py --check
+          python -B tools/bundle06.py --check
+          python -B tools/bundle07.py --check
+      - name: Verify SHRINCVM-08 replay bundle (when published)
+        run: |
+          if [ -f tools/bundle08.py ]; then
+            python -B tools/bundle08.py --check
+          fi
