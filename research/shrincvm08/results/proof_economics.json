@@ -1,0 +1,1491 @@
+{
+  "campaign": "SHRINCVM-08",
+  "deterministic_consensus_digest_sha256": "04b50c015037167f8fc9c2439479517376ab3094485d8ea704bf9498ab797a8a",
+  "dimensions": {
+    "1_signing_latency_and_sig_bytes": {
+      "consensus_and_mathematical_invariants": {
+        "bxmss_4_bds_final_state_bytes": 92,
+        "bxmss_4_bds_initial_state_bytes": 140,
+        "bxmss_4_bds_max_leaf_computations_per_advance": 3,
+        "bxmss_4_bds_peak_state_bytes": 172,
+        "bxmss_4_full_cache_bytes": 496,
+        "bxmss_4_sig_bytes": 596,
+        "classical_bip340_schnorr_sig_bytes": 64,
+        "contract_bitvm_600_cache_bytes": 304,
+        "contract_bitvm_600_compression_speedup_x": 17.31,
+        "contract_bitvm_600_primary_sig_bytes": 564,
+        "contract_bitvm_600_reserve_sig_bytes": 596,
+        "emergency_stateless_slh_dsa_sig_bytes": 5777,
+        "stateless_to_contract_564b_ratio": 10.24,
+        "stateless_to_hot_548b_ratio": 10.54,
+        "unified_authority_contract_sig_bytes": 564,
+        "wallet_active_600_cache_bytes": 1136,
+        "wallet_active_600_compression_speedup_x": 64.44,
+        "wallet_active_600_primary_sig_bytes": 580,
+        "wallet_single_utxo_600_cache_bytes": 624,
+        "wallet_single_utxo_600_cached_compressions_est": 288,
+        "wallet_single_utxo_600_compression_speedup_x": 35.44,
+        "wallet_single_utxo_600_hot_sig_bytes": 548,
+        "wallet_single_utxo_600_uncached_compressions_est": 10206
+      },
+      "dimension": "1_signing_latency_and_sig_bytes",
+      "evidence_class": "executed",
+      "host_calibration_ms": {
+        "bxmss_4_bds_sign_and_advance": {
+          "max_ms": 4.4459,
+          "mean_ms": 2.374,
+          "median_ms": 2.2741,
+          "min_ms": 1.1486,
+          "p95_ms": 4.4459,
+          "samples": 16
+        },
+        "cached_contract_bitvm_600_primary": {
+          "max_ms": 3.9927,
+          "mean_ms": 1.1681,
+          "median_ms": 0.9434,
+          "min_ms": 0.649,
+          "p95_ms": 2.2176,
+          "samples": 25
+        },
+        "cached_contract_bitvm_600_reserve": {
+          "max_ms": 4.6367,
+          "mean_ms": 2.3745,
+          "median_ms": 2.1839,
+          "min_ms": 1.5509,
+          "p95_ms": 4.1939,
+          "samples": 25
+        },
+        "cached_vs_uncached_wall_speedup_x": 23.17,
+        "cached_wallet_active_600": {
+          "max_ms": 1.0918,
+          "mean_ms": 0.7018,
+          "median_ms": 0.6588,
+          "min_ms": 0.5427,
+          "p95_ms": 1.0747,
+          "samples": 25
+        },
+        "cached_wallet_single_utxo_600": {
+          "max_ms": 0.9163,
+          "mean_ms": 0.6957,
+          "median_ms": 0.6704,
+          "min_ms": 0.604,
+          "p95_ms": 0.87,
+          "samples": 25
+        },
+        "classical_bip340_schnorr_pure_py": {
+          "max_ms": 143.4898,
+          "mean_ms": 135.4253,
+          "median_ms": 135.709,
+          "min_ms": 124.8077,
+          "p95_ms": 143.4898,
+          "samples": 11
+        },
+        "emergency_stateless_slh_dsa": {
+          "evidence_class": "executed",
+          "host_calibration_ms": {
+            "max_ms": 16581.535,
+            "mean_ms": 16581.535,
+            "median_ms": 16581.535,
+            "min_ms": 16581.535,
+            "p95_ms": 16581.535,
+            "samples": 1
+          },
+          "signature_bytes": 5777,
+          "size_ratio_vs_548b_hot": 10.54,
+          "size_ratio_vs_564b_contract": 10.24,
+          "upstream_verified": true
+        },
+        "host_dependent": true,
+        "migrated_unified_authority_idempotent_retry": {
+          "max_ms": 48.1408,
+          "mean_ms": 19.0817,
+          "median_ms": 16.769,
+          "min_ms": 12.5474,
+          "p95_ms": 27.7837,
+          "samples": 25
+        },
+        "migrated_unified_authority_sign": {
+          "max_ms": 54.5881,
+          "mean_ms": 40.2154,
+          "median_ms": 37.8735,
+          "min_ms": 32.8572,
+          "p95_ms": 54.5881,
+          "samples": 10
+        },
+        "uncached_wallet_single_utxo_600": {
+          "max_ms": 24.3396,
+          "mean_ms": 17.3532,
+          "median_ms": 15.5353,
+          "min_ms": 12.1487,
+          "p95_ms": 24.3396,
+          "samples": 11
+        },
+        "unified_authority_safety_overhead_ratio_x": 40.15,
+        "unified_authority_safety_overhead_vs_raw_cached_ms": 36.9301
+      },
+      "implementation_calibration_note": "Classical BIP-340 Schnorr uses pure-Python secp256k1 point multiplication in src/shrincvm/bitvm/taproot.py (zero external pip deps), whereas FXMSS SHA-256 uses Python stdlib OpenSSL-backed hashlib.sha256. Treat wall-clock ms as host/implementation-calibrated; compare consensus byte counts and SHA-256 compression counts for architecture-invariant economics."
+    },
+    "2_verification_latency": {
+      "consensus_and_mathematical_invariants": {
+        "all_positive_verifications_passed": true,
+        "classical_bip340_schnorr_sig_bytes": 64,
+        "contract_bitvm_600_primary_sig_bytes": 564,
+        "contract_bitvm_600_primary_verify_compressions": 254,
+        "stateless_slh_dsa_sig_bytes": 5777,
+        "wallet_single_utxo_600_sig_bytes": 548,
+        "wallet_single_utxo_600_verify_compressions": 253
+      },
+      "dimension": "2_verification_latency",
+      "evidence_class": "executed",
+      "host_calibration_ms": {
+        "classical_bip340_schnorr_verify_pure_py": {
+          "max_ms": 367.5726,
+          "mean_ms": 212.9822,
+          "median_ms": 196.0727,
+          "min_ms": 145.9944,
+          "p95_ms": 367.5726,
+          "samples": 11
+        },
+        "host_dependent": true,
+        "local_fxmss_verify_548b": {
+          "max_ms": 0.4857,
+          "mean_ms": 0.4181,
+          "median_ms": 0.414,
+          "min_ms": 0.2908,
+          "p95_ms": 0.4722,
+          "samples": 25
+        },
+        "local_fxmss_verify_564b": {
+          "max_ms": 0.5624,
+          "mean_ms": 0.3931,
+          "median_ms": 0.4184,
+          "min_ms": 0.2225,
+          "p95_ms": 0.4696,
+          "samples": 25
+        },
+        "migrated_unified_authority_verify_564b": {
+          "max_ms": 33.1289,
+          "mean_ms": 5.4936,
+          "median_ms": 3.753,
+          "min_ms": 2.8261,
+          "p95_ms": 9.36,
+          "samples": 25
+        },
+        "unified_verify_overhead_vs_upstream_ms": 1.5263,
+        "upstream_shrincs_verify_548b": {
+          "max_ms": 4.7192,
+          "mean_ms": 2.3721,
+          "median_ms": 2.288,
+          "min_ms": 1.6846,
+          "p95_ms": 2.7358,
+          "samples": 25
+        },
+        "upstream_shrincs_verify_564b": {
+          "max_ms": 3.0008,
+          "mean_ms": 2.2355,
+          "median_ms": 2.2267,
+          "min_ms": 1.8859,
+          "p95_ms": 2.5435,
+          "samples": 25
+        },
+        "upstream_shrincs_verify_stateless_5777b": {
+          "accepted": true,
+          "evidence_class": "executed",
+          "host_calibration_ms": {
+            "max_ms": 17.532,
+            "mean_ms": 14.1821,
+            "median_ms": 13.734,
+            "min_ms": 12.3732,
+            "p95_ms": 17.532,
+            "samples": 12
+          },
+          "signature_bytes": 5777
+        }
+      }
+    },
+    "3_proof_and_circuit_economics": {
+      "consensus_and_mathematical_invariants": {
+        "bitvm2_dag_compaction": {
+          "chained_assert_frontier_derived": {
+            "assert_vsize_reduction_pct": 39.24,
+            "assert_vsize_saved": 317596,
+            "compacted_240_effective_classical_bits": 237.71,
+            "compacted_240_effective_grover_bits": 118.855,
+            "compacted_240_peak_tx_vsize": 21408,
+            "compacted_240_total_vsize": 491782,
+            "compacted_240_tx_count": 23,
+            "evidence_class": "derived",
+            "negative_ctrl_16b_untweaked_rejected": true,
+            "unpruned_480_peak_tx_vsize": 21885,
+            "unpruned_480_total_vsize": 809378,
+            "unpruned_480_tx_count": 37
+          },
+          "chunk_reduction_pct": 47.14,
+          "chunks_removed": 239,
+          "compacted_total_chunks": 268,
+          "compacted_wots_f_slots": 240,
+          "evidence_class": "executed",
+          "unpruned_total_chunks": 507,
+          "unpruned_wots_f_slots": 480
+        },
+        "bitvm3_oblivious_verifiers_and_garbled_circuits": {
+          "evidence_class": "executed",
+          "garbled_state_leaf_increment": {
+            "and_gates": 45918,
+            "digest_sha256": "c067a341241250f35785397713c0d9f973ce88627da127be4b57884faeafbfe3",
+            "half_gates_table_bytes": 1469376,
+            "half_gates_table_mib": 1.4,
+            "inv_gates": 514,
+            "xor_gates": 198493
+          },
+          "garbled_whir_koalabear_sumcheck_add": {
+            "and_gates": 226,
+            "digest_sha256": "7f8e6cef785390b96a655316264a5f7fb86f738732ebc955afa4e50418638218",
+            "half_gates_table_bytes": 7232,
+            "inv_gates": 36,
+            "xor_gates": 500
+          },
+          "shrincvm05_baseline_501blk": {
+            "and_gates": 11434868,
+            "half_gates_table_bytes": 365915776,
+            "half_gates_table_mib": 348.96,
+            "inv_gates": 620,
+            "sha_blocks": 501,
+            "xor_gates": 49713563
+          },
+          "shrincvm08_migrated_240step": {
+            "and_gate_reduction_pct": 38.06,
+            "and_gates": 7082362,
+            "half_gates_table_bytes": 226635584,
+            "half_gates_table_mib": 216.14,
+            "inv_gates": 22806,
+            "sha_blocks": 260,
+            "table_mib_saved": 132.82,
+            "xor_gates": 27995191
+          },
+          "stateless_slh_dsa_bitvm3_envelope_derived": {
+            "cached_and_gates": 65182912,
+            "cached_half_gates_table_mib": 1989.22,
+            "cached_sha_blocks": 2872,
+            "evidence_class": "derived"
+          }
+        },
+        "whir_multiround_pow_iopp": {
+          "bundle_sha256": "e797502f12b40cc384cbedc3c27360fbb8e4c0b071e8e8b7438e61f556a38289",
+          "bundle_total_bytes": 2036,
+          "bundle_total_words": 509,
+          "checks_passed": 23,
+          "evidence_class": "executed",
+          "folding_pow_bits": 6,
+          "folding_schedule": [
+            2,
+            2
+          ],
+          "horner_checks": 6,
+          "merkle_multiproofs": 2,
+          "num_variables": 6,
+          "pow_bits": 8,
+          "pow_checks": 8,
+          "proof_only_bytes": 1864,
+          "proof_only_words": 466,
+          "soundness_model": {
+            "base_field": "KoalaBear (2^31 - 2^24 + 1)",
+            "evidence_class": "derived",
+            "exact_base_field_bits": 30.9887,
+            "exact_ext_field_bits": 154.9434,
+            "extension_field": "QuinticTrinomial (X^5 + X^2 - 1)",
+            "final_poly_len": 4,
+            "initial_folding_factor": 2,
+            "intermediate_rounds": 1,
+            "num_variables": 6,
+            "poseidon2_classical_birthday_bits": 123.9547,
+            "poseidon2_quantum_bht_collision_bits": 82.6365,
+            "poseidon2_raw_digest_bits": 247.9095,
+            "pow_steps": 5,
+            "soundness_assumption": "JohnsonBound"
+          },
+          "statement_bytes": 172,
+          "statement_words": 43,
+          "sumcheck_rounds": 6
+        },
+        "whir_pinned_control_spartan_14d6da42": {
+          "checks_passed": 24,
+          "evidence_class": "executed",
+          "proof_bytes": 1896,
+          "proof_sha256": "cdfa3cd3fd51133f16bfad5e8dec69408b439df11c4183e827e2667aa1ffcbda",
+          "proof_words": 474,
+          "transcript_events": 215,
+          "transcript_sha256": "e4466b85a0171229da85740d1ccc28ddad93252693b864a1811b3c79e3d0ae08"
+        }
+      },
+      "dimension": "3_proof_and_circuit_economics",
+      "evidence_class": "executed",
+      "host_calibration_ms": {
+        "bitvm2_compacted_240_dag_build": {
+          "max_ms": 83.5222,
+          "mean_ms": 65.2222,
+          "median_ms": 56.5617,
+          "min_ms": 50.643,
+          "p95_ms": 83.5222,
+          "samples": 5
+        },
+        "bitvm2_compacted_240_watcher_audit": {
+          "max_ms": 69.5329,
+          "mean_ms": 55.3625,
+          "median_ms": 54.2443,
+          "min_ms": 46.3878,
+          "p95_ms": 69.5329,
+          "samples": 5
+        },
+        "bitvm2_unpruned_480_dag_build": {
+          "max_ms": 70.1385,
+          "mean_ms": 66.8145,
+          "median_ms": 67.4034,
+          "min_ms": 62.2184,
+          "p95_ms": 70.1385,
+          "samples": 5
+        },
+        "bitvm2_unpruned_480_watcher_audit": {
+          "max_ms": 63.8195,
+          "mean_ms": 59.6888,
+          "median_ms": 62.1773,
+          "min_ms": 52.5552,
+          "p95_ms": 63.8195,
+          "samples": 5
+        },
+        "bitvm3_baseline_501blk_verify": {
+          "max_ms": 578.0145,
+          "mean_ms": 563.0096,
+          "median_ms": 557.2775,
+          "min_ms": 553.7368,
+          "p95_ms": 578.0145,
+          "samples": 3
+        },
+        "bitvm3_migrated_240step_verify": {
+          "max_ms": 357.7401,
+          "mean_ms": 345.5308,
+          "median_ms": 341.349,
+          "min_ms": 337.5034,
+          "p95_ms": 357.7401,
+          "samples": 3
+        },
+        "garbled_state_leaf_increment_eval": {
+          "max_ms": 413.3175,
+          "mean_ms": 392.6969,
+          "median_ms": 392.6969,
+          "min_ms": 372.0763,
+          "p95_ms": 413.3175,
+          "samples": 2
+        },
+        "garbled_state_leaf_increment_garble": {
+          "max_ms": 815.9721,
+          "mean_ms": 811.2348,
+          "median_ms": 811.2348,
+          "min_ms": 806.4976,
+          "p95_ms": 815.9721,
+          "samples": 2
+        },
+        "garbled_whir_sumcheck_add_eval": {
+          "max_ms": 2.3723,
+          "mean_ms": 2.0065,
+          "median_ms": 2.058,
+          "min_ms": 1.2577,
+          "p95_ms": 2.3723,
+          "samples": 10
+        },
+        "garbled_whir_sumcheck_add_garble": {
+          "max_ms": 5.5597,
+          "mean_ms": 4.1425,
+          "median_ms": 3.9302,
+          "min_ms": 3.1369,
+          "p95_ms": 5.5597,
+          "samples": 10
+        },
+        "host_dependent": true,
+        "whir_multiround_iopp_prove": {
+          "max_ms": 384.7519,
+          "mean_ms": 362.4376,
+          "median_ms": 367.4493,
+          "min_ms": 340.5448,
+          "p95_ms": 384.7519,
+          "samples": 5
+        },
+        "whir_multiround_iopp_verify": {
+          "max_ms": 141.634,
+          "mean_ms": 59.578,
+          "median_ms": 47.2293,
+          "min_ms": 38.203,
+          "p95_ms": 141.634,
+          "samples": 10
+        },
+        "whir_pinned_control_verify": {
+          "max_ms": 64.2768,
+          "mean_ms": 47.8581,
+          "median_ms": 42.349,
+          "min_ms": 39.078,
+          "p95_ms": 64.2768,
+          "samples": 10
+        }
+      }
+    },
+    "4_batching_economics": {
+      "consensus_and_mathematical_invariants": {
+        "batch_scales": [
+          1,
+          4,
+          16,
+          64
+        ],
+        "merkle_offload_height": 27,
+        "merkle_pack_size": 32,
+        "profile": "contract-bitvm-600",
+        "rows": [
+          {
+            "all_sigs_under_600b": true,
+            "amortized_batch_root_bytes_per_tx": 32.0,
+            "batch_merkle_root_hex": "00342980fe9e1a5472bdbe13a013185c6f7e4404c2e36b87ae38da21390119ad",
+            "batch_root_commitment_bytes": 32,
+            "batch_size_n": 1,
+            "contracts_used": 1,
+            "durable_bytes_per_tx": 3507.0,
+            "height27_device_nv_anchor_bytes": 32,
+            "height27_merkle_proof_wire_bytes_per_tx": 100.0,
+            "height27_merkle_proof_wire_bytes_total": 100,
+            "invariants_enforced_count": 7,
+            "ledger_bytes_on_disk": 1829,
+            "mean_signature_bytes_per_tx": 564.0,
+            "total_signature_bytes": 564,
+            "wal_bytes_on_disk": 1678
+          },
+          {
+            "all_sigs_under_600b": true,
+            "amortized_batch_root_bytes_per_tx": 8.0,
+            "batch_merkle_root_hex": "3d51aebb38f3eda0267eb2347778c580e9b550c3df803adee7f88e8257272392",
+            "batch_root_commitment_bytes": 32,
+            "batch_size_n": 4,
+            "contracts_used": 1,
+            "durable_bytes_per_tx": 3067.25,
+            "height27_device_nv_anchor_bytes": 32,
+            "height27_merkle_proof_wire_bytes_per_tx": 100.0,
+            "height27_merkle_proof_wire_bytes_total": 400,
+            "invariants_enforced_count": 7,
+            "ledger_bytes_on_disk": 5429,
+            "mean_signature_bytes_per_tx": 580.0,
+            "total_signature_bytes": 2320,
+            "wal_bytes_on_disk": 6840
+          },
+          {
+            "all_sigs_under_600b": true,
+            "amortized_batch_root_bytes_per_tx": 2.0,
+            "batch_merkle_root_hex": "aa4b7eddf9c26e98391e48375fe91d601069d9952b570d5a3bb63c90644b3610",
+            "batch_root_commitment_bytes": 32,
+            "batch_size_n": 16,
+            "contracts_used": 2,
+            "durable_bytes_per_tx": 2994.12,
+            "height27_device_nv_anchor_bytes": 32,
+            "height27_merkle_proof_wire_bytes_per_tx": 100.0,
+            "height27_merkle_proof_wire_bytes_total": 1600,
+            "invariants_enforced_count": 7,
+            "ledger_bytes_on_disk": 20276,
+            "mean_signature_bytes_per_tx": 588.0,
+            "total_signature_bytes": 9408,
+            "wal_bytes_on_disk": 27630
+          },
+          {
+            "all_sigs_under_600b": true,
+            "amortized_batch_root_bytes_per_tx": 0.5,
+            "batch_merkle_root_hex": "e0581b46928967955ee60f915b8fab2aa2957951f325134beaf3c095d2e291d3",
+            "batch_root_commitment_bytes": 32,
+            "batch_size_n": 64,
+            "contracts_used": 7,
+            "durable_bytes_per_tx": 2982.02,
+            "height27_device_nv_anchor_bytes": 32,
+            "height27_merkle_proof_wire_bytes_per_tx": 100.0,
+            "height27_merkle_proof_wire_bytes_total": 6400,
+            "invariants_enforced_count": 7,
+            "ledger_bytes_on_disk": 80191,
+            "mean_signature_bytes_per_tx": 589.0,
+            "total_signature_bytes": 37696,
+            "wal_bytes_on_disk": 110658
+          }
+        ]
+      },
+      "dimension": "4_batching_economics",
+      "evidence_class": "executed",
+      "host_calibration_ms": {
+        "host_dependent": true,
+        "rows": [
+          {
+            "batch_export_audit_ms": 0.093,
+            "batch_size_n": 1,
+            "invariant_and_batch_check_per_tx_ms": 3.284,
+            "invariant_and_batch_check_total_ms": 3.284,
+            "per_transition_ms": 25.157,
+            "sign_phase_per_tx_ms": 21.506,
+            "sign_phase_total_ms": 21.506,
+            "total_ms": 25.157
+          },
+          {
+            "batch_export_audit_ms": 0.122,
+            "batch_size_n": 4,
+            "invariant_and_batch_check_per_tx_ms": 2.782,
+            "invariant_and_batch_check_total_ms": 11.129,
+            "per_transition_ms": 24.452,
+            "sign_phase_per_tx_ms": 21.377,
+            "sign_phase_total_ms": 85.509,
+            "total_ms": 97.806
+          },
+          {
+            "batch_export_audit_ms": 0.348,
+            "batch_size_n": 16,
+            "invariant_and_batch_check_per_tx_ms": 3.108,
+            "invariant_and_batch_check_total_ms": 49.726,
+            "per_transition_ms": 24.874,
+            "sign_phase_per_tx_ms": 21.43,
+            "sign_phase_total_ms": 342.881,
+            "total_ms": 397.982
+          },
+          {
+            "batch_export_audit_ms": 1.195,
+            "batch_size_n": 64,
+            "invariant_and_batch_check_per_tx_ms": 3.343,
+            "invariant_and_batch_check_total_ms": 213.931,
+            "per_transition_ms": 25.623,
+            "sign_phase_per_tx_ms": 21.968,
+            "sign_phase_total_ms": 1405.951,
+            "total_ms": 1639.852
+          }
+        ]
+      }
+    },
+    "5_consensus_witness_weight_and_block_capacity": {
+      "consensus_and_mathematical_invariants": {
+        "bitcoin_max_block_weight_wu": 4000000,
+        "core31_standard_tx_max_vsize": 100000,
+        "key_deltas": {
+          "bitvm2_compacted_240_vs_unpruned_480_reduction_pct": 39.24,
+          "bitvm2_compacted_240_vs_unpruned_480_tx_saved": 14,
+          "bitvm2_compacted_240_vs_unpruned_480_vsize_saved": 317596,
+          "p2mr_stateless_vs_contract_primary_vsize_ratio": 6.05,
+          "p2mr_stateless_vs_wallet_hot_vsize_ratio": 6.15,
+          "p2mr_wallet_hot_vs_classical_p2tr_vsize_ratio": 2.29,
+          "skewed_depth1_vs_balanced_depth9_reduction_pct": 32.18,
+          "skewed_depth1_vs_balanced_depth9_vsize_saved": 65,
+          "skewed_depth1_vs_balanced_depth9_wu_saved": 258
+        },
+        "scenarios": [
+          {
+            "category": "taproot_spend_geometry",
+            "evidence_class": "executed",
+            "evidence_ref": "research/shrincvm08/results/proof_economics.json",
+            "fits_core31_100kvb_standardness": true,
+            "notes": "Baseline 1-in 1-out BIP-341 P2TR key-path spend (64 B Schnorr; CRQC-broken).",
+            "path_class": "classical-required",
+            "pct_of_4m_wu_block": 0.0111,
+            "scenario_id": "taproot_p2tr_keypath_classical",
+            "tx_count": 1,
+            "txs_per_4m_wu_block": 9009,
+            "vsize_vb": 111,
+            "weight_wu": 444
+          },
+          {
+            "category": "taproot_spend_geometry",
+            "evidence_class": "executed",
+            "evidence_ref": "research/shrincvm08/results/proof_economics.json",
+            "fits_core31_100kvb_standardness": true,
+            "notes": "267-leaf Huffman-skewed TapTree depth-1 Take (65 B control block; -65 vB / -258 WU / -32.18% vs balanced depth-9, including 2 WU CompactSize varint saving below 253 B).",
+            "path_class": "hybrid",
+            "pct_of_4m_wu_block": 0.0137,
+            "scenario_id": "taproot_skewed_depth1_take_migrated",
+            "tx_count": 1,
+            "txs_per_4m_wu_block": 7299,
+            "vsize_vb": 137,
+            "weight_wu": 548
+          },
+          {
+            "category": "taproot_spend_geometry",
+            "evidence_class": "executed",
+            "evidence_ref": "research/shrincvm08/results/proof_economics.json",
+            "fits_core31_100kvb_standardness": true,
+            "notes": "267-leaf balanced TapTree depth-9 Take (321 B control block; baseline unskewed layout).",
+            "path_class": "hybrid",
+            "pct_of_4m_wu_block": 0.0201,
+            "scenario_id": "taproot_balanced_depth9_take_unmigrated",
+            "tx_count": 1,
+            "txs_per_4m_wu_block": 4962,
+            "vsize_vb": 202,
+            "weight_wu": 806
+          },
+          {
+            "category": "l1_wallet_p2mr",
+            "evidence_class": "derived",
+            "evidence_ref": "state/profiles.py",
+            "fits_core31_100kvb_standardness": true,
+            "notes": "WALLET_SINGLE_UTXO_600 slot 0 (548 B sig -> 254 vB; 6.15x smaller than stateless SLH-DSA).",
+            "path_class": "SHRINCS-native (BIP-360+363 target)",
+            "pct_of_4m_wu_block": 0.0254,
+            "scenario_id": "p2mr_wallet_single_utxo_600_hot",
+            "tx_count": 1,
+            "txs_per_4m_wu_block": 3937,
+            "vsize_vb": 254,
+            "weight_wu": 1016
+          },
+          {
+            "category": "l1_wallet_p2mr",
+            "evidence_class": "derived",
+            "evidence_ref": "state/profiles.py",
+            "fits_core31_100kvb_standardness": true,
+            "notes": "WALLET_SINGLE_UTXO_600 crash-reserve leaf (660 B sig -> 282 vB; 5.54x smaller than stateless).",
+            "path_class": "SHRINCS-native (BIP-360+363 target)",
+            "pct_of_4m_wu_block": 0.0282,
+            "scenario_id": "p2mr_wallet_single_utxo_600_reserve",
+            "tx_count": 1,
+            "txs_per_4m_wu_block": 3546,
+            "vsize_vb": 282,
+            "weight_wu": 1128
+          },
+          {
+            "category": "l1_wallet_p2mr",
+            "evidence_class": "derived",
+            "evidence_ref": "state/profiles.py",
+            "fits_core31_100kvb_standardness": true,
+            "notes": "CONTRACT_BITVM_600 primary leaf (564 B sig -> 258 vB).",
+            "path_class": "SHRINCS-native (BIP-360+363 target)",
+            "pct_of_4m_wu_block": 0.0258,
+            "scenario_id": "p2mr_contract_bitvm_600_primary",
+            "tx_count": 1,
+            "txs_per_4m_wu_block": 3875,
+            "vsize_vb": 258,
+            "weight_wu": 1032
+          },
+          {
+            "category": "l1_wallet_p2mr",
+            "evidence_class": "derived",
+            "evidence_ref": "state/profiles.py",
+            "fits_core31_100kvb_standardness": true,
+            "notes": "CONTRACT_BITVM_600 crash-reserve leaf (596 B sig -> 266 vB; all 10 leaves < 600 B).",
+            "path_class": "SHRINCS-native (BIP-360+363 target)",
+            "pct_of_4m_wu_block": 0.0266,
+            "scenario_id": "p2mr_contract_bitvm_600_reserve",
+            "tx_count": 1,
+            "txs_per_4m_wu_block": 3759,
+            "vsize_vb": 266,
+            "weight_wu": 1064
+          },
+          {
+            "category": "l1_wallet_p2mr",
+            "evidence_class": "derived",
+            "evidence_ref": "state/profiles.py",
+            "fits_core31_100kvb_standardness": true,
+            "notes": "WALLET_ACTIVE_600 primary leaf (580 B sig -> 262 vB; reserve 628 B -> 274 vB).",
+            "path_class": "SHRINCS-native (BIP-360+363 target)",
+            "pct_of_4m_wu_block": 0.0262,
+            "scenario_id": "p2mr_wallet_active_600_primary",
+            "tx_count": 1,
+            "txs_per_4m_wu_block": 3816,
+            "vsize_vb": 262,
+            "weight_wu": 1048
+          },
+          {
+            "category": "l1_wallet_p2mr",
+            "evidence_class": "derived",
+            "evidence_ref": "state/profiles.py",
+            "fits_core31_100kvb_standardness": true,
+            "notes": "Emergency stateless SLH-DSA (5,777 B sig -> 1,562 vB; ~6.1x cliff avoided by crash-reserve leaves).",
+            "path_class": "SHRINCS-native (BIP-360+363 target)",
+            "pct_of_4m_wu_block": 0.1561,
+            "scenario_id": "p2mr_stateless_slh_dsa_fallback",
+            "tx_count": 1,
+            "txs_per_4m_wu_block": 640,
+            "vsize_vb": 1562,
+            "weight_wu": 6245
+          },
+          {
+            "category": "protocol_settlement",
+            "evidence_class": "executed",
+            "evidence_ref": "research/shrincvm07/results/ark.json",
+            "fits_core31_100kvb_standardness": true,
+            "notes": "Ark Alice/Erin post-CSV unilateral VTXO exit mined on Core 31.1.",
+            "path_class": "hybrid",
+            "pct_of_4m_wu_block": 0.0145,
+            "scenario_id": "ark_unilateral_csv_exit",
+            "tx_count": 1,
+            "txs_per_4m_wu_block": 6896,
+            "vsize_vb": 145,
+            "weight_wu": 580
+          },
+          {
+            "category": "protocol_settlement",
+            "evidence_class": "executed",
+            "evidence_ref": "research/shrincvm07/results/ark.json",
+            "fits_core31_100kvb_standardness": true,
+            "notes": "Ark 2-input atomic connector-coupled forfeit tx mined on Core 31.1.",
+            "path_class": "hybrid",
+            "pct_of_4m_wu_block": 0.0236,
+            "scenario_id": "ark_atomic_forfeit_with_connector",
+            "tx_count": 1,
+            "txs_per_4m_wu_block": 4241,
+            "vsize_vb": 236,
+            "weight_wu": 943
+          },
+          {
+            "category": "protocol_settlement",
+            "evidence_class": "executed",
+            "evidence_ref": "research/shrincvm07/results/rubin_state.json",
+            "fits_core31_100kvb_standardness": true,
+            "notes": "Rubin 16-bit OP_SHA256 Lamport state transition mined on Core 31.1.",
+            "path_class": "hybrid",
+            "pct_of_4m_wu_block": 0.0599,
+            "scenario_id": "rubin_lamport_state_transition",
+            "tx_count": 1,
+            "txs_per_4m_wu_block": 1668,
+            "vsize_vb": 600,
+            "weight_wu": 2398
+          },
+          {
+            "category": "protocol_settlement",
+            "evidence_class": "executed",
+            "evidence_ref": "research/shrincvm07/results/rubin_state.json",
+            "fits_core31_100kvb_standardness": true,
+            "notes": "Rubin 6-key OP_SHA256 WOTS monotonic+conservation transition mined on Core 31.1.",
+            "path_class": "hybrid",
+            "pct_of_4m_wu_block": 0.2838,
+            "scenario_id": "rubin_wots_laddered_transition",
+            "tx_count": 1,
+            "txs_per_4m_wu_block": 352,
+            "vsize_vb": 2838,
+            "weight_wu": 11352
+          },
+          {
+            "category": "protocol_settlement",
+            "evidence_class": "executed",
+            "evidence_ref": "research/shrincvm07/results/ln_dlc.json",
+            "fits_core31_100kvb_standardness": true,
+            "notes": "SatsHedgeZero LN-DLC 2-of-2 cooperative close mined on Core 31.1.",
+            "path_class": "classical-required",
+            "pct_of_4m_wu_block": 0.0196,
+            "scenario_id": "lndlc_cooperative_close",
+            "tx_count": 1,
+            "txs_per_4m_wu_block": 5102,
+            "vsize_vb": 196,
+            "weight_wu": 784
+          },
+          {
+            "category": "protocol_settlement",
+            "evidence_class": "executed",
+            "evidence_ref": "research/shrincvm07/results/ln_dlc.json",
+            "fits_core31_100kvb_standardness": true,
+            "notes": "SatsHedgeZero LN-DLC 3-of-5 OP_SHA256 PQ oracle hash-quorum CET (326-leaf tree) mined on Core 31.1.",
+            "path_class": "hybrid",
+            "pct_of_4m_wu_block": 0.0343,
+            "scenario_id": "lndlc_pq_3of5_oracle_cet",
+            "tx_count": 1,
+            "txs_per_4m_wu_block": 2911,
+            "vsize_vb": 344,
+            "weight_wu": 1374
+          },
+          {
+            "category": "protocol_dispute",
+            "evidence_class": "executed",
+            "evidence_ref": "research/shrincvm07/results/ln_dlc.json",
+            "fits_core31_100kvb_standardness": true,
+            "notes": "SatsHedgeZero LN-DLC 0-delay OP_SHA256 revocation penalty sweep mined on Core 31.1.",
+            "path_class": "hybrid",
+            "pct_of_4m_wu_block": 0.0153,
+            "scenario_id": "lndlc_zero_delay_penalty_sweep",
+            "tx_count": 1,
+            "txs_per_4m_wu_block": 6525,
+            "vsize_vb": 154,
+            "weight_wu": 613
+          },
+          {
+            "category": "protocol_settlement",
+            "evidence_class": "executed",
+            "evidence_ref": "research/shrincvm07/results/utxoref.json",
+            "fits_core31_100kvb_standardness": true,
+            "notes": "UTXORef skewed depth-1 cooperative settlement mined on Core 31.1.",
+            "path_class": "hybrid",
+            "pct_of_4m_wu_block": 0.0205,
+            "scenario_id": "utxoref_cooperative_settlement",
+            "tx_count": 1,
+            "txs_per_4m_wu_block": 4884,
+            "vsize_vb": 205,
+            "weight_wu": 819
+          },
+          {
+            "category": "protocol_dispute",
+            "evidence_class": "executed",
+            "evidence_ref": "research/shrincvm07/results/utxoref.json",
+            "fits_core31_100kvb_standardness": true,
+            "notes": "UTXORef NAND gate fraud disprove slash mined on Core 31.1.",
+            "path_class": "hybrid",
+            "pct_of_4m_wu_block": 0.0244,
+            "scenario_id": "utxoref_gate_fraud_disprove",
+            "tx_count": 1,
+            "txs_per_4m_wu_block": 4102,
+            "vsize_vb": 244,
+            "weight_wu": 975
+          },
+          {
+            "category": "protocol_dispute",
+            "evidence_class": "executed",
+            "evidence_ref": "research/shrincvm08/results/proof_economics.json",
+            "fits_core31_100kvb_standardness": true,
+            "notes": "Permissionless KoalaBear modular sumcheck disprove (zero OP_CHECKSIG) mined live on Core 31.1.",
+            "path_class": "SHRINCS-native",
+            "pct_of_4m_wu_block": 0.1717,
+            "scenario_id": "whir_sumcheck_add_disprove_slash",
+            "tx_count": 1,
+            "txs_per_4m_wu_block": 582,
+            "vsize_vb": 1717,
+            "weight_wu": 6868
+          },
+          {
+            "category": "protocol_dispute",
+            "evidence_class": "executed",
+            "evidence_ref": "research/shrincvm08/results/proof_economics.json",
+            "fits_core31_100kvb_standardness": true,
+            "notes": "Permissionless 64-round u4 SHA-256 WOTS+C 1-step preimage equivocation slash (< 100 kvB) mined live on Core 31.1.",
+            "path_class": "SHRINCS-native",
+            "pct_of_4m_wu_block": 6.5422,
+            "scenario_id": "shrincs_equivocation_u4_sha256_slash",
+            "tx_count": 1,
+            "txs_per_4m_wu_block": 15,
+            "vsize_vb": 65422,
+            "weight_wu": 261687
+          },
+          {
+            "category": "protocol_dispute",
+            "evidence_class": "executed",
+            "evidence_ref": "research/shrincvm07/results/whir_verifier.json",
+            "fits_core31_100kvb_standardness": true,
+            "notes": "Permissionless 64-round u4 SHA-256 WHIR commitment Merkle disprove (< 100 kvB) mined on Core 31.1.",
+            "path_class": "SHRINCS-native",
+            "pct_of_4m_wu_block": 6.894,
+            "scenario_id": "whir_merkle_u4_sha256_slash",
+            "tx_count": 1,
+            "txs_per_4m_wu_block": 14,
+            "vsize_vb": 68940,
+            "weight_wu": 275760
+          },
+          {
+            "category": "bitvm2_assert_graph",
+            "evidence_class": "derived",
+            "evidence_ref": "state/bitvm_bridge.py",
+            "fits_core31_100kvb_standardness": true,
+            "notes": "Unpruned 480-slot BitVM2 Assert: 37 chained txs, peak 21885 vB/tx.",
+            "path_class": "hybrid",
+            "pct_of_4m_wu_block": 80.9378,
+            "scenario_id": "bitvm2_chained_assert_unpruned_480",
+            "tx_count": 37,
+            "txs_per_4m_wu_block": 1,
+            "vsize_vb": 809378,
+            "weight_wu": 3237512
+          },
+          {
+            "category": "bitvm2_assert_graph",
+            "evidence_class": "derived",
+            "evidence_ref": "state/bitvm_bridge.py",
+            "fits_core31_100kvb_standardness": true,
+            "notes": "Migrated compacted 240-slot BitVM2 Assert: 23 chained txs (-39.24% vSize), peak 21408 vB/tx.",
+            "path_class": "hybrid",
+            "pct_of_4m_wu_block": 49.1782,
+            "scenario_id": "bitvm2_chained_assert_compacted_240",
+            "tx_count": 23,
+            "txs_per_4m_wu_block": 2,
+            "vsize_vb": 491782,
+            "weight_wu": 1967128
+          }
+        ]
+      },
+      "dimension": "5_consensus_witness_weight_and_block_capacity",
+      "evidence_class": "executed"
+    },
+    "6_peak_ram_tracemalloc": {
+      "dimension": "6_peak_ram_tracemalloc",
+      "evidence_class": "executed",
+      "host_dependent": true,
+      "measurement_method": "Python stdlib tracemalloc.get_traced_memory() after gc.collect()",
+      "workloads": {
+        "bitvm2_compacted_240_dag_build_and_audit": {
+          "end_current_bytes": 114496,
+          "evidence_class": "executed",
+          "host_dependent": true,
+          "peak_bytes": 770827,
+          "peak_kib": 752.76,
+          "peak_mib": 0.7351
+        },
+        "bitvm2_compacted_268_watcher_audit_only": {
+          "end_current_bytes": 45656,
+          "evidence_class": "executed",
+          "host_dependent": true,
+          "peak_bytes": 51065,
+          "peak_kib": 49.87,
+          "peak_mib": 0.0487
+        },
+        "bitvm2_unpruned_480_dag_build_and_audit": {
+          "end_current_bytes": 78720,
+          "evidence_class": "executed",
+          "host_dependent": true,
+          "peak_bytes": 683737,
+          "peak_kib": 667.71,
+          "peak_mib": 0.6521
+        },
+        "bitvm2_unpruned_507_watcher_audit_only": {
+          "end_current_bytes": 32792,
+          "evidence_class": "executed",
+          "host_dependent": true,
+          "peak_bytes": 38084,
+          "peak_kib": 37.19,
+          "peak_mib": 0.0363
+        },
+        "bitvm3_baseline_501blk_oblivious_verify": {
+          "end_current_bytes": 96386,
+          "evidence_class": "executed",
+          "host_dependent": true,
+          "peak_bytes": 117437,
+          "peak_kib": 114.68,
+          "peak_mib": 0.112
+        },
+        "bitvm3_migrated_240step_oblivious_verify": {
+          "end_current_bytes": 33632,
+          "evidence_class": "executed",
+          "host_dependent": true,
+          "peak_bytes": 65312,
+          "peak_kib": 63.78,
+          "peak_mib": 0.0623
+        },
+        "cached_signing_contract_bitvm_600": {
+          "end_current_bytes": 933,
+          "evidence_class": "executed",
+          "host_dependent": true,
+          "peak_bytes": 5983,
+          "peak_kib": 5.84,
+          "peak_mib": 0.0057
+        },
+        "fxmss_keygen_contract_bitvm_600": {
+          "end_current_bytes": 3391,
+          "evidence_class": "executed",
+          "host_dependent": true,
+          "peak_bytes": 6733,
+          "peak_kib": 6.58,
+          "peak_mib": 0.0064
+        },
+        "fxmss_keygen_wallet_single_utxo_600": {
+          "end_current_bytes": 6027,
+          "evidence_class": "executed",
+          "host_dependent": true,
+          "peak_bytes": 8063,
+          "peak_kib": 7.87,
+          "peak_mib": 0.0077
+        },
+        "unified_authority_64tx_batch": {
+          "end_current_bytes": 47528,
+          "evidence_class": "executed",
+          "host_dependent": true,
+          "peak_bytes": 625482,
+          "peak_kib": 610.82,
+          "peak_mib": 0.5965
+        },
+        "whir_control_verify": {
+          "end_current_bytes": 53659,
+          "evidence_class": "executed",
+          "host_dependent": true,
+          "peak_bytes": 99779,
+          "peak_kib": 97.44,
+          "peak_mib": 0.0952
+        },
+        "whir_multiround_prove": {
+          "end_current_bytes": 68644,
+          "evidence_class": "executed",
+          "host_dependent": true,
+          "peak_bytes": 170920,
+          "peak_kib": 166.91,
+          "peak_mib": 0.163
+        },
+        "whir_multiround_verify": {
+          "end_current_bytes": 39311,
+          "evidence_class": "executed",
+          "host_dependent": true,
+          "peak_bytes": 73551,
+          "peak_kib": 71.83,
+          "peak_mib": 0.0701
+        }
+      }
+    },
+    "7_state_storage_growth": {
+      "consensus_and_mathematical_invariants": {
+        "cache_and_traversal_footprints": {
+          "bxmss_4_bds_final_bytes": 92,
+          "bxmss_4_bds_initial_bytes": 140,
+          "bxmss_4_bds_peak_bytes": 172,
+          "bxmss_4_full_tree_cache_bytes": 496,
+          "contract_bitvm_600_tree_cache_bytes": 304,
+          "wallet_active_600_tree_cache_bytes": 1136,
+          "wallet_single_utxo_600_tree_cache_bytes": 624
+        },
+        "counter_and_anchor_scaling": [
+          {
+            "height27_hardware_nv_anchor_bytes": 32,
+            "height27_opening_literal_hashes": 0,
+            "height27_opening_proof_wire_bytes": 100,
+            "height27_opening_zero_pointers": 27,
+            "num_keys_n": 1,
+            "raw_counters_bytes": 1,
+            "scz1_dense_compression_ratio": 0.06,
+            "scz1_dense_uxmss_bytes": 17,
+            "scz1_sparse_1pct_bytes": 17,
+            "scz1_sparse_compression_ratio": 0.06
+          },
+          {
+            "height27_hardware_nv_anchor_bytes": 32,
+            "height27_opening_literal_hashes": 0,
+            "height27_opening_proof_wire_bytes": 100,
+            "height27_opening_zero_pointers": 27,
+            "num_keys_n": 10,
+            "raw_counters_bytes": 10,
+            "scz1_dense_compression_ratio": 0.53,
+            "scz1_dense_uxmss_bytes": 19,
+            "scz1_sparse_1pct_bytes": 19,
+            "scz1_sparse_compression_ratio": 0.53
+          },
+          {
+            "height27_hardware_nv_anchor_bytes": 32,
+            "height27_opening_literal_hashes": 0,
+            "height27_opening_proof_wire_bytes": 100,
+            "height27_opening_zero_pointers": 27,
+            "num_keys_n": 100,
+            "raw_counters_bytes": 100,
+            "scz1_dense_compression_ratio": 3.7,
+            "scz1_dense_uxmss_bytes": 27,
+            "scz1_sparse_1pct_bytes": 19,
+            "scz1_sparse_compression_ratio": 5.26
+          },
+          {
+            "height27_hardware_nv_anchor_bytes": 32,
+            "height27_opening_literal_hashes": 4,
+            "height27_opening_proof_wire_bytes": 224,
+            "height27_opening_zero_pointers": 23,
+            "num_keys_n": 1000,
+            "raw_counters_bytes": 1000,
+            "scz1_dense_compression_ratio": 30.3,
+            "scz1_dense_uxmss_bytes": 33,
+            "scz1_sparse_1pct_bytes": 24,
+            "scz1_sparse_compression_ratio": 41.67
+          },
+          {
+            "height27_hardware_nv_anchor_bytes": 32,
+            "height27_opening_literal_hashes": 8,
+            "height27_opening_proof_wire_bytes": 348,
+            "height27_opening_zero_pointers": 19,
+            "num_keys_n": 10000,
+            "raw_counters_bytes": 10000,
+            "scz1_dense_compression_ratio": 153.85,
+            "scz1_dense_uxmss_bytes": 65,
+            "scz1_sparse_1pct_bytes": 26,
+            "scz1_sparse_compression_ratio": 384.62
+          }
+        ],
+        "device_nv_anchor_is_constant_32b": true,
+        "durable_wal_and_ledger_growth": {
+          "evidence_class": "executed",
+          "ledger_register_overhead_bytes": 620,
+          "measured_combined_slope_bytes_per_tx": 3062.72,
+          "measured_ledger_slope_bytes_per_tx": 1187.6,
+          "measured_points": [
+            {
+              "combined_durable_bytes": 3479,
+              "ledger_bytes": 1801,
+              "signed_transitions": 1,
+              "wal_bytes": 1678
+            },
+            {
+              "combined_durable_bytes": 30782,
+              "ledger_bytes": 12455,
+              "signed_transitions": 10,
+              "wal_bytes": 18327
+            },
+            {
+              "combined_durable_bytes": 306427,
+              "ledger_bytes": 119339,
+              "signed_transitions": 100,
+              "wal_bytes": 187088
+            }
+          ],
+          "measured_wal_slope_bytes_per_tx": 1875.12,
+          "note": "Each signed transition appends 2 fsync'd JSONL WAL lines (reserve + release including idempotent cached signature hex) plus 1 fsync'd hash-chained ledger line. Measured steady-state slope computed directly from N=10 to N=100 on-disk file sizes.",
+          "profile_measured": "wallet-bipolar-deep"
+        },
+        "key_scales": [
+          1,
+          10,
+          100,
+          1000,
+          10000
+        ]
+      },
+      "dimension": "7_state_storage_growth",
+      "evidence_class": "executed"
+    },
+    "8_core31_regtest_end_to_end_settlement": {
+      "consensus_and_mathematical_invariants": {
+        "negative_controls_rejected": [
+          {
+            "id": "CTRL_PREMATURE_CSV_TAKE",
+            "mempool_allowed": false,
+            "reject_reason": "non-BIP68-final",
+            "vsize_vb": 137
+          },
+          {
+            "id": "CTRL_FORGED_SHRINCS_EQUIV_PREIMAGE",
+            "mempool_allowed": false,
+            "reject_reason": "mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)",
+            "vsize_vb": 65422
+          }
+        ],
+        "scenarios": [
+          {
+            "all_block_accepted": true,
+            "all_mempool_allowed": true,
+            "fits_core31_100kvb_standardness": true,
+            "sample_txid": "23b21dba7cef590732511e0d69a622f60de8eddc4e305a433ddf47d75b421f86",
+            "scenario_id": "classical_p2tr_keypath_spend",
+            "total_bytes": 162,
+            "trials": 3,
+            "txs_per_4m_wu_block": 9009,
+            "vsize_vb": 111,
+            "vsize_vb_max": 111,
+            "vsize_vb_min": 111,
+            "weight_wu": 444,
+            "weight_wu_max": 444,
+            "weight_wu_min": 444
+          },
+          {
+            "all_block_accepted": true,
+            "all_mempool_allowed": true,
+            "fits_core31_100kvb_standardness": true,
+            "sample_txid": "a76c1d40f015f4e9aa9015af0bdef091c1ceceb4a83a5408dcdd19bf6e5ff9ec",
+            "scenario_id": "unmigrated_balanced_depth9_take",
+            "total_bytes": 524,
+            "trials": 3,
+            "txs_per_4m_wu_block": 4962,
+            "vsize_vb": 202,
+            "vsize_vb_max": 202,
+            "vsize_vb_min": 202,
+            "weight_wu": 806,
+            "weight_wu_max": 806,
+            "weight_wu_min": 806
+          },
+          {
+            "all_block_accepted": true,
+            "all_mempool_allowed": true,
+            "fits_core31_100kvb_standardness": true,
+            "sample_txid": "c8b5e90fb1eb3708361b36798812a1ae62446cac46d05be18c062e49753253c6",
+            "scenario_id": "migrated_skewed_depth1_take",
+            "total_bytes": 266,
+            "trials": 3,
+            "txs_per_4m_wu_block": 7299,
+            "vsize_vb": 137,
+            "vsize_vb_max": 137,
+            "vsize_vb_min": 137,
+            "weight_wu": 548,
+            "weight_wu_max": 548,
+            "weight_wu_min": 548
+          },
+          {
+            "all_block_accepted": true,
+            "all_mempool_allowed": true,
+            "fits_core31_100kvb_standardness": true,
+            "sample_txid": "d5a606e03a2ed435bdf987de8c1a964220fd7157bb2640c31e35bbf665222d03",
+            "scenario_id": "migrated_whir_sumcheck_disprove",
+            "total_bytes": 6586,
+            "trials": 3,
+            "txs_per_4m_wu_block": 582,
+            "vsize_vb": 1717,
+            "vsize_vb_max": 1717,
+            "vsize_vb_min": 1717,
+            "weight_wu": 6868,
+            "weight_wu_max": 6868,
+            "weight_wu_min": 6868
+          },
+          {
+            "all_block_accepted": true,
+            "all_mempool_allowed": true,
+            "fits_core31_100kvb_standardness": true,
+            "sample_txid": "caf162432537e15e4375ab98097d652d0974b09d98d1b295f54aef6f4033d0b1",
+            "scenario_id": "migrated_shrincs_equivocation_disprove",
+            "total_bytes": 261405,
+            "trials": 3,
+            "txs_per_4m_wu_block": 15,
+            "vsize_vb": 65422,
+            "vsize_vb_max": 65422,
+            "vsize_vb_min": 65422,
+            "weight_wu": 261687,
+            "weight_wu_max": 261687,
+            "weight_wu_min": 261687
+          }
+        ],
+        "taptree_267_balanced_take_cb_bytes": 321,
+        "taptree_267_balanced_take_depth": 9,
+        "taptree_267_skewed_take_cb_bytes": 65,
+        "taptree_267_skewed_take_depth": 1,
+        "trials_per_scenario": 3
+      },
+      "core_pin": {
+        "bitcoind_sha256": "f79eeb94e1379986df9f7be4c78c8fc8e18dc9be64a31cbaa8acad249d3db77a",
+        "connections_after": 0,
+        "connections_before": 0,
+        "networkactive_after": false,
+        "networkactive_before": false,
+        "rpc_port": 19222,
+        "version": "31.1",
+        "version_int": 310100
+      },
+      "dimension": "8_core31_regtest_end_to_end_settlement",
+      "evidence_class": "executed",
+      "host_calibration_ms": {
+        "host_dependent": true,
+        "scenarios": [
+          {
+            "core31_node_validation_and_mine_ms": {
+              "max_ms": 31.8473,
+              "mean_ms": 29.5193,
+              "median_ms": 28.6116,
+              "min_ms": 28.099,
+              "p95_ms": 31.8473,
+              "samples": 3
+            },
+            "end_to_end_ms": {
+              "max_ms": 176.9733,
+              "mean_ms": 174.39,
+              "median_ms": 173.6357,
+              "min_ms": 172.5609,
+              "p95_ms": 176.9733,
+              "samples": 3
+            },
+            "generateblock_ms": {
+              "max_ms": 26.1508,
+              "mean_ms": 18.6994,
+              "median_ms": 25.8788,
+              "min_ms": 4.0687,
+              "p95_ms": 26.1508,
+              "samples": 3
+            },
+            "scenario_id": "classical_p2tr_keypath_spend",
+            "testmempoolaccept_ms": {
+              "max_ms": 27.7786,
+              "mean_ms": 10.8199,
+              "median_ms": 2.4608,
+              "min_ms": 2.2202,
+              "p95_ms": 27.7786,
+              "samples": 3
+            },
+            "tx_build_ms": {
+              "max_ms": 145.5367,
+              "mean_ms": 144.8707,
+              "median_ms": 145.126,
+              "min_ms": 143.9493,
+              "p95_ms": 145.5367,
+              "samples": 3
+            }
+          },
+          {
+            "core31_node_validation_and_mine_ms": {
+              "max_ms": 33.8292,
+              "mean_ms": 21.938,
+              "median_ms": 24.459,
+              "min_ms": 7.5259,
+              "p95_ms": 33.8292,
+              "samples": 3
+            },
+            "end_to_end_ms": {
+              "max_ms": 157.8458,
+              "mean_ms": 152.2182,
+              "median_ms": 155.3682,
+              "min_ms": 143.4407,
+              "p95_ms": 157.8458,
+              "samples": 3
+            },
+            "generateblock_ms": {
+              "max_ms": 16.6322,
+              "mean_ms": 7.7816,
+              "median_ms": 3.4347,
+              "min_ms": 3.2778,
+              "p95_ms": 16.6322,
+              "samples": 3
+            },
+            "scenario_id": "unmigrated_balanced_depth9_take",
+            "testmempoolaccept_ms": {
+              "max_ms": 21.1812,
+              "mean_ms": 14.1565,
+              "median_ms": 17.197,
+              "min_ms": 4.0912,
+              "p95_ms": 21.1812,
+              "samples": 3
+            },
+            "tx_build_ms": {
+              "max_ms": 135.9148,
+              "mean_ms": 130.2802,
+              "median_ms": 130.9092,
+              "min_ms": 124.0166,
+              "p95_ms": 135.9148,
+              "samples": 3
+            }
+          },
+          {
+            "core31_node_validation_and_mine_ms": {
+              "max_ms": 32.5706,
+              "mean_ms": 29.1724,
+              "median_ms": 28.2273,
+              "min_ms": 26.7194,
+              "p95_ms": 32.5706,
+              "samples": 3
+            },
+            "end_to_end_ms": {
+              "max_ms": 155.9886,
+              "mean_ms": 153.5999,
+              "median_ms": 155.6901,
+              "min_ms": 149.1209,
+              "p95_ms": 155.9886,
+              "samples": 3
+            },
+            "generateblock_ms": {
+              "max_ms": 25.9385,
+              "mean_ms": 15.8114,
+              "median_ms": 18.289,
+              "min_ms": 3.2067,
+              "p95_ms": 25.9385,
+              "samples": 3
+            },
+            "scenario_id": "migrated_skewed_depth1_take",
+            "testmempoolaccept_ms": {
+              "max_ms": 23.5127,
+              "mean_ms": 13.361,
+              "median_ms": 14.2816,
+              "min_ms": 2.2888,
+              "p95_ms": 23.5127,
+              "samples": 3
+            },
+            "tx_build_ms": {
+              "max_ms": 128.9707,
+              "mean_ms": 124.4274,
+              "median_ms": 127.7613,
+              "min_ms": 116.5503,
+              "p95_ms": 128.9707,
+              "samples": 3
+            }
+          },
+          {
+            "core31_node_validation_and_mine_ms": {
+              "max_ms": 31.0398,
+              "mean_ms": 15.2028,
+              "median_ms": 7.8845,
+              "min_ms": 6.684,
+              "p95_ms": 31.0398,
+              "samples": 3
+            },
+            "end_to_end_ms": {
+              "max_ms": 31.1418,
+              "mean_ms": 15.3347,
+              "median_ms": 8.0584,
+              "min_ms": 6.804,
+              "p95_ms": 31.1418,
+              "samples": 3
+            },
+            "generateblock_ms": {
+              "max_ms": 28.1291,
+              "mean_ms": 12.0792,
+              "median_ms": 4.4608,
+              "min_ms": 3.6476,
+              "p95_ms": 28.1291,
+              "samples": 3
+            },
+            "scenario_id": "migrated_whir_sumcheck_disprove",
+            "testmempoolaccept_ms": {
+              "max_ms": 3.4237,
+              "mean_ms": 3.1236,
+              "median_ms": 3.0364,
+              "min_ms": 2.9107,
+              "p95_ms": 3.4237,
+              "samples": 3
+            },
+            "tx_build_ms": {
+              "max_ms": 0.1739,
+              "mean_ms": 0.132,
+              "median_ms": 0.12,
+              "min_ms": 0.102,
+              "p95_ms": 0.1739,
+              "samples": 3
+            }
+          },
+          {
+            "core31_node_validation_and_mine_ms": {
+              "max_ms": 90.6051,
+              "mean_ms": 81.7077,
+              "median_ms": 80.0532,
+              "min_ms": 74.4647,
+              "p95_ms": 90.6051,
+              "samples": 3
+            },
+            "end_to_end_ms": {
+              "max_ms": 91.5131,
+              "mean_ms": 82.725,
+              "median_ms": 81.4244,
+              "min_ms": 75.2375,
+              "p95_ms": 91.5131,
+              "samples": 3
+            },
+            "generateblock_ms": {
+              "max_ms": 18.8156,
+              "mean_ms": 17.2193,
+              "median_ms": 17.6871,
+              "min_ms": 15.1551,
+              "p95_ms": 18.8156,
+              "samples": 3
+            },
+            "scenario_id": "migrated_shrincs_equivocation_disprove",
+            "testmempoolaccept_ms": {
+              "max_ms": 71.7895,
+              "mean_ms": 64.4884,
+              "median_ms": 62.3661,
+              "min_ms": 59.3096,
+              "p95_ms": 71.7895,
+              "samples": 3
+            },
+            "tx_build_ms": {
+              "max_ms": 1.3712,
+              "mean_ms": 1.0173,
+              "median_ms": 0.908,
+              "min_ms": 0.7728,
+              "p95_ms": 1.3712,
+              "samples": 3
+            }
+          }
+        ]
+      }
+    }
+  },
+  "evidence_separation_policy": {
+    "consensus_and_math_fields": "Deterministic bytes, WU, vB, gate counts, chunk counts, storage bytes (executed/derived).",
+    "host_calibration_fields": "Host wall-clock ms and Python tracemalloc KiB/MiB (executed, host-dependent).",
+    "linear_shadow_price_extrapolation": false
+  },
+  "host_environment": {
+    "architecture": "AMD64",
+    "evidence_note": "All wall-clock timings (`host_calibration_ms`) and Python heap peaks (`6_peak_ram_tracemalloc`) are host/implementation-calibrated (`executed`, host-dependent). All byte lengths, consensus weights (WU/vB), SHA-256 compression counts, Boolean AND/XOR/INV gate counts, chunk counts, and discrete block capacities are deterministic architecture/consensus invariants.",
+    "os_system": "Windows",
+    "python_version": "3.12.10"
+  },
+  "module": "PROOF_ECONOMICS_AND_BENCHMARK_FRONTIER",
+  "schema_version": 1,
+  "status": "PASS_ALL_8_DIMENSIONS_EXECUTED_ON_PINNED_CORE31_AND_SHRINCS",
+  "upstream_pins": {
+    "bitcoin_core_bitcoind_sha256": "f79eeb94e1379986df9f7be4c78c8fc8e18dc9be64a31cbaa8acad249d3db77a",
+    "bitcoin_core_version": "31.1",
+    "bitcoin_core_version_int": 310100,
+    "plonky3_commit": "458ef546a251ab4d9d73c453d24a414334786ca0",
+    "shrincs_commit": "9a04e765197b8699ba694a9e4be7e29d257aae34",
+    "shrincs_impl_sha256": "37fd6d8a771bafaf73ab1baf4524ca7d17f482d6e8128be27427c14701e13020",
+    "spartan_whir_commit": "14d6da4211eda59e65cfd0af5e2dcd89d523edc3"
+  }
+}
