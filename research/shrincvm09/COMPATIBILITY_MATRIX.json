@@ -1,0 +1,81 @@
+{
+  "campaign": "SHRINCVM-09",
+  "baseline_commit": "6016a2ca9618f4ba55fcd23e741ee582a7736abf",
+  "integration_branch": "research/shrincvm-09-app-sdk",
+  "cross_repo_conformance_target": {
+    "repo": "patrickdugan/SatsHedgeZero",
+    "campaign": "LIGHTNINGER-BETA-01",
+    "commit": "beb17f4",
+    "parent_whir_batch_commit": "c5671a8",
+    "whir_profile": "r1_f6_4_p16"
+  },
+  "frozen_bundles": {
+    "bundle01": "d840f39764d2c8f81c148b0301a56456b99585d4008c065d317e0b0c475c9888",
+    "bundle02": "d3c3f877dbd4e51ab3a05c94d522a7c922db18d141a5609af76c13429f7dd618",
+    "bundle05": "94fa7a8295fe305575bcf5a8b184c3938a6a91b4242295f95a2ba373b5f30288",
+    "bundle06": "24b67498e0e6ce84cd3326b39a53fa79f076769f2f555fe2183929545ec67734",
+    "bundle07": "cc01367c73d5366877249c2256ee901b06a3f54784b3281d85202013328ae531",
+    "bundle08": "444f1311f499c68391889da45893b4f1f5eb8af3e114dd9988480c4df12fbecb"
+  },
+  "checkpoints": [],
+  "agents": {
+    "wt1_core_vm": {
+      "wave": 1,
+      "worktree_branch": "shrincvm09/wt1-core-vm",
+      "depends_on": ["baseline_6016a2ca"],
+      "owned_outputs": [
+        "sdk/types.py",
+        "sdk/runtime.py",
+        "research/shrincvm09/results/sdk_core_vm.json",
+        "tests/test_shrincvm09_core_vm.py"
+      ],
+      "status": "PENDING",
+      "qualified_commit": null
+    },
+    "wt2_proof_backend": {
+      "wave": 1,
+      "worktree_branch": "shrincvm09/wt2-proof-backend",
+      "depends_on": ["baseline_6016a2ca"],
+      "owned_outputs": [
+        "sdk/proofs/contract.py",
+        "sdk/proofs/whir_backend.py",
+        "sdk/proofs/bitvm_backend.py",
+        "research/shrincvm09/results/sdk_proof_backend.json",
+        "tests/test_shrincvm09_proof_backend.py"
+      ],
+      "status": "PENDING",
+      "qualified_commit": null
+    },
+    "wt3_applications": {
+      "wave": 2,
+      "worktree_branch": "shrincvm09/wt3-applications",
+      "depends_on": ["wt1_core_vm", "wt2_proof_backend"],
+      "owned_outputs": [
+        "sdk/apps/rubin_app.py",
+        "sdk/apps/ark_app.py",
+        "sdk/apps/utxoref_app.py",
+        "sdk/apps/ln_settlement_app.py",
+        "sdk/apps/lightninger_beta.py",
+        "sdk/demos.py",
+        "research/shrincvm09/results/sdk_applications_regtest.json",
+        "tests/test_shrincvm09_applications.py"
+      ],
+      "status": "PENDING",
+      "qualified_commit": null
+    },
+    "wt4_assurance": {
+      "wave": 3,
+      "worktree_branch": "shrincvm09/wt4-assurance",
+      "depends_on": ["wt1_core_vm", "wt2_proof_backend", "wt3_applications"],
+      "owned_outputs": [
+        ".github/workflows/shrincvm09.yml",
+        "sdk/assurance.py",
+        "research/shrincvm09/ASSURANCE_REPORT.md",
+        "research/shrincvm09/results/sdk_assurance.json",
+        "tests/test_shrincvm09_assurance.py"
+      ],
+      "status": "PENDING",
+      "qualified_commit": null
+    }
+  }
+}
