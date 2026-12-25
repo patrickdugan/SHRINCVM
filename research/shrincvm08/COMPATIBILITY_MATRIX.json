@@ -23,16 +23,33 @@
         "wt2_unified_lifecycle"
       ],
       "pinned_receipts": {
-        "research/shrincvm08/results/authorization_inventory.json": "a95bd4f00a449d41c69b996d420e14b64142f82f6805fe3437c0538f33e24664"
+        "research/shrincvm08/results/authorization_inventory.json": "a95bd4f00a449d41c69b996d420e14b64142f82f6805fe3437c0538f33e24664",
+        "research/shrincvm08/results/unified_lifecycle.json": "17adbf8fc8b8128383a300727290f5a87c79654683606f93fb4282afb1f52b61"
       },
-      "verification": "23/23 Wave 1 tests PASS; bundle05/06/07 PASS; replay 34/34 PASS"
+      "verification": "23/23 Wave 1 tests PASS; bundle05/06/07 PASS; replay 34/34 PASS",
+      "commit": "ff12cb1d4219acdd3a5500a6de596bbaa7a17aa5"
+    },
+    {
+      "id": "CHECKPOINT_2",
+      "gate": "PI_GATE_2",
+      "integrated_modules": [
+        "wt3_protocol_composition",
+        "wt4_proof_economics"
+      ],
+      "pinned_receipts": {
+        "research/shrincvm08/results/unified_journey_regtest.json": "667a0f8ab03bba34d6ce281bfe139d8f818c8d1242e7267f96fa3e9d4f936443",
+        "research/shrincvm08/results/proof_economics.json": "698893bb82ccad6a95a395cebac25314f8042fe2094e663095ac95beb8238b55"
+      },
+      "verification": "38/38 Wave 1+2 tests PASS; unified.demo --verify-receipt PASS; bundle05/06/07 PASS; replay 34/34 PASS"
     }
   ],
   "modules": {
     "wt1_authorization_inventory": {
       "wave": 1,
       "worktree_branch": "shrincvm08/wt1-inventory",
-      "depends_on": ["baseline_22a7b652"],
+      "depends_on": [
+        "baseline_22a7b652"
+      ],
       "owned_outputs": [
         "unified/inventory.py",
         "research/shrincvm08/AUTHORIZATION_INVENTORY.md",
@@ -46,7 +63,9 @@
     "wt2_unified_lifecycle": {
       "wave": 1,
       "worktree_branch": "shrincvm08/wt2-lifecycle",
-      "depends_on": ["baseline_22a7b652"],
+      "depends_on": [
+        "baseline_22a7b652"
+      ],
       "owned_outputs": [
         "unified/errors.py",
         "unified/domain.py",
@@ -62,7 +81,10 @@
     "wt3_protocol_composition": {
       "wave": 2,
       "worktree_branch": "shrincvm08/wt3-composition",
-      "depends_on": ["wt1_authorization_inventory", "wt2_unified_lifecycle"],
+      "depends_on": [
+        "wt1_authorization_inventory",
+        "wt2_unified_lifecycle"
+      ],
       "owned_outputs": [
         "unified/adapters.py",
         "unified/journey.py",
@@ -70,13 +92,17 @@
         "research/shrincvm08/results/unified_journey_regtest.json",
         "tests/test_shrincvm08_composition.py"
       ],
-      "status": "IN_PROGRESS",
-      "qualified_commit": null
+      "status": "QUALIFIED_AND_MERGED",
+      "qualified_commit": "558cc68a2c6733497a69f597f5559ca0b6650b68",
+      "summary": "5 protocol adapters + unified.demo + live Core 31.1 Journeys A & B (38/38 tx checks, 8-transition 5-protocol chain, cross-protocol SHRINCS equivocation slash 65,421 vB); 6/6 tests PASS"
     },
     "wt4_proof_economics": {
       "wave": 2,
       "worktree_branch": "shrincvm08/wt4-economics",
-      "depends_on": ["wt1_authorization_inventory", "wt2_unified_lifecycle"],
+      "depends_on": [
+        "wt1_authorization_inventory",
+        "wt2_unified_lifecycle"
+      ],
       "owned_outputs": [
         "unified/benchmarks.py",
         "research/shrincvm08/run_benchmarks.py",
@@ -84,8 +110,9 @@
         "research/shrincvm08/results/proof_economics.json",
         "tests/test_shrincvm08_economics.py"
       ],
-      "status": "IN_PROGRESS",
-      "qualified_commit": null
+      "status": "QUALIFIED_AND_MERGED",
+      "qualified_commit": "76ed97f9793766a375272e5e838c47565eddc8d9",
+      "summary": "8-dimension comparative benchmark frontier (signing, verify, WHIR/BitVM2/3 proofs, batching N=1..64, witness WU, peak RAM, storage growth, live Core 31.1 settlement latency); 9/9 tests PASS"
     },
     "wt5_independent_assurance": {
       "wave": 3,
@@ -104,7 +131,7 @@
         "research/shrincvm08/results/assurance_audit.json",
         "tests/test_shrincvm08_assurance.py"
       ],
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "qualified_commit": null
     }
   }
