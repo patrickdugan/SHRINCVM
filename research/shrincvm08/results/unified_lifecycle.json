@@ -1,0 +1,220 @@
+{
+  "campaign": "SHRINCVM-08",
+  "concurrency_and_fencing": {
+    "all_upstream_verified": true,
+    "allocated_slots_sorted": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "concurrent_threads": 8,
+    "duplicate_leaf_allocations": 0,
+    "exclusive_file_lock_rejected": true,
+    "ledger_integrity_ok": true,
+    "ledger_unique_stateful_leaves": 8,
+    "profile_name": "wallet-active-600",
+    "stale_fencing_epoch_rejected": true,
+    "successful_signs": 8,
+    "unique_leaves_allocated": 8
+  },
+  "crash_recovery_and_rollback": {
+    "disk_wal_truncation_rollback_rejected": true,
+    "escalated_signature_bytes": 596,
+    "escalated_slot": 2,
+    "escalated_tier": "reserve",
+    "escalated_upstream_verified": true,
+    "final_fencing_epoch": 4,
+    "idempotent_retry_extra_leaves_burned": 0,
+    "idempotent_retry_reused_cache": true,
+    "pre_recovery_sign_blocked": true,
+    "profile_name": "contract-bitvm-600",
+    "stale_checkpoint_seq_rollback_rejected": true,
+    "stateless_cliff_bytes_avoided": 5777,
+    "stranded_primary_slots": [
+      0,
+      1
+    ]
+  },
+  "domain_separation": {
+    "all_five_protocols_under_600_bytes": true,
+    "cross_domain_replay_pairs_rejected": 20,
+    "legacy_contexts_catalog_size": 13,
+    "legacy_contexts_rejected": 13,
+    "max_wire_context_bytes": 128,
+    "protocols_signed_and_verified": {
+      "ark": {
+        "domain_wire": "SHRINCVM:v8:ark:asp:regtest:ark-round-01",
+        "domain_wire_bytes": 40,
+        "key_id": "2c2c0d5341af01bf1743a7f76232668ab1c1b734085215409b1dc79cd21cf455",
+        "profile_name": "contract-bitvm-600",
+        "sf_root_hex": "5d2fcec3db356bc4479e06c1b4a67fa5",
+        "signature_bytes": 564,
+        "signature_sha256": "15115fd824a43f75e8342adcf3b221a2b6ea6f71cd99cc347e31191546007ed9",
+        "slot": 0,
+        "tier": "primary",
+        "under_600_bytes": true,
+        "upstream_verified": true
+      },
+      "ln_dlc": {
+        "domain_wire": "SHRINCVM:v8:ln_dlc:channel_long:regtest:lndlc-hedge-01",
+        "domain_wire_bytes": 54,
+        "key_id": "502f75adea2c33ce8dc7286ba56a4f3e8a71fde02783dce5f3004b84156ac335",
+        "profile_name": "contract-bitvm-600",
+        "sf_root_hex": "4ac41f2535d0276f9df8f4b0d5f18479",
+        "signature_bytes": 564,
+        "signature_sha256": "b6e94a324489694798252a463d50f73983d30166338478f553fca35b985ee767",
+        "slot": 0,
+        "tier": "primary",
+        "under_600_bytes": true,
+        "upstream_verified": true
+      },
+      "rubin_state": {
+        "domain_wire": "SHRINCVM:v8:rubin_state:state_operator:regtest:rubin-vault-01",
+        "domain_wire_bytes": 61,
+        "key_id": "fa65568451360e5df4f253bc363769897890eea2fafb0bc777d2291295a83d04",
+        "profile_name": "contract-bitvm-600",
+        "sf_root_hex": "4b91aa149f49913d9025a3e2d45cd09f",
+        "signature_bytes": 564,
+        "signature_sha256": "a2b73e0ced64c01dfaaf5cf11c977f41666bc6feec6d900b6c25a635cf0f7467",
+        "slot": 0,
+        "tier": "primary",
+        "under_600_bytes": true,
+        "upstream_verified": true
+      },
+      "utxoref": {
+        "domain_wire": "SHRINCVM:v8:utxoref:checkpoint_signer:regtest:utxoref-epoch-01",
+        "domain_wire_bytes": 62,
+        "key_id": "633de01ea160614533badb6bd7e7b5e37c4a2557fd4b5529eeafe0eb0c28daa1",
+        "profile_name": "contract-bitvm-600",
+        "sf_root_hex": "4638e471f4c54e9c129163f97207462d",
+        "signature_bytes": 564,
+        "signature_sha256": "cb1ffbd241df833d8594910635e88b10446b9ef8ba464df7a2875c87219af3ce",
+        "slot": 0,
+        "tier": "primary",
+        "under_600_bytes": true,
+        "upstream_verified": true
+      },
+      "whir": {
+        "domain_wire": "SHRINCVM:v8:whir:prover_operator:regtest:whir-iopp-01",
+        "domain_wire_bytes": 53,
+        "key_id": "42c2f32153defd92f541399762d57a0d9cd7deeba93679988507d38ee60cf885",
+        "profile_name": "contract-bitvm-600",
+        "sf_root_hex": "14076ae2e7574cfec37516f27e9a0c1a",
+        "signature_bytes": 564,
+        "signature_sha256": "d1f1b4fe79e9f58deceea175e50a14ea006806878a95f79a581f0c6d66a097df",
+        "slot": 0,
+        "tier": "primary",
+        "under_600_bytes": true,
+        "upstream_verified": true
+      }
+    },
+    "sign_domain_mismatch_rejected": true,
+    "wire_format": "SHRINCVM:v8:<protocol>:<role>:<network>:<contract_id>"
+  },
+  "equivocation_slashing": {
+    "conflict_chain_index": 3,
+    "conflict_digit_a": 2,
+    "conflict_digit_b": 1,
+    "conflict_step_prev": 1,
+    "equivocation_detected_error_raised": true,
+    "eval_tapscript_forged_preimage_ok": false,
+    "eval_tapscript_positive_ops_executed": 126826,
+    "eval_tapscript_positive_peak_stack": 724,
+    "eval_tapscript_positive_slash_ok": true,
+    "preimage_16B_hex": "87ba0369d42202a1a2473f80c4fbcf99",
+    "reused_leaf_height": 253,
+    "reused_leaf_index": 0,
+    "reused_sf_root_hex": "d46276803c32a653e4014b981c13cc41",
+    "tapscript_bytes": 259917,
+    "tapscript_leaf_name": "DISPROVE_SHRINCS_EQUIVOCATION_h253_l0_c03_s01",
+    "tapscript_peak_stack": 724
+  },
+  "evidence_class": "executed",
+  "module": "wt2_unified_lifecycle",
+  "redundant_quorum_3site": {
+    "authentic_sites_retained": [
+      "site-0",
+      "site-1"
+    ],
+    "force_stateless_under_attack": false,
+    "healed_counter_all_3_sites": 3,
+    "injected_attacks": [
+      "site-1:rollback_to_counter_1",
+      "site-2:forged_counter_255_dos"
+    ],
+    "post_attack_sign_bytes": 596,
+    "post_attack_sign_slot": 2,
+    "post_attack_upstream_verified": true,
+    "resolved_counter_under_attack": 2,
+    "sites": 3,
+    "tampered_sites_detected": [
+      "site-2"
+    ]
+  },
+  "state_transition_invariants": {
+    "all_hot_path_sigs_under_600_bytes": true,
+    "batch_audit_ok": true,
+    "batch_audit_reason": "CONTINUITY_VERIFIED",
+    "batch_merkle_root_hex": "2a13d410e8c6896e54c367a649255fcf9a16bbbfb6277880ef0fce1a207c5833",
+    "explicit_delayed_recovery_opt_in_allowed": true,
+    "final_root_hex": "745ca91d48ea2f6ff812af4dc4cffe69b4d3736948753762a2d74e2994c07747",
+    "initial_root_hex": "83f51da9731c3e597bdb1acbb2f9531193f3886ec7ca8345849e98eebd7371e8",
+    "invariants_enforced": [
+      "INV-1_MONOTONIC_EPOCH",
+      "INV-2_CONSERVATION_OF_VALUE",
+      "INV-3_UNIQUE_STATEFUL_LEAF",
+      "INV-4_CANONICAL_DOMAIN_SEPARATION",
+      "INV-5_PARENT_STATE_CONTINUITY",
+      "INV-6_NO_SILENT_STATELESS_CLIFF",
+      "INV-7_CRYPTOGRAPHIC_AUTHORIZATION"
+    ],
+    "ledger_integrity_ok": true,
+    "negative_controls": {
+      "INV-1_MONOTONIC_EPOCH": {
+        "caught_invariant_id": "INV-1_MONOTONIC_EPOCH",
+        "rejected": true
+      },
+      "INV-2_CONSERVATION_OF_VALUE": {
+        "caught_invariant_id": "INV-2_CONSERVATION_OF_VALUE",
+        "rejected": true
+      },
+      "INV-3_UNIQUE_STATEFUL_LEAF": {
+        "caught_invariant_id": "INV-3_UNIQUE_STATEFUL_LEAF",
+        "rejected": true
+      },
+      "INV-4_CANONICAL_DOMAIN_SEPARATION": {
+        "caught_invariant_id": "INV-4_CANONICAL_DOMAIN_SEPARATION",
+        "rejected": true
+      },
+      "INV-5_PARENT_STATE_CONTINUITY": {
+        "caught_invariant_id": "INV-5_PARENT_STATE_CONTINUITY",
+        "rejected": true
+      },
+      "INV-6_NO_SILENT_STATELESS_CLIFF": {
+        "caught_invariant_id": "INV-6_NO_SILENT_STATELESS_CLIFF",
+        "rejected": true,
+        "rejected_stateless_bytes": 5777
+      },
+      "INV-7_CRYPTOGRAPHIC_AUTHORIZATION": {
+        "caught_invariant_id": "INV-7_CRYPTOGRAPHIC_AUTHORIZATION",
+        "rejected": true
+      }
+    },
+    "negative_controls_passed": 7,
+    "positive_chain_protocols": [
+      "rubin_state",
+      "ark",
+      "ln_dlc",
+      "utxoref",
+      "whir"
+    ],
+    "positive_chain_transition_count": 5
+  },
+  "status": "PASS",
+  "upstream_shrincs_verified": true
+}
