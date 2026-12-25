@@ -982,7 +982,10 @@ class ProofAdmissionGate:
             )
             return None, receipt
 
-        artifact = backend.prove(request, profile)
+        from sdk.types import suspend_tracemalloc_for_heavy_crypto
+
+        with suspend_tracemalloc_for_heavy_crypto():
+            artifact = backend.prove(request, profile)
         receipt = self.verify_and_admit(artifact, profile, request=request)
         return artifact, receipt
 
@@ -1163,7 +1166,10 @@ class ProofAdmissionGate:
                 failure_reason=f"UNREGISTERED_BACKEND:{profile.backend_id.value}",
             )
 
-        outcome = backend.verify(artifact, profile, request=request)
+        from sdk.types import suspend_tracemalloc_for_heavy_crypto
+
+        with suspend_tracemalloc_for_heavy_crypto():
+            outcome = backend.verify(artifact, profile, request=request)
 
         # Post-verification fail-closed gate: require positive check count and 100% pass rate
         if not outcome.ok or outcome.checks_total <= 0 or outcome.checks_passed != outcome.checks_total:

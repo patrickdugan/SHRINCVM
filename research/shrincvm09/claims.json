@@ -1,0 +1,59 @@
+{
+  "campaign": "SHRINCVM-09",
+  "baseline_commit": "6016a2ca9618f4ba55fcd23e741ee582a7736abf",
+  "integration_branch": "research/shrincvm-09-app-sdk",
+  "production_custody_qualified": false,
+  "no_live_money_or_production_deployment": true,
+  "pinned_sources": {
+    "shrincs_bip": "9a04e765197b8699ba694a9e4be7e29d257aae34",
+    "lightninger_beta_01": "beb17f4",
+    "lightninger_whir_batch_01": "c5671a8",
+    "spartan_whir": "14d6da4211eda59e65cfd0af5e2dcd89d523edc3",
+    "plonky3": "458ef546a251ab4d9d73c453d24a414334786ca0",
+    "bitcoin_core_version": "31.1.0 (310100)",
+    "bitcoin_core_linux_x86_64_binary_sha256": "986e63b3c8770f08d0059820ad3dd085d1ab9e1bea23946c243f858a06888a08",
+    "bitcoin_core_windows_x86_64_binary_sha256": "f79eeb94e1379986df9f7be4c78c8fc8e18dc9be64a31cbaa8acad249d3db77a"
+  },
+  "claims": [
+    {
+      "id": "SVM09-WT1-CORE-VM-SDK",
+      "module": "WT1_CORE_VM",
+      "class": "executed",
+      "statement": "sdk/types.py and sdk/runtime.py deliver a typed transition API (AppId bijection, AssetFlow conservation, TypedStateSchema, canonical zero-effect sentinel padding), cross-platform os.O_BINARY atomic AppWal and DurableDaStore, crash/restart recovery escalating stranded primary leaves to 596 B reserve leaves without stateless fallback, bounded queue backpressure ([202,202,202,429]), budget ceilings, cross-restart replay protection (409), DA 1-bit tamper fail-closed, 9/9 formal invariants (positive + 9 isolated negative controls), and eval_tapscript equivocation slashing.",
+      "evidence": "research/shrincvm09/results/sdk_core_vm.json",
+      "boundary": "Software-layer WAL, DA store, and 3-site quorum verified on local test storage; hardware monotonic NV resistance and live-money custody remain unqualified."
+    },
+    {
+      "id": "SVM09-WT2-UNIFIED-PROOF-ADMISSION-GATE",
+      "module": "WT2_PROOF_BACKEND",
+      "class": "executed",
+      "statement": "sdk/proofs/{contract,whir_backend,bitvm_backend}.py consolidate 5 proof backend modes (WHIR_CONTROL_SPARTAN 24/24 checks, WHIR_MULTIROUND_POW 25/25 checks, WHIR_BATCH_LADDER r1_f6_4_p16 JohnsonBound L1=100.36 b K={1,2,4} zero-swap ladder, BITVM2_DISPUTE_DAG compacted-240 & 25-chunk WHIR+SHRINCS, and BITVM3_GARBLED_CIRCUIT across all 3 circuits with Delta recovery) behind ProofAdmissionGate with deterministic VerificationReceipts, cold replay verification, and 15/15 fail-closed negative rejections (AB4-AB7C, SVC5/SVC6, 16 B untweaked WOTS, and 6 Yukon closed traps).",
+      "evidence": "research/shrincvm09/results/sdk_proof_backend.json",
+      "boundary": "Off-chain WHIR verification is explicitly flagged stock_consensus_verifies_whir_proof=False; BitVM3 cut-and-choose amplification remains open."
+    },
+    {
+      "id": "SVM09-WT3-FIVE-MIGRATED-APPS-AND-LIGHTNINGER-BETA",
+      "module": "WT3_APPLICATIONS",
+      "class": "executed",
+      "statement": "RubinStateApp, ArkApp, UtxoRefApp, LnSettlementApp, and LightningerBetaApp (cross-repo SatsHedgeZero LIGHTNINGER-BETA-01 @ beb17f4 conformance target) all run on the shared ShrincsAppVm and ProofAdmissionGate, passing live isolated Bitcoin Core 31.1.0 regtest across 47 mined positive L1 txs and 59 rejected negative controls (33 L1 + 26 SDK/Gate) with 100% SHRINCS signatures in 548-596 B (<600 B, upstream shrincs_verify=True), comparable resource telemetry (3.27-6.05 MiB peak tracemalloc RAM), explicit 111 vB BIP-341 CRQC control, Lightninger CH_BETA_SEQ_01 seq 0->8 crash/restart + CSV(6) close + 3/3 cold DA replay, and 17/17 Lightninger BETA-01 operational and cryptographic controls.",
+      "evidence": "research/shrincvm09/results/sdk_applications_regtest.json",
+      "boundary": "Unfunded isolated regtest execution only (networkactive=false, 0 peers); host wall-clock timings and tracemalloc RAM are host-calibrated and non-consensus."
+    },
+    {
+      "id": "SVM09-WT4-ASSURANCE-HOSTED-CI-AND-CLASSICAL-MATRIX",
+      "module": "WT4_ASSURANCE",
+      "class": "executed",
+      "statement": ".github/workflows/shrincvm09.yml provisions pinned upstream SHRINCS and Bitcoin Core 31.1.0 via tools/fetch_reference.py and tools/fetch_core31.py (--check) on ubuntu-latest with zero test suppression. sdk/assurance.py verifies 6/6 prior frozen bundles (bundle01/02/05/06/07/08), 34/34 replay checks, live 5-app single-VM Core 31.1.0 regtest integration (137 vB Take, 65,414 vB cross-app SHRINCS equivocation slash, 111 vB BIP-341 CRQC control), 0 overclaims, 0 scrub leaks, and quantifies all 62 application operations across the 5 migrated apps (15 SHRINCS-native, 26 hybrid, 21 classical-required; Tier 1 BIP-360 P2MR + CTV unlocks 61.29%, Tier 2 + BIP-363 OP_CHECKSHRINCS unlocks 100.00%).",
+      "evidence": "research/shrincvm09/results/sdk_assurance.json",
+      "boundary": "Quantifies residual classical assumptions transparently without claiming elimination on unmodified Bitcoin Core 31.1.0."
+    },
+    {
+      "id": "SVM09-OPEN-PRODUCTION-AND-CONSENSUS-GATES",
+      "module": "RELEASE_BOUNDARY",
+      "class": "open",
+      "statement": "Live-money transactions, mainnet deployment, and production custody remain strictly unauthorized pending Bitcoin consensus soft forks (BIP-360 P2MR, OP_CTV/OP_TEMPLATEHASH, BIP-363 OP_CHECKSHRINCS), certified hardware monotonic NV storage, formal QROM multi-user security proofs for SHRINCS v0.2.0, BitVM3 garbler soundness amplification, and mainnet fee/censorship hardening.",
+      "evidence": "research/shrincvm09/PER_APP_COMPATIBILITY_MATRIX.md",
+      "boundary": "Explicitly enforced in runtime via SdkBoundaryFlags (custody_authorized=False, mainnet_allowed=False, testnet4_deployment_approved=False, stock_consensus_verifies_whir_proof=False)."
+    }
+  ]
+}

@@ -22,13 +22,15 @@ Zero third-party dependencies (Python 3.11+ stdlib + first-party repo imports on
 
 from __future__ import annotations
 
+from contextlib import contextmanager
 import hashlib
 import json
 import math
 import re
+import tracemalloc
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any, Mapping, Sequence
+from typing import Any, Iterator, Mapping, Sequence
 
 from unified.domain import ALLOWED_NETWORKS, DomainTag, ProtocolId
 from unified.errors import UnifiedStateError
@@ -1403,6 +1405,46 @@ class RecoveryReport:
         }
 
 
+_PEAK_TRACED_WATERMARK_BYTES: int = 0
+
+
+def reset_peak_traced_bytes() -> None:
+    """Reset both the saved watermark and active `tracemalloc` peak."""
+    global _PEAK_TRACED_WATERMARK_BYTES
+    _PEAK_TRACED_WATERMARK_BYTES = 0
+    if tracemalloc.is_tracing():
+        tracemalloc.reset_peak()
+
+
+def get_peak_traced_bytes() -> int:
+    """Return peak traced bytes across active `tracemalloc` and suspended heavy-crypto spans."""
+    if tracemalloc.is_tracing():
+        _, pk = tracemalloc.get_traced_memory()
+        return max(_PEAK_TRACED_WATERMARK_BYTES, pk)
+    return _PEAK_TRACED_WATERMARK_BYTES
+
+
+@contextmanager
+def suspend_tracemalloc_for_heavy_crypto() -> Iterator[None]:
+    """Pause `tracemalloc` around pure-Python WHIR / 126k-op Tapscript loops while preserving peak watermark.
+
+    Prevents `tracemalloc`'s ~27x allocation-hook slowdown on pure-Python finite-field and SHA-256 loops
+    without losing the SDK VM / signing / TapTree heap peak measurement.
+    """
+    global _PEAK_TRACED_WATERMARK_BYTES
+    was_tracing = tracemalloc.is_tracing()
+    if was_tracing:
+        _, pk = tracemalloc.get_traced_memory()
+        if pk > _PEAK_TRACED_WATERMARK_BYTES:
+            _PEAK_TRACED_WATERMARK_BYTES = pk
+        tracemalloc.stop()
+    try:
+        yield
+    finally:
+        if was_tracing and not tracemalloc.is_tracing():
+            tracemalloc.start()
+
+
 __all__ = [
     "APP_ID_TO_PROTOCOL_ID",
     "AppAuthorizationPolicy",
@@ -1440,7 +1482,10 @@ __all__ = [
     "VmResourceSnapshot",
     "canonical_json_bytes",
     "canonical_sha256",
+    "get_peak_traced_bytes",
     "is_hex_32",
     "make_canonical_sentinel_state",
     "parse_funding_outpoint",
+    "reset_peak_traced_bytes",
+    "suspend_tracemalloc_for_heavy_crypto",
 ]

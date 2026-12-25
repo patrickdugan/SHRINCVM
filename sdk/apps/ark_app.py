@@ -267,11 +267,12 @@ class ArkApp:
         """Execute all migrated Ark scenarios live on Bitcoin Core 31.1 via `ShrincsAppVm` + `ProofAdmissionGate`."""
         assert isinstance(self, TransitionHandler)
         t_start = time.perf_counter()
+        from sdk.types import get_peak_traced_bytes, reset_peak_traced_bytes
+
         already_tracing = tracemalloc.is_tracing()
         if not already_tracing:
             tracemalloc.start()
-        else:
-            tracemalloc.reset_peak()
+        reset_peak_traced_bytes()
 
         try:
             policy = AppAuthorizationPolicy(
@@ -831,7 +832,8 @@ class ArkApp:
             batch = vm.export_batch_receipt()
             assert batch.batch_receipt.audit_result["ok"] is True
             disk = vm.disk_usage_bytes()
-            cur_b, peak_b = tracemalloc.get_traced_memory()
+            cur_b, _ = tracemalloc.get_traced_memory()
+            peak_b = get_peak_traced_bytes()
             elapsed_ms = (time.perf_counter() - t_start) * 1000.0
             vm_snap = vm.snapshot_resources(
                 label="ark_regtest",

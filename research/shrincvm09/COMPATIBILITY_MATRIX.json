@@ -2,12 +2,14 @@
   "campaign": "SHRINCVM-09",
   "baseline_commit": "6016a2ca9618f4ba55fcd23e741ee582a7736abf",
   "integration_branch": "research/shrincvm-09-app-sdk",
+  "verdict": "PASS_SHRINCVM09_APP_SDK_QUALIFIED_TEST_ONLY_NO_LIVE_MONEY",
   "cross_repo_conformance_target": {
     "repo": "patrickdugan/SatsHedgeZero",
     "campaign": "LIGHTNINGER-BETA-01",
     "commit": "beb17f4",
     "parent_whir_batch_commit": "c5671a8",
-    "whir_profile": "r1_f6_4_p16"
+    "whir_profile": "r1_f6_4_p16",
+    "controls_passed": "17/17"
   },
   "frozen_bundles": {
     "bundle01": "d840f39764d2c8f81c148b0301a56456b99585d4008c065d317e0b0c475c9888",
@@ -26,39 +28,40 @@
     {
       "id": "CHECKPOINT_1",
       "gate": "PI_GATE_1",
+      "commit": "7e4b2e1492ffda4114fcf73e49786ecaa2f45235",
       "integrated_agents": [
         "wt1_core_vm",
         "wt2_proof_backend"
       ],
-      "pinned_receipts": {
-        "research/shrincvm09/results/sdk_core_vm.json": "d6b9d0d6222b7ac29186db9081cf95f571b27ba20ee477bc1476a6e169fe9b1c",
-        "research/shrincvm09/results/sdk_proof_backend.json": "fff36ffc13941c42a7e2a788fb6a1fd7b704444d53883bf97bfea1c8521e1233"
-      },
       "verification": "23/23 Wave 1 tests PASS; bundle05/06/07/08 PASS; replay 34/34 PASS"
     },
     {
       "id": "CHECKPOINT_2",
       "gate": "PI_GATE_2",
+      "commit": "1c10c7ba652fa676b2527491a9ef5354fc9ffa7c",
       "integrated_agents": [
         "wt3_applications"
       ],
       "pi_hotfixes": [
         "sdk/runtime.py: added os.O_BINARY to _atomic_write_bytes and _append_fsync_line for cross-platform Windows/Linux binary DA & LF WAL determinism"
       ],
-      "pinned_receipts": {
-        "research/shrincvm09/results/sdk_core_vm.json": "b2aa41ccc0ba1ce5233ed21bdf3d4ecaed12bde3cea8542479896682ad3b01da",
-        "research/shrincvm09/results/sdk_applications_regtest.json": "1550e36cddecff6c7e144604166d33906684d098c4ff1e0b51d391e478d12225"
-      },
       "verification": "Core VM 10/10 + Proof Backend 13/13 + WT3 Apps 13/13 + sdk.demos --verify-receipt PASS + O_BINARY DA test PASS + bundle05/06/07/08 + replay PASS"
+    },
+    {
+      "id": "CHECKPOINT_3_FINAL",
+      "gate": "PI_FINAL_GATE_3",
+      "integrated_agents": [
+        "wt4_assurance",
+        "pi_developer_guide_matrices_and_bundle09"
+      ],
+      "verification": "All 4 worktrees merged & qualified; 49/49 SHRINCVM-09 tests PASS; 6/6 prior bundles + bundle09 + replay + fetch_core31 + sdk.demos + sdk.assurance PASS"
     }
   ],
   "agents": {
     "wt1_core_vm": {
       "wave": 1,
       "worktree_branch": "shrincvm09/wt1-core-vm",
-      "depends_on": [
-        "baseline_6016a2ca"
-      ],
+      "depends_on": ["baseline_6016a2ca"],
       "owned_outputs": [
         "sdk/types.py",
         "sdk/runtime.py",
@@ -67,14 +70,12 @@
       ],
       "status": "QUALIFIED_AND_MERGED",
       "qualified_commit": "90781fd69fc8e221f91069f19949ef2708cdc6f3",
-      "summary": "sdk/types.py + sdk/runtime.py: typed AppTransition API, DurableDaStore, AppWal crash/restart recovery, 9 invariants, backpressure [202,202,202,429], 10/10 tests PASS"
+      "summary": "sdk/types.py + sdk/runtime.py: typed AppTransition API, cross-platform O_BINARY DurableDaStore & AppWal crash/restart recovery, 9 invariants, backpressure [202,202,202,429], 10/10 tests PASS"
     },
     "wt2_proof_backend": {
       "wave": 1,
       "worktree_branch": "shrincvm09/wt2-proof-backend",
-      "depends_on": [
-        "baseline_6016a2ca"
-      ],
+      "depends_on": ["baseline_6016a2ca"],
       "owned_outputs": [
         "sdk/proofs/contract.py",
         "sdk/proofs/whir_backend.py",
@@ -89,10 +90,7 @@
     "wt3_applications": {
       "wave": 2,
       "worktree_branch": "shrincvm09/wt3-applications",
-      "depends_on": [
-        "wt1_core_vm",
-        "wt2_proof_backend"
-      ],
+      "depends_on": ["wt1_core_vm", "wt2_proof_backend"],
       "owned_outputs": [
         "sdk/apps/rubin_app.py",
         "sdk/apps/ark_app.py",
@@ -110,11 +108,7 @@
     "wt4_assurance": {
       "wave": 3,
       "worktree_branch": "shrincvm09/wt4-assurance",
-      "depends_on": [
-        "wt1_core_vm",
-        "wt2_proof_backend",
-        "wt3_applications"
-      ],
+      "depends_on": ["wt1_core_vm", "wt2_proof_backend", "wt3_applications"],
       "owned_outputs": [
         ".github/workflows/shrincvm09.yml",
         "sdk/assurance.py",
@@ -122,8 +116,9 @@
         "research/shrincvm09/results/sdk_assurance.json",
         "tests/test_shrincvm09_assurance.py"
       ],
-      "status": "IN_PROGRESS",
-      "qualified_commit": null
+      "status": "QUALIFIED_AND_MERGED",
+      "qualified_commit": "a4b245a73bc4c9bb65fef8fbce6f87fb2b334f85",
+      "summary": "Hosted Core 31.1 CI (.github/workflows/shrincvm09.yml, zero suppression), 5-app classical-security quantification (62 ops), live Core 31.1 cross-app equivocation slash (65,414 vB), 6/6 frozen bundles PASS, 0 overclaims/scrub leaks; 10/10 tests PASS"
     }
   }
 }

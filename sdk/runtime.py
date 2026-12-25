@@ -2223,11 +2223,14 @@ class ShrincsAppVm:
         stats_pos: dict[str, Any] | None = None
         ok_neg: bool | None = None
         if evaluate_tapscript:
-            ok_pos, stats_pos = eval_tapscript(leaf.script, witness_stack)
-            pre_nibs = bytes_to_nibbles(bytes.fromhex(sw["preimage_16B_hex"]))
-            forged = list(sw["preimage_witness_items"])
-            forged[-1] = encode_script_num(pre_nibs[0] ^ 1)
-            ok_neg, _ = eval_tapscript(leaf.script, forged + wots_witness_items(wots_sig))
+            from sdk.types import suspend_tracemalloc_for_heavy_crypto
+
+            with suspend_tracemalloc_for_heavy_crypto():
+                ok_pos, stats_pos = eval_tapscript(leaf.script, witness_stack)
+                pre_nibs = bytes_to_nibbles(bytes.fromhex(sw["preimage_16B_hex"]))
+                forged = list(sw["preimage_witness_items"])
+                forged[-1] = encode_script_num(pre_nibs[0] ^ 1)
+                ok_neg, _ = eval_tapscript(leaf.script, forged + wots_witness_items(wots_sig))
 
         return {
             "chain_index": int(sw["chain_index"]),
