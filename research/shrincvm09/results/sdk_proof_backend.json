@@ -1,0 +1,445 @@
+{
+  "backends": {
+    "bitvm2_dispute_dag": {
+      "compacted_240": {
+        "admitted": true,
+        "checks_passed": 9,
+        "checks_total": 9,
+        "cold_replay_matched": true,
+        "consensus_boundary_note": "stock_consensus_verifies_compiled_tapscript_disprove_leaves=True (unmodified Bitcoin Core 31.1 BIP-342 Tapscript enforces OP_SHA256 WOTS + 64-round u4 SHA-256 + KoalaBear modular sumcheck disprove leaves < 100 kvB); stock_consensus_verifies_whir_proof=False (full off-chain WHIR IOPP is not verified natively by L1); residual BIP-341 secp256k1 key-path ECC assumption remains until keypath-less covenants (e.g. BIP-360 P2MR).",
+        "proof_bytes_len": 272759,
+        "proof_sha256": "a78955ba296094e3cd75f461d593148583a44a90486f1c7e6a5b18a2c6b5a061",
+        "public_metadata": {
+          "active_wots_slots": 240,
+          "compacted_chunks": 268,
+          "dag_mode": "compacted_240",
+          "global_max_worst_case_vsize": 65420,
+          "take_control_block_bytes": 65,
+          "take_depth": 1,
+          "taptree_certificate_status": "CERTIFIED_ALL_LEAVES_WITHIN_CORE31_BOUNDS",
+          "unpruned_chunks": 507
+        },
+        "receipt_content_sha256": "3b48a55fcd6712d202f3189af25c4f5ac267b80174fd97327d8185b0fd73ad42",
+        "verdict": "ADMITTED",
+        "vk_sha256": "c4efbe6a2fdec8be99b1a3519f344b11ec269ea99530b3bad295e294386dea33"
+      },
+      "tapscript_disprove_leaves_audit": {
+        "disprove_shrincs_equivocation": {
+          "eval_peak_stack": 724,
+          "max_push_bytes": 32,
+          "negative_honest_protected": true,
+          "peak_stack": 724,
+          "positive_equivocation_slashed": true,
+          "script_bytes": 259921
+        },
+        "disprove_whir_merkle_sha256": {
+          "eval_peak_stack": 724,
+          "negative_honest_protected": true,
+          "peak_stack": 724,
+          "positive_forged_slashed": true,
+          "script_bytes": 271582
+        },
+        "disprove_whir_sumcheck_add": {
+          "eval_peak_stack": 63,
+          "negative_honest_protected": true,
+          "peak_stack": 63,
+          "positive_forged_slashed": true,
+          "positive_noncanonical_slashed": true,
+          "script_bytes": 5340
+        },
+        "whir_skewed_taptree_certificate_status": "CERTIFIED_ALL_LEAVES_WITHIN_CORE31_BOUNDS",
+        "whir_take_control_block_bytes": 65,
+        "whir_take_depth": 1,
+        "whir_worst_case_vsize": 68943
+      },
+      "whir_shrincs_25": {
+        "admitted": true,
+        "checks_passed": 10,
+        "checks_total": 10,
+        "cold_replay_matched": true,
+        "consensus_boundary_note": "stock_consensus_verifies_compiled_tapscript_disprove_leaves=True (unmodified Bitcoin Core 31.1 BIP-342 Tapscript enforces OP_SHA256 WOTS + 64-round u4 SHA-256 + KoalaBear modular sumcheck disprove leaves < 100 kvB); stock_consensus_verifies_whir_proof=False (full off-chain WHIR IOPP is not verified natively by L1); residual BIP-341 secp256k1 key-path ECC assumption remains until keypath-less covenants (e.g. BIP-360 P2MR).",
+        "proof_bytes_len": 311611,
+        "proof_sha256": "c02fddb1190cb2f612f7b5ea8a77f59f74f0645dfe9a5582df9c3d690a456078",
+        "public_metadata": {
+          "chunk_count": 25,
+          "dag_mode": "whir_shrincs_25",
+          "global_max_worst_case_vsize": 68943,
+          "shrincs_sig_bytes": 564,
+          "take_control_block_bytes": 65,
+          "take_depth": 1,
+          "taptree_certificate_status": "CERTIFIED_ALL_LEAVES_WITHIN_CORE31_BOUNDS"
+        },
+        "receipt_content_sha256": "a899899f10cbee579db051bba28a143bef16dce1285a22922db29d5560fdd962",
+        "verdict": "ADMITTED",
+        "vk_sha256": "c4efbe6a2fdec8be99b1a3519f344b11ec269ea99530b3bad295e294386dea33"
+      }
+    },
+    "bitvm3_garbled_circuit": {
+      "circuits": {
+        "shrincs_240_oblivious": {
+          "admitted": true,
+          "checks_passed": 7,
+          "checks_total": 7,
+          "cold_replay_matched": true,
+          "proof_bytes_len": 883246,
+          "proof_sha256": "0bef56df34b340d809462f372e2249facb459f11e07a89734cfd820f9cfa8ffb",
+          "public_metadata": {
+            "and_gates": 7082362,
+            "circuit_id": "shrincs_240_oblivious",
+            "cursor_step_and_gates": 22839,
+            "cursor_step_table_bytes": 730848,
+            "half_gates_bytes": 226635584,
+            "half_gates_mib": 216.14
+          },
+          "receipt_content_sha256": "f67a92c54da6b965d80d03d441f9b9e6c94e02eb6ee46d9296f6a094fd056103",
+          "verdict": "ADMITTED",
+          "vk_sha256": "88686c1e9ed3aaf6440eaa149909573ae1dcaac4f52c764cf30af42163e90f0e"
+        },
+        "state_leaf_increment": {
+          "admitted": true,
+          "checks_passed": 5,
+          "checks_total": 5,
+          "cold_replay_matched": true,
+          "proof_bytes_len": 1667197,
+          "proof_sha256": "447cab29086b760c08467f7cbff5bf5f3f6175e6b3ea4df601b1c30e87ca1e92",
+          "public_metadata": {
+            "and_gates": 45918,
+            "circuit_digest": "c067a341241250f35785397713c0d9f973ce88627da127be4b57884faeafbfe3",
+            "circuit_id": "state_leaf_increment",
+            "half_gates_table_bytes": 1469376
+          },
+          "receipt_content_sha256": "09fd36b4d40f585b09bf2eb82d843d5eef380991d8884f6ff0d10250d3c632aa",
+          "verdict": "ADMITTED",
+          "vk_sha256": "88686c1e9ed3aaf6440eaa149909573ae1dcaac4f52c764cf30af42163e90f0e"
+        },
+        "whir_koalabear_sumcheck_add": {
+          "admitted": true,
+          "checks_passed": 5,
+          "checks_total": 5,
+          "cold_replay_matched": true,
+          "proof_bytes_len": 36852,
+          "proof_sha256": "58471ec14697fd553284ad7425fee72a336db8dae927724222b4be555a55d32e",
+          "public_metadata": {
+            "and_gates": 226,
+            "circuit_digest": "7f8e6cef785390b96a655316264a5f7fb86f738732ebc955afa4e50418638218",
+            "circuit_id": "whir_koalabear_sumcheck_add",
+            "half_gates_table_bytes": 7232
+          },
+          "receipt_content_sha256": "3fddc3f71ad86613573c0b2d0b9ff07032fed1708620d33cc33a7d345dc1a91b",
+          "verdict": "ADMITTED",
+          "vk_sha256": "88686c1e9ed3aaf6440eaa149909573ae1dcaac4f52c764cf30af42163e90f0e"
+        }
+      },
+      "consensus_boundary_note": "stock_consensus_verifies_whir_proof=False; bitvm3_onchain_verified=False; off-chain Free-XOR Half-Gates garbled circuit verification with cryptographic input-label equivocation secret Delta recovery; custody_authorized=False; mainnet_allowed=False."
+    },
+    "whir_batch_ladder_r1_f6_4_p16": {
+      "allow_cold_rung_swap": false,
+      "allowed_batch_rungs": [
+        1,
+        2,
+        4
+      ],
+      "consensus_boundary_note": "stock_consensus_verifies_whir_proof=False; off-chain KoalaBear/Quintic/Poseidon2 WHIR IOPP verification is NOT Bitcoin L1 consensus enforcement; custody_authorized=False; mainnet_allowed=False.",
+      "l1_interactive_bits": 100.36,
+      "l2_non_interactive_bits": 113.6,
+      "rungs": {
+        "k1_m1": {
+          "active_slots": 1,
+          "admitted": true,
+          "batch_k": 1,
+          "checks_passed": 24,
+          "checks_total": 24,
+          "cold_replay_matched": true,
+          "pad_slots": 0,
+          "proof_bytes_len": 2296,
+          "proof_sha256": "6d6bbbe47596d5423ee22e64c55fdc445786c8e951a0602e6bebd97f8374364d",
+          "receipt_content_sha256": "8ff5adac6b091a3f506916f6cae0b51693c617ab18f4e6c754f510010968ec1b",
+          "verdict": "ADMITTED",
+          "vk_sha256": "d043c73acabd1b000901a2e0befbfd9ba3e13a4ea168a56e090c3f29841269dd"
+        },
+        "k2_m2": {
+          "active_slots": 2,
+          "admitted": true,
+          "batch_k": 2,
+          "checks_passed": 26,
+          "checks_total": 26,
+          "cold_replay_matched": true,
+          "pad_slots": 0,
+          "proof_bytes_len": 2769,
+          "proof_sha256": "5dfbf9851f288c25b18580e73bf9deade8c0c2b10ccf7c7eff8cad401912b3b8",
+          "receipt_content_sha256": "d7e40d313f26a619d4bc34655f0e339201e38ab5fe666731e29ddf5b26401aa6",
+          "verdict": "ADMITTED",
+          "vk_sha256": "ee59610b71af10f6c5a22b7d2432cddff2a34b1e0d24ef14575d99aee7bf9eeb"
+        },
+        "k4_m3_pad1": {
+          "active_slots": 3,
+          "admitted": true,
+          "batch_k": 4,
+          "checks_passed": 28,
+          "checks_total": 28,
+          "cold_replay_matched": true,
+          "pad_slots": 1,
+          "proof_bytes_len": 3351,
+          "proof_sha256": "890017472f8f7c5ad4a7d034ef54c6d0a32005e7d2ee6bca467680a8c283f775",
+          "receipt_content_sha256": "479142d86511c4ba78dd197c66237936d0fadf66edb7d64250c6bda82c45d618",
+          "verdict": "ADMITTED",
+          "vk_sha256": "92ee9afd61a48b531661be1de654300daa4f138d8eeb1e641fc6cd562b6eca78"
+        },
+        "k4_m4": {
+          "active_slots": 4,
+          "admitted": true,
+          "batch_k": 4,
+          "checks_passed": 28,
+          "checks_total": 28,
+          "cold_replay_matched": true,
+          "pad_slots": 0,
+          "proof_bytes_len": 3315,
+          "proof_sha256": "e05546b5a4bdd280a54bb299e3dd7760f5c0c877493546588921cf11f327b6d9",
+          "receipt_content_sha256": "171e079780c5b6661d70cef031e0b225f5c44230ac211aacf002623fa40f3b4a",
+          "verdict": "ADMITTED",
+          "vk_sha256": "92ee9afd61a48b531661be1de654300daa4f138d8eeb1e641fc6cd562b6eca78"
+        }
+      }
+    },
+    "whir_control_spartan": {
+      "admitted": true,
+      "checks_passed": 24,
+      "checks_total": 24,
+      "cold_replay_matched": true,
+      "consensus_boundary_note": "stock_consensus_verifies_whir_proof=False; off-chain KoalaBear/Quintic/Poseidon2 WHIR IOPP verification is NOT Bitcoin L1 consensus enforcement; custody_authorized=False; mainnet_allowed=False.",
+      "proof_bytes_len": 1896,
+      "proof_sha256": "cdfa3cd3fd51133f16bfad5e8dec69408b439df11c4183e827e2667aa1ffcbda",
+      "receipt_content_sha256": "6510b627b8094be05763bfbc938582c275a2b0c4dee987a6ba00b5b1de023d54",
+      "transcript_events": 215,
+      "verdict": "ADMITTED",
+      "vk_sha256": "b25690fe0a8b4f677e998ca573f54b4b23851321556eed7cabbf650138ed852c"
+    },
+    "whir_multiround_pow": {
+      "admitted": true,
+      "checks_passed": 25,
+      "checks_total": 25,
+      "cold_replay_matched": true,
+      "consensus_boundary_note": "stock_consensus_verifies_whir_proof=False; off-chain KoalaBear/Quintic/Poseidon2 WHIR IOPP verification is NOT Bitcoin L1 consensus enforcement; custody_authorized=False; mainnet_allowed=False.",
+      "proof_bytes_len": 2692,
+      "proof_sha256": "878f02cb614d7b0ac28d8e640531c69e353b6cabad0ac2fcf794bc9599c06419",
+      "public_metadata": {
+        "bundle_digest_sha256": "7196aaed8baec26e915cb8e2d88b3e0756edbce3d1735f70e0f8396de00d3c57",
+        "intermediate_rounds": 1,
+        "mode": "whir_multiround_pow",
+        "num_variables": 6,
+        "wire_bundle_bytes": 2352
+      },
+      "receipt_content_sha256": "b03b12ea1a43f54081ec6eb0ba8bb31bf21b48d466735787b689fb638c4b3895",
+      "verdict": "ADMITTED",
+      "vk_sha256": "7877c56663488ac65ff2d5454a0a29b4a16ab061d196439d079d1096c7de6bfb"
+    }
+  },
+  "campaign": "SHRINCVM-09",
+  "curated_profiles": {
+    "bitvm2_compacted_240_wots32": {
+      "allow_cold_rung_swap": false,
+      "allowed_batch_rungs": [
+        1
+      ],
+      "backend_id": "bitvm2_dispute_dag",
+      "consensus_enforced_on_l1": true,
+      "description": "Compacted 240-slot SHRINCS BitVM2 dispute DAG (268 chunks, 32 B untweaked OP_SHA256 WOTS, skewed depth-1 TapTree, universal < 100 kvB Core 31.1 standardness certificate).",
+      "expected_vk_sha256": {
+        "1": "c4efbe6a2fdec8be99b1a3519f344b11ec269ea99530b3bad295e294386dea33"
+      },
+      "l1_interactive_bits": 118.855,
+      "l2_non_interactive_bits": 237.71,
+      "max_rss_mib_ceiling": 10240,
+      "profile_id": "bitvm2_compacted_240_wots32",
+      "soundness_model": "sha256_rom_2_over_r",
+      "upstream_pins": {
+        "shrincs_bip": "9a04e765"
+      },
+      "wots_chain_bytes": 32
+    },
+    "bitvm3_oblivious_240_half_gates": {
+      "allow_cold_rung_swap": false,
+      "allowed_batch_rungs": [
+        1
+      ],
+      "backend_id": "bitvm3_garbled_circuit",
+      "consensus_enforced_on_l1": false,
+      "description": "BitVM3 Free-XOR Half-Gates garbled verification profile covering whir_koalabear_sumcheck_add (226 AND / 7,232 B), state_leaf_increment (45,918 AND / 1,469,376 B), and BooleanShrincs240Verifier (7,082,362 AND / 216.14 MiB).",
+      "expected_vk_sha256": {
+        "1": "88686c1e9ed3aaf6440eaa149909573ae1dcaac4f52c764cf30af42163e90f0e"
+      },
+      "l1_interactive_bits": 128.0,
+      "l2_non_interactive_bits": 128.0,
+      "max_rss_mib_ceiling": 10240,
+      "profile_id": "bitvm3_oblivious_240_half_gates",
+      "soundness_model": "free_xor_half_gates",
+      "upstream_pins": {
+        "garbled_snark_verifier": "af374b4a5bb5a805ecaea749c61ff446986e8f10"
+      },
+      "wots_chain_bytes": 32
+    },
+    "r1_f6_4_p16": {
+      "allow_cold_rung_swap": false,
+      "allowed_batch_rungs": [
+        1,
+        2,
+        4
+      ],
+      "backend_id": "whir_batch_ladder",
+      "consensus_enforced_on_l1": false,
+      "description": "LIGHTNINGER-BETA-01 zero-cold-swap K={1,2,4} WHIR batch ladder under JohnsonBound (L1=100.36 b >= 100 b, L2=113.60 b, <=10 GiB RSS ceiling).",
+      "expected_vk_sha256": {
+        "1": "d043c73acabd1b000901a2e0befbfd9ba3e13a4ea168a56e090c3f29841269dd",
+        "2": "ee59610b71af10f6c5a22b7d2432cddff2a34b1e0d24ef14575d99aee7bf9eeb",
+        "4": "92ee9afd61a48b531661be1de654300daa4f138d8eeb1e641fc6cd562b6eca78"
+      },
+      "l1_interactive_bits": 100.36,
+      "l2_non_interactive_bits": 113.6,
+      "max_rss_mib_ceiling": 10240,
+      "profile_id": "r1_f6_4_p16",
+      "soundness_model": "johnson_bound",
+      "upstream_pins": {
+        "plonky3": "458ef546a251ab4d9d73c453d24a414334786ca0",
+        "satshedgezero_beta01": "beb17f4",
+        "spartan_whir": "14d6da4211eda59e65cfd0af5e2dcd89d523edc3",
+        "whir_batch_01": "c5671a8"
+      },
+      "wots_chain_bytes": 32
+    },
+    "spartan_whir_control_direct": {
+      "allow_cold_rung_swap": false,
+      "allowed_batch_rungs": [
+        1
+      ],
+      "backend_id": "whir_control_spartan",
+      "consensus_enforced_on_l1": false,
+      "description": "Pinned ethereum/spartan-whir@14d6da42 + Plonky3@458ef546 DirectSparse LVSW v1 control proof (1,896 B, 24/24 checks, 215 Fiat-Shamir transcript events).",
+      "expected_vk_sha256": {
+        "1": "b25690fe0a8b4f677e998ca573f54b4b23851321556eed7cabbf650138ed852c"
+      },
+      "l1_interactive_bits": 100.0,
+      "l2_non_interactive_bits": 100.0,
+      "max_rss_mib_ceiling": 10240,
+      "profile_id": "spartan_whir_control_direct",
+      "soundness_model": "johnson_bound",
+      "upstream_pins": {
+        "plonky3": "458ef546a251ab4d9d73c453d24a414334786ca0",
+        "spartan_whir": "14d6da4211eda59e65cfd0af5e2dcd89d523edc3"
+      },
+      "wots_chain_bytes": 32
+    },
+    "whir_pow_multiround_v6_f22_p8": {
+      "allow_cold_rung_swap": false,
+      "allowed_batch_rungs": [
+        1
+      ],
+      "backend_id": "whir_multiround_pow",
+      "consensus_enforced_on_l1": false,
+      "description": "Fresh KoalaBear/Quintic/Poseidon2 multi-round PoW-grinding WHIR IOPP profile (num_vars=6, folding=(2,2), pow_bits=8, folding_pow_bits=6).",
+      "expected_vk_sha256": {
+        "1": "7877c56663488ac65ff2d5454a0a29b4a16ab061d196439d079d1096c7de6bfb"
+      },
+      "l1_interactive_bits": 100.0,
+      "l2_non_interactive_bits": 108.0,
+      "max_rss_mib_ceiling": 10240,
+      "profile_id": "whir_pow_multiround_v6_f22_p8",
+      "soundness_model": "johnson_bound",
+      "upstream_pins": {
+        "plonky3": "458ef546a251ab4d9d73c453d24a414334786ca0",
+        "spartan_whir": "14d6da4211eda59e65cfd0af5e2dcd89d523edc3"
+      },
+      "wots_chain_bytes": 32
+    }
+  },
+  "deterministic_receipt_sha256": "d25e5e4e6a5bef8496fdf68c0f6a95626e33a85609e877f03d0152247d8d7ffc",
+  "evidence_class": "executed",
+  "module": "SDK_PROOF_BACKEND",
+  "negative_controls": {
+    "AB4_WHIR_PROOF_BITFLIP": {
+      "admitted": false,
+      "failure_reason": "whir_final_sumcheck_r2:POW_FAILED",
+      "verdict": "REJECTED_INVALID_PROOF"
+    },
+    "AB5_FORGED_INACTIVE_PADDING_SLOT": {
+      "admitted": false,
+      "failure_reason": "FORGED_INACTIVE_PADDING_SLOT_3:non_canonical_digest",
+      "verdict": "REJECTED_BAD_SENTINEL_PAD"
+    },
+    "AB7A_WRONG_VK_PIN": {
+      "admitted": false,
+      "failure_reason": "REQUEST_VK_PIN_MISMATCH:got=aaaaaaaaaaaaaaaa!=pinned=d043c73acabd1b00",
+      "verdict": "REJECTED_VK_MISMATCH"
+    },
+    "AB7B_WITHHELD_PROOF_DA": {
+      "admitted": false,
+      "failure_reason": "MISSING_PROOF_DA_BYTES",
+      "verdict": "REJECTED_DATA_UNAVAILABLE"
+    },
+    "AB7C_RELAXED_SOUNDNESS_R2_F6_4_P24": {
+      "admitted": false,
+      "failure_reason": "RELAXED_L1_SOUNDNESS:r2_f6_4_p24:93.11b<96.00b",
+      "verdict": "REJECTED_SOUNDNESS_POLICY"
+    },
+    "SVC5_DISALLOWED_RUNG_K16": {
+      "admitted": false,
+      "failure_reason": "BATCH_RUNG_DISALLOWED:K=16_not_in_[1, 2, 4]",
+      "verdict": "REJECTED_RUNG_NOT_ALLOWED"
+    },
+    "SVC5_DISALLOWED_RUNG_K8": {
+      "admitted": false,
+      "failure_reason": "BATCH_RUNG_DISALLOWED:K=8_not_in_[1, 2, 4]",
+      "verdict": "REJECTED_RUNG_NOT_ALLOWED"
+    },
+    "SVC6_DA_SHA256_TAMPER": {
+      "admitted": false,
+      "failure_reason": "DA_BLOB_SHA256_INTEGRITY_VIOLATION",
+      "verdict": "REJECTED_INVALID_PROOF"
+    },
+    "WOTS_16B_UNTWEAKED": {
+      "admitted": false,
+      "failure_reason": "WOTS_CHAIN_TRUNCATION_UNSAFE:16B_untweaked_gives_109.7b_classical/54.9b_grover(<128/64)",
+      "verdict": "REJECTED_CLOSED_TRAP_OR_WOTS_UNSAFE"
+    },
+    "YUKON_TRAP_BXMSS_DEPTH_20": {
+      "admitted": false,
+      "failure_reason": "KEYGEN_DOS_BXMSS_DEPTH:20>12",
+      "verdict": "REJECTED_CLOSED_TRAP_OR_WOTS_UNSAFE"
+    },
+    "YUKON_TRAP_L_2": {
+      "admitted": false,
+      "failure_reason": "CLOSED_TRAP_FTS_MIDDLE_ROUNDS:L=2",
+      "verdict": "REJECTED_CLOSED_TRAP_OR_WOTS_UNSAFE"
+    },
+    "YUKON_TRAP_L_4": {
+      "admitted": false,
+      "failure_reason": "CLOSED_TRAP_FTS_MIDDLE_ROUNDS:L=4",
+      "verdict": "REJECTED_CLOSED_TRAP_OR_WOTS_UNSAFE"
+    },
+    "YUKON_TRAP_M_640": {
+      "admitted": false,
+      "failure_reason": "CLOSED_TRAP_NON_POWER_OF_TWO_FTS_RING:M=640",
+      "verdict": "REJECTED_CLOSED_TRAP_OR_WOTS_UNSAFE"
+    },
+    "YUKON_TRAP_SMGRID_WOTS": {
+      "admitted": false,
+      "failure_reason": "CLOSED_TRAP_SMGRID_IN_WOTS_CHAINS",
+      "verdict": "REJECTED_CLOSED_TRAP_OR_WOTS_UNSAFE"
+    },
+    "YUKON_TRAP_U_8": {
+      "admitted": false,
+      "failure_reason": "CLOSED_TRAP_FTS_SMALL_U:U=8<16",
+      "verdict": "REJECTED_CLOSED_TRAP_OR_WOTS_UNSAFE"
+    }
+  },
+  "receipt_version": "shrincvm09-proof-v1",
+  "status": "PASS",
+  "summary": {
+    "all_cold_replays_matched": true,
+    "bitvm2_dags_verified": 2,
+    "bitvm3_circuits_verified": 3,
+    "negative_controls_rejected": 15,
+    "negative_controls_total": 15,
+    "total_backend_modes_verified": 5,
+    "whir_batch_rungs_verified": 4
+  }
+}
