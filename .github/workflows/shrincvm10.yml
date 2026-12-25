@@ -1,0 +1,49 @@
+name: SHRINCVM-10 Sparrow Stateful SHRINCS Dual-Mode CI
+
+on:
+  push:
+    branches:
+      - research/shrincvm-10-sparrow-adaptation
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sparrow-shrincs-dual-mode-regtest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Provision pinned SHRINCS reference (.deps/shrincs-bip @ 9a04e765)
+        run: python -B tools/fetch_reference.py
+
+      - name: Provision & verify pinned Bitcoin Core 31.1.0 (Linux x86_64)
+        run: |
+          python -B tools/fetch_core31.py
+          python -B tools/fetch_core31.py --check
+
+      - name: Run SHRINCVM-10 Sparrow dual-mode unit & integration tests
+        run: python -B -m unittest tests/test_shrincvm10_sparrow.py tests/test_bundle10.py -v
+
+      - name: Run live isolated Bitcoin Core 31.1.0 Sparrow qualification & verify receipt
+        run: |
+          python -B -m sparrow_adapter.regtest --rpc-port 19412
+          python -B -m sparrow_adapter.regtest --verify-receipt
+
+      - name: Verify SHRINCVM-10 deterministic bundle & all preserved prior replay bundles
+        run: |
+          python -B tools/bundle10.py --check
+          python -B tools/bundle09.py --check
+          python -B tools/bundle08.py --check
+          python -B tools/bundle07.py --check
+          python -B tools/bundle06.py --check
+          python -B tools/bundle05.py --check
+          python -B tools/replay.py --check

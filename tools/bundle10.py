@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""Build and verify the deterministic SHRINCVM-10 Sparrow adaptation replay archive.
+
+Packages the complete SHRINCVM-10 Sparrow Stateful SHRINCS + SHRINCVM App + Dual-Mode
+(`FSM_ONLY` vs. `ZK_BOUND` vs. `HYBRID_ESCALATING`) qualification artifacts, tests,
+CI workflow, report, claims ledger, and executed Bitcoin Core 31.1.0 regtest receipt.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import io
+import json
+import sys
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+BUNDLE_PATH = ROOT / "research/shrincvm10/bundle/shrincvm10-replay.zip"
+BASELINE_COMMIT = "275fca7c9560cc8ab9f06f8c3a378562269c4290"
+
+INCLUDED_FILES = [
+    "AGENTS.md",
+    ".github/workflows/shrincvm10.yml",
+    "tools/bundle10.py",
+    "sparrow_adapter/__init__.py",
+    "sparrow_adapter/README.md",
+    "sparrow_adapter/state_modes.py",
+    "sparrow_adapter/psbt.py",
+    "sparrow_adapter/vault.py",
+    "sparrow_adapter/app_host.py",
+    "sparrow_adapter/cli.py",
+    "sparrow_adapter/regtest.py",
+    "research/shrincvm10/REPORT.md",
+    "research/shrincvm10/claims.json",
+    "research/shrincvm10/results/sparrow_shrincs_regtest.json",
+    "tests/test_shrincvm10_sparrow.py",
+    "tests/test_bundle10.py",
+]
+
+
+def _sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def verify_bundle(raw_zip: bytes) -> int:
+    with zipfile.ZipFile(io.BytesIO(raw_zip), "r") as zf:
+        names = zf.namelist()
+        if "MANIFEST.json" not in names:
+            raise ValueError("MANIFEST.json missing")
+        manifest = json.loads(zf.read("MANIFEST.json").decode("utf-8"))
+        expected_files = manifest["files"]
+        actual_set = set(names)
+        expected_set = set(expected_files.keys()) | {"MANIFEST.json"}
+        if len(names) != len(actual_set) or actual_set != expected_set:
+            raise ValueError("archive member set mismatch")
+        for rel, meta in expected_files.items():
+            if rel.startswith("/") or ".." in Path(rel).parts:
+                raise ValueError(f"unsafe path: {rel}")
+            data = zf.read(rel)
+            if len(data) != meta["bytes"] or _sha(data) != meta["sha256"]:
+                raise ValueError(f"digest mismatch for {rel}")
+        return len(expected_files)
+
+
+def build_bundle(root: Path = ROOT) -> bytes:
+    payloads: dict[str, bytes] = {}
+    for rel in sorted(INCLUDED_FILES):
+        p = root / rel
+        if not p.is_file() or p.is_symlink():
+            raise FileNotFoundError(f"missing manifested file: {rel}")
+        payloads[rel] = p.read_bytes()
+
+    manifest = {
+        "schema_version": 1,
+        "campaign": "SHRINCVM-10",
+        "baseline_commit": BASELINE_COMMIT,
+        "source_scope": (
+            "SHRINCVM-10 Sparrow Wallet adaptation of Stateful SHRINCS with SHRINCVM 5-app "
+            "integration and dual-mode state management (FSM_ONLY vs ZK_BOUND WHIR/BitVM3 "
+            "vs HYBRID_ESCALATING), live Core 31.1.0 regtest receipt, claims ledger, CI, and tests."
+        ),
+        "files": {
+            rel: {"sha256": _sha(data), "bytes": len(data)}
+            for rel, data in sorted(payloads.items())
+        },
+    }
+    payloads["MANIFEST.json"] = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode("utf-8")
+
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+        for rel, data in sorted(payloads.items()):
+            info = zipfile.ZipInfo(rel, date_time=(2026, 12, 25, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            zf.writestr(info, data)
+    return out.getvalue()
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--write", action="store_true")
+    mode.add_argument("--check", action="store_true")
+    mode.add_argument("--verify", type=Path)
+    args = parser.parse_args()
+
+    if args.verify:
+        n = verify_bundle(args.verify.read_bytes())
+        print(f"verified {n} manifested files")
+        return 0
+
+    built = build_bundle()
+    n = verify_bundle(built)
+    digest = _sha(built)
+    sha_path = BUNDLE_PATH.with_suffix(".zip.sha256")
+    sha_text = f"{digest}  {BUNDLE_PATH.name}\n"
+
+    if args.write:
+        BUNDLE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        BUNDLE_PATH.write_bytes(built)
+        sha_path.write_text(sha_text, encoding="utf-8", newline="\n")
+    else:
+        if not BUNDLE_PATH.is_file() or BUNDLE_PATH.read_bytes() != built:
+            print("campaign-10 bundle differs from current source and receipts", file=sys.stderr)
+            return 1
+        if not sha_path.is_file() or sha_path.read_text(encoding="utf-8") != sha_text:
+            print("campaign-10 bundle checksum differs", file=sys.stderr)
+            return 1
+        verify_bundle(BUNDLE_PATH.read_bytes())
+
+    print(json.dumps({"files": n, "bytes": len(built), "sha256": digest}, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

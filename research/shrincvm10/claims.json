@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "campaign": "SHRINCVM-10",
+  "baseline_commit": "275fca7c9560cc8ab9f06f8c3a378562269c4290",
+  "receipt_path": "research/shrincvm10/results/sparrow_shrincs_regtest.json",
+  "receipt_sha256": "97873548b31212d3abc409f531acba739af19011b7b7ae291d1dc0333c8f60d2",
+  "boundary_flags": {
+    "custody_authorized": false,
+    "mainnet_allowed": false,
+    "testnet4_deployment_approved": false,
+    "stock_consensus_verifies_whir_proof": false
+  },
+  "claims": [
+    {
+      "id": "SVM10-C01",
+      "evidence_class": "executed",
+      "statement": "Delving #3864 all-or-none Sparrow PSBT preflight rejects 4 hostile PSBT classes (dust output, excess fee, outputs>inputs, unsupported signing method) with 0 stateful SHRINCS leaves burned (vault_seq remains 1).",
+      "evidence_ref": "research/shrincvm10/results/sparrow_shrincs_regtest.json#T1_ALL_OR_NONE_PREFLIGHT_ZERO_LEAVES_BURNED"
+    },
+    {
+      "id": "SVM10-C02",
+      "evidence_class": "executed",
+      "statement": "Sparrow Stateful SHRINCS Vault executes safe RBF leaf progression (548 B leaf #0 -> 564 B leaf #1, 1,266 B BIP-174 proprietary SHRN PSBT) and live Bitcoin Core 31.1 BIP-125 RBF replacement + skewed depth-1 TAKE_TIMELOCK_D1 settlement at 137 vB (548 WU, 65 B control block) after rejecting premature CSV(6) with non-BIP68-final.",
+      "evidence_ref": "research/shrincvm10/results/sparrow_shrincs_regtest.json#T1_LIVE_RBF_AND_DEPTH1_TAKE_MINED_CORE31"
+    },
+    {
+      "id": "SVM10-C03",
+      "evidence_class": "executed",
+      "statement": "Non-ZK FSM_ONLY state management achieves 0.000 ms proving, 0.056 ms 4-step verification, and 0 B proof bytes, but fails closed on missed-state gaps (FSM_MISSED_STATE_GAP, requiring O(K) linear replay) and unenumerated cross-app composite predicates (FSM_UNENUMERATED_PREDICATE).",
+      "evidence_ref": "research/shrincvm10/results/sparrow_shrincs_regtest.json#T2_FSM_FAILS_GAP_AND_COMPOSITE_ZK_UNLOCKS_BOTH"
+    },
+    {
+      "id": "SVM10-C04",
+      "evidence_class": "executed",
+      "statement": "ZK_BOUND state management (WHIR r1_f6_4_p16, JohnsonBound, L1=100.36 b) unlocks K=4 missed-state gaps in O(1) (3,416 B proof, 629.142 ms prove, 39.270 ms cold replay -> ZK_GAP_CONTINUITY_ADMITTED), unlocks unenumerated cross-app predicates, and rejects 1-bit proof tamper (REJECTED_ZK_COLD_REPLAY_FAILED), at 29,558.88x FSM 4-step latency (1,522.367 ms prove + 132.930 ms verify, 8,901 B proofs).",
+      "evidence_ref": "research/shrincvm10/results/sparrow_shrincs_regtest.json#T2_FSM_FAILS_GAP_AND_COMPOSITE_ZK_UNLOCKS_BOTH"
+    },
+    {
+      "id": "SVM10-C05",
+      "evidence_class": "executed",
+      "statement": "ZK_BOUND augmented with BitVM3 Free-XOR Half-Gates garbled state_leaf_increment (45,918 AND gates) unlocks the K=4 gap checkpoint with cryptographic input-label equivocation Delta recovery at 5,134.545 ms prove, 2,730.231 ms verify, and 1,670,292 B total proof+table envelope.",
+      "evidence_ref": "research/shrincvm10/results/sparrow_shrincs_regtest.json#dual_mode_comparison.modes.zk_bound_whir_plus_bitvm3"
+    },
+    {
+      "id": "SVM10-C06",
+      "evidence_class": "executed",
+      "statement": "HYBRID_ESCALATING runs cheap FSM_ONLY on routine single-step spends and auto-escalates to ZK_BOUND on value thresholds, missed-state gaps, and composite predicates, reducing 4-step latency to 0.239x of always-ZK and saving 6,709 B (-75.4%) proof bytes.",
+      "evidence_ref": "research/shrincvm10/results/sparrow_shrincs_regtest.json#dual_mode_comparison.modes.hybrid_escalating"
+    },
+    {
+      "id": "SVM10-C07",
+      "evidence_class": "executed",
+      "statement": "Abrupt crash after WAL reserve recovers onto a 596 B reserve leaf (slot #2, avoiding the 5,777 B stateless cliff); stale Sparrow backup import fails closed (SPARROW_VAULT_BACKUP_ROLLBACK_REJECTED); Delving #3666 44 B masked HMAC OP_RETURN mines on Core 31.1 (166 vB, 6 confs) gating stateful receive at 6 confirmations.",
+      "evidence_ref": "research/shrincvm10/results/sparrow_shrincs_regtest.json#T3_DELVING_3666_44B_OP_RETURN_6CONF_MINED_CORE31"
+    },
+    {
+      "id": "SVM10-C08",
+      "evidence_class": "executed",
+      "statement": "Bonded SHRINCS leaf-reuse equivocation produces a live 64-round u4 SHA-256 DISPROVE_SHRINCS_EQUIVOCATION Tapscript slash mined on Core 31.1 at 65,414 vB (261,656 WU, 259,921 B Tapscript < 100 kvB), while forged preimages are rejected by Core 31.1 mempool.",
+      "evidence_ref": "research/shrincvm10/results/sparrow_shrincs_regtest.json#T3_LIVE_DISPROVE_SHRINCS_EQUIVOCATION_SLASH_CORE31"
+    },
+    {
+      "id": "SVM10-C09",
+      "evidence_class": "executed",
+      "statement": "All 5 SHRINCVM-09 SDK applications (rubin_state, ark, utxoref, ln_settlement, lightninger_beta) dispatch end-to-end through SparrowShrincsAppHost on ShrincsAppVm with <600 B SHRINCS signatures (564-596 B) and BIP-174 proprietary SHRN PSBTs (1,308-1,400 B) in both FSM_ONLY and HYBRID_ESCALATING modes.",
+      "evidence_ref": "research/shrincvm10/results/sparrow_shrincs_regtest.json#T4_ALL_5_SHRINCVM_APPS_DISPATCHED_FSM_AND_HYBRID_ZK"
+    },
+    {
+      "id": "SVM10-C10",
+      "evidence_class": "executed",
+      "statement": "Explicit 111 vB (444 WU) BIP-341 key-path spend mined on Core 31.1 confirms stock Taproot retains residual classical secp256k1 CRQC exposure until keypath-less outputs (e.g., BIP-360 P2MR); stock_consensus_verifies_whir_proof remains false.",
+      "evidence_ref": "research/shrincvm10/results/sparrow_shrincs_regtest.json#T4_EXPLICIT_BIP341_CRQC_KEYPATH_RESIDUAL_CONTROL_CORE31"
+    },
+    {
+      "id": "SVM10-C11",
+      "evidence_class": "open",
+      "statement": "Production custody deployment remains unapproved (custody_authorized=false, mainnet_allowed=false, testnet4_deployment_approved=false) pending attested hardware monotonic NV storage for the 32 B sparse Merkle anchor and external security audit.",
+      "evidence_ref": "research/shrincvm10/REPORT.md#6-explicit-residual-security--open-gates"
+    }
+  ]
+}

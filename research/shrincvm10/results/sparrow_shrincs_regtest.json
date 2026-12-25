@@ -1,0 +1,349 @@
+{
+  "all_passed": true,
+  "boundary_flags": {
+    "custody_authorized": false,
+    "mainnet_allowed": false,
+    "stock_consensus_verifies_whir_proof": false,
+    "testnet4_deployment_approved": false
+  },
+  "campaign": "SHRINCVM-10",
+  "checks": [
+    {
+      "check_id": "T1_ALL_OR_NONE_PREFLIGHT_ZERO_LEAVES_BURNED",
+      "detail": {
+        "rejected_codes": [
+          "PSBT_DUST_OUTPUT",
+          "PSBT_FEE_EXCEEDS_POLICY_CEILING",
+          "PSBT_OUTPUTS_EXCEED_INPUTS",
+          "PSBT_UNSUPPORTED_SIGNING_METHOD"
+        ],
+        "vault_seq_unchanged": 1
+      },
+      "pass": true
+    },
+    {
+      "check_id": "T1_FSM_SPEND_AND_RBF_PROGRESSION",
+      "detail": {
+        "leaf0_sig_bytes": 548,
+        "leaf1_rbf_sig_bytes": 564,
+        "psbt_bytes": 1266
+      },
+      "pass": true
+    },
+    {
+      "check_id": "T1_PREMATURE_CSV_TAKE_REJECTED_CORE31",
+      "detail": {
+        "allowed": false,
+        "reject_reason": "non-BIP68-final"
+      },
+      "pass": true
+    },
+    {
+      "check_id": "T1_LIVE_RBF_AND_DEPTH1_TAKE_MINED_CORE31",
+      "detail": {
+        "initial_txid": "d450a00f5fe0ed5f30f2332aa99365ee15add67d0ba595f594218d5da4cbdf76",
+        "rbf_replacement_txid": "12568a98a097f218a25dce8bc55019fb342522114c18547def3f783a7cb0f82a",
+        "take_control_block_bytes": 65,
+        "take_vsize": 137,
+        "take_weight_wu": 548
+      },
+      "pass": true
+    },
+    {
+      "check_id": "T1_ZK_BOUND_SPARROW_PSBT_WITH_WHIR_RECEIPT",
+      "detail": {
+        "psbt_bytes": 1289,
+        "sig_bytes": 548,
+        "zk_proof_bytes": 2328,
+        "zk_prove_ms": 672.452,
+        "zk_verify_ms": 41.952
+      },
+      "pass": true
+    },
+    {
+      "check_id": "T2_FSM_FAILS_GAP_AND_COMPOSITE_ZK_UNLOCKS_BOTH",
+      "detail": {
+        "hybrid_4step_proof_bytes_savings_vs_always_zk": 6709,
+        "hybrid_over_zk_whir_latency_ratio": 0.239,
+        "zk_unlocks_composite_predicate_where_fsm_fails": true,
+        "zk_unlocks_missed_state_gap_where_fsm_fails": true,
+        "zk_whir_4step_proof_bytes_overhead": 8901,
+        "zk_whir_over_fsm_latency_x": 29558.88
+      },
+      "pass": true
+    },
+    {
+      "check_id": "T3_CRASH_RESERVE_596B_ZERO_STATELESS_CLIFF",
+      "detail": {
+        "recovered_leaf_slot": 2,
+        "recovered_sig_bytes": 596,
+        "recovered_tier": "reserve"
+      },
+      "pass": true
+    },
+    {
+      "check_id": "T3_STALE_SPARROW_BACKUP_ROLLBACK_REJECTED",
+      "detail": {
+        "backup_seq": 1,
+        "live_seq": 2,
+        "rejected_code": "SPARROW_VAULT_BACKUP_ROLLBACK_REJECTED"
+      },
+      "pass": true
+    },
+    {
+      "check_id": "T3_DELVING_3666_44B_OP_RETURN_6CONF_MINED_CORE31",
+      "detail": {
+        "announcement_bytes": 44,
+        "confirmations": 6,
+        "op_return_txid": "56f28ceca1a34a1b03a2666056ba129980ad272236bee2db1a2641939dbdc6c1",
+        "vsize": 166,
+        "weight_wu": 664
+      },
+      "pass": true
+    },
+    {
+      "check_id": "T3_LIVE_DISPROVE_SHRINCS_EQUIVOCATION_SLASH_CORE31",
+      "detail": {
+        "forged_preimage_rejected": true,
+        "script_bytes": 259921,
+        "slash_txid": "756303dad8d0865f046dcb67e57de2f24c4554f5e6e96c85165acd251502f548",
+        "slash_vsize": 65414,
+        "slash_weight_wu": 261656
+      },
+      "pass": true
+    },
+    {
+      "check_id": "T4_ALL_5_SHRINCVM_APPS_DISPATCHED_FSM_AND_HYBRID_ZK",
+      "detail": {
+        "fsm_apps": [
+          {
+            "action": "wots_laddered_update",
+            "app_id": "rubin_state",
+            "effective_mode": "fsm_only",
+            "proof_bytes": 0,
+            "psbt_bytes": 1316,
+            "sparrow_sig_bytes": 564,
+            "verify_ms": 0.007,
+            "vm_sig_bytes": 564
+          },
+          {
+            "action": "board_user",
+            "app_id": "ark",
+            "effective_mode": "fsm_only",
+            "proof_bytes": 0,
+            "psbt_bytes": 1308,
+            "sparrow_sig_bytes": 564,
+            "verify_ms": 0.012,
+            "vm_sig_bytes": 564
+          },
+          {
+            "action": "sign_checkpoint_v2",
+            "app_id": "utxoref",
+            "effective_mode": "fsm_only",
+            "proof_bytes": 0,
+            "psbt_bytes": 1344,
+            "sparrow_sig_bytes": 596,
+            "verify_ms": 0.007,
+            "vm_sig_bytes": 564
+          },
+          {
+            "action": "coop_rollover",
+            "app_id": "ln_settlement",
+            "effective_mode": "fsm_only",
+            "proof_bytes": 0,
+            "psbt_bytes": 1350,
+            "sparrow_sig_bytes": 596,
+            "verify_ms": 0.008,
+            "vm_sig_bytes": 564
+          },
+          {
+            "action": "channel_update",
+            "app_id": "lightninger_beta",
+            "effective_mode": "fsm_only",
+            "proof_bytes": 0,
+            "psbt_bytes": 1353,
+            "sparrow_sig_bytes": 596,
+            "verify_ms": 0.007,
+            "vm_sig_bytes": 564
+          }
+        ],
+        "hybrid_apps": [
+          {
+            "action": "wots_laddered_update",
+            "amount_sat": 200000,
+            "app_id": "rubin_state",
+            "effective_mode": "fsm_only",
+            "escalation_reason": null,
+            "proof_bytes": 0,
+            "prove_ms": 0.0,
+            "psbt_bytes": 1322,
+            "sparrow_sig_bytes": 564,
+            "verify_ms": 0.013,
+            "vm_sig_bytes": 564,
+            "zk_bound": false
+          },
+          {
+            "action": "board_user",
+            "amount_sat": 450000,
+            "app_id": "ark",
+            "effective_mode": "zk_bound",
+            "escalation_reason": "value_threshold_450000_ge_400000",
+            "proof_bytes": 2061,
+            "prove_ms": 3411.875,
+            "psbt_bytes": 1355,
+            "sparrow_sig_bytes": 564,
+            "verify_ms": 51.436,
+            "vm_sig_bytes": 564,
+            "zk_bound": true
+          },
+          {
+            "action": "sign_checkpoint_v2",
+            "amount_sat": 200000,
+            "app_id": "utxoref",
+            "effective_mode": "fsm_only",
+            "escalation_reason": null,
+            "proof_bytes": 0,
+            "prove_ms": 0.0,
+            "psbt_bytes": 1350,
+            "sparrow_sig_bytes": 596,
+            "verify_ms": 0.024,
+            "vm_sig_bytes": 564,
+            "zk_bound": false
+          },
+          {
+            "action": "coop_rollover",
+            "amount_sat": 200000,
+            "app_id": "ln_settlement",
+            "effective_mode": "fsm_only",
+            "escalation_reason": null,
+            "proof_bytes": 0,
+            "prove_ms": 0.0,
+            "psbt_bytes": 1356,
+            "sparrow_sig_bytes": 596,
+            "verify_ms": 0.012,
+            "vm_sig_bytes": 564,
+            "zk_bound": false
+          },
+          {
+            "action": "channel_update",
+            "amount_sat": 450000,
+            "app_id": "lightninger_beta",
+            "effective_mode": "zk_bound",
+            "escalation_reason": "predicate_composite_cross_app_vm",
+            "proof_bytes": 2170,
+            "prove_ms": 404.623,
+            "psbt_bytes": 1400,
+            "sparrow_sig_bytes": 596,
+            "verify_ms": 50.46,
+            "vm_sig_bytes": 564,
+            "zk_bound": true
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "check_id": "T4_EXPLICIT_BIP341_CRQC_KEYPATH_RESIDUAL_CONTROL_CORE31",
+      "detail": {
+        "crqc_keypath_txid": "d750c7c3cd48238acd262231de5903a3180e66daf78a256eb991222d508e2991",
+        "residual_note": "Demonstrates stock BIP-341 Taproot retains 111 vB secp256k1 key-path spend capability for a CRQC even with NUMS internal key until keypath-less covenants (BIP-360 P2MR).",
+        "vsize": 111,
+        "weight_wu": 444
+      },
+      "pass": true
+    }
+  ],
+  "checks_passed": 12,
+  "checks_total": 12,
+  "core_binary_pin": {
+    "filename": "bitcoind.exe",
+    "network": "regtest",
+    "offline_isolated": true,
+    "sha256": "f79eeb94e1379986df9f7be4c78c8fc8e18dc9be64a31cbaa8acad249d3db77a",
+    "subversion": "/Satoshi:31.1.0/",
+    "version": 310100
+  },
+  "dual_mode_comparison": {
+    "boundary_flags": {
+      "custody_authorized": false,
+      "mainnet_allowed": false,
+      "stock_consensus_verifies_whir_proof": false,
+      "testnet4_deployment_approved": false
+    },
+    "modes": {
+      "fsm_only": {
+        "bitvm3_and_gates": 0,
+        "missed_state_gap_linear_replay_ms": 0.081,
+        "missed_state_gap_linear_replay_recovered": true,
+        "missed_state_gap_o1_unlocked": false,
+        "missed_state_gap_o1_verdict": "FSM_MISSED_STATE_GAP",
+        "mode": "fsm_only",
+        "rss_kib": 38128,
+        "sequential_4step_proof_bytes": 0,
+        "sequential_4step_prove_ms": 0.0,
+        "sequential_4step_verify_ms": 0.056,
+        "unenumerated_composite_predicate_unlocked": false,
+        "unenumerated_composite_rejected_code": "FSM_UNENUMERATED_PREDICATE",
+        "uses_zk": false
+      },
+      "hybrid_escalating": {
+        "escalation_reasons": [
+          "value_threshold_1000000_ge_500000",
+          "predicate_composite_cross_app_vm"
+        ],
+        "fsm_steps_in_4step_workload": 3,
+        "mode": "hybrid_escalating",
+        "rss_kib": 48284,
+        "sequential_4step_proof_bytes": 2192,
+        "sequential_4step_prove_ms": 375.087,
+        "sequential_4step_verify_ms": 20.093,
+        "unenumerated_composite_auto_escalated_to_zk": true,
+        "uses_zk": true,
+        "zk_escalated_steps_in_4step_workload": 1
+      },
+      "zk_bound_whir": {
+        "bitvm3_and_gates": 0,
+        "includes_bitvm3_garbled": false,
+        "k4_gap_checkpoint_proof_bytes": 3416,
+        "k4_gap_checkpoint_prove_ms": 629.142,
+        "k4_gap_checkpoint_verify_ms": 39.27,
+        "missed_state_gap_o1_unlocked": true,
+        "missed_state_gap_o1_verdict": "ZK_GAP_CONTINUITY_ADMITTED",
+        "mode": "zk_bound",
+        "rss_kib": 38416,
+        "sequential_4step_proof_bytes": 8901,
+        "sequential_4step_prove_ms": 1522.367,
+        "sequential_4step_verify_ms": 132.93,
+        "unenumerated_composite_predicate_unlocked": true,
+        "uses_zk": true,
+        "zk_1bit_tamper_rejected": true,
+        "zk_1bit_tamper_verdict": "REJECTED_ZK_COLD_REPLAY_FAILED"
+      },
+      "zk_bound_whir_plus_bitvm3": {
+        "bitvm3_and_gates": 45918,
+        "bitvm3_proof_bytes": 1667189,
+        "includes_bitvm3_garbled": true,
+        "k4_gap_checkpoint_proof_bytes": 1670292,
+        "k4_gap_checkpoint_prove_ms": 5134.545,
+        "k4_gap_checkpoint_verify_ms": 2730.231,
+        "missed_state_gap_o1_unlocked": true,
+        "missed_state_gap_o1_verdict": "ZK_GAP_CONTINUITY_ADMITTED",
+        "mode": "zk_bound",
+        "rss_kib": 47252,
+        "uses_zk": true
+      }
+    },
+    "tradeoff_ratios": {
+      "hybrid_4step_proof_bytes_savings_vs_always_zk": 6709,
+      "hybrid_over_zk_whir_latency_ratio": 0.239,
+      "zk_unlocks_composite_predicate_where_fsm_fails": true,
+      "zk_unlocks_missed_state_gap_where_fsm_fails": true,
+      "zk_whir_4step_proof_bytes_overhead": 8901,
+      "zk_whir_over_fsm_latency_x": 29558.88
+    },
+    "workload_id": "sparrow_shrincs_4step_plus_k4_gap_plus_composite"
+  },
+  "receipt_sha256": "97873548b31212d3abc409f531acba739af19011b7b7ae291d1dc0333c8f60d2",
+  "schema_version": "shrincvm10-sparrow-regtest-v1",
+  "wall_ms": 79985.89
+}
