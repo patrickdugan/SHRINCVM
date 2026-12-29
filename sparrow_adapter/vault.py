@@ -200,10 +200,25 @@ class SparrowShrincsVault:
     ) -> None:
         if network not in ("regtest", "signet", "testnet"):
             raise ValueError(f"UNSUPPORTED_OR_BLOCKED_NETWORK:{network} (mainnet_allowed=False)")
-        self.vault_id = str(vault_id)
+        if (
+            type(vault_id) is not str
+            or not vault_id
+            or len(vault_id) > 128
+            or "/" in vault_id
+            or "\\" in vault_id
+            or ".." in vault_id
+            or ":" in vault_id
+            or "\x00" in vault_id
+            or vault_id.startswith(".")
+            or not all(c.isalnum() or c in "._-" for c in vault_id)
+        ):
+            raise ValueError(f"UNSAFE_VAULT_ID:{vault_id!r}")
+        self.vault_id = vault_id
         self.vault_dir = Path(vault_dir)
         self.vault_dir.mkdir(parents=True, exist_ok=True)
         self.vault_file = self.vault_dir / f"{self.vault_id}.shrincs.json"
+        if self.vault_file.resolve().parent != self.vault_dir.resolve():
+            raise ValueError(f"VAULT_FILE_PATH_ESCAPE:{vault_id!r}")
         self.network = network
         self.master_seed = bytes(master_seed)
         self.profile_name = profile_name
@@ -351,7 +366,38 @@ class SparrowShrincsVault:
 
     def check_anti_rollback_against_file(self, candidate_vault_json: Mapping[str, Any]) -> None:
         """Fail closed if a restored/imported Sparrow vault JSON regresses behind durable seq."""
-        cand_seq = int(candidate_vault_json.get("state", {}).get("seq", -1))
+        if not isinstance(candidate_vault_json, Mapping):
+            raise StateRollbackError(
+                "SPARROW_VAULT_BACKUP_MALFORMED",
+                "imported vault backup must be a mapping object",
+            )
+        cand_vault_id = candidate_vault_json.get("vault_id")
+        if cand_vault_id is not None and cand_vault_id != self.vault_id:
+            raise StateRollbackError(
+                "SPARROW_VAULT_IDENTITY_MISMATCH",
+                f"imported backup vault_id={cand_vault_id!r} != durable vault_id={self.vault_id!r}",
+            )
+        cand_key = candidate_vault_json.get("key")
+        if isinstance(cand_key, Mapping):
+            cand_pk = cand_key.get("pubkey48_hex")
+            if cand_pk is not None and cand_pk != self.address.public_key.hex():
+                raise StateRollbackError(
+                    "SPARROW_VAULT_PUBKEY_MISMATCH",
+                    "imported backup pubkey48_hex does not match durable vault key",
+                )
+        state_obj = candidate_vault_json.get("state")
+        if not isinstance(state_obj, Mapping):
+            raise StateRollbackError(
+                "SPARROW_VAULT_BACKUP_MALFORMED",
+                "imported vault backup missing state object",
+            )
+        raw_seq = state_obj.get("seq")
+        if type(raw_seq) is not int or raw_seq < 0:
+            raise StateRollbackError(
+                "SPARROW_VAULT_BACKUP_MALFORMED",
+                f"imported vault backup has invalid seq={raw_seq!r}",
+            )
+        cand_seq = raw_seq
         if cand_seq < self.seq:
             raise StateRollbackError(
                 "SPARROW_VAULT_BACKUP_ROLLBACK_REJECTED",
@@ -359,11 +405,15 @@ class SparrowShrincsVault:
                 "refusing to reopen stale stateful SHRINCS counters (would risk leaf reuse!)",
                 details={"backup_seq": cand_seq, "durable_seq": self.seq},
             )
-        cand_root = candidate_vault_json.get("state", {}).get("state_root_hex", "")
-        if cand_seq == self.seq and cand_root != self.state_root:
+        cand_root = state_obj.get("state_root_hex", "")
+        cand_merkle = state_obj.get("merkle_nv_anchor_hex")
+        if cand_seq == self.seq and (
+            cand_root != self.state_root
+            or (cand_merkle is not None and cand_merkle != self.merkle_root_hex)
+        ):
             raise StateRollbackError(
                 "SPARROW_VAULT_STATE_FORK_REJECTED",
-                "imported vault state_root diverges from durable vault state_root at equal seq",
+                "imported vault state_root or merkle_nv_anchor diverges from durable vault at equal seq",
             )
 
     def register_funding_utxo(
@@ -438,8 +488,14 @@ class SparrowShrincsVault:
         if not pre.ok:
             raise SparrowPsbtError(pre.failure_code or "PREFLIGHT_REJECTED", pre.failure_reason or "preflight failed")
 
-        # Validate FSM/ZK mode feasibility BEFORE burning a stateful SHRINCS leaf!
-        if self.controller.mode == StateEnforcementMode.FSM_ONLY:
+        # Validate FSM/ZK mode feasibility BEFORE burning a stateful SHRINCS leaf (all modes)!
+        eff_mode, _ = self.controller.resolve_effective_mode(
+            step_delta=1,
+            predicate_kind=predicate_kind,
+            amount_sat=pre.total_output_sat,
+            force_zk_checkpoint=force_zk_checkpoint,
+        )
+        if eff_mode == StateEnforcementMode.FSM_ONLY:
             if predicate_kind != TransitionPredicateKind.ENUMERATED_FSM:
                 # Fail closed with zero leaves burned!
                 self.controller.advance_state(
@@ -456,6 +512,12 @@ class SparrowShrincsVault:
                     predicate_kind=predicate_kind,
                 )
             self.controller.fsm_spec.validate_edge(self.fsm_state, next_fsm_state)
+        else:
+            if self.fsm_state in self.controller.fsm_spec.terminal_states:
+                raise StateRollbackError(
+                    "TERMINAL_STATE_IMMUTABLE",
+                    f"cannot advance beyond terminal state {self.fsm_state!r}",
+                )
 
         # Step 2: Canonical PSBT signing message digest
         sign_msg = canonical_json_bytes(
@@ -492,12 +554,22 @@ class SparrowShrincsVault:
         )
         next_merkle = outcome.merkle_root_hex or prev_merkle
 
-        # Verify against pinned upstream shrincs_verify when available
-        upstream_ok = fxmss_profile_verify_stateful(
+        # Verify against both local FXMSS verifier AND pinned upstream shrincs_verify when available
+        local_ok = fxmss_profile_verify_stateful(
             sign_digest, outcome.signature, SPARROW_SHRINCS_CTX, self.address.public_key
         )
-        if not upstream_ok:
+        if not local_ok:
             raise WalletStateError("SHRINCS_SIGNATURE_SELF_VERIFY_FAILED")
+        if self.reference_module is not None:
+            upstream_ok = bool(
+                self.reference_module.shrincs_verify(
+                    sign_digest, outcome.signature, SPARROW_SHRINCS_CTX, self.address.public_key
+                )
+            )
+            if not upstream_ok:
+                raise WalletStateError("UPSTREAM_SHRINCS_VERIFY_FAILED")
+        else:
+            upstream_ok = False
 
         # Step 4: Dual-mode state advance (FSM_ONLY or ZK_BOUND)
         state_art = self.controller.advance_state(

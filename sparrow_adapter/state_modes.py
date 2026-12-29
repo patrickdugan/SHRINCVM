@@ -60,7 +60,9 @@ if str(_REPO_ROOT) not in sys.path:
 
 from sdk.proofs.bitvm_backend import (  # noqa: E402
     BITVM3_CIRCUIT_STATE_INCREMENT,
+    BITVM3_ENVELOPE_MAGIC,
     BitVmProofBackend,
+    _unpack_envelope as _unpack_bitvm_envelope,
     create_default_admission_gate,
 )
 from sdk.proofs.contract import (  # noqa: E402
@@ -78,8 +80,13 @@ from sdk.proofs.contract import (  # noqa: E402
     VerificationReceipt,
     compute_batch_statement_digest,
     make_batch_proof_request,
+    validate_sentinel_padding,
 )
-from sdk.proofs.whir_backend import WhirProofBackend  # noqa: E402
+from sdk.proofs.whir_backend import (  # noqa: E402
+    SHZW01_MAGIC,
+    WhirProofBackend,
+    _unpack_framed_envelope as _unpack_whir_envelope,
+)
 from sdk.types import (  # noqa: E402
     DEFAULT_BOUNDARY_FLAGS,
     SdkBoundaryFlags,
@@ -666,9 +673,10 @@ class DualModeStateController:
             if include_bitvm3_override is None
             else bool(include_bitvm3_override)
         )
+        bound_app_id = f"sparrow:{app_id}:{fsm_edge_digest_hex}"
         with suspend_tracemalloc_for_heavy_crypto():
             req = make_batch_proof_request(
-                app_id=f"sparrow:{app_id}",
+                app_id=bound_app_id,
                 active_slot_digests=active_slots_list,
                 batch_k=batch_k,
             )
@@ -678,7 +686,7 @@ class DualModeStateController:
             bitvm3_artifact: ProofArtifact | None = None
             if include_b3:
                 b3_req = ProofRequest(
-                    app_id=f"sparrow:{app_id}",
+                    app_id=bound_app_id,
                     statement_digest_hex=statement_digest_hex,
                     batch_k=1,
                     active_slots=1,
@@ -927,6 +935,22 @@ class DualModeStateController:
             if not full_chain or full_chain[-1].next_state_root != target.next_state_root:
                 full_chain.append(target)
             for step in full_chain:
+                if step.vault_id != target.vault_id:
+                    return WatchOnlyVerificationResult(
+                        accepted=False,
+                        verdict_code="FSM_LINEAR_REPLAY_VAULT_MISMATCH",
+                        effective_mode=StateEnforcementMode.FSM_ONLY,
+                        anchor_seq=anchor_seq,
+                        target_seq=target.next_seq,
+                        step_delta=total_span,
+                        missed_intermediate_states=missed,
+                        used_linear_replay=True,
+                        used_succinct_zk_unlock=False,
+                        verify_ms=(time.perf_counter() - t0) * 1000.0,
+                        checks_passed=checks,
+                        failure_reason=f"step vault_id {step.vault_id!r} != target vault_id {target.vault_id!r}",
+                        consensus_boundary_note="FSM_ONLY linear replay failed",
+                    )
                 if step.prev_seq != cur_seq or step.next_seq != cur_seq + 1:
                     return WatchOnlyVerificationResult(
                         accepted=False,
@@ -959,7 +983,24 @@ class DualModeStateController:
                         failure_reason="broken parent state root during linear replay",
                         consensus_boundary_note="FSM_ONLY linear replay failed",
                     )
-                self.fsm_spec.validate_edge(cur_state, step.next_fsm_state)
+                try:
+                    self.fsm_spec.validate_edge(cur_state, step.next_fsm_state)
+                except StateModeError as exc:
+                    return WatchOnlyVerificationResult(
+                        accepted=False,
+                        verdict_code=exc.code,
+                        effective_mode=StateEnforcementMode.FSM_ONLY,
+                        anchor_seq=anchor_seq,
+                        target_seq=target.next_seq,
+                        step_delta=total_span,
+                        missed_intermediate_states=missed,
+                        used_linear_replay=True,
+                        used_succinct_zk_unlock=False,
+                        verify_ms=(time.perf_counter() - t0) * 1000.0,
+                        checks_passed=checks,
+                        failure_reason=str(exc),
+                        consensus_boundary_note="FSM_ONLY linear replay failed",
+                    )
                 re_step_root = compute_state_root(
                     vault_id=step.vault_id,
                     prev_state_root=step.prev_state_root,
@@ -985,12 +1026,65 @@ class DualModeStateController:
                         failure_reason="replayed step root mismatch",
                         consensus_boundary_note="FSM_ONLY linear replay failed",
                     )
+                re_step_edge = compute_fsm_edge_digest(
+                    spec_id=self.fsm_spec.spec_id,
+                    vault_id=step.vault_id,
+                    prev_seq=step.prev_seq,
+                    next_seq=step.next_seq,
+                    prev_fsm_state=step.prev_fsm_state,
+                    next_fsm_state=step.next_fsm_state,
+                    prev_state_root=step.prev_state_root,
+                    next_state_root=step.next_state_root,
+                    prev_merkle_root_hex=step.prev_merkle_root_hex,
+                    next_merkle_root_hex=step.next_merkle_root_hex,
+                    app_id=step.app_id,
+                    payload_digest_hex=step.payload_digest_hex,
+                )
+                if re_step_edge != step.fsm_edge_digest_hex:
+                    return WatchOnlyVerificationResult(
+                        accepted=False,
+                        verdict_code="FSM_LINEAR_REPLAY_EDGE_TAMPER",
+                        effective_mode=StateEnforcementMode.FSM_ONLY,
+                        anchor_seq=anchor_seq,
+                        target_seq=target.next_seq,
+                        step_delta=total_span,
+                        missed_intermediate_states=missed,
+                        used_linear_replay=True,
+                        used_succinct_zk_unlock=False,
+                        verify_ms=(time.perf_counter() - t0) * 1000.0,
+                        checks_passed=checks,
+                        failure_reason="replayed step fsm_edge_digest_hex mismatch",
+                        consensus_boundary_note="FSM_ONLY linear replay failed",
+                    )
                 cur_seq = step.next_seq
                 cur_root = step.next_state_root
                 cur_state = step.next_fsm_state
                 checks += 1
+            if (
+                cur_seq != target.next_seq
+                or cur_root != target.next_state_root
+                or cur_state != target.next_fsm_state
+            ):
+                return WatchOnlyVerificationResult(
+                    accepted=False,
+                    verdict_code="FSM_LINEAR_REPLAY_FINAL_MISMATCH",
+                    effective_mode=StateEnforcementMode.FSM_ONLY,
+                    anchor_seq=anchor_seq,
+                    target_seq=target.next_seq,
+                    step_delta=total_span,
+                    missed_intermediate_states=missed,
+                    used_linear_replay=True,
+                    used_succinct_zk_unlock=False,
+                    verify_ms=(time.perf_counter() - t0) * 1000.0,
+                    checks_passed=checks,
+                    failure_reason=(
+                        f"replayed chain terminated at (seq={cur_seq}, state={cur_state!r}) "
+                        f"instead of target (seq={target.next_seq}, state={target.next_fsm_state!r})"
+                    ),
+                    consensus_boundary_note="FSM_ONLY linear replay failed",
+                )
             return WatchOnlyVerificationResult(
-                accepted=(cur_seq == target.next_seq and cur_root == target.next_state_root),
+                accepted=True,
                 verdict_code="FSM_LINEAR_REPLAY_RECOVERED",
                 effective_mode=StateEnforcementMode.FSM_ONLY,
                 anchor_seq=anchor_seq,
@@ -1023,7 +1117,29 @@ class DualModeStateController:
                 consensus_boundary_note="stock_consensus_verifies_whir_proof=False",
             )
 
-        if target.prev_seq != anchor_seq or target.prev_state_root != anchor_state_root:
+        if (target.bitvm3_artifact is None) != (target.bitvm3_receipt is None):
+            return WatchOnlyVerificationResult(
+                accepted=False,
+                verdict_code="REJECTED_INCOMPLETE_BITVM3_ARTIFACT",
+                effective_mode=StateEnforcementMode.ZK_BOUND,
+                anchor_seq=anchor_seq,
+                target_seq=target.next_seq,
+                step_delta=total_span,
+                missed_intermediate_states=missed,
+                used_linear_replay=False,
+                used_succinct_zk_unlock=False,
+                verify_ms=(time.perf_counter() - t0) * 1000.0,
+                checks_passed=2,
+                failure_reason="bitvm3_artifact and bitvm3_receipt must either both be present or both omitted",
+                consensus_boundary_note="stock_consensus_verifies_whir_proof=False",
+            )
+
+        if (
+            target.prev_seq != anchor_seq
+            or target.prev_state_root != anchor_state_root
+            or target.prev_fsm_state != anchor_fsm_state
+            or target.step_delta != target.next_seq - target.prev_seq
+        ):
             return WatchOnlyVerificationResult(
                 accepted=False,
                 verdict_code="REJECTED_ZK_ANCHOR_MISMATCH",
@@ -1037,9 +1153,101 @@ class DualModeStateController:
                 verify_ms=(time.perf_counter() - t0) * 1000.0,
                 checks_passed=2,
                 failure_reason=(
-                    f"ZK proof binds prev=({target.prev_seq}, {target.prev_state_root[:12]}...) "
-                    f"which does not match watch-only anchor ({anchor_seq}, {anchor_state_root[:12]}...)"
+                    f"ZK proof binds prev=({target.prev_seq}, {target.prev_fsm_state!r}, {target.prev_state_root[:12]}...) "
+                    f"which does not match watch-only anchor ({anchor_seq}, {anchor_fsm_state!r}, {anchor_state_root[:12]}...)"
                 ),
+                consensus_boundary_note=target.zk_receipt.consensus_boundary_note,
+            )
+
+        # Verify target's batch slots, canonical sentinel padding, statement digest, and proof-to-target binding
+        expected_flags = (False,) * target.active_slots + (True,) * max(0, target.batch_k - target.active_slots)
+        pad_ok, pad_err = validate_sentinel_padding(
+            target.batch_k, target.active_slots, target.slot_digests, expected_flags
+        )
+        if not pad_ok:
+            return WatchOnlyVerificationResult(
+                accepted=False,
+                verdict_code="REJECTED_ZK_STATEMENT_BINDING_MISMATCH",
+                effective_mode=StateEnforcementMode.ZK_BOUND,
+                anchor_seq=anchor_seq,
+                target_seq=target.next_seq,
+                step_delta=total_span,
+                missed_intermediate_states=missed,
+                used_linear_replay=False,
+                used_succinct_zk_unlock=False,
+                verify_ms=(time.perf_counter() - t0) * 1000.0,
+                checks_passed=2,
+                failure_reason=pad_err or "invalid target sentinel padding",
+                consensus_boundary_note=target.zk_receipt.consensus_boundary_note,
+            )
+
+        recomputed_stmt = compute_batch_statement_digest(
+            target.slot_digests,
+            active_slots=target.active_slots,
+            batch_k=target.batch_k,
+        )
+        expected_bound_app_id = f"sparrow:{target.app_id}:{target.fsm_edge_digest_hex}"
+        if (
+            recomputed_stmt != target.statement_digest_hex
+            or target.zk_artifact.statement_digest_hex != target.statement_digest_hex
+            or target.zk_receipt.statement_digest_hex != target.statement_digest_hex
+            or target.zk_artifact.batch_k != target.batch_k
+            or target.zk_artifact.active_slots != target.active_slots
+        ):
+            return WatchOnlyVerificationResult(
+                accepted=False,
+                verdict_code="REJECTED_ZK_STATEMENT_BINDING_MISMATCH",
+                effective_mode=StateEnforcementMode.ZK_BOUND,
+                anchor_seq=anchor_seq,
+                target_seq=target.next_seq,
+                step_delta=total_span,
+                missed_intermediate_states=missed,
+                used_linear_replay=False,
+                used_succinct_zk_unlock=False,
+                verify_ms=(time.perf_counter() - t0) * 1000.0,
+                checks_passed=2,
+                failure_reason="ZK artifact/receipt statement_digest_hex or batch rung does not match target transition",
+                consensus_boundary_note=target.zk_receipt.consensus_boundary_note,
+            )
+
+        # Verify SHZW01 envelope header binds exact target edge digest (via app_id) and slot digests
+        try:
+            whir_hdr, _ = _unpack_whir_envelope(target.zk_artifact.proof_bytes, SHZW01_MAGIC)
+        except Exception as exc:
+            return WatchOnlyVerificationResult(
+                accepted=False,
+                verdict_code="REJECTED_ZK_COLD_REPLAY_FAILED",
+                effective_mode=StateEnforcementMode.ZK_BOUND,
+                anchor_seq=anchor_seq,
+                target_seq=target.next_seq,
+                step_delta=total_span,
+                missed_intermediate_states=missed,
+                used_linear_replay=False,
+                used_succinct_zk_unlock=False,
+                verify_ms=(time.perf_counter() - t0) * 1000.0,
+                checks_passed=2,
+                failure_reason=f"SHZW01_ENVELOPE_PARSE_ERROR:{exc}",
+                consensus_boundary_note=target.zk_receipt.consensus_boundary_note,
+            )
+        if (
+            whir_hdr.get("app_id") != expected_bound_app_id
+            or whir_hdr.get("bind_batch_statement_digest") is not True
+            or tuple(whir_hdr.get("slot_digests", ())) != tuple(target.slot_digests)
+            or whir_hdr.get("statement_digest_hex") != target.statement_digest_hex
+        ):
+            return WatchOnlyVerificationResult(
+                accepted=False,
+                verdict_code="REJECTED_ZK_STATEMENT_BINDING_MISMATCH",
+                effective_mode=StateEnforcementMode.ZK_BOUND,
+                anchor_seq=anchor_seq,
+                target_seq=target.next_seq,
+                step_delta=total_span,
+                missed_intermediate_states=missed,
+                used_linear_replay=False,
+                used_succinct_zk_unlock=False,
+                verify_ms=(time.perf_counter() - t0) * 1000.0,
+                checks_passed=2,
+                failure_reason="SHZW01 proof envelope does not cryptographically bind target fsm_edge_digest_hex and slots",
                 consensus_boundary_note=target.zk_receipt.consensus_boundary_note,
             )
 
@@ -1070,6 +1278,62 @@ class DualModeStateController:
             checks += replayed_receipt.checks_passed
 
             if target.bitvm3_artifact is not None and target.bitvm3_receipt is not None:
+                if (
+                    target.bitvm3_artifact.statement_digest_hex != target.statement_digest_hex
+                    or target.bitvm3_receipt.statement_digest_hex != target.statement_digest_hex
+                ):
+                    return WatchOnlyVerificationResult(
+                        accepted=False,
+                        verdict_code="REJECTED_BITVM3_STATEMENT_BINDING_MISMATCH",
+                        effective_mode=StateEnforcementMode.ZK_BOUND,
+                        anchor_seq=anchor_seq,
+                        target_seq=target.next_seq,
+                        step_delta=total_span,
+                        missed_intermediate_states=missed,
+                        used_linear_replay=False,
+                        used_succinct_zk_unlock=False,
+                        verify_ms=(time.perf_counter() - t0) * 1000.0,
+                        checks_passed=checks,
+                        failure_reason="BitVM3 artifact/receipt statement_digest_hex does not match target transition",
+                        consensus_boundary_note=target.bitvm3_receipt.consensus_boundary_note,
+                    )
+                try:
+                    b3_hdr, _ = _unpack_bitvm_envelope(target.bitvm3_artifact.proof_bytes, BITVM3_ENVELOPE_MAGIC)
+                except Exception as exc:
+                    return WatchOnlyVerificationResult(
+                        accepted=False,
+                        verdict_code="REJECTED_BITVM3_COLD_REPLAY_FAILED",
+                        effective_mode=StateEnforcementMode.ZK_BOUND,
+                        anchor_seq=anchor_seq,
+                        target_seq=target.next_seq,
+                        step_delta=total_span,
+                        missed_intermediate_states=missed,
+                        used_linear_replay=False,
+                        used_succinct_zk_unlock=False,
+                        verify_ms=(time.perf_counter() - t0) * 1000.0,
+                        checks_passed=checks,
+                        failure_reason=f"BITVM3_ENVELOPE_PARSE_ERROR:{exc}",
+                        consensus_boundary_note=target.bitvm3_receipt.consensus_boundary_note,
+                    )
+                if (
+                    b3_hdr.get("app_id") != expected_bound_app_id
+                    or b3_hdr.get("statement_digest_hex") != target.statement_digest_hex
+                ):
+                    return WatchOnlyVerificationResult(
+                        accepted=False,
+                        verdict_code="REJECTED_BITVM3_STATEMENT_BINDING_MISMATCH",
+                        effective_mode=StateEnforcementMode.ZK_BOUND,
+                        anchor_seq=anchor_seq,
+                        target_seq=target.next_seq,
+                        step_delta=total_span,
+                        missed_intermediate_states=missed,
+                        used_linear_replay=False,
+                        used_succinct_zk_unlock=False,
+                        verify_ms=(time.perf_counter() - t0) * 1000.0,
+                        checks_passed=checks,
+                        failure_reason="BitVM3 envelope header does not bind target fsm_edge_digest_hex",
+                        consensus_boundary_note=target.bitvm3_receipt.consensus_boundary_note,
+                    )
                 ok_b3, replayed_b3 = BitVmProofBackend.cold_replay_verify(
                     target.bitvm3_artifact,
                     target.bitvm3_receipt,

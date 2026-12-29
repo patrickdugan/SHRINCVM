@@ -87,6 +87,7 @@ from sdk.proofs.contract import (  # noqa: E402
     ProofRequest,
     ProofVerdict,
     VerificationReceipt,
+    compute_batch_statement_digest,
     compute_proof_sha256,
     make_batch_proof_request,
 )
@@ -518,8 +519,13 @@ class LightningerBetaApp:
             prev_active = slot
 
         # --- Predicate 2: Dual-Party <600 B SHRINCS Stateful Participant Authorization ---
+        seen_participant_sigs: set[str] = set()
+        slot_party_pubkeys: list[tuple[str, str]] = []
         for idx, slot in enumerate(active_slots):
-            for role_name, rec in (("long", slot.long_receipt), ("short", slot.short_receipt)):
+            for role_name, expected_domain_role, rec in (
+                ("long", "channel_long", slot.long_receipt),
+                ("short", "channel_short", slot.short_receipt),
+            ):
                 if rec is None:
                     return {
                         "ok": False,
@@ -527,12 +533,29 @@ class LightningerBetaApp:
                         "failed_predicate": "predicate_2_participant_authorization",
                         "reason": f"slot {idx} ({slot.slot_label!r}) missing SHRINCS receipt for role {role_name}",
                     }
+                if rec.domain.role != expected_domain_role:
+                    return {
+                        "ok": False,
+                        "applied_settlements": 0,
+                        "failed_predicate": "predicate_2_participant_authorization",
+                        "reason": (
+                            f"slot {idx} ({slot.slot_label!r}) role domain mismatch for {role_name}: "
+                            f"got {rec.domain.role!r}, expected {expected_domain_role!r}"
+                        ),
+                    }
                 if rec.signature_bytes >= 600:
                     return {
                         "ok": False,
                         "applied_settlements": 0,
                         "failed_predicate": "predicate_2_participant_authorization",
                         "reason": f"slot {idx} SHRINCS signature >= 600 B ({rec.signature_bytes} B)",
+                    }
+                if rec.signature_sha256 in seen_participant_sigs:
+                    return {
+                        "ok": False,
+                        "applied_settlements": 0,
+                        "failed_predicate": "predicate_2_participant_authorization",
+                        "reason": f"slot {idx} replayed participant SHRINCS signature for role {role_name}",
                     }
                 if not vm.authority.verify(rec, require_upstream=True):
                     return {
@@ -544,12 +567,74 @@ class LightningerBetaApp:
                             f"SHRINCS PQ signature verification failed for role {role_name}"
                         ),
                     }
+                seen_participant_sigs.add(rec.signature_sha256)
+            assert slot.long_receipt is not None and slot.short_receipt is not None
+            if slot.long_receipt.public_key_hex == slot.short_receipt.public_key_hex:
+                return {
+                    "ok": False,
+                    "applied_settlements": 0,
+                    "failed_predicate": "predicate_2_participant_authorization",
+                    "reason": f"slot {idx} long and short receipts share the same public key",
+                }
+            slot_party_pubkeys.append(
+                (slot.long_receipt.public_key_hex, slot.short_receipt.public_key_hex)
+            )
 
         # --- Predicate 3: 3-of-5 PQ SHRINCS Oracle Quorum + Anti-Equivocation ---
+        seen_oracle_sigs: set[str] = set()
         for idx, slot in enumerate(active_slots):
-            seen_by_member: dict[int, tuple[int, BetaOracleVoteRecord]] = {}
-            valid_members: set[int] = set()
+            party_pks = set(slot_party_pubkeys[idx])
+            seen_by_member: dict[int, tuple[int, str, str, BetaOracleVoteRecord]] = {}
+            seen_oracle_pks: dict[str, int] = {}
+            price_votes: dict[int, set[int]] = {}
             for v in slot.oracle_votes:
+                if type(v.member_index) is not int or not (0 <= v.member_index < 5):
+                    return {
+                        "ok": False,
+                        "applied_settlements": 0,
+                        "failed_predicate": "predicate_3_oracle_evidence",
+                        "reason": f"slot {idx} invalid oracle member_index {v.member_index!r}",
+                    }
+                if type(v.price_usd) is not int or v.price_usd <= 0:
+                    return {
+                        "ok": False,
+                        "applied_settlements": 0,
+                        "failed_predicate": "predicate_3_oracle_evidence",
+                        "reason": f"slot {idx} invalid oracle price_usd {v.price_usd!r}",
+                    }
+                if v.event_id != slot.slot_label:
+                    return {
+                        "ok": False,
+                        "applied_settlements": 0,
+                        "failed_predicate": "predicate_3_oracle_evidence",
+                        "reason": (
+                            f"slot {idx} oracle vote event_id {v.event_id!r} != slot_label {slot.slot_label!r}"
+                        ),
+                    }
+                if v.receipt.domain.role != "oracle_member":
+                    return {
+                        "ok": False,
+                        "applied_settlements": 0,
+                        "failed_predicate": "predicate_3_oracle_evidence",
+                        "reason": (
+                            f"slot {idx} oracle member {v.member_index} has wrong domain role "
+                            f"{v.receipt.domain.role!r}"
+                        ),
+                    }
+                if v.receipt.public_key_hex in party_pks:
+                    return {
+                        "ok": False,
+                        "applied_settlements": 0,
+                        "failed_predicate": "predicate_3_oracle_evidence",
+                        "reason": f"slot {idx} oracle vote reuses channel participant key",
+                    }
+                if v.receipt.signature_sha256 in seen_oracle_sigs:
+                    return {
+                        "ok": False,
+                        "applied_settlements": 0,
+                        "failed_predicate": "predicate_3_oracle_evidence",
+                        "reason": f"slot {idx} replayed oracle SHRINCS signature for member {v.member_index}",
+                    }
                 if v.receipt.signature_bytes >= 600 or not vm.authority.verify(v.receipt, require_upstream=True):
                     return {
                         "ok": False,
@@ -558,8 +643,15 @@ class LightningerBetaApp:
                         "reason": f"slot {idx} oracle member {v.member_index} SHRINCS signature invalid",
                     }
                 if v.member_index in seen_by_member:
-                    prev_price, _ = seen_by_member[v.member_index]
-                    if prev_price != v.price_usd:
+                    prev_price, prev_event, prev_pk, _ = seen_by_member[v.member_index]
+                    if prev_pk != v.receipt.public_key_hex:
+                        return {
+                            "ok": False,
+                            "applied_settlements": 0,
+                            "failed_predicate": "predicate_3_oracle_evidence",
+                            "reason": f"slot {idx} oracle member {v.member_index} conflicting public keys",
+                        }
+                    if prev_price != v.price_usd or prev_event != v.event_id:
                         return {
                             "ok": False,
                             "applied_settlements": 0,
@@ -571,21 +663,44 @@ class LightningerBetaApp:
                             ),
                         }
                 else:
-                    seen_by_member[v.member_index] = (v.price_usd, v)
-                    valid_members.add(v.member_index)
-            if len(valid_members) < 3:
+                    if v.receipt.public_key_hex in seen_oracle_pks:
+                        return {
+                            "ok": False,
+                            "applied_settlements": 0,
+                            "failed_predicate": "predicate_3_oracle_evidence",
+                            "reason": (
+                                f"slot {idx} duplicate oracle public key across members "
+                                f"{seen_oracle_pks[v.receipt.public_key_hex]} and {v.member_index}"
+                            ),
+                        }
+                    seen_by_member[v.member_index] = (
+                        v.price_usd,
+                        v.event_id,
+                        v.receipt.public_key_hex,
+                        v,
+                    )
+                    seen_oracle_pks[v.receipt.public_key_hex] = v.member_index
+                    price_votes.setdefault(v.price_usd, set()).add(v.member_index)
+                seen_oracle_sigs.add(v.receipt.signature_sha256)
+            max_price_quorum = max((len(members) for members in price_votes.values()), default=0)
+            if max_price_quorum < 3:
                 return {
                     "ok": False,
                     "applied_settlements": 0,
                     "failed_predicate": "predicate_3_oracle_evidence",
-                    "reason": f"slot {idx} insufficient oracle quorum ({len(valid_members)} < 3)",
+                    "reason": f"slot {idx} insufficient agreeing oracle quorum ({max_price_quorum} < 3)",
                 }
 
         # --- Predicate 4: WHIR Proof & DA Admission via `ProofAdmissionGate` ---
         slot_digests = tuple(s.slot_digest_hex for s in slots)
+        expected_stmt_hex = compute_batch_statement_digest(
+            slot_digests,
+            active_slots=len(active_slots),
+            batch_k=batch_k,
+        )
         req_check = ProofRequest(
             app_id=AppId.LIGHTNINGER_BETA.value,
-            statement_digest_hex=artifact.statement_digest_hex if artifact is not None else ("00" * 32),
+            statement_digest_hex=expected_stmt_hex,
             batch_k=batch_k,
             active_slots=len(active_slots),
             slot_digests=slot_digests,

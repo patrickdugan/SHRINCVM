@@ -1619,6 +1619,12 @@ class ShrincsAppVm:
                     invariant_id=INV_8_TYPED_SCHEMA_CONFORMANCE,
                 )
 
+            resolved_proof_digest = self._resolve_proof_digest(
+                tr,
+                state_canonical_bytes,
+                envelope.proof_receipt_digest,
+            )
+
             # INV-9: replay nonce, budget, causal lane binding
             if tr.replay_nonce in self._committed_nonces or tr.replay_nonce in self._pending_nonces:
                 raise ReplayRejectedError(
@@ -1713,7 +1719,7 @@ class ShrincsAppVm:
                 next_state_root=envelope.next_state_root,
                 domain_tag=envelope.domain_tag,
                 sign_receipt=envelope.sign_receipt,
-                proof_receipt_digest=envelope.proof_receipt_digest,
+                proof_receipt_digest=resolved_proof_digest,
                 da_blob_sha256=da_sha,
                 state_payload_sha256=state_sha256,
             )

@@ -333,7 +333,8 @@ class ShrincsWalletStateManager:
             wal.mark_exhausted_durable("foreign_subaccount_or_quorum_stateless")
             lease = wal.reserve_for_sign(message, ctx, scope, allow_stateless_fallback=True)
             sig = fxmss_profile_sign_stateless(kp, message, ctx, self.reference_module)
-            assert self.reference_module.shrincs_verify(message, sig, ctx, kp.public_key)
+            if not self.reference_module.shrincs_verify(message, sig, ctx, kp.public_key):
+                raise WalletStateError("UPSTREAM_SHRINCS_VERIFY_FAILED")
             ann: bytes | None = None
             if self.subaccount.is_restored_device:
                 outpoint = anchor_outpoint_for_announcement or (scope.funding_txid, scope.funding_vout)
@@ -399,11 +400,13 @@ class ShrincsWalletStateManager:
 
         if lease.slot >= 0:
             sig = fxmss_profile_sign_stateful(kp, lease.slot, message, ctx)
-            assert fxmss_profile_verify_stateful(message, sig, ctx, kp.public_key)
+            if not fxmss_profile_verify_stateful(message, sig, ctx, kp.public_key):
+                raise WalletStateError("STATEFUL_SHRINCS_SELF_VERIFY_FAILED")
             component = "stateful"
         else:
             sig = fxmss_profile_sign_stateless(kp, message, ctx, self.reference_module)
-            assert self.reference_module.shrincs_verify(message, sig, ctx, kp.public_key)
+            if not self.reference_module.shrincs_verify(message, sig, ctx, kp.public_key):
+                raise WalletStateError("UPSTREAM_SHRINCS_VERIFY_FAILED")
             component = "stateless"
 
         if stop_at == "after_sign":
@@ -461,6 +464,8 @@ class PsbtAllOrNoneCoordinator:
         errors: list[str] = []
         shrincs_slots_needed: dict[str, int] = {}
         seen_method_slots: set[tuple[int, str]] = set()
+        seen_scopes: dict[str, str] = {}
+        inspected_wals: dict[str, DurableStateWAL | None] = {}
 
         for req in requests:
             if (req.input_index, req.method) in seen_method_slots:
@@ -476,8 +481,40 @@ class PsbtAllOrNoneCoordinator:
                     addr = wallet._addresses[req.key_id]
                     if req.scope is None:
                         errors.append(f"MISSING_SCOPE:in={req.input_index}")
-                    elif req.scope.component_policy == "stateful_only":
-                        wal = wallet._wals.get(req.key_id)
+                        continue
+                    prev_scope_digest = seen_scopes.get(req.key_id)
+                    if prev_scope_digest is not None and prev_scope_digest != req.scope.scope_digest:
+                        errors.append(f"CROSS_CONTRACT_SCOPE_CONFLICT:{req.key_id}")
+                    else:
+                        seen_scopes[req.key_id] = req.scope.scope_digest
+
+                    wal = wallet._wals.get(req.key_id)
+                    if wal is not None and wal.scope.scope_digest != req.scope.scope_digest:
+                        errors.append(f"CROSS_CONTRACT_SCOPE_CONFLICT:{req.key_id}")
+                    if wal is None:
+                        if req.key_id not in inspected_wals:
+                            wal_file = (wallet.state_dir / "wal") / f"{req.key_id[:24]}.wal.jsonl"
+                            if wal_file.exists():
+                                try:
+                                    inspected_wals[req.key_id] = DurableStateWAL(
+                                        wallet.state_dir / "wal",
+                                        req.key_id,
+                                        addr.profile,
+                                        req.scope,
+                                        trusted_checkpoint=wallet._checkpoints.get(req.key_id),
+                                    )
+                                except StorageError as exc:
+                                    errors.append(f"WAL_PREFLIGHT_ERROR:{req.key_id}:{exc}")
+                                    inspected_wals[req.key_id] = None
+                            else:
+                                inspected_wals[req.key_id] = None
+                        wal = inspected_wals[req.key_id]
+
+                    if req.scope.component_policy == "stateful_only":
+                        if addr.signing_mode != "stateful":
+                            errors.append(f"FOREIGN_OR_NON_STATEFUL_KEY:{req.key_id}")
+                        if wal is not None and wal._exhausted:
+                            errors.append(f"STATEFUL_KEY_EXHAUSTED:{req.key_id}")
                         used = len(wal._slots) if wal is not None else 0
                         if used + shrincs_slots_needed[req.key_id] > addr.profile.total_leaves:
                             errors.append(f"INSUFFICIENT_STATEFUL_LEAVES:{req.key_id}")

@@ -161,10 +161,26 @@ class DurableStateWAL:
         *,
         trusted_checkpoint: WalCheckpoint | None = None,
     ) -> None:
+        if (
+            type(key_id) is not str
+            or not key_id
+            or len(key_id) > 128
+            or "/" in key_id
+            or "\\" in key_id
+            or ".." in key_id
+            or ":" in key_id
+            or "\x00" in key_id
+            or not all(c.isalnum() or c in "._-" for c in key_id)
+            or key_id.startswith(".")
+        ):
+            raise StorageError(f"UNSAFE_WAL_KEY_ID:{key_id!r}")
         self.wal_dir = Path(wal_dir)
         self.wal_dir.mkdir(parents=True, exist_ok=True)
+        resolved_dir = self.wal_dir.resolve()
         self.wal_path = self.wal_dir / f"{key_id[:24]}.wal.jsonl"
         self.lock_path = self.wal_dir / f"{key_id[:24]}.lock"
+        if self.wal_path.resolve().parent != resolved_dir or self.lock_path.resolve().parent != resolved_dir:
+            raise StorageError(f"WAL_PATH_ESCAPE:{key_id!r}")
         self.key_id = key_id
         self.profile = profile
         self.scope = scope
@@ -279,8 +295,9 @@ class DurableStateWAL:
             }
             if binding not in self._by_binding:
                 self._by_binding[binding] = slot
-            if slot == self.profile.total_leaves - 1:
-                self._exhausted = True
+            if len(self._slots) >= self.profile.total_leaves or slot == self.profile.total_leaves - 1:
+                if len(self._slots) >= self.profile.total_leaves:
+                    self._exhausted = True
         elif action == "release":
             st = self._slots.get(slot)
             if st is None or st["status"] != "reserved" or st["binding"] != binding:
@@ -288,6 +305,9 @@ class DurableStateWAL:
             st["status"] = "released"
             st["sig_hex"] = rec["sig_hex"]
             st["sig_sha256"] = rec["sig_sha256"]
+            # Always point binding cache at the released slot so subsequent retries after a
+            # crash-stranded slot hit the idempotent cache instead of burning a fresh leaf.
+            self._by_binding[binding] = slot
         elif action == "exhaust":
             self._exhausted = True
         elif action == "stateless_reserve":
@@ -548,8 +568,12 @@ class RedundantStateQuorum:
         authentic: list[tuple[str, AuthenticatedCounterEnvelope]] = []
         tampered: list[str] = []
         missing: list[str] = []
+        unavailable: list[str] = []
 
         for site in self.sites:
+            if not site.available:
+                unavailable.append(site.site_id)
+                continue
             env = site.read(key_id)
             if env is None:
                 missing.append(site.site_id)
@@ -559,17 +583,19 @@ class RedundantStateQuorum:
                 tampered.append(site.site_id)
 
         if not authentic:
+            all_genuinely_empty = (not tampered) and (not unavailable) and (len(missing) == len(self.sites))
             return {
-                "counter": 0 if not tampered and len(missing) == len(self.sites) else COUNTER_EXHAUSTED,
+                "counter": 0 if all_genuinely_empty else COUNTER_EXHAUSTED,
                 "epoch": 0,
-                "force_stateless": bool(tampered),
-                "disagreement": bool(tampered),
+                "force_stateless": not all_genuinely_empty,
+                "disagreement": not all_genuinely_empty,
                 "tampered_sites": tampered,
+                "unavailable_sites": unavailable,
                 "authentic_sites": [],
             }
 
         counters = [e.counter for _, e in authentic]
-        disagreement = len(set(counters)) > 1 or bool(tampered)
+        disagreement = len(set(counters)) > 1 or bool(tampered) or bool(unavailable)
         exhausted = any(c == COUNTER_EXHAUSTED for c in counters)
         best_counter = COUNTER_EXHAUSTED if exhausted else max(counters)
         best_epoch = max(e.epoch for _, e in authentic)
@@ -581,6 +607,7 @@ class RedundantStateQuorum:
             "force_stateless": force_stateless,
             "disagreement": disagreement,
             "tampered_sites": tampered,
+            "unavailable_sites": unavailable,
             "authentic_sites": [sid for sid, _ in authentic],
         }
 

@@ -851,7 +851,11 @@ class WhirProofBackend:
             hdr_slots = header.get("slot_digests")
             hdr_flags = header.get("sentinel_pad_flags")
 
-            if hdr_k != artifact.batch_k or hdr_k not in profile.allowed_batch_rungs:
+            if (
+                type(hdr_k) is not int
+                or hdr_k != artifact.batch_k
+                or hdr_k not in profile.allowed_batch_rungs
+            ):
                 return BackendVerifyOutcome(
                     ok=False,
                     checks_passed=0,
@@ -860,7 +864,7 @@ class WhirProofBackend:
                     verdict_override=ProofVerdict.REJECTED_RUNG_NOT_ALLOWED,
                 )
 
-            expected_vk = compute_whir_vk_sha256(profile.profile_id, int(hdr_k))
+            expected_vk = compute_whir_vk_sha256(profile.profile_id, hdr_k)
             if header.get("vk_sha256") != expected_vk or artifact.vk_sha256 != expected_vk:
                 return BackendVerifyOutcome(
                     ok=False,
@@ -873,7 +877,7 @@ class WhirProofBackend:
             if (
                 not isinstance(hdr_slots, list)
                 or not isinstance(hdr_flags, list)
-                or not isinstance(hdr_active, int)
+                or type(hdr_active) is not int
                 or hdr_active != artifact.active_slots
             ):
                 return BackendVerifyOutcome(
@@ -884,7 +888,7 @@ class WhirProofBackend:
                     verdict_override=ProofVerdict.REJECTED_BAD_SENTINEL_PAD,
                 )
 
-            pad_ok, pad_err = validate_sentinel_padding(int(hdr_k), int(hdr_active), hdr_slots, hdr_flags)
+            pad_ok, pad_err = validate_sentinel_padding(hdr_k, hdr_active, hdr_slots, hdr_flags)
             if not pad_ok:
                 return BackendVerifyOutcome(
                     ok=False,
@@ -906,11 +910,36 @@ class WhirProofBackend:
                     failure_reason="SHZW01_STATEMENT_HEADER_MISMATCH",
                 )
 
-            if header.get("bind_batch_statement_digest"):
+            if request is not None:
+                if request.slot_digests and tuple(hdr_slots) != tuple(request.slot_digests):
+                    return BackendVerifyOutcome(
+                        ok=False,
+                        checks_passed=0,
+                        checks_total=1,
+                        failure_reason="SHZW01_REQUEST_SLOTS_MISMATCH",
+                    )
+                if request.sentinel_pad_flags and tuple(hdr_flags) != tuple(request.sentinel_pad_flags):
+                    return BackendVerifyOutcome(
+                        ok=False,
+                        checks_passed=0,
+                        checks_total=1,
+                        failure_reason="SHZW01_REQUEST_PAD_FLAGS_MISMATCH",
+                        verdict_override=ProofVerdict.REJECTED_BAD_SENTINEL_PAD,
+                    )
+
+            bind_flag = header.get("bind_batch_statement_digest")
+            if type(bind_flag) is not bool:
+                return BackendVerifyOutcome(
+                    ok=False,
+                    checks_passed=0,
+                    checks_total=1,
+                    failure_reason="SHZW01_MALFORMED_BIND_BATCH_FLAG",
+                )
+            if bind_flag:
                 recomputed_stmt = compute_batch_statement_digest(
                     hdr_slots,
-                    active_slots=int(hdr_active),
-                    batch_k=int(hdr_k),
+                    active_slots=hdr_active,
+                    batch_k=hdr_k,
                 )
                 if recomputed_stmt != artifact.statement_digest_hex:
                     return BackendVerifyOutcome(
@@ -918,6 +947,36 @@ class WhirProofBackend:
                         checks_passed=0,
                         checks_total=1,
                         failure_reason="SHZW01_BATCH_STATEMENT_ROOT_MISMATCH",
+                    )
+            else:
+                # When bind_batch_statement_digest is False, slot_digests MUST match
+                # the exact deterministic derivation from artifact.statement_digest_hex
+                # (preventing header flag downgrade to smuggle arbitrary slot digests).
+                if request is not None and request.slot_digests:
+                    return BackendVerifyOutcome(
+                        ok=False,
+                        checks_passed=0,
+                        checks_total=1,
+                        failure_reason="SHZW01_UNBOUND_EXPLICIT_SLOTS_FORBIDDEN",
+                    )
+                if hdr_k == 1:
+                    expected_derived_slots: tuple[str, ...] = (artifact.statement_digest_hex,)
+                else:
+                    derived_active = tuple(
+                        hashlib.sha256(
+                            b"SHRINCVM09/DERIVED-SLOT/v1\x00"
+                            + bytes.fromhex(artifact.statement_digest_hex)
+                            + struct.pack(">I", i)
+                        ).hexdigest()
+                        for i in range(hdr_active)
+                    )
+                    expected_derived_slots = derived_active + (CANONICAL_SENTINEL_SLOT_DIGEST,) * (hdr_k - hdr_active)
+                if tuple(hdr_slots) != expected_derived_slots:
+                    return BackendVerifyOutcome(
+                        ok=False,
+                        checks_passed=0,
+                        checks_total=1,
+                        failure_reason="SHZW01_DERIVED_SLOTS_MISMATCH",
                     )
 
             spec = build_whir_profile_opening_spec(profile.profile_id, int(hdr_k))
