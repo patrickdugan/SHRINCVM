@@ -18,8 +18,37 @@ class JournalError(ValueError):
     """A journal transition or recovered history violates the model."""
 
 
+MAX_SNAPSHOT_BYTES = 4 * 1024 * 1024
+
+
 def _encoded(value: Any) -> bytes:
     return json.dumps(value, sort_keys=True, separators=(",", ":")).encode()
+
+
+def _strict_json_loads(raw: bytes) -> Any:
+    if type(raw) is not bytes or len(raw) > MAX_SNAPSHOT_BYTES:
+        raise ValueError("invalid snapshot buffer")
+
+    def _no_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+        out: dict[str, Any] = {}
+        for k, v in pairs:
+            if k in out:
+                raise ValueError(f"duplicate JSON key: {k}")
+            out[k] = v
+        return out
+
+    def _reject_float(token: str) -> Any:
+        raise ValueError(f"JSON float forbidden: {token}")
+
+    def _reject_const(token: str) -> Any:
+        raise ValueError(f"JSON constant forbidden: {token}")
+
+    return json.loads(
+        raw.decode("utf-8"),
+        object_pairs_hook=_no_duplicate_keys,
+        parse_float=_reject_float,
+        parse_constant=_reject_const,
+    )
 
 
 def _digest(domain: str, value: Any) -> str:
@@ -148,11 +177,13 @@ class LeafJournal:
             or not _hex_digest(checkpoint.digest)
         ):
             raise JournalError("BAD_CHECKPOINT")
+        if type(snapshot) is not bytes or len(snapshot) > MAX_SNAPSHOT_BYTES:
+            raise JournalError("BAD_SNAPSHOT")
         try:
-            payload = json.loads(snapshot)
-            if set(payload) != {"version", "key_id", "leaf_count", "events"}:
+            payload = _strict_json_loads(snapshot)
+            if not isinstance(payload, dict) or set(payload) != {"version", "key_id", "leaf_count", "events"}:
                 raise JournalError("BAD_SNAPSHOT")
-            if payload["version"] != 1 or not isinstance(payload["events"], list):
+            if type(payload["version"]) is not int or payload["version"] != 1 or not isinstance(payload["events"], list):
                 raise JournalError("BAD_SNAPSHOT")
             journal = cls(payload["key_id"], payload["leaf_count"])
             if len(payload["events"]) > 2 * journal.leaf_count:
@@ -161,7 +192,7 @@ class LeafJournal:
                 raise JournalError("ROLLBACK_BEHIND_CHECKPOINT")
             checkpoint_seen = checkpoint.sequence == 0 and checkpoint.digest == journal._genesis
             for supplied in payload["events"]:
-                if set(supplied) != {
+                if not isinstance(supplied, dict) or set(supplied) != {
                     "sequence", "action", "leaf", "binding", "artifact_digest", "digest"
                 }:
                     raise JournalError("BAD_EVENT")
@@ -200,7 +231,9 @@ class LeafJournal:
             if not checkpoint_seen:
                 raise JournalError("CHECKPOINT_FORK")
             return journal
-        except (TypeError, KeyError, json.JSONDecodeError, UnicodeDecodeError) as exc:
+        except (TypeError, KeyError, ValueError, json.JSONDecodeError, UnicodeDecodeError) as exc:
+            if isinstance(exc, JournalError):
+                raise
             raise JournalError("BAD_SNAPSHOT") from exc
 
 

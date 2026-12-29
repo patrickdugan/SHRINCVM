@@ -11,7 +11,7 @@ import hashlib
 import json
 from dataclasses import dataclass
 
-from .authority import Checkpoint, JournalError, LeafJournal
+from .authority import Checkpoint, JournalError, LeafJournal, _strict_json_loads
 from .integration import SIGNING_CONTEXT, ShrincsAdapter
 from .transcript import PROFILE, Transcript
 
@@ -72,13 +72,15 @@ class GuardedSigner:
         if len(image) > 4 * 1024 * 1024 or hashlib.sha256(image).hexdigest() != checkpoint.digest:
             raise SigningError("STORAGE_CHECKPOINT_MISMATCH")
         try:
-            state = json.loads(image)
-            if set(state) != {"version", "key_id", "profile", "journal", "outputs", "stateless_calls"}:
+            state = _strict_json_loads(image)
+            if not isinstance(state, dict) or set(state) != {"version", "key_id", "profile", "journal", "outputs", "stateless_calls"}:
                 raise SigningError("STORAGE_SCHEMA")
             if type(state["version"]) is not int or state["version"] != checkpoint.version:
                 raise SigningError("STORAGE_VERSION")
-            if state["key_id"] != self.key_id or state["profile"] != PROFILE:
+            if type(state["key_id"]) is not str or type(state["profile"]) is not str or state["key_id"] != self.key_id or state["profile"] != PROFILE:
                 raise SigningError("STORAGE_KEY_SCOPE")
+            if type(state["journal"]) is not dict:
+                raise SigningError("STORAGE_SCHEMA")
             if type(state["outputs"]) is not dict or len(state["outputs"]) > MAX_OUTPUTS:
                 raise SigningError("STORAGE_OUTPUTS")
             if type(state["stateless_calls"]) is not int or not 0 <= state["stateless_calls"] <= STATELESS_BUDGET:
@@ -87,7 +89,7 @@ class GuardedSigner:
             if journal.key_id != self.key_id or journal.leaf_count != 4:
                 raise SigningError("JOURNAL_KEY_SCOPE")
             return state, journal
-        except (TypeError, KeyError, ValueError) as exc:
+        except (TypeError, KeyError, ValueError, UnicodeDecodeError) as exc:
             if isinstance(exc, SigningError):
                 raise
             raise SigningError("STORAGE_PARSE:" + str(exc)) from exc
@@ -122,21 +124,32 @@ class GuardedSigner:
         cached = state["outputs"].get(request_id)
         if cached is not None:
             try:
-                if set(cached) != {"counter", "message_hex", "signature_hex"}:
+                if not isinstance(cached, dict) or set(cached) != {"counter", "message_hex", "signature_hex"}:
                     raise SigningError("CACHE_SCHEMA")
-                if cached["counter"] != counter or cached["message_hex"] != message.hex():
+                if (
+                    type(cached["counter"]) is not int
+                    or cached["counter"] != counter
+                    or type(cached["message_hex"]) is not str
+                    or type(cached["signature_hex"]) is not str
+                    or cached["message_hex"] != message.hex()
+                ):
                     raise SigningError("CACHE_REQUEST_MISMATCH")
                 signature = bytes.fromhex(cached["signature_hex"])
                 if not self.adapter.verify(message, signature, self.public_key):
                     raise SigningError("CACHE_SIGNATURE_INVALID")
                 if counter < 4:
+                    if len(signature) != 564 or signature[0] != 253 or signature[17] != counter:
+                        raise SigningError("CACHE_COMPONENT_MISMATCH")
                     leaf_state = journal.state(counter)
                     if leaf_state is None or leaf_state["status"] != "released":
                         raise SigningError("CACHE_JOURNAL_MISMATCH")
                     if journal.release(counter, message, SIGNING_CONTEXT, signature) != "CACHED_RELEASE":
                         raise SigningError("CACHE_JOURNAL_MISMATCH")
-                elif signature[0] != 255:
-                    raise SigningError("CACHE_COMPONENT_MISMATCH")
+                else:
+                    if transcript.component_policy != "stateful_or_stateless":
+                        raise SigningError("STATELESS_FORBIDDEN")
+                    if not signature or signature[0] != 255:
+                        raise SigningError("CACHE_COMPONENT_MISMATCH")
                 self.events.append({"event": "cached_release", "counter": counter})
                 return signature
             except (TypeError, ValueError, KeyError) as exc:
@@ -169,8 +182,13 @@ class GuardedSigner:
         signature = self.adapter.reference.shrincs_sign(message, SIGNING_CONTEXT, self._secret_key, counter, None)
         if isinstance(signature, self.adapter.reference.Err):
             raise SigningError("REFERENCE_SIGNING_ERROR")
-        if not self.adapter.verify(message, signature, self.public_key):
+        if type(signature) is not bytes or not self.adapter.verify(message, signature, self.public_key):
             raise SigningError("REFERENCE_OUTPUT_INVALID")
+        if counter < 4:
+            if len(signature) != 564 or signature[0] != 253 or signature[17] != counter:
+                raise SigningError("REFERENCE_COMPONENT_MISMATCH")
+        elif not signature or signature[0] != 255:
+            raise SigningError("REFERENCE_COMPONENT_MISMATCH")
         if stop_at == "after_sign":
             raise SigningError("INJECTED_AFTER_SIGN")
         if counter < 4:

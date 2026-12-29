@@ -1174,28 +1174,35 @@ def compile_disprove_shrincs_root(
 
 
 def _emit_decode_signed_int64_to_scriptnum(sb: ScriptBuilder) -> None:
-    """Decode 16 nibbles [n_15 (deep), ..., n_0 (top)] (big-endian int64 in [-2^28, 2^28]) to CScriptNum.
+    """Decode 16 nibbles [n_15 (deep), ..., n_0 (top)] (big-endian int64) to `(val_safe, bad_range)`.
 
-    Verifies upper 9 nibbles are valid sign extension (all 0x0 for non-negative, all 0xF for negative)
-    so an operator cannot hide mismatched high bits, then reconstructs the 28-bit signed integer.
+    Never aborts on out-of-range int64 inputs (critical for DISPROVE scripts so a
+    dishonest Operator cannot dodge slashing by committing an out-of-range int64):
+      - `bad_range` (top) is 0 iff upper 9 nibbles `n_0..n_8` are valid sign
+        extension (all 0x0 or all 0xF, i.e. value in [-2^28, 2^28 - 1]), else 1.
+      - `val_safe` (below top) is always a valid 4-byte CScriptNum in [-2^28, 2^28 - 1].
     """
-    # Pop n_0 (MSB sign nibble): must be 0 or 15; verify n_1..n_8 == n_0
+    # Pop n_0 (MSB sign nibble): bad = (n_0 != 0) && (n_0 != 15); stash n_0 on altstack.
     sb.op(OP_DUP, +1)
-    sb.to_alt()  # save sign_nib (0 or 15) on altstack
+    sb.to_alt()  # alt: [..., n_0]
     sb.op(OP_DUP, +1)
     sb.push_num(0)
-    sb.op(OP_NUMEQUAL, -1)
+    sb.op(OP_NUMNOTEQUAL, -1)
     sb.op(OP_SWAP, 0)
     sb.push_num(15)
-    sb.op(OP_NUMEQUAL, -1)
-    sb.op(OP_BOOLOR, -1)
-    sb.op(OP_VERIFY, -1)
+    sb.op(OP_NUMNOTEQUAL, -1)
+    sb.op(OP_BOOLAND, -1)  # main: [..., n_1, bad]
 
     for _ in range(8):
-        sb.from_alt()
-        sb.op(OP_DUP, +1)
-        sb.to_alt()
-        sb.op(OP_NUMEQUALVERIFY, -2)
+        sb.op(OP_SWAP, 0)          # [..., bad, n_k]
+        sb.from_alt()              # [..., bad, n_k, n_0]
+        sb.op(OP_DUP, +1)          # [..., bad, n_k, n_0, n_0]
+        sb.to_alt()                # [..., bad, n_k, n_0]; alt: [..., n_0]
+        sb.op(OP_NUMNOTEQUAL, -1)  # [..., bad, (n_k != n_0)]
+        sb.op(OP_BOOLOR, -1)       # [..., bad']
+
+    # Stash bad on altstack above n_0 -> alt: [..., n_0, bad]
+    sb.to_alt()
 
     # Remaining 7 nibbles on top of stack: n_9 (top) .. n_15 (deepest), representing 28-bit two's complement!
     # Accumulate unsigned 28-bit value: acc = (((((n9*16 + n10)*16 + n11)...)*16 + n15))
@@ -1205,14 +1212,18 @@ def _emit_decode_signed_int64_to_scriptnum(sb: ScriptBuilder) -> None:
             sb.op(OP_DUP, +1)
             sb.op(OP_ADD, -1)
         sb.op(OP_ADD, -1)
-    # If sign_nib == 15 (negative), subtract 2^28 = 268435456
-    sb.from_alt()
+    # Restore bad and n_0 from altstack; if sign_nib == 15, subtract 2^28
+    sb.from_alt()      # main: [..., u28, bad], alt: [..., n_0]
+    sb.op(OP_SWAP, 0)  # main: [..., bad, u28]
+    sb.from_alt()      # main: [..., bad, u28, n_0], alt: [...]
     sb.push_num(15)
     sb.op(OP_NUMEQUAL, -1)
     sb.op(OP_IF, -1)
     sb.push_num(1 << 28)
     sb.op(OP_SUB, -1)
     sb.op(OP_ENDIF, 0)
+    # main: [..., bad, val_safe] -> leave [..., val_safe, bad]
+    sb.op(OP_SWAP, 0)
 
 
 def compile_disprove_exec_step(
@@ -1226,37 +1237,59 @@ def compile_disprove_exec_step(
 
     Witness layout (bottom -> top):
       [wots_witness(trace_{i+1}[8B]), wots_witness(trace_i[8B])]
-    Verifies both OP_SHA256 WOTS commitments, computes `step(val_in, op, operand)` using
-    pure stock Bitcoin Script arithmetic (double-and-add for MUL), and succeeds IFF
-    `computed != val_out`!
+    Verifies both OP_SHA256 WOTS commitments, checks signed 28-bit range without
+    aborting, computes `step(val_in, op, operand)` using pure stock Bitcoin Script
+    arithmetic with 4-byte CScriptNum overflow protection, and succeeds IFF either
+    trace value is out of range OR `computed != val_out`!
     """
-    assert op in ("ADD", "MUL") and wots_pk_in.msg_bytes == 8 and wots_pk_out.msg_bytes == 8
+    if op not in ("ADD", "MUL"):
+        raise ValueError(f"unsupported EXEC_STEP op: {op}")
+    if wots_pk_in.msg_bytes != 8 or wots_pk_out.msg_bytes != 8:
+        raise ValueError("EXEC_STEP requires 8-byte WOTS keys")
+    if type(operand) is not int or not (-(1 << 28) <= operand < (1 << 28)):
+        raise ValueError("EXEC_STEP operand out of signed 28-bit range")
     init_items = 2 * (len(wots_pk_in.pub_hashes) + len(wots_pk_out.pub_hashes))
     sb = ScriptBuilder(initial_main=init_items)
 
-    # 1. Verify trace_i -> decode to CScriptNum -> stash on altstack
+    # 1. Verify trace_i -> decode to (val_in, bad_in) -> stash [val_in, bad_in] on altstack
     emit_wots_verify(sb, wots_pk_in, keep_nibbles_on_alt=False)
     _emit_decode_signed_int64_to_scriptnum(sb)
-    sb.to_alt()
+    sb.op(OP_SWAP, 0)  # [..., bad_in, val_in]
+    sb.to_alt()        # alt: [val_in]
+    sb.to_alt()        # alt: [val_in, bad_in]
 
-    # 2. Verify trace_{i+1} -> decode to CScriptNum -> leaves val_out on main stack
+    # 2. Verify trace_{i+1} -> decode to (val_out, bad_out) -> combine bad_any = bad_in | bad_out
     emit_wots_verify(sb, wots_pk_out, keep_nibbles_on_alt=False)
     _emit_decode_signed_int64_to_scriptnum(sb)
+    sb.from_alt()         # main: [val_out, bad_out, bad_in], alt: [val_in]
+    sb.op(OP_BOOLOR, -1)  # main: [val_out, bad_any]
+    sb.op(OP_SWAP, 0)     # main: [bad_any, val_out]
 
-    # 3. Restore val_in on top -> compute step(val_in, op, operand)
-    sb.from_alt()
+    # 3. Restore val_in on top -> compute mismatch = (step(val_in, op, operand) != val_out)
+    sb.from_alt()         # main: [bad_any, val_out, val_in], alt: []
     if op == "ADD":
         sb.push_num(operand)
         sb.op(OP_ADD, -1)
+        sb.op(OP_NUMNOTEQUAL, -1)
     else:
-        # Constant multiplication by binary double-and-add (zero OP_MUL!)
+        # Constant multiplication by binary double-and-add (zero OP_MUL!) with 4-byte CScriptNum overflow guard
         neg = operand < 0
         k = -operand if neg else operand
         if k == 0:
             sb.op(OP_DROP, -1)
             sb.push_num(0)
+            sb.op(OP_NUMNOTEQUAL, -1)
         else:
-            sb.push_num(0)  # acc = 0; stack: [val_out, cur=val_in, acc=0]
+            # If |val_in| > floor(2^28 / k), then |val_in * operand| > 2^28 so it can never equal
+            # any valid 28-bit val_out in [-2^28, 2^28 - 1] -> guaranteed fraud without CScriptNum overflow!
+            lim = (1 << 28) // k
+            sb.op(OP_DUP, +1)
+            sb.push_num(-lim)
+            sb.push_num(lim + 1)
+            sb.op(OP_WITHIN, -2)  # [bad_any, val_out, val_in, in_safe_mul]
+            sb.op(OP_IF, -1)      # [bad_any, val_out, val_in]
+            pre_if_main, pre_if_alt = sb.main, sb.alt
+            sb.push_num(0)        # acc = 0; stack: [bad_any, val_out, cur=val_in, acc=0]
             bits = bin(k)[2:][::-1]  # LSB to MSB
             for bi, ch in enumerate(bits):
                 if ch == "1":
@@ -1267,11 +1300,19 @@ def compile_disprove_exec_step(
                     sb.op(OP_DUP, +1)
                     sb.op(OP_ADD, -1)
                     sb.op(OP_SWAP, 0)
-            sb.op(OP_NIP, -1)  # drop cur, leave acc
+            sb.op(OP_NIP, -1)     # drop cur, leave acc
             if neg:
                 sb.op(OP_NEGATE, 0)
-    # 4. Succeed IFF computed != val_out!
-    sb.op(OP_NUMNOTEQUAL, -1)
+            sb.op(OP_NUMNOTEQUAL, -1)
+            post_if_main, post_if_alt = sb.main, sb.alt
+            sb.main, sb.alt = pre_if_main, pre_if_alt
+            sb.op(OP_ELSE, 0)
+            sb.op(OP_2DROP, -2)   # drop val_in, val_out
+            sb.push_num(1)        # overflow => guaranteed fraud
+            assert sb.main == post_if_main and sb.alt == post_if_alt
+            sb.op(OP_ENDIF, 0)
+    # 4. Succeed IFF out-of-range encoding OR computed != val_out!
+    sb.op(OP_BOOLOR, -1)
     assert sb.main == 1 and sb.alt == 0
     return CompiledTapscript(f"DISPROVE_EXEC_STEP_{step_index}_{op}_{operand}", sb.to_bytes(), sb.peak_stack)
 
@@ -1356,6 +1397,14 @@ def eval_tapscript(script: bytes, initial_witness: Sequence[bytes]) -> tuple[boo
         if tot > 1000:
             raise ScriptError(f"stack limit exceeded: {tot}")
 
+    def need_stack(count: int) -> None:
+        if len(stack) < count:
+            raise ScriptError(f"stack underflow: need {count}, have {len(stack)}")
+
+    def need_alt(count: int) -> None:
+        if len(alt) < count:
+            raise ScriptError(f"altstack underflow: need {count}, have {len(alt)}")
+
     while pc < n:
         op = script[pc]
         pc += 1
@@ -1366,16 +1415,26 @@ def eval_tapscript(script: bytes, initial_witness: Sequence[bytes]) -> tuple[boo
             if op == 0:
                 data = b""
             elif op <= 75:
+                if pc + op > n:
+                    raise ScriptError("truncated pushdata")
                 data = script[pc : pc + op]
                 pc += op
             elif op == OP_PUSHDATA1:
+                if pc >= n:
+                    raise ScriptError("truncated OP_PUSHDATA1 length")
                 ln = script[pc]
                 pc += 1
+                if pc + ln > n:
+                    raise ScriptError("truncated OP_PUSHDATA1 data")
                 data = script[pc : pc + ln]
                 pc += ln
             elif op == OP_PUSHDATA2:
+                if pc + 2 > n:
+                    raise ScriptError("truncated OP_PUSHDATA2 length")
                 ln = struct.unpack("<H", script[pc : pc + 2])[0]
                 pc += 2
+                if pc + ln > n:
+                    raise ScriptError("truncated OP_PUSHDATA2 data")
                 data = script[pc : pc + ln]
                 pc += ln
             else:
@@ -1419,79 +1478,106 @@ def eval_tapscript(script: bytes, initial_witness: Sequence[bytes]) -> tuple[boo
         elif OP_1 <= op <= OP_1 + 15:
             stack.append(encode_script_num(op - OP_1 + 1))
         elif op == OP_VERIFY:
+            need_stack(1)
             if not _cast_bool(stack.pop()):
                 return False, {"peak_stack": peak, "ops_executed": ops_exec}
         elif op == OP_TOALTSTACK:
+            need_stack(1)
             alt.append(stack.pop())
         elif op == OP_FROMALTSTACK:
+            need_alt(1)
             stack.append(alt.pop())
         elif op == OP_2DROP:
+            need_stack(2)
             stack.pop()
             stack.pop()
         elif op == OP_2DUP:
+            need_stack(2)
             stack.extend(stack[-2:])
         elif op == OP_DROP:
+            need_stack(1)
             stack.pop()
         elif op == OP_DUP:
+            need_stack(1)
             stack.append(stack[-1])
         elif op == OP_NIP:
+            need_stack(2)
             stack.pop(-2)
         elif op == OP_OVER:
+            need_stack(2)
             stack.append(stack[-2])
         elif op == OP_PICK:
+            need_stack(1)
             idx = decode_script_num(stack.pop())
             if idx < 0 or idx >= len(stack):
                 raise ScriptError(f"OP_PICK out of range: {idx}")
             stack.append(stack[-1 - idx])
         elif op == OP_ROLL:
+            need_stack(1)
             idx = decode_script_num(stack.pop())
             if idx < 0 or idx >= len(stack):
                 raise ScriptError(f"OP_ROLL out of range: {idx}")
             stack.append(stack.pop(-1 - idx))
         elif op == OP_ROT:
+            need_stack(3)
             stack.append(stack.pop(-3))
         elif op == OP_SWAP:
+            need_stack(2)
             stack[-2], stack[-1] = stack[-1], stack[-2]
         elif op == OP_TUCK:
+            need_stack(2)
             stack.insert(-2, stack[-1])
         elif op == OP_EQUAL:
+            need_stack(2)
             b, a = stack.pop(), stack.pop()
             stack.append(b"\x01" if a == b else b"")
         elif op == OP_EQUALVERIFY:
+            need_stack(2)
             b, a = stack.pop(), stack.pop()
             if a != b:
                 return False, {"peak_stack": peak, "ops_executed": ops_exec}
         elif op == OP_NEGATE:
+            need_stack(1)
             stack.append(encode_script_num(-decode_script_num(stack.pop())))
         elif op == OP_ADD:
+            need_stack(2)
             b, a = decode_script_num(stack.pop()), decode_script_num(stack.pop())
             stack.append(encode_script_num(a + b))
         elif op == OP_SUB:
+            need_stack(2)
             b, a = decode_script_num(stack.pop()), decode_script_num(stack.pop())
             stack.append(encode_script_num(a - b))
         elif op == OP_BOOLAND:
+            need_stack(2)
             b, a = decode_script_num(stack.pop()), decode_script_num(stack.pop())
             stack.append(b"\x01" if (a != 0 and b != 0) else b"")
         elif op == OP_BOOLOR:
+            need_stack(2)
             b, a = decode_script_num(stack.pop()), decode_script_num(stack.pop())
             stack.append(b"\x01" if (a != 0 or b != 0) else b"")
         elif op == OP_NUMEQUAL:
+            need_stack(2)
             b, a = decode_script_num(stack.pop()), decode_script_num(stack.pop())
             stack.append(b"\x01" if a == b else b"")
         elif op == OP_NUMEQUALVERIFY:
+            need_stack(2)
             b, a = decode_script_num(stack.pop()), decode_script_num(stack.pop())
             if a != b:
                 return False, {"peak_stack": peak, "ops_executed": ops_exec}
         elif op == OP_NUMNOTEQUAL:
+            need_stack(2)
             b, a = decode_script_num(stack.pop()), decode_script_num(stack.pop())
             stack.append(b"\x01" if a != b else b"")
         elif op == OP_LESSTHANOREQUAL:
+            need_stack(2)
             b, a = decode_script_num(stack.pop()), decode_script_num(stack.pop())
             stack.append(b"\x01" if a <= b else b"")
         elif op == OP_WITHIN:
+            need_stack(3)
             mx, mn, x = decode_script_num(stack.pop()), decode_script_num(stack.pop()), decode_script_num(stack.pop())
             stack.append(b"\x01" if (mn <= x < mx) else b"")
         elif op == OP_SHA256:
+            need_stack(1)
             stack.append(hashlib.sha256(stack.pop()).digest())
         else:
             raise ScriptError(f"unsupported opcode 0x{op:02x}")

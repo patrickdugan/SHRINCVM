@@ -75,29 +75,41 @@ def lift_x(x_bytes: bytes) -> tuple[int, int]:
 
 
 def xonly_pubkey(seckey: bytes) -> bytes:
+    if not isinstance(seckey, bytes) or len(seckey) != 32:
+        raise ValueError("seckey must be 32 bytes")
     d = int.from_bytes(seckey, "big")
     if not (1 <= d < SECP_N):
         raise ValueError("invalid seckey scalar")
     pt = _point_mul(SECP_G, d)
-    assert pt is not None
+    if pt is None:
+        raise ValueError("invalid public point")
     return pt[0].to_bytes(32, "big")
 
 
 def schnorr_sign(msg32: bytes, seckey: bytes, aux_rand: bytes = bytes(32)) -> bytes:
     """Deterministic BIP 340 Schnorr signature (64 bytes)."""
-    assert len(msg32) == 32 and len(seckey) == 32 and len(aux_rand) == 32
+    if not isinstance(msg32, bytes) or len(msg32) != 32:
+        raise ValueError("msg32 must be 32 bytes")
+    if not isinstance(seckey, bytes) or len(seckey) != 32:
+        raise ValueError("seckey must be 32 bytes")
+    if not isinstance(aux_rand, bytes) or len(aux_rand) != 32:
+        raise ValueError("aux_rand must be 32 bytes")
     d0 = int.from_bytes(seckey, "big")
-    assert 1 <= d0 < SECP_N
+    if not (1 <= d0 < SECP_N):
+        raise ValueError("invalid seckey scalar")
     P = _point_mul(SECP_G, d0)
-    assert P is not None
+    if P is None:
+        raise ValueError("invalid public point")
     d = d0 if (P[1] % 2 == 0) else SECP_N - d0
     t = d ^ int.from_bytes(tagged_hash("BIP0340/aux", aux_rand), "big")
     px = P[0].to_bytes(32, "big")
     rand = tagged_hash("BIP0340/nonce", t.to_bytes(32, "big") + px + msg32)
     k0 = int.from_bytes(rand, "big") % SECP_N
-    assert k0 != 0
+    if k0 == 0:
+        raise ValueError("degenerate nonce scalar")
     R = _point_mul(SECP_G, k0)
-    assert R is not None
+    if R is None:
+        raise ValueError("invalid nonce point")
     k = k0 if (R[1] % 2 == 0) else SECP_N - k0
     rx = R[0].to_bytes(32, "big")
     e = int.from_bytes(tagged_hash("BIP0340/challenge", rx + px + msg32), "big") % SECP_N
@@ -122,6 +134,8 @@ def schnorr_verify(msg32: bytes, pubkey32: bytes, sig64: bytes) -> bool:
 
 
 def compact_size(n: int) -> bytes:
+    if type(n) is not int or n < 0 or n > 0xFFFFFFFFFFFFFFFF:
+        raise ValueError(f"compact_size out of range: {n}")
     if n < 0xFD:
         return bytes([n])
     if n <= 0xFFFF:
@@ -171,25 +185,40 @@ class TapTreeOutput:
 
 def tweak_pubkey(internal_key32: bytes, merkle_root: Optional[bytes]) -> tuple[bytes, int, int]:
     """Compute BIP 341 tweaked output key (output_x, parity, tweak_scalar)."""
+    if merkle_root is not None and (not isinstance(merkle_root, bytes) or len(merkle_root) != 32):
+        raise ValueError("merkle_root must be 32 bytes or None")
     P = lift_x(internal_key32)
     t_bytes = tagged_hash("TapTweak", internal_key32 + (merkle_root or b""))
     t = int.from_bytes(t_bytes, "big")
-    assert t < SECP_N
+    if t >= SECP_N:
+        raise ValueError("TapTweak scalar >= SECP_N")
     Q = _point_add(P, _point_mul(SECP_G, t))
-    assert Q is not None
+    if Q is None:
+        raise ValueError("tweaked pubkey is point at infinity")
     return Q[0].to_bytes(32, "big"), Q[1] & 1, t
 
 
 def tweak_seckey(seckey32: bytes, merkle_root: Optional[bytes]) -> bytes:
     """Compute tweaked secret key for BIP 341 key-path spending (used for ECC residual negative control)."""
+    if not isinstance(seckey32, bytes) or len(seckey32) != 32:
+        raise ValueError("seckey32 must be 32 bytes")
+    if merkle_root is not None and (not isinstance(merkle_root, bytes) or len(merkle_root) != 32):
+        raise ValueError("merkle_root must be 32 bytes or None")
     d0 = int.from_bytes(seckey32, "big")
+    if not (1 <= d0 < SECP_N):
+        raise ValueError("invalid seckey scalar")
     P = _point_mul(SECP_G, d0)
-    assert P is not None
+    if P is None:
+        raise ValueError("invalid public point")
     d = d0 if (P[1] % 2 == 0) else SECP_N - d0
     px = P[0].to_bytes(32, "big")
     t = int.from_bytes(tagged_hash("TapTweak", px + (merkle_root or b"")), "big")
-    assert t < SECP_N
-    return ((d + t) % SECP_N).to_bytes(32, "big")
+    if t >= SECP_N:
+        raise ValueError("TapTweak scalar >= SECP_N")
+    tweaked = (d + t) % SECP_N
+    if tweaked == 0:
+        raise ValueError("tweaked seckey scalar is zero")
+    return tweaked.to_bytes(32, "big")
 
 
 def build_taptree(internal_key32: bytes, leaves: Sequence[TapLeaf]) -> TapTreeOutput:
@@ -205,6 +234,14 @@ def build_taptree(internal_key32: bytes, leaves: Sequence[TapLeaf]) -> TapTreeOu
             leaves={},
             merkle_paths={},
         )
+
+    seen_names: set[str] = set()
+    for lf in leaves:
+        if lf.name in seen_names:
+            raise ValueError(f"duplicate TapLeaf name: {lf.name}")
+        if type(lf.leaf_version) is not int or not (0 <= lf.leaf_version <= 0xFF) or (lf.leaf_version & 1) != 0:
+            raise ValueError(f"invalid TapLeaf version: {lf.leaf_version}")
+        seen_names.add(lf.name)
 
     # Represent each subtree as (hash, dict[leaf_name, list[sibling_hashes]])
     nodes: list[tuple[bytes, dict[str, list[bytes]]]] = [
@@ -309,10 +346,17 @@ class PrevOut:
     script_pubkey: bytes
 
 
+def _txid_wire(txid_hex: str) -> bytes:
+    raw = bytes.fromhex(txid_hex)
+    if len(raw) != 32:
+        raise ValueError(f"txid_hex must decode to 32 bytes, got {len(raw)}")
+    return raw[::-1]
+
+
 def serialize_tx_legacy(version: int, inputs: Sequence[TxIn], outputs: Sequence[TxOut], locktime: int = 0) -> bytes:
     parts = [struct.pack("<I", version), compact_size(len(inputs))]
     for inp in inputs:
-        parts.append(bytes.fromhex(inp.txid_hex)[::-1])
+        parts.append(_txid_wire(inp.txid_hex))
         parts.append(struct.pack("<I", inp.vout))
         parts.append(compact_size(len(inp.script_sig)) + inp.script_sig)
         parts.append(struct.pack("<I", inp.sequence))
@@ -331,10 +375,11 @@ def serialize_tx_segwit(
     witnesses: Sequence[Sequence[bytes]],
     locktime: int = 0,
 ) -> bytes:
-    assert len(witnesses) == len(inputs)
+    if len(witnesses) != len(inputs):
+        raise ValueError("witnesses length must equal inputs length")
     parts = [struct.pack("<I", version), b"\x00\x01", compact_size(len(inputs))]
     for inp in inputs:
-        parts.append(bytes.fromhex(inp.txid_hex)[::-1])
+        parts.append(_txid_wire(inp.txid_hex))
         parts.append(struct.pack("<I", inp.vout))
         parts.append(compact_size(len(inp.script_sig)) + inp.script_sig)
         parts.append(struct.pack("<I", inp.sequence))
@@ -386,10 +431,16 @@ def taproot_sighash(
     leaf_hash: Optional[bytes] = None,
 ) -> bytes:
     """BIP 341 Taproot / Tapscript sighash (SIGHASH_DEFAULT=0x00 or SIGHASH_ALL=0x01)."""
-    assert hash_type in (0x00, 0x01)
-    assert len(inputs) == len(prevouts)
+    if hash_type not in (0x00, 0x01):
+        raise ValueError(f"unsupported taproot hash_type: {hash_type}")
+    if len(inputs) != len(prevouts):
+        raise ValueError("inputs and prevouts length mismatch")
+    if type(input_index) is not int or not (0 <= input_index < len(inputs)):
+        raise ValueError(f"input_index out of range: {input_index}")
+    if leaf_hash is not None and (not isinstance(leaf_hash, bytes) or len(leaf_hash) != 32):
+        raise ValueError("leaf_hash must be 32 bytes")
     sha_prevouts = hashlib.sha256(
-        b"".join(bytes.fromhex(i.txid_hex)[::-1] + struct.pack("<I", i.vout) for i in inputs)
+        b"".join(_txid_wire(i.txid_hex) + struct.pack("<I", i.vout) for i in inputs)
     ).digest()
     sha_amounts = hashlib.sha256(b"".join(struct.pack("<Q", p.value_sat) for p in prevouts)).digest()
     sha_scriptpubkeys = hashlib.sha256(
@@ -419,7 +470,6 @@ def taproot_sighash(
     msg.append(spend_type)
     msg.extend(struct.pack("<I", input_index))
     if leaf_hash is not None:
-        assert len(leaf_hash) == 32
         msg.extend(leaf_hash)
         msg.append(0x00)  # key_version
         msg.extend(struct.pack("<I", 0xFFFFFFFF))  # codesep_pos
