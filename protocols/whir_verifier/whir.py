@@ -442,6 +442,8 @@ def verify_whir_opening_core(
             return False, errs, vt
         r_ood_points: list[list[Quintic]] = []
         for ood_i, ans in enumerate(rproof.ood_answers):
+            if not ans.is_canonical():
+                errs.append(f"ROUND_{idx}_OOD_{ood_i}_NON_CANONICAL")
             z = tr.sample_ext()
             pt = expand_from_univariate(z, rspec.num_variables)
             tr.observe_ext(ans)
@@ -711,8 +713,10 @@ class _LvswWordReader:
                 self.expect_const(row_width, f"{label}_ROW_{r_i}_WIDTH")
                 rows.append(tuple(self.next_fe() for _ in range(row_width)))
             sib_count = self.next_fe()
-            if max_sibs > 0 and sib_count > max_sibs:
+            rem_digests = max(0, (len(self.words) - self.pos) // 8)
+            if (max_sibs > 0 and sib_count > max_sibs) or sib_count > rem_digests:
                 self.errors.append(f"{label}_SIB_COUNT_EXCEEDS_MAX:{sib_count}>{max_sibs}")
+                return QueryOpeningsProof(is_base=True, base_rows=tuple(rows), sibling_hashes=())
             sibs = tuple(self.next_digest() for _ in range(sib_count))
             return QueryOpeningsProof(is_base=True, base_rows=tuple(rows), sibling_hashes=sibs)
         self.expect_const(TAG_QUERY_EXTENSION, f"{label}_TAG")
@@ -722,8 +726,10 @@ class _LvswWordReader:
             self.expect_const(row_width, f"{label}_ROW_{r_i}_WIDTH")
             ext_rows.append(tuple(self.next_q() for _ in range(row_width)))
         sib_count = self.next_fe()
-        if max_sibs > 0 and sib_count > max_sibs:
+        rem_digests = max(0, (len(self.words) - self.pos) // 8)
+        if (max_sibs > 0 and sib_count > max_sibs) or sib_count > rem_digests:
             self.errors.append(f"{label}_SIB_COUNT_EXCEEDS_MAX:{sib_count}>{max_sibs}")
+            return QueryOpeningsProof(is_base=False, ext_rows=tuple(ext_rows), sibling_hashes=())
         sibs = tuple(self.next_digest() for _ in range(sib_count))
         return QueryOpeningsProof(is_base=False, ext_rows=tuple(ext_rows), sibling_hashes=sibs)
 
@@ -1410,6 +1416,13 @@ def verify_whir_iopp(bundle: WhirIoppProofBundle) -> WhirVerificationResult:
     if len(bundle.eval_point) != spec.num_variables:
         return WhirVerificationResult(False, "EVAL_POINT_LEN_MISMATCH", 0, 1, ("EVAL_POINT_LEN_MISMATCH",), vt)
 
+    if len(bundle.commitment) != 8 or any(not fe_is_canonical(x) for x in bundle.commitment):
+        failures.append("INITIAL_NON_CANONICAL_COMMITMENT")
+    if any(not coord.is_canonical() for coord in bundle.eval_point):
+        failures.append("NON_CANONICAL_EVAL_POINT")
+    if not bundle.claimed_eval.is_canonical():
+        failures.append("NON_CANONICAL_CLAIMED_EVAL")
+
     tr = DuplexChallenger()
     tr.observe_slice(spec.whir_domain_separator)
     tr.observe_slice(bundle.commitment)
@@ -1418,6 +1431,8 @@ def verify_whir_iopp(bundle: WhirIoppProofBundle) -> WhirVerificationResult:
         return WhirVerificationResult(False, "INIT_OOD_LEN_MISMATCH", 0, 1, ("INIT_OOD_LEN_MISMATCH",), vt)
     init_ood_points: list[list[Quintic]] = []
     for ood_i, ans in enumerate(bundle.opening.initial_ood_answers):
+        if not ans.is_canonical():
+            failures.append(f"INITIAL_OOD_{ood_i}_NON_CANONICAL")
         z = tr.sample_ext()
         pt = expand_from_univariate(z, spec.num_variables)
         tr.observe_ext(ans)

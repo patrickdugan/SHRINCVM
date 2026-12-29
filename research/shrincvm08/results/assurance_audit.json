@@ -3659,7 +3659,7 @@
       }
     ]
   },
-  "content_sha256": "49472f5ab387c1b9f600d15c37a0a0c383f88cab8cc69a8ea03ee9aa9d9170e5",
+  "content_sha256": "092ec2e092176d0abf68c72ec0d3a8399de47e422ec101c71264be0acf999749",
   "core31_regtest_receipts": {
     "bip341_111vb_controls_verified": 6,
     "expected_totals_by_campaign": {
@@ -3838,7 +3838,7 @@
         "files_manifested": 28,
         "mode": "check_tree",
         "ok": true,
-        "sha256": "24b67498e0e6ce84cd3326b39a53fa79f076769f2f555fe2183929545ec67734"
+        "sha256": "4c64c17f13a2ebf472c4ccb52bc5ffe6af9bebfd77e2ca9f1225b0dc824a5df7"
       },
       {
         "archive": "research/shrincvm07/bundle/shrincvm07-replay.zip",
@@ -3847,7 +3847,7 @@
         "files_manifested": 51,
         "mode": "verify_archive",
         "ok": true,
-        "sha256": "cc01367c73d5366877249c2256ee901b06a3f54784b3281d85202013328ae531"
+        "sha256": "6db58e553f88698a0bfb47dcfd8ff84390e535d23e502110af829fb8f89149e4"
       }
     ],
     "bundles_total": 5,

@@ -287,8 +287,12 @@ def _read_varint(raw: bytes, offset: int) -> tuple[int, int]:
 
 def parse_raw_tx(raw_hex: str) -> dict[str, Any]:
     """Parse consensus-serialized SegWit or legacy Bitcoin transaction into structured dict."""
-    raw = bytes.fromhex(raw_hex)
-    if len(raw) < 10:
+    try:
+        raw = bytes.fromhex(raw_hex)
+    except ValueError as exc:
+        raise ArkError("TX_BAD_HEX") from exc
+    raw_len = len(raw)
+    if raw_len < 10:
         raise ArkError("TX_TOO_SHORT")
     version = struct.unpack("<I", raw[0:4])[0]
     i = 4
@@ -297,12 +301,18 @@ def parse_raw_tx(raw_hex: str) -> dict[str, Any]:
         i += 2
 
     vin_count, i = _read_varint(raw, i)
+    if vin_count > (raw_len - i) // 41:
+        raise ArkError("TX_VIN_COUNT_EXCEEDS_BYTES")
     vin: list[dict[str, Any]] = []
     for _ in range(vin_count):
+        if i + 36 > raw_len:
+            raise ArkError("TX_TRUNCATED_INPUT")
         prev_txid_le = raw[i : i + 32]
         prev_vout = struct.unpack("<I", raw[i + 32 : i + 36])[0]
         i += 36
         ss_len, i = _read_varint(raw, i)
+        if ss_len > raw_len - i or i + ss_len + 4 > raw_len:
+            raise ArkError("TX_TRUNCATED_SCRIPTSIG")
         script_sig = raw[i : i + ss_len]
         i += ss_len
         seq = struct.unpack("<I", raw[i : i + 4])[0]
@@ -318,11 +328,17 @@ def parse_raw_tx(raw_hex: str) -> dict[str, Any]:
         )
 
     vout_count, i = _read_varint(raw, i)
+    if vout_count > (raw_len - i) // 9:
+        raise ArkError("TX_VOUT_COUNT_EXCEEDS_BYTES")
     vout: list[dict[str, Any]] = []
     for _ in range(vout_count):
+        if i + 8 > raw_len:
+            raise ArkError("TX_TRUNCATED_OUTPUT")
         val = struct.unpack("<Q", raw[i : i + 8])[0]
         i += 8
         spk_len, i = _read_varint(raw, i)
+        if spk_len > raw_len - i:
+            raise ArkError("TX_TRUNCATED_SPK")
         spk = raw[i : i + spk_len]
         i += spk_len
         vout.append({"value_sat": val, "script_pubkey": spk})
@@ -330,14 +346,18 @@ def parse_raw_tx(raw_hex: str) -> dict[str, Any]:
     if segwit:
         for inp in vin:
             w_cnt, i = _read_varint(raw, i)
+            if w_cnt > raw_len - i:
+                raise ArkError("TX_WITNESS_COUNT_EXCEEDS_BYTES")
             w_items: list[bytes] = []
             for _ in range(w_cnt):
                 w_len, i = _read_varint(raw, i)
+                if w_len > raw_len - i:
+                    raise ArkError("TX_TRUNCATED_WITNESS_ITEM")
                 w_items.append(raw[i : i + w_len])
                 i += w_len
             inp["witness"] = w_items
 
-    if i + 4 != len(raw):
+    if i + 4 != raw_len:
         raise ArkError("TX_TRAILING_OR_MISSING_LOCKTIME")
     locktime = struct.unpack("<I", raw[i : i + 4])[0]
 
@@ -392,11 +412,16 @@ def _verify_p2tr_cosign_script_spend(
     cur = lf_hash
     for off in range(33, len(control_block), 32):
         cur = tapbranch_hash(cur, control_block[off : off + 32])
-    out_q, out_parity, _ = tweak_pubkey(internal_key, cur)
+    try:
+        out_q, out_parity, _ = tweak_pubkey(internal_key, cur)
+    except ValueError:
+        return False, "INVALID_INTERNAL_PUBKEY_OR_TWEAK"
     if out_q != expected_q or out_parity != parity:
         return False, "TAPROOT_COMMITMENT_MISMATCH"
 
     # Parse N-of-N script: (<32B pk> OP_CHECKSIGVERIFY)* <32B pk> OP_CHECKSIG
+    if not script:
+        return False, "EMPTY_EXIT_HOP_SCRIPT"
     pubkeys: list[bytes] = []
     pc = 0
     while pc < len(script):

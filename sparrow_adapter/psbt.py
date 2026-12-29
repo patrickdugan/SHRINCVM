@@ -255,6 +255,11 @@ def preflight_sparrow_psbt(
     allowed_methods: frozenset[str] = frozenset({"shrincs_stateful", "shrincs_stateless_recovery", "taproot_schnorr_hybrid"}),
 ) -> PreflightResult:
     """Strict Delving #3864 all-or-none preflight validation BEFORE touching any SHRINCS leaf."""
+    max_money_sat = 21_000_000 * 100_000_000
+    if type(max_fee_sat) is not int or max_fee_sat < 0 or max_fee_sat > max_money_sat:
+        return PreflightResult(
+            False, 0, 0, 0, len(inputs), len(outputs), False, "PSBT_BAD_MAX_FEE", f"invalid max_fee_sat {max_fee_sat!r}"
+        )
     if not inputs:
         return PreflightResult(False, 0, 0, 0, 0, len(outputs), False, "PSBT_NO_INPUTS", "at least one input required")
     if not outputs:
@@ -264,7 +269,7 @@ def preflight_sparrow_psbt(
     total_in = 0
     rbf_signaled = False
     for idx, inp in enumerate(inputs):
-        if len(inp.txid_hex) != 64:
+        if type(inp.txid_hex) is not str or len(inp.txid_hex) != 64:
             return PreflightResult(
                 False, 0, 0, 0, len(inputs), len(outputs), False, "PSBT_BAD_TXID", f"input {idx} invalid txid length"
             )
@@ -274,18 +279,23 @@ def preflight_sparrow_psbt(
             return PreflightResult(
                 False, 0, 0, 0, len(inputs), len(outputs), False, "PSBT_BAD_TXID_HEX", f"input {idx} non-hex txid"
             )
-        if inp.vout < 0 or inp.vout >= (1 << 32):
+        txid_norm = inp.txid_hex.lower()
+        if type(inp.vout) is not int or inp.vout < 0 or inp.vout >= (1 << 32):
             return PreflightResult(
                 False, 0, 0, 0, len(inputs), len(outputs), False, "PSBT_BAD_VOUT", f"input {idx} invalid vout"
             )
-        if (inp.txid_hex, inp.vout) in seen_outpoints:
+        if type(inp.sequence) is not int or inp.sequence < 0 or inp.sequence > 0xFFFFFFFF:
+            return PreflightResult(
+                False, 0, 0, 0, len(inputs), len(outputs), False, "PSBT_BAD_SEQUENCE", f"input {idx} invalid sequence"
+            )
+        if (txid_norm, inp.vout) in seen_outpoints:
             return PreflightResult(
                 False, 0, 0, 0, len(inputs), len(outputs), False, "PSBT_DUPLICATE_INPUT", f"duplicate outpoint {inp.outpoint_str()}"
             )
-        seen_outpoints.add((inp.txid_hex, inp.vout))
-        if inp.amount_sat <= 0:
+        seen_outpoints.add((txid_norm, inp.vout))
+        if type(inp.amount_sat) is not int or inp.amount_sat <= 0 or inp.amount_sat > max_money_sat:
             return PreflightResult(
-                False, 0, 0, 0, len(inputs), len(outputs), False, "PSBT_NONPOSITIVE_INPUT", f"input {idx} amount <= 0"
+                False, 0, 0, 0, len(inputs), len(outputs), False, "PSBT_NONPOSITIVE_INPUT", f"input {idx} invalid amount"
             )
         if not inp.script_pubkey:
             return PreflightResult(
@@ -306,6 +316,10 @@ def preflight_sparrow_psbt(
         if inp.sequence < 0xFFFFFFFE:
             rbf_signaled = True
         total_in += inp.amount_sat
+        if total_in > max_money_sat:
+            return PreflightResult(
+                False, 0, 0, 0, len(inputs), len(outputs), False, "PSBT_INPUT_MONEY_OVERFLOW", "total inputs exceed max money"
+            )
 
     if require_rbf and not rbf_signaled:
         return PreflightResult(
@@ -314,9 +328,9 @@ def preflight_sparrow_psbt(
 
     total_out = 0
     for idx, out in enumerate(outputs):
-        if out.amount_sat < 0:
+        if type(out.amount_sat) is not int or out.amount_sat < 0 or out.amount_sat > max_money_sat:
             return PreflightResult(
-                False, total_in, total_out, 0, len(inputs), len(outputs), rbf_signaled, "PSBT_NEGATIVE_OUTPUT", f"output {idx} negative"
+                False, total_in, total_out, 0, len(inputs), len(outputs), rbf_signaled, "PSBT_NEGATIVE_OUTPUT", f"output {idx} invalid amount"
             )
         if not out.script_pubkey:
             return PreflightResult(
@@ -449,75 +463,128 @@ def build_sparrow_shrincs_psbt(
 
 def parse_sparrow_shrincs_psbt(raw_psbt: bytes) -> dict[str, Any]:
     """Parse a BIP-174 binary PSBT and extract all proprietary `SHRN` Stateful SHRINCS + VM/ZK fields."""
-    if not raw_psbt.startswith(PSBT_MAGIC):
+    if not isinstance(raw_psbt, (bytes, bytearray)) or not bytes(raw_psbt).startswith(PSBT_MAGIC):
         raise SparrowPsbtError("BAD_PSBT_MAGIC", "missing psbt\\xff magic")
+    raw_psbt = bytes(raw_psbt)
     off = len(PSBT_MAGIC)
-    global_map, off = _read_kv_map(raw_psbt, off)
+    try:
+        global_map, off = _read_kv_map(raw_psbt, off)
+    except (ValueError, IndexError, struct.error) as exc:
+        raise SparrowPsbtError("MALFORMED_PSBT_GLOBAL_MAP", str(exc)) from exc
 
     unsigned_tx = global_map.get(bytes([PSBT_GLOBAL_UNSIGNED_TX]))
-    if not unsigned_tx:
-        raise SparrowPsbtError("MISSING_UNSIGNED_TX", "PSBT missing global unsigned tx")
+    if not unsigned_tx or len(unsigned_tx) < 10:
+        raise SparrowPsbtError("MISSING_UNSIGNED_TX", "PSBT missing or truncated global unsigned tx")
 
-    # Quick input/output count parse from non-segwit unsigned tx
+    # Bounded non-segwit unsigned tx parse (BIP-174 requires empty scriptSigs and exact length)
+    tx_len = len(unsigned_tx)
     tx_off = 4  # version
-    n_in, tx_off = decode_compact_size(unsigned_tx, tx_off)
+    try:
+        n_in, tx_off = decode_compact_size(unsigned_tx, tx_off)
+    except (ValueError, IndexError, struct.error) as exc:
+        raise SparrowPsbtError("MALFORMED_UNSIGNED_TX", f"bad input count: {exc}") from exc
+    if n_in > (tx_len - tx_off) // 41:
+        raise SparrowPsbtError("MALFORMED_UNSIGNED_TX", f"input count {n_in} exceeds remaining tx bytes")
     for _ in range(n_in):
+        if tx_off + 36 > tx_len:
+            raise SparrowPsbtError("MALFORMED_UNSIGNED_TX", "truncated input outpoint")
         tx_off += 36  # txid + vout
-        slen, tx_off = decode_compact_size(unsigned_tx, tx_off)
+        try:
+            slen, tx_off = decode_compact_size(unsigned_tx, tx_off)
+        except (ValueError, IndexError, struct.error) as exc:
+            raise SparrowPsbtError("MALFORMED_UNSIGNED_TX", f"bad scriptSig length: {exc}") from exc
+        if slen != 0:
+            raise SparrowPsbtError("NON_EMPTY_UNSIGNED_SCRIPTSIG", "BIP-174 unsigned tx input must have empty scriptSig")
+        if tx_off + slen + 4 > tx_len:
+            raise SparrowPsbtError("MALFORMED_UNSIGNED_TX", "truncated input scriptSig or sequence")
         tx_off += slen + 4  # scriptSig + sequence
-    n_out, tx_off = decode_compact_size(unsigned_tx, tx_off)
+    try:
+        n_out, tx_off = decode_compact_size(unsigned_tx, tx_off)
+    except (ValueError, IndexError, struct.error) as exc:
+        raise SparrowPsbtError("MALFORMED_UNSIGNED_TX", f"bad output count: {exc}") from exc
+    if n_out > (tx_len - tx_off) // 9:
+        raise SparrowPsbtError("MALFORMED_UNSIGNED_TX", f"output count {n_out} exceeds remaining tx bytes")
+    for _ in range(n_out):
+        if tx_off + 8 > tx_len:
+            raise SparrowPsbtError("MALFORMED_UNSIGNED_TX", "truncated output value")
+        tx_off += 8
+        try:
+            spk_len, tx_off = decode_compact_size(unsigned_tx, tx_off)
+        except (ValueError, IndexError, struct.error) as exc:
+            raise SparrowPsbtError("MALFORMED_UNSIGNED_TX", f"bad output scriptPubKey length: {exc}") from exc
+        if spk_len > tx_len - tx_off:
+            raise SparrowPsbtError("MALFORMED_UNSIGNED_TX", "truncated output scriptPubKey")
+        tx_off += spk_len
+    if tx_off + 4 != tx_len:
+        raise SparrowPsbtError("MALFORMED_UNSIGNED_TX", "unsigned tx trailing bytes or missing locktime")
 
     g_mode: str | None = None
     g_session: dict[str, Any] | None = None
     g_flags: dict[str, Any] | None = None
-    for k, v in global_map.items():
-        parsed = parse_proprietary_key(k)
-        if parsed is None:
-            continue
-        subtype, _ = parsed
-        if subtype == SUBTYPE_GLOBAL_MODE:
-            g_mode = v.decode("ascii")
-        elif subtype == SUBTYPE_GLOBAL_APP_SESSION:
-            g_session = json.loads(v.decode("ascii"))
-        elif subtype == SUBTYPE_GLOBAL_BOUNDARY_FLAGS:
-            g_flags = json.loads(v.decode("ascii"))
-
-    parsed_inputs: list[dict[str, Any]] = []
-    for _ in range(n_in):
-        imap, off = _read_kv_map(raw_psbt, off)
-        rec: dict[str, Any] = {}
-        for k, v in imap.items():
+    try:
+        for k, v in global_map.items():
             parsed = parse_proprietary_key(k)
             if parsed is None:
                 continue
             subtype, _ = parsed
-            if subtype == SUBTYPE_IN_PROFILE:
-                rec["profile_name"] = v.decode("ascii")
-            elif subtype == SUBTYPE_IN_PUBKEY48:
-                rec["pubkey48_hex"] = v.hex()
-            elif subtype == SUBTYPE_IN_LEAF_SLOT and len(v) == 5:
-                slot_u32, tier_b = struct.unpack("<IB", v)
-                rec["leaf_slot"] = -1 if slot_u32 == 0xFFFFFFFF else slot_u32
-                rec["tier"] = BYTE_TO_TIER.get(tier_b, "unknown")
-            elif subtype == SUBTYPE_IN_SIG:
-                rec["signature_hex"] = v.hex()
-                rec["signature_bytes"] = len(v)
-            elif subtype == SUBTYPE_IN_STATE_ROOT:
-                rec["state_root_hex"] = v.hex()
-            elif subtype == SUBTYPE_IN_MERKLE_NV_ANCHOR:
-                rec["merkle_nv_anchor_hex"] = v.hex()
-            elif subtype == SUBTYPE_IN_FSM_EDGE_DIGEST:
-                rec["fsm_edge_digest_hex"] = v.hex()
-            elif subtype == SUBTYPE_IN_VM_ENVELOPE_SHA256:
-                rec["vm_envelope_sha256"] = v.hex()
-            elif subtype == SUBTYPE_IN_ZK_RECEIPT_SHA256:
-                rec["zk_receipt_sha256"] = v.hex()
-            elif subtype == SUBTYPE_IN_ORIGIN_PATH:
-                rec["origin_path"] = v.decode("ascii")
-        parsed_inputs.append(rec)
+            if subtype == SUBTYPE_GLOBAL_MODE:
+                g_mode = v.decode("ascii")
+            elif subtype == SUBTYPE_GLOBAL_APP_SESSION:
+                dec = json.loads(v.decode("ascii"))
+                if not isinstance(dec, dict):
+                    raise ValueError("app_session must be a JSON object")
+                g_session = dec
+            elif subtype == SUBTYPE_GLOBAL_BOUNDARY_FLAGS:
+                dec = json.loads(v.decode("ascii"))
+                if not isinstance(dec, dict):
+                    raise ValueError("boundary_flags must be a JSON object")
+                g_flags = dec
 
-    for _ in range(n_out):
-        _, off = _read_kv_map(raw_psbt, off)
+        parsed_inputs: list[dict[str, Any]] = []
+        for _ in range(n_in):
+            imap, off = _read_kv_map(raw_psbt, off)
+            rec: dict[str, Any] = {}
+            for k, v in imap.items():
+                parsed = parse_proprietary_key(k)
+                if parsed is None:
+                    continue
+                subtype, _ = parsed
+                if subtype == SUBTYPE_IN_PROFILE:
+                    rec["profile_name"] = v.decode("ascii")
+                elif subtype == SUBTYPE_IN_PUBKEY48:
+                    rec["pubkey48_hex"] = v.hex()
+                elif subtype == SUBTYPE_IN_LEAF_SLOT:
+                    if len(v) != 5:
+                        raise ValueError(f"bad leaf_slot payload length {len(v)} != 5")
+                    slot_u32, tier_b = struct.unpack("<IB", v)
+                    rec["leaf_slot"] = -1 if slot_u32 == 0xFFFFFFFF else slot_u32
+                    rec["tier"] = BYTE_TO_TIER.get(tier_b, "unknown")
+                elif subtype == SUBTYPE_IN_SIG:
+                    rec["signature_hex"] = v.hex()
+                    rec["signature_bytes"] = len(v)
+                elif subtype == SUBTYPE_IN_STATE_ROOT:
+                    rec["state_root_hex"] = v.hex()
+                elif subtype == SUBTYPE_IN_MERKLE_NV_ANCHOR:
+                    rec["merkle_nv_anchor_hex"] = v.hex()
+                elif subtype == SUBTYPE_IN_FSM_EDGE_DIGEST:
+                    rec["fsm_edge_digest_hex"] = v.hex()
+                elif subtype == SUBTYPE_IN_VM_ENVELOPE_SHA256:
+                    rec["vm_envelope_sha256"] = v.hex()
+                elif subtype == SUBTYPE_IN_ZK_RECEIPT_SHA256:
+                    rec["zk_receipt_sha256"] = v.hex()
+                elif subtype == SUBTYPE_IN_ORIGIN_PATH:
+                    rec["origin_path"] = v.decode("ascii")
+            parsed_inputs.append(rec)
+
+        for _ in range(n_out):
+            _, off = _read_kv_map(raw_psbt, off)
+    except SparrowPsbtError:
+        raise
+    except (ValueError, IndexError, UnicodeDecodeError, json.JSONDecodeError, struct.error) as exc:
+        raise SparrowPsbtError("MALFORMED_PSBT_FIELDS", str(exc)) from exc
+
+    if off != len(raw_psbt):
+        raise SparrowPsbtError("TRAILING_PSBT_BYTES", f"unexpected {len(raw_psbt) - off} trailing byte(s) after PSBT outputs")
 
     return {
         "psbt_bytes_len": len(raw_psbt),

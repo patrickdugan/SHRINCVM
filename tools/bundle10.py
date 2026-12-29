@@ -44,21 +44,72 @@ def _sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+MAX_MEMBER_BYTES = 16 * 1024 * 1024
+MAX_ARCHIVE_BYTES = 64 * 1024 * 1024
+
+
+def _is_safe_member_name(name: str) -> bool:
+    if not name or "\x00" in name or "\\" in name or ":" in name:
+        return False
+    if name.startswith("/") or name.endswith("/"):
+        return False
+    return all(part not in ("", ".", "..") for part in name.split("/"))
+
+
+def _read_bounded(zf: zipfile.ZipFile, name: str, limit: int) -> bytes:
+    chunks: list[bytes] = []
+    total = 0
+    with zf.open(name, "r") as fp:
+        while True:
+            chunk = fp.read(65536)
+            if not chunk:
+                break
+            total += len(chunk)
+            if total > limit:
+                raise ValueError(f"decompressed size exceeds limit for {name}")
+            chunks.append(chunk)
+    return b"".join(chunks)
+
+
 def verify_bundle(raw_zip: bytes) -> int:
     with zipfile.ZipFile(io.BytesIO(raw_zip), "r") as zf:
         names = zf.namelist()
+        if len(names) != len(set(names)):
+            raise ValueError("duplicate archive member")
+        for name in names:
+            if not _is_safe_member_name(name):
+                raise ValueError(f"unsafe path: {name}")
         if "MANIFEST.json" not in names:
             raise ValueError("MANIFEST.json missing")
-        manifest = json.loads(zf.read("MANIFEST.json").decode("utf-8"))
+        manifest = json.loads(_read_bounded(zf, "MANIFEST.json", MAX_MEMBER_BYTES).decode("utf-8"))
+        if (
+            not isinstance(manifest, dict)
+            or type(manifest.get("schema_version")) is not int
+            or manifest.get("schema_version") != 1
+            or not isinstance(manifest.get("files"), dict)
+        ):
+            raise ValueError("invalid MANIFEST.json schema")
         expected_files = manifest["files"]
         actual_set = set(names)
         expected_set = set(expected_files.keys()) | {"MANIFEST.json"}
-        if len(names) != len(actual_set) or actual_set != expected_set:
+        if actual_set != expected_set:
             raise ValueError("archive member set mismatch")
+        total_bytes = 0
         for rel, meta in expected_files.items():
-            if rel.startswith("/") or ".." in Path(rel).parts:
+            if not _is_safe_member_name(rel):
                 raise ValueError(f"unsafe path: {rel}")
-            data = zf.read(rel)
+            if (
+                not isinstance(meta, dict)
+                or type(meta.get("bytes")) is not int
+                or meta["bytes"] < 0
+                or meta["bytes"] > MAX_MEMBER_BYTES
+                or not isinstance(meta.get("sha256"), str)
+            ):
+                raise ValueError(f"invalid manifest entry for {rel}")
+            if total_bytes + meta["bytes"] > MAX_ARCHIVE_BYTES:
+                raise ValueError("archive uncompressed size exceeds limit")
+            data = _read_bounded(zf, rel, min(MAX_MEMBER_BYTES, MAX_ARCHIVE_BYTES - total_bytes))
+            total_bytes += len(data)
             if len(data) != meta["bytes"] or _sha(data) != meta["sha256"]:
                 raise ValueError(f"digest mismatch for {rel}")
         return len(expected_files)

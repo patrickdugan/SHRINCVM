@@ -759,9 +759,44 @@ class WhirBitVMWatcher:
         *,
         reference_module: Any = None,
     ) -> WhirBitVMDisproveReport | None:
-        # 1. Verify every WOTS opening
+        required_wots_labels = (
+            "WHIR_SC:claimed",
+            "WHIR_SC:h0",
+            "WHIR_SC:h1",
+            "WHIR_SHA:left16",
+            "WHIR_SHA:right16",
+            "WHIR_SHA:parent16",
+        )
+        if not bundle.chunks:
+            return WhirBitVMDisproveReport(
+                chunk_id="BUNDLE",
+                kind="TOPOLOGY",
+                reason="EMPTY_CHUNK_LIST",
+                expected={"min_chunks": 1},
+                claimed={"chunk_count": 0},
+            )
+
+        for req_label in required_wots_labels:
+            if req_label not in bundle.wots_pubkeys or req_label not in bundle.wots_openings:
+                return WhirBitVMDisproveReport(
+                    chunk_id=f"WOTS:{req_label}",
+                    kind="WOTS_MISSING",
+                    reason="MISSING_REQUIRED_WOTS_COMMITMENT",
+                    expected={"label": req_label},
+                    claimed={"present_pubkeys": sorted(bundle.wots_pubkeys.keys())},
+                )
+
+        # 1. Verify every WOTS opening safely (no unchecked KeyError on missing pubkey)
         for label, sig in bundle.wots_openings.items():
-            pk = bundle.wots_pubkeys[label]
+            pk = bundle.wots_pubkeys.get(label)
+            if pk is None:
+                return WhirBitVMDisproveReport(
+                    chunk_id=f"WOTS:{label}",
+                    kind="WOTS_MISSING",
+                    reason="MISSING_WOTS_PUBKEY",
+                    expected={"label": label},
+                    claimed={"value_hex": sig.value.hex()},
+                )
             if not verify_wots_signature(pk, sig):
                 return WhirBitVMDisproveReport(
                     chunk_id=f"WOTS:{label}",
@@ -771,9 +806,28 @@ class WhirBitVMWatcher:
                     claimed={"value_hex": sig.value.hex()},
                 )
 
-        # 2. Verify every chunk in the WHIR+SHRINCS BitVM2 DAG
+        # 2. Verify every chunk in the WHIR+SHRINCS BitVM2 DAG + header binding
+        seen_shrincs_auth = False
+        seen_sha_chunk: ChunkRecord | None = None
         for ch in bundle.chunks:
             if ch.kind == "SHRINCS_AUTH_SIG":
+                seen_shrincs_auth = True
+                if (
+                    ch.inputs.get("claim_message_hex") != bundle.claim_message_hex
+                    or ch.inputs.get("pubkey_hex") != bundle.shrincs_pubkey_hex
+                    or ch.inputs.get("signature_hex") != bundle.shrincs_signature_hex
+                ):
+                    return WhirBitVMDisproveReport(
+                        chunk_id=ch.chunk_id,
+                        kind=ch.kind,
+                        reason="SHRINCS_AUTH_HEADER_MISMATCH",
+                        expected={
+                            "claim_message_hex": bundle.claim_message_hex,
+                            "pubkey_hex": bundle.shrincs_pubkey_hex,
+                            "signature_hex": bundle.shrincs_signature_hex,
+                        },
+                        claimed=dict(ch.inputs),
+                    )
                 msg = bytes.fromhex(ch.inputs["claim_message_hex"])
                 ctx = bytes.fromhex(ch.inputs["ctx_hex"])
                 pk = bytes.fromhex(ch.inputs["pubkey_hex"])
@@ -845,6 +899,8 @@ class WhirBitVMWatcher:
                         claimed=ch.claimed_output,
                     )
             elif ch.kind == "WHIR_MERKLE_SHA256":
+                if ch.chunk_id == "WHIR_MERKLE_SHA256_00":
+                    seen_sha_chunk = ch
                 l16 = bytes.fromhex(ch.inputs["left16_hex"])
                 r16 = bytes.fromhex(ch.inputs["right16_hex"])
                 exp_p = sha256_whir_node(l16, r16).hex()
@@ -874,6 +930,59 @@ class WhirBitVMWatcher:
                         expected={"ok": True},
                         claimed=ch.claimed_output,
                     )
+
+        if not seen_shrincs_auth or seen_sha_chunk is None:
+            return WhirBitVMDisproveReport(
+                chunk_id="BUNDLE",
+                kind="TOPOLOGY",
+                reason="MISSING_REQUIRED_CHUNKS",
+                expected={"shrincs_auth": True, "merkle_sha256_00": True},
+                claimed={"shrincs_auth": seen_shrincs_auth, "merkle_sha256_00": seen_sha_chunk is not None},
+            )
+
+        # 3. Verify WOTS opening values bind to the disputed SHA-256 & sumcheck chunks
+        sha_l = bundle.wots_openings["WHIR_SHA:left16"].value.hex()
+        sha_r = bundle.wots_openings["WHIR_SHA:right16"].value.hex()
+        sha_p = bundle.wots_openings["WHIR_SHA:parent16"].value.hex()
+        if (
+            sha_l != seen_sha_chunk.inputs["left16_hex"]
+            or sha_r != seen_sha_chunk.inputs["right16_hex"]
+            or sha_p != seen_sha_chunk.claimed_output["parent16_hex"]
+        ):
+            return WhirBitVMDisproveReport(
+                chunk_id="WHIR_MERKLE_SHA256_00",
+                kind="WOTS_BINDING",
+                reason="WOTS_SHA256_VALUE_MISMATCH",
+                expected={
+                    "left16_hex": seen_sha_chunk.inputs["left16_hex"],
+                    "right16_hex": seen_sha_chunk.inputs["right16_hex"],
+                    "parent16_hex": seen_sha_chunk.claimed_output["parent16_hex"],
+                },
+                claimed={"left16_hex": sha_l, "right16_hex": sha_r, "parent16_hex": sha_p},
+            )
+
+        sc_c_b = bundle.wots_openings["WHIR_SC:claimed"].value
+        sc_h0_b = bundle.wots_openings["WHIR_SC:h0"].value
+        sc_h1_b = bundle.wots_openings["WHIR_SC:h1"].value
+        if len(sc_c_b) != 4 or len(sc_h0_b) != 4 or len(sc_h1_b) != 4:
+            return WhirBitVMDisproveReport(
+                chunk_id="WOTS:WHIR_SC",
+                kind="WOTS_BINDING",
+                reason="WOTS_SUMCHECK_BAD_LENGTH",
+                expected={"bytes": 4},
+                claimed={"lens": [len(sc_c_b), len(sc_h0_b), len(sc_h1_b)]},
+            )
+        w_c = struct.unpack(">I", sc_c_b)[0]
+        w_h0 = struct.unpack(">I", sc_h0_b)[0]
+        w_h1 = struct.unpack(">I", sc_h1_b)[0]
+        if not (fe_is_canonical(w_c) and fe_is_canonical(w_h0) and fe_is_canonical(w_h1)) or fe_add(w_h0, w_h1) != w_c:
+            return WhirBitVMDisproveReport(
+                chunk_id="WOTS:WHIR_SC",
+                kind="WOTS_BINDING",
+                reason="WOTS_SUMCHECK_EQUATION_MISMATCH",
+                expected={"sum_mod_p": fe_add(w_h0, w_h1)},
+                claimed={"claimed": w_c, "h0": w_h0, "h1": w_h1},
+            )
         return None
 
 

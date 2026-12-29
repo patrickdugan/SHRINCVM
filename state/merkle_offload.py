@@ -385,15 +385,28 @@ def compress_counters(counters: Sequence[int] | bytes) -> bytes:
     return b"SCZ1" + struct.pack(">I", n) + payload
 
 
+MAX_COMPRESSED_COUNTERS: int = 16 * 1024 * 1024  # 16 MiB cap against decompression bombs
+
+
 def decompress_counters(blob: bytes) -> bytes:
     """Restore exact 1-byte SHRINCS state counters from `compress_counters`."""
     if len(blob) < 8 or blob[:4] != b"SCZ1":
         raise OffloadError("BAD_COMPRESSED_HEADER")
     expected_len = struct.unpack(">I", blob[4:8])[0]
+    if expected_len > MAX_COMPRESSED_COUNTERS:
+        raise OffloadError(f"DECOMPRESSED_LEN_EXCEEDS_CAP:{expected_len}>{MAX_COMPRESSED_COUNTERS}")
+    # RLE output can never legitimately exceed 2 * expected_len bytes (worst case: alternating 0,1)
+    max_rle_len = min(MAX_COMPRESSED_COUNTERS * 2, max(2, expected_len * 2))
+    decomp = zlib.decompressobj()
     try:
-        rle = zlib.decompress(blob[8:])
+        rle = decomp.decompress(blob[8:], max_rle_len)
+        if not decomp.eof:
+            raise OffloadError("ZLIB_DECOMPRESSION_LIMIT_EXCEEDED")
+        tail = decomp.flush()
     except zlib.error as exc:
         raise OffloadError("ZLIB_CORRUPT") from exc
+    if tail or decomp.unconsumed_tail or decomp.unused_data:
+        raise OffloadError("ZLIB_TRAILING_OR_TRUNCATED_STREAM")
     out = bytearray()
     i = 0
     while i < len(rle):
@@ -401,9 +414,14 @@ def decompress_counters(blob: bytes) -> bytes:
         if b == 0:
             if i + 1 >= len(rle) or rle[i + 1] == 0:
                 raise OffloadError("CORRUPT_RLE_ZERO_RUN")
-            out.extend(bytes(rle[i + 1]))
+            run = rle[i + 1]
+            if len(out) + run > expected_len:
+                raise OffloadError("DECOMPRESSED_LEN_EXCEEDS_HEADER")
+            out.extend(bytes(run))
             i += 2
         else:
+            if len(out) + 1 > expected_len:
+                raise OffloadError("DECOMPRESSED_LEN_EXCEEDS_HEADER")
             out.append(b)
             i += 1
     if len(out) != expected_len:
