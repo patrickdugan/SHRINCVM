@@ -64,7 +64,8 @@ def bytes_to_nibbles(data: bytes) -> list[int]:
 
 
 def nibbles_to_bytes(nibbles: Sequence[int]) -> bytes:
-    assert len(nibbles) % 2 == 0
+    if len(nibbles) % 2 != 0:
+        raise ValueError("nibble count must be even")
     return bytes(((nibbles[i] & 0xF) << 4) | (nibbles[i + 1] & 0xF) for i in range(0, len(nibbles), 2))
 
 
@@ -108,6 +109,10 @@ class WotsKeypair:
     """Bitcoin-native OP_SHA256 Winternitz OTS keypair (w=16, 4-bit nibbles, 32-byte hashes)."""
 
     def __init__(self, master_seed: bytes, label: str, msg_bytes: int) -> None:
+        if not isinstance(master_seed, bytes) or len(master_seed) == 0:
+            raise ValueError("master_seed must be non-empty bytes")
+        if type(msg_bytes) is not int or msg_bytes <= 0:
+            raise ValueError("msg_bytes must be a positive int")
         self.label = label
         self.msg_bytes = msg_bytes
         m_nibs = msg_bytes * 2
@@ -126,10 +131,11 @@ class WotsKeypair:
         )
 
     def sign(self, value: bytes) -> WotsSignature:
-        if len(value) != self.msg_bytes:
-            raise ValueError(f"WOTS key {self.label} expects {self.msg_bytes} bytes, got {len(value)}")
+        if not isinstance(value, bytes) or len(value) != self.msg_bytes:
+            raise ValueError(f"WOTS key {self.label} expects {self.msg_bytes} bytes, got {len(value) if isinstance(value, bytes) else type(value).__name__}")
         digits = wots_digits_with_checksum(value)
-        assert len(digits) == self.total_digits
+        if len(digits) != self.total_digits:
+            raise RuntimeError("WOTS digit length mismatch")
         preimages = tuple(wots_iter_sha256(sk, d) for sk, d in zip(self._secrets, digits))
         return WotsSignature(
             label=self.label,
@@ -141,7 +147,9 @@ class WotsKeypair:
 
 def verify_wots_signature(pk: WotsPublicKey, sig: WotsSignature) -> bool:
     """Verify a Bitcoin-native OP_SHA256 Winternitz signature (100% public check)."""
-    if len(sig.value) != pk.msg_bytes:
+    if type(pk.msg_bytes) is not int or pk.msg_bytes <= 0:
+        return False
+    if not isinstance(sig.value, bytes) or len(sig.value) != pk.msg_bytes:
         return False
     digits = wots_digits_with_checksum(sig.value)
     if len(digits) != len(pk.pub_hashes) or len(sig.preimages) != len(pk.pub_hashes):
@@ -149,7 +157,7 @@ def verify_wots_signature(pk: WotsPublicKey, sig: WotsSignature) -> bool:
     if tuple(digits) != sig.digits:
         return False
     for pre, d, tip in zip(sig.preimages, digits, pk.pub_hashes):
-        if len(pre) != 32:
+        if not isinstance(pre, bytes) or len(pre) != 32 or not isinstance(tip, bytes) or len(tip) != 32:
             return False
         if wots_iter_sha256(pre, WOTS_MAX_DIGIT - d) != tip:
             return False
@@ -517,147 +525,732 @@ class BitVMOperator:
         )
 
 
+EXEC_VALUE_MIN = -(1 << 28)
+EXEC_VALUE_MAX = (1 << 28) - 1
+
+
+def _is_strict_int(v: Any) -> bool:
+    return type(v) is int
+
+
+def _in_exec_range(v: Any) -> bool:
+    return type(v) is int and EXEC_VALUE_MIN <= v <= EXEC_VALUE_MAX
+
+
+def _pick_wots(
+    bundle: AssertBundle,
+    labels: Sequence[str],
+) -> tuple[dict[str, WotsPublicKey], dict[str, WotsSignature]]:
+    pks = {k: bundle.wots_pubkeys[k] for k in labels if k in bundle.wots_pubkeys}
+    sigs = {k: bundle.wots_openings[k] for k in labels if k in bundle.wots_openings}
+    return pks, sigs
+
+
 class BitVMWatcher:
     """Isolated Watcher/Challenger actor holding ZERO secret keys.
 
-    Inspects ONLY the public AssertBundle, verifies every WOTS opening and every
-    one of the 513 chunks, and extracts the first exact DisproveWitness on fraud.
+    Inspects ONLY the public AssertBundle, verifies every WOTS opening, the
+    complete chunk-to-chunk DAG wiring from the public bundle header through
+    every SHRINCS + execution micro-chunk, and WOTS value bindings, and
+    extracts the first exact DisproveWitness on fraud.
     """
 
     def audit(self, bundle: AssertBundle) -> DisproveWitness | None:
         # 1. Verify all published WOTS openings against their public keys
         for label, sig in bundle.wots_openings.items():
-            pk = bundle.wots_pubkeys[label]
-            if not verify_wots_signature(pk, sig):
+            pk = bundle.wots_pubkeys.get(label)
+            if pk is None:
+                return DisproveWitness(
+                    chunk_id=f"WOTS_OPENING:{label}",
+                    kind="WOTS_INVALID",
+                    reason="MISSING_WOTS_PUBKEY",
+                    inputs={"label": label},
+                    claimed_output={"value_hex": sig.value.hex() if isinstance(sig.value, bytes) else ""},
+                    expected_output={"valid_wots": True},
+                    wots_pubkeys={},
+                    wots_openings={label: sig},
+                )
+            if pk.label != label or sig.label != label or not verify_wots_signature(pk, sig):
                 return DisproveWitness(
                     chunk_id=f"WOTS_OPENING:{label}",
                     kind="WOTS_INVALID",
                     reason="INVALID_WOTS_OPENING",
                     inputs={"label": label},
-                    claimed_output={"value_hex": sig.value.hex()},
+                    claimed_output={"value_hex": sig.value.hex() if isinstance(sig.value, bytes) else ""},
                     expected_output={"valid_wots": True},
                     wots_pubkeys={label: pk},
                     wots_openings={label: sig},
                 )
 
-        # 2. Verify every single chunk transition in the 513-chunk DAG
-        for ch in bundle.chunks:
-            if ch.kind == "SHA_COMPRESS":
-                st = _bytes_to_words(bytes.fromhex(ch.inputs["state_hex"]))
-                blk = bytes.fromhex(ch.inputs["block_hex"])
-                exp = _words_to_bytes(sha256_compress_reference(st, blk)).hex()
-                if ch.claimed_output["next_state_hex"] != exp:
-                    return DisproveWitness(
-                        chunk_id=ch.chunk_id,
-                        kind=ch.kind,
-                        reason="SHA_COMPRESS_MISMATCH",
-                        inputs=ch.inputs,
-                        claimed_output=ch.claimed_output,
-                        expected_output={"next_state_hex": exp},
-                        wots_pubkeys=bundle.wots_pubkeys,
-                        wots_openings=bundle.wots_openings,
-                    )
-            elif ch.kind == "H_GRIND_SUM":
-                mid = _bytes_to_words(bytes.fromhex(ch.inputs["midstate_hex"]))
-                blk = bytes.fromhex(ch.inputs["block_hex"])
-                exp_16 = _words_to_bytes(sha256_compress_reference(mid, blk)[:4])
-                exp_digits = bytes_to_nibbles(exp_16)
-                exp_sum = sum(exp_digits)
+        for label, pk in bundle.wots_pubkeys.items():
+            if label not in bundle.wots_openings:
+                return DisproveWitness(
+                    chunk_id=f"WOTS_OPENING:{label}",
+                    kind="WOTS_INVALID",
+                    reason="MISSING_WOTS_OPENING",
+                    inputs={"label": label},
+                    claimed_output={},
+                    expected_output={"valid_wots": True},
+                    wots_pubkeys={label: pk},
+                    wots_openings={},
+                )
+
+        # 2. Validate public AssertBundle header fields before DAG replay
+        try:
+            pubkey = bytes.fromhex(bundle.pubkey_hex)
+            message = bytes.fromhex(bundle.message_hex)
+            ctx = bytes.fromhex(bundle.ctx_hex)
+            signature = bytes.fromhex(bundle.signature_hex)
+        except (TypeError, ValueError):
+            return DisproveWitness(
+                chunk_id="BUNDLE_HEADER",
+                kind="BUNDLE_INVALID",
+                reason="INVALID_HEADER_HEX",
+                inputs={},
+                claimed_output={},
+                expected_output={"valid_header": True},
+                wots_pubkeys={},
+                wots_openings={},
+            )
+
+        if (
+            len(pubkey) != 48
+            or len(signature) != 564
+            or len(ctx) > 255
+            or not _is_strict_int(bundle.input_value)
+            or not _is_strict_int(bundle.claimed_output)
+            or len(bundle.trace) != len(bundle.program) + 1
+            or any(not _is_strict_int(v) for v in bundle.trace)
+        ):
+            return DisproveWitness(
+                chunk_id="BUNDLE_HEADER",
+                kind="BUNDLE_INVALID",
+                reason="INVALID_BUNDLE_HEADER",
+                inputs={"pubkey_len": len(pubkey), "signature_len": len(signature), "ctx_len": len(ctx)},
+                claimed_output={"trace_len": len(bundle.trace)},
+                expected_output={"pubkey_len": 48, "signature_len": 564, "trace_len": len(bundle.program) + 1},
+                wots_pubkeys={},
+                wots_openings={},
+            )
+
+        for step_idx, step_spec in enumerate(bundle.program):
+            if (
+                not isinstance(step_spec, tuple)
+                or len(step_spec) != 2
+                or step_spec[0] not in ("ADD", "MUL")
+                or not _in_exec_range(step_spec[1])
+            ):
+                return DisproveWitness(
+                    chunk_id=f"EXEC_STEP_{step_idx}",
+                    kind="EXEC_STEP",
+                    reason="INVALID_PROGRAM_STEP",
+                    inputs={"step_index": step_idx, "step": step_spec},
+                    claimed_output={},
+                    expected_output={"valid_op": True},
+                    wots_pubkeys={},
+                    wots_openings={},
+                )
+
+        pk_seed = pubkey[0:16]
+        sl_root = pubkey[16:32]
+        sf_root = pubkey[32:48]
+        midstate = pk_seed_midstate(pk_seed)
+        mid_hex = _words_to_bytes(midstate).hex()
+
+        indicator = signature[0]
+        R = signature[1:17]
+        leaf_index = signature[17]
+        counter_bytes = signature[18:20]
+        wots_nodes = [signature[20 + i * 16 : 20 + (i + 1) * 16] for i in range(WOTS_C_CHAINS)]
+        auth_0 = signature[532:548]
+        auth_1 = signature[548:564]
+        leaf_wire = bytes([indicator]) + bytes(7) + bytes([leaf_index])
+
+        chunks = bundle.chunks
+        pos = 0
+
+        def _next_chunk(expected_id: str, expected_kind: str) -> tuple[ChunkRecord | None, DisproveWitness | None]:
+            nonlocal pos
+            if pos >= len(chunks):
+                return None, DisproveWitness(
+                    chunk_id=expected_id,
+                    kind=expected_kind,
+                    reason="MISSING_CHUNK",
+                    inputs={"expected_chunk_id": expected_id, "expected_kind": expected_kind},
+                    claimed_output={},
+                    expected_output={"chunk_id": expected_id, "kind": expected_kind},
+                    wots_pubkeys={},
+                    wots_openings={},
+                )
+            ch = chunks[pos]
+            pos += 1
+            if ch.chunk_id != expected_id or ch.kind != expected_kind:
+                return None, DisproveWitness(
+                    chunk_id=expected_id,
+                    kind=expected_kind,
+                    reason="CHUNK_STRUCTURE_MISMATCH",
+                    inputs={"got_chunk_id": ch.chunk_id, "got_kind": ch.kind},
+                    claimed_output=ch.claimed_output,
+                    expected_output={"chunk_id": expected_id, "kind": expected_kind},
+                    wots_pubkeys={},
+                    wots_openings={},
+                )
+            return ch, None
+
+        # 3a. H_msg_sf inner SHA-256 compression chain
+        bound_msg = bytes([0, len(ctx)]) + ctx + sl_root + message
+        inner_padded = sha256_pad_bytes(R + pk_seed + sf_root + leaf_wire + bound_msg)
+        state = SHA256_IV
+        for b_idx in range(0, len(inner_padded), 64):
+            cid = f"H_MSG_INNER_{b_idx // 64}"
+            ch, err = _next_chunk(cid, "SHA_COMPRESS")
+            if err is not None:
+                return err
+            assert ch is not None
+            blk = inner_padded[b_idx : b_idx + 64]
+            exp_in_state_hex = _words_to_bytes(state).hex()
+            if ch.inputs.get("state_hex") != exp_in_state_hex or ch.inputs.get("block_hex") != blk.hex():
+                return DisproveWitness(
+                    chunk_id=ch.chunk_id,
+                    kind=ch.kind,
+                    reason="DAG_WIRING_MISMATCH",
+                    inputs=ch.inputs,
+                    claimed_output=ch.claimed_output,
+                    expected_output={"state_hex": exp_in_state_hex, "block_hex": blk.hex()},
+                    wots_pubkeys=bundle.wots_pubkeys,
+                    wots_openings=bundle.wots_openings,
+                )
+            nxt = sha256_compress_reference(state, blk)
+            exp = _words_to_bytes(nxt).hex()
+            if ch.claimed_output.get("next_state_hex") != exp:
+                return DisproveWitness(
+                    chunk_id=ch.chunk_id,
+                    kind=ch.kind,
+                    reason="SHA_COMPRESS_MISMATCH",
+                    inputs=ch.inputs,
+                    claimed_output=ch.claimed_output,
+                    expected_output={"next_state_hex": exp},
+                    wots_pubkeys=bundle.wots_pubkeys,
+                    wots_openings=bundle.wots_openings,
+                )
+            state = nxt
+        inner_digest = _words_to_bytes(state)
+
+        # 3b. H_msg_sf outer SHA-256 compression chain
+        outer_padded = sha256_pad_bytes(R + pk_seed + inner_digest + leaf_wire)
+        state = SHA256_IV
+        for b_idx in range(0, len(outer_padded), 64):
+            cid = f"H_MSG_OUTER_{b_idx // 64}"
+            ch, err = _next_chunk(cid, "SHA_COMPRESS")
+            if err is not None:
+                return err
+            assert ch is not None
+            blk = outer_padded[b_idx : b_idx + 64]
+            exp_in_state_hex = _words_to_bytes(state).hex()
+            if ch.inputs.get("state_hex") != exp_in_state_hex or ch.inputs.get("block_hex") != blk.hex():
+                return DisproveWitness(
+                    chunk_id=ch.chunk_id,
+                    kind=ch.kind,
+                    reason="DAG_WIRING_MISMATCH",
+                    inputs=ch.inputs,
+                    claimed_output=ch.claimed_output,
+                    expected_output={"state_hex": exp_in_state_hex, "block_hex": blk.hex()},
+                    wots_pubkeys=bundle.wots_pubkeys,
+                    wots_openings=bundle.wots_openings,
+                )
+            nxt = sha256_compress_reference(state, blk)
+            exp = _words_to_bytes(nxt).hex()
+            if ch.claimed_output.get("next_state_hex") != exp:
+                return DisproveWitness(
+                    chunk_id=ch.chunk_id,
+                    kind=ch.kind,
+                    reason="SHA_COMPRESS_MISMATCH",
+                    inputs=ch.inputs,
+                    claimed_output=ch.claimed_output,
+                    expected_output={"next_state_hex": exp},
+                    wots_pubkeys=bundle.wots_pubkeys,
+                    wots_openings=bundle.wots_openings,
+                )
+            state = nxt
+        msg_digest = _words_to_bytes(state)
+
+        # 3c. H_GRIND_AND_SUM chunk
+        ch_hg, err = _next_chunk("H_GRIND_AND_SUM", "H_GRIND_SUM")
+        if err is not None:
+            return err
+        assert ch_hg is not None
+        grind_tail = leaf_wire + bytes([SF_WOTS_C_GRIND]) + msg_digest + bytes(8) + counter_bytes
+        grind_blk = grind_tail + b"\x80" + bytes((55 - len(grind_tail)) % 64) + struct.pack(">Q", (64 + len(grind_tail)) * 8)
+        hg_pks, hg_sigs = _pick_wots(bundle, ("H_GRIND:msg_digest", "H_GRIND:counter", "H_GRIND:out16"))
+        if (
+            ch_hg.inputs.get("midstate_hex") != mid_hex
+            or ch_hg.inputs.get("block_hex") != grind_blk.hex()
+            or not _is_strict_int(ch_hg.inputs.get("leaf_index"))
+            or ch_hg.inputs.get("leaf_index") != leaf_index
+            or ch_hg.inputs.get("counter_hex") != counter_bytes.hex()
+            or ch_hg.inputs.get("msg_digest_hex") != msg_digest.hex()
+        ):
+            return DisproveWitness(
+                chunk_id=ch_hg.chunk_id,
+                kind=ch_hg.kind,
+                reason="DAG_WIRING_MISMATCH",
+                inputs=ch_hg.inputs,
+                claimed_output=ch_hg.claimed_output,
+                expected_output={
+                    "midstate_hex": mid_hex,
+                    "block_hex": grind_blk.hex(),
+                    "leaf_index": leaf_index,
+                    "counter_hex": counter_bytes.hex(),
+                    "msg_digest_hex": msg_digest.hex(),
+                },
+                wots_pubkeys=hg_pks,
+                wots_openings=hg_sigs,
+            )
+        exp_16 = _words_to_bytes(sha256_compress_reference(midstate, grind_blk)[:4])
+        exp_digits = bytes_to_nibbles(exp_16)
+        exp_sum = sum(exp_digits)
+        if (
+            ch_hg.claimed_output.get("grind_16_hex") != exp_16.hex()
+            or ch_hg.claimed_output.get("digits") != exp_digits
+            or not _is_strict_int(ch_hg.claimed_output.get("digit_sum"))
+            or ch_hg.claimed_output.get("digit_sum") != exp_sum
+            or exp_sum != WOTS_C_CONSTANT_SUM
+            or ch_hg.claimed_output.get("sum_is_240") is not True
+        ):
+            return DisproveWitness(
+                chunk_id=ch_hg.chunk_id,
+                kind=ch_hg.kind,
+                reason="H_GRIND_OR_SUM240_FRAUD",
+                inputs=ch_hg.inputs,
+                claimed_output=ch_hg.claimed_output,
+                expected_output={"grind_16_hex": exp_16.hex(), "digit_sum": exp_sum, "sum_is_240": exp_sum == WOTS_C_CONSTANT_SUM},
+                wots_pubkeys=hg_pks,
+                wots_openings=hg_sigs,
+            )
+
+        # 3d. 32 x 15 = 480 WOTS_F chain chunks (full wiring + active predicate verification)
+        wots_tips: list[bytes] = []
+        wots_f_values: dict[str, tuple[bytes, bytes, bool]] = {}
+        for c in range(WOTS_C_CHAINS):
+            cur = wots_nodes[c]
+            d_c = exp_digits[c]
+            for j in range(WOTS_C_STEPS):
+                cid = f"WOTS_F_c{c:02d}_j{j:02d}"
+                ch, err = _next_chunk(cid, "WOTS_F")
+                if err is not None:
+                    return err
+                assert ch is not None
+                exp_active = d_c <= j
+                adrs = leaf_wire + bytes([SF_WOTS_C_HASH]) + struct.pack(">III", 0, c, j)
+                tail = adrs + cur
+                blk = tail + b"\x80" + bytes((55 - len(tail)) % 64) + struct.pack(">Q", (64 + len(tail)) * 8)
+                f_pks, f_sigs = _pick_wots(bundle, (f"{cid}:node_in", f"{cid}:node_out"))
                 if (
-                    ch.claimed_output["grind_16_hex"] != exp_16.hex()
-                    or exp_sum != WOTS_C_CONSTANT_SUM
-                    or not ch.claimed_output["sum_is_240"]
+                    ch.inputs.get("midstate_hex") != mid_hex
+                    or not _is_strict_int(ch.inputs.get("chain"))
+                    or ch.inputs.get("chain") != c
+                    or not _is_strict_int(ch.inputs.get("step"))
+                    or ch.inputs.get("step") != j
+                    or not _is_strict_int(ch.inputs.get("leaf_index"))
+                    or ch.inputs.get("leaf_index") != leaf_index
+                    or not _is_strict_int(ch.inputs.get("digit"))
+                    or ch.inputs.get("digit") != d_c
+                    or ch.inputs.get("active") is not exp_active
+                    or ch.inputs.get("node_in_hex") != cur.hex()
+                    or ch.inputs.get("adrs_hex") != adrs.hex()
+                    or ch.inputs.get("block_hex") != blk.hex()
                 ):
                     return DisproveWitness(
                         chunk_id=ch.chunk_id,
                         kind=ch.kind,
-                        reason="H_GRIND_OR_SUM240_FRAUD",
+                        reason="DAG_WIRING_MISMATCH",
                         inputs=ch.inputs,
                         claimed_output=ch.claimed_output,
-                        expected_output={"grind_16_hex": exp_16.hex(), "digit_sum": exp_sum, "sum_is_240": exp_sum == WOTS_C_CONSTANT_SUM},
-                        wots_pubkeys={k: v for k, v in bundle.wots_pubkeys.items() if k.startswith("H_GRIND:")},
-                        wots_openings={k: v for k, v in bundle.wots_openings.items() if k.startswith("H_GRIND:")},
+                        expected_output={"active": exp_active, "node_in_hex": cur.hex(), "block_hex": blk.hex()},
+                        wots_pubkeys=f_pks,
+                        wots_openings=f_sigs,
                     )
-            elif ch.kind == "WOTS_F":
-                mid = _bytes_to_words(bytes.fromhex(ch.inputs["midstate_hex"]))
-                blk = bytes.fromhex(ch.inputs["block_hex"])
-                if ch.inputs["active"]:
-                    exp_out = _words_to_bytes(sha256_compress_reference(mid, blk)[:4]).hex()
-                else:
-                    exp_out = ch.inputs["node_in_hex"]
-                if ch.claimed_output["node_out_hex"] != exp_out:
+                exp_out_bytes = _words_to_bytes(sha256_compress_reference(midstate, blk)[:4]) if exp_active else cur
+                if ch.claimed_output.get("node_out_hex") != exp_out_bytes.hex():
                     return DisproveWitness(
                         chunk_id=ch.chunk_id,
                         kind=ch.kind,
                         reason="WOTS_F_STEP_MISMATCH",
                         inputs=ch.inputs,
                         claimed_output=ch.claimed_output,
-                        expected_output={"node_out_hex": exp_out},
-                        wots_pubkeys={k: v for k, v in bundle.wots_pubkeys.items() if k.startswith(f"{ch.chunk_id}:")},
-                        wots_openings={k: v for k, v in bundle.wots_openings.items() if k.startswith(f"{ch.chunk_id}:")},
+                        expected_output={"node_out_hex": exp_out_bytes.hex()},
+                        wots_pubkeys=f_pks,
+                        wots_openings=f_sigs,
                     )
-            elif ch.kind == "FXMSS_H":
-                mid = _bytes_to_words(bytes.fromhex(ch.inputs["midstate_hex"]))
-                blk = bytes.fromhex(ch.inputs["block_hex"])
-                exp_parent = _words_to_bytes(sha256_compress_reference(mid, blk)[:4]).hex()
-                if ch.claimed_output["parent_hex"] != exp_parent:
-                    return DisproveWitness(
-                        chunk_id=ch.chunk_id,
-                        kind=ch.kind,
-                        reason="FXMSS_H_PARENT_MISMATCH",
-                        inputs=ch.inputs,
-                        claimed_output=ch.claimed_output,
-                        expected_output={"parent_hex": exp_parent},
-                        wots_pubkeys={k: v for k, v in bundle.wots_pubkeys.items() if k.startswith(f"{ch.chunk_id}:")},
-                        wots_openings={k: v for k, v in bundle.wots_openings.items() if k.startswith(f"{ch.chunk_id}:")},
-                    )
-            elif ch.kind == "ROOT_EQ":
-                ok = (
-                    ch.inputs["indicator"] == STATEFUL_INDICATOR
-                    and 0 <= ch.inputs["leaf_index"] < 4
-                    and ch.inputs["computed_sf_root_hex"] == ch.inputs["expected_sf_root_hex"]
+                wots_f_values[cid] = (cur, exp_out_bytes, exp_active)
+                cur = exp_out_bytes
+            wots_tips.append(cur)
+
+        # 3e. T_SF 9-block SHA-256 compression chain from midstate
+        t_tail = leaf_wire + bytes([SF_WOTS_C_PK]) + bytes(12) + b"".join(wots_tips)
+        t_padded = t_tail + b"\x80" + bytes((55 - len(t_tail)) % 64) + struct.pack(">Q", (64 + len(t_tail)) * 8)
+        state = midstate
+        for b_idx in range(0, len(t_padded), 64):
+            cid = f"T_SF_{b_idx // 64}"
+            ch, err = _next_chunk(cid, "SHA_COMPRESS")
+            if err is not None:
+                return err
+            assert ch is not None
+            blk = t_padded[b_idx : b_idx + 64]
+            exp_in_state_hex = _words_to_bytes(state).hex()
+            if ch.inputs.get("state_hex") != exp_in_state_hex or ch.inputs.get("block_hex") != blk.hex():
+                return DisproveWitness(
+                    chunk_id=ch.chunk_id,
+                    kind=ch.kind,
+                    reason="DAG_WIRING_MISMATCH",
+                    inputs=ch.inputs,
+                    claimed_output=ch.claimed_output,
+                    expected_output={"state_hex": exp_in_state_hex, "block_hex": blk.hex()},
+                    wots_pubkeys=bundle.wots_pubkeys,
+                    wots_openings=bundle.wots_openings,
                 )
-                if not ok:
-                    return DisproveWitness(
-                        chunk_id=ch.chunk_id,
-                        kind=ch.kind,
-                        reason="SF_ROOT_MISMATCH",
-                        inputs=ch.inputs,
-                        claimed_output=ch.claimed_output,
-                        expected_output={"accepted": ok},
-                        wots_pubkeys={k: v for k, v in bundle.wots_pubkeys.items() if k.startswith("ROOT_EQ:")},
-                        wots_openings={k: v for k, v in bundle.wots_openings.items() if k.startswith("ROOT_EQ:")},
-                    )
-            elif ch.kind == "EXEC_STEP":
-                op = ch.inputs["op"]
-                operand = ch.inputs["operand"]
-                vin = ch.inputs["value_in"]
-                exp_v = vin + operand if op == "ADD" else vin * operand
-                if ch.claimed_output["value_out"] != exp_v:
-                    idx = ch.inputs["step_index"]
-                    return DisproveWitness(
-                        chunk_id=ch.chunk_id,
-                        kind=ch.kind,
-                        reason="EXEC_STEP_FRAUD",
-                        inputs=ch.inputs,
-                        claimed_output=ch.claimed_output,
-                        expected_output={"value_out": exp_v},
-                        wots_pubkeys={k: bundle.wots_pubkeys[k] for k in (f"TRACE:{idx}", f"TRACE:{idx + 1}")},
-                        wots_openings={k: bundle.wots_openings[k] for k in (f"TRACE:{idx}", f"TRACE:{idx + 1}")},
-                    )
-            elif ch.kind == "EXEC_BOUNDARY":
-                if ch.claimed_output["trace_value"] != ch.inputs["expected_value"]:
-                    idx = ch.inputs["index"]
-                    return DisproveWitness(
-                        chunk_id=ch.chunk_id,
-                        kind=ch.kind,
-                        reason="EXEC_BOUNDARY_FRAUD",
-                        inputs=ch.inputs,
-                        claimed_output=ch.claimed_output,
-                        expected_output={"trace_value": ch.inputs["expected_value"]},
-                        wots_pubkeys={f"TRACE:{idx}": bundle.wots_pubkeys[f"TRACE:{idx}"]},
-                        wots_openings={f"TRACE:{idx}": bundle.wots_openings[f"TRACE:{idx}"]},
-                    )
+            nxt = sha256_compress_reference(state, blk)
+            exp = _words_to_bytes(nxt).hex()
+            if ch.claimed_output.get("next_state_hex") != exp:
+                return DisproveWitness(
+                    chunk_id=ch.chunk_id,
+                    kind=ch.kind,
+                    reason="SHA_COMPRESS_MISMATCH",
+                    inputs=ch.inputs,
+                    claimed_output=ch.claimed_output,
+                    expected_output={"next_state_hex": exp},
+                    wots_pubkeys=bundle.wots_pubkeys,
+                    wots_openings=bundle.wots_openings,
+                )
+            state = nxt
+        leaf_pk = _words_to_bytes(state[:4])
+
+        # 3f. 2-level FXMSS Merkle tree
+        cur_merkle = leaf_pk
+        fxmss_values: dict[str, tuple[bytes, bytes, bytes]] = {}
+        for level, sib in ((0, auth_0), (1, auth_1)):
+            cid = f"FXMSS_H_{level}"
+            ch, err = _next_chunk(cid, "FXMSS_H")
+            if err is not None:
+                return err
+            assert ch is not None
+            anc = leaf_index >> level
+            parent_h = STATEFUL_INDICATOR + level + 1
+            parent_idx = anc >> 1
+            adrs = bytes([parent_h]) + struct.pack(">Q", parent_idx) + bytes([SF_FXMSS_TREE]) + bytes(12)
+            left, right = (cur_merkle, sib) if (anc % 2 == 0) else (sib, cur_merkle)
+            tail = adrs + left + right
+            blk = tail + b"\x80" + bytes((55 - len(tail)) % 64) + struct.pack(">Q", (64 + len(tail)) * 8)
+            h_pks, h_sigs = _pick_wots(bundle, (f"{cid}:left", f"{cid}:right", f"{cid}:parent"))
+            if (
+                ch.inputs.get("midstate_hex") != mid_hex
+                or not _is_strict_int(ch.inputs.get("level"))
+                or ch.inputs.get("level") != level
+                or not _is_strict_int(ch.inputs.get("leaf_index"))
+                or ch.inputs.get("leaf_index") != leaf_index
+                or ch.inputs.get("adrs_hex") != adrs.hex()
+                or ch.inputs.get("left_hex") != left.hex()
+                or ch.inputs.get("right_hex") != right.hex()
+                or ch.inputs.get("block_hex") != blk.hex()
+            ):
+                return DisproveWitness(
+                    chunk_id=ch.chunk_id,
+                    kind=ch.kind,
+                    reason="DAG_WIRING_MISMATCH",
+                    inputs=ch.inputs,
+                    claimed_output=ch.claimed_output,
+                    expected_output={"left_hex": left.hex(), "right_hex": right.hex(), "block_hex": blk.hex()},
+                    wots_pubkeys=h_pks,
+                    wots_openings=h_sigs,
+                )
+            exp_parent_bytes = _words_to_bytes(sha256_compress_reference(midstate, blk)[:4])
+            if ch.claimed_output.get("parent_hex") != exp_parent_bytes.hex():
+                return DisproveWitness(
+                    chunk_id=ch.chunk_id,
+                    kind=ch.kind,
+                    reason="FXMSS_H_PARENT_MISMATCH",
+                    inputs=ch.inputs,
+                    claimed_output=ch.claimed_output,
+                    expected_output={"parent_hex": exp_parent_bytes.hex()},
+                    wots_pubkeys=h_pks,
+                    wots_openings=h_sigs,
+                )
+            fxmss_values[cid] = (left, right, exp_parent_bytes)
+            cur_merkle = exp_parent_bytes
+
+        # 3g. ROOT_EQ chunk (bound to header sf_root + FXMSS_H_1 output)
+        ch_root, err = _next_chunk("ROOT_EQ", "ROOT_EQ")
+        if err is not None:
+            return err
+        assert ch_root is not None
+        root_pks, root_sigs = _pick_wots(bundle, ("ROOT_EQ:computed_root",))
+        if (
+            not _is_strict_int(ch_root.inputs.get("indicator"))
+            or ch_root.inputs.get("indicator") != indicator
+            or not _is_strict_int(ch_root.inputs.get("leaf_index"))
+            or ch_root.inputs.get("leaf_index") != leaf_index
+            or ch_root.inputs.get("computed_sf_root_hex") != cur_merkle.hex()
+            or ch_root.inputs.get("expected_sf_root_hex") != sf_root.hex()
+        ):
+            return DisproveWitness(
+                chunk_id=ch_root.chunk_id,
+                kind=ch_root.kind,
+                reason="DAG_WIRING_MISMATCH",
+                inputs=ch_root.inputs,
+                claimed_output=ch_root.claimed_output,
+                expected_output={
+                    "indicator": indicator,
+                    "leaf_index": leaf_index,
+                    "computed_sf_root_hex": cur_merkle.hex(),
+                    "expected_sf_root_hex": sf_root.hex(),
+                },
+                wots_pubkeys=root_pks,
+                wots_openings=root_sigs,
+            )
+        root_ok = (
+            indicator == STATEFUL_INDICATOR
+            and 0 <= leaf_index < 4
+            and cur_merkle == sf_root
+        )
+        if not root_ok or ch_root.claimed_output.get("accepted") is not True:
+            return DisproveWitness(
+                chunk_id=ch_root.chunk_id,
+                kind=ch_root.kind,
+                reason="SF_ROOT_MISMATCH",
+                inputs=ch_root.inputs,
+                claimed_output=ch_root.claimed_output,
+                expected_output={"accepted": root_ok},
+                wots_pubkeys=root_pks,
+                wots_openings=root_sigs,
+            )
+
+        # 3h. Execution boundary IN
+        ch_in, err = _next_chunk("EXEC_BOUNDARY_IN", "EXEC_BOUNDARY")
+        if err is not None:
+            return err
+        assert ch_in is not None
+        t0_pks, t0_sigs = _pick_wots(bundle, ("TRACE:0",))
+        if (
+            not _is_strict_int(ch_in.inputs.get("index"))
+            or ch_in.inputs.get("index") != 0
+            or not _is_strict_int(ch_in.inputs.get("expected_value"))
+            or ch_in.inputs.get("expected_value") != bundle.input_value
+        ):
+            return DisproveWitness(
+                chunk_id=ch_in.chunk_id,
+                kind=ch_in.kind,
+                reason="DAG_WIRING_MISMATCH",
+                inputs=ch_in.inputs,
+                claimed_output=ch_in.claimed_output,
+                expected_output={"index": 0, "expected_value": bundle.input_value},
+                wots_pubkeys=t0_pks,
+                wots_openings=t0_sigs,
+            )
+        tv_in = ch_in.claimed_output.get("trace_value")
+        if not _in_exec_range(tv_in) or not _in_exec_range(bundle.input_value) or tv_in != bundle.trace[0] or tv_in != bundle.input_value:
+            return DisproveWitness(
+                chunk_id=ch_in.chunk_id,
+                kind=ch_in.kind,
+                reason="EXEC_BOUNDARY_FRAUD",
+                inputs=ch_in.inputs,
+                claimed_output=ch_in.claimed_output,
+                expected_output={"trace_value": bundle.input_value},
+                wots_pubkeys=t0_pks,
+                wots_openings=t0_sigs,
+            )
+
+        # 3i. Execution steps (strict signed 28-bit domain matching Bitcoin Tapscript)
+        for i, (op, operand) in enumerate(bundle.program):
+            cid = f"EXEC_STEP_{i}"
+            ch, err = _next_chunk(cid, "EXEC_STEP")
+            if err is not None:
+                return err
+            assert ch is not None
+            st_pks, st_sigs = _pick_wots(bundle, (f"TRACE:{i}", f"TRACE:{i + 1}"))
+            vin = bundle.trace[i]
+            if (
+                not _is_strict_int(ch.inputs.get("step_index"))
+                or ch.inputs.get("step_index") != i
+                or ch.inputs.get("op") != op
+                or not _is_strict_int(ch.inputs.get("operand"))
+                or ch.inputs.get("operand") != operand
+                or not _is_strict_int(ch.inputs.get("value_in"))
+                or ch.inputs.get("value_in") != vin
+            ):
+                return DisproveWitness(
+                    chunk_id=ch.chunk_id,
+                    kind=ch.kind,
+                    reason="DAG_WIRING_MISMATCH",
+                    inputs=ch.inputs,
+                    claimed_output=ch.claimed_output,
+                    expected_output={"step_index": i, "op": op, "operand": operand, "value_in": vin},
+                    wots_pubkeys=st_pks,
+                    wots_openings=st_sigs,
+                )
+            vout = ch.claimed_output.get("value_out")
+            exp_v = vin + operand if op == "ADD" else vin * operand
+            if (
+                not _in_exec_range(vin)
+                or not _in_exec_range(vout)
+                or not _in_exec_range(exp_v)
+                or vout != exp_v
+                or vout != bundle.trace[i + 1]
+            ):
+                return DisproveWitness(
+                    chunk_id=ch.chunk_id,
+                    kind=ch.kind,
+                    reason="EXEC_STEP_FRAUD",
+                    inputs=ch.inputs,
+                    claimed_output=ch.claimed_output,
+                    expected_output={"value_out": exp_v},
+                    wots_pubkeys=st_pks,
+                    wots_openings=st_sigs,
+                )
+
+        # 3j. Execution boundary OUT
+        ch_out, err = _next_chunk("EXEC_BOUNDARY_OUT", "EXEC_BOUNDARY")
+        if err is not None:
+            return err
+        assert ch_out is not None
+        last_idx = len(bundle.program)
+        tn_pks, tn_sigs = _pick_wots(bundle, (f"TRACE:{last_idx}",))
+        if (
+            not _is_strict_int(ch_out.inputs.get("index"))
+            or ch_out.inputs.get("index") != last_idx
+            or not _is_strict_int(ch_out.inputs.get("expected_value"))
+            or ch_out.inputs.get("expected_value") != bundle.claimed_output
+        ):
+            return DisproveWitness(
+                chunk_id=ch_out.chunk_id,
+                kind=ch_out.kind,
+                reason="DAG_WIRING_MISMATCH",
+                inputs=ch_out.inputs,
+                claimed_output=ch_out.claimed_output,
+                expected_output={"index": last_idx, "expected_value": bundle.claimed_output},
+                wots_pubkeys=tn_pks,
+                wots_openings=tn_sigs,
+            )
+        tv_out = ch_out.claimed_output.get("trace_value")
+        if not _in_exec_range(tv_out) or not _in_exec_range(bundle.claimed_output) or tv_out != bundle.trace[-1] or tv_out != bundle.claimed_output:
+            return DisproveWitness(
+                chunk_id=ch_out.chunk_id,
+                kind=ch_out.kind,
+                reason="EXEC_BOUNDARY_FRAUD",
+                inputs=ch_out.inputs,
+                claimed_output=ch_out.claimed_output,
+                expected_output={"trace_value": bundle.claimed_output},
+                wots_pubkeys=tn_pks,
+                wots_openings=tn_sigs,
+            )
+
+        # 3k. Reject any trailing or unexpected chunks
+        if pos != len(chunks):
+            extra = chunks[pos]
+            return DisproveWitness(
+                chunk_id=extra.chunk_id,
+                kind=extra.kind,
+                reason="EXTRA_CHUNK",
+                inputs=extra.inputs,
+                claimed_output=extra.claimed_output,
+                expected_output={"expected_total_chunks": pos},
+                wots_pubkeys={},
+                wots_openings={},
+            )
+
+        # 4. Verify WOTS opening completeness & exact value binding to verified DAG/trace
+        required_wots: dict[str, bytes] = {
+            "H_GRIND:msg_digest": msg_digest,
+            "H_GRIND:counter": counter_bytes,
+            "H_GRIND:out16": exp_16,
+            "FXMSS_H_0:left": fxmss_values["FXMSS_H_0"][0],
+            "FXMSS_H_0:right": fxmss_values["FXMSS_H_0"][1],
+            "FXMSS_H_0:parent": fxmss_values["FXMSS_H_0"][2],
+            "FXMSS_H_1:left": fxmss_values["FXMSS_H_1"][0],
+            "FXMSS_H_1:right": fxmss_values["FXMSS_H_1"][1],
+            "FXMSS_H_1:parent": fxmss_values["FXMSS_H_1"][2],
+            "ROOT_EQ:computed_root": cur_merkle,
+        }
+        for idx, val in enumerate(bundle.trace):
+            required_wots[f"TRACE:{idx}"] = struct.pack(">q", val)
+
+        for label, expected_val in required_wots.items():
+            sig = bundle.wots_openings.get(label)
+            if sig is None:
+                return DisproveWitness(
+                    chunk_id=f"WOTS_BINDING:{label}",
+                    kind="WOTS_BINDING",
+                    reason="MISSING_REQUIRED_WOTS_OPENING",
+                    inputs={"label": label},
+                    claimed_output={},
+                    expected_output={"value_hex": expected_val.hex()},
+                    wots_pubkeys={},
+                    wots_openings={},
+                )
+            if sig.value != expected_val:
+                pks, sigs = _pick_wots(bundle, (label,))
+                return DisproveWitness(
+                    chunk_id=f"WOTS_BINDING:{label}",
+                    kind="WOTS_BINDING",
+                    reason="WOTS_VALUE_MISMATCH",
+                    inputs={"label": label},
+                    claimed_output={"value_hex": sig.value.hex()},
+                    expected_output={"value_hex": expected_val.hex()},
+                    wots_pubkeys=pks,
+                    wots_openings=sigs,
+                )
+
+        bound_active_wots_f = False
+        for label, sig in bundle.wots_openings.items():
+            if label in required_wots:
+                continue
+            if ":" in label:
+                prefix, field = label.rsplit(":", 1)
+                if prefix in wots_f_values and field in ("node_in", "node_out"):
+                    node_in, node_out, is_active = wots_f_values[prefix]
+                    expected_val = node_in if field == "node_in" else node_out
+                    if sig.value != expected_val:
+                        pks, sigs = _pick_wots(bundle, (label,))
+                        return DisproveWitness(
+                            chunk_id=f"WOTS_BINDING:{label}",
+                            kind="WOTS_BINDING",
+                            reason="WOTS_VALUE_MISMATCH",
+                            inputs={"label": label},
+                            claimed_output={"value_hex": sig.value.hex()},
+                            expected_output={"value_hex": expected_val.hex()},
+                            wots_pubkeys=pks,
+                            wots_openings=sigs,
+                        )
+                    if (
+                        is_active
+                        and f"{prefix}:node_in" in bundle.wots_openings
+                        and f"{prefix}:node_out" in bundle.wots_openings
+                    ):
+                        bound_active_wots_f = True
+                    continue
+            pks, sigs = _pick_wots(bundle, (label,))
+            return DisproveWitness(
+                chunk_id=f"WOTS_BINDING:{label}",
+                kind="WOTS_BINDING",
+                reason="UNBOUND_WOTS_OPENING",
+                inputs={"label": label},
+                claimed_output={"value_hex": sig.value.hex()},
+                expected_output={"bound_label": True},
+                wots_pubkeys=pks,
+                wots_openings=sigs,
+            )
+
+        if not bound_active_wots_f:
+            return DisproveWitness(
+                chunk_id="WOTS_BINDING:WOTS_F",
+                kind="WOTS_BINDING",
+                reason="MISSING_ACTIVE_WOTS_F_OPENING",
+                inputs={},
+                claimed_output={},
+                expected_output={"active_wots_f_bound": True},
+                wots_pubkeys={},
+                wots_openings={},
+            )
+
         return None
 
 

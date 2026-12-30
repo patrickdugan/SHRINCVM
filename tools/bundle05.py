@@ -13,11 +13,13 @@ import io
 import json
 import sys
 import zipfile
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 BUNDLE_PATH = ROOT / "research/shrincvm05/bundle/shrincvm05-replay.zip"
 BASELINE_COMMIT = "11383d44a9116eea665332e8e474b27823c83363"
+MAX_MEMBER_BYTES = 16 * 1024 * 1024
+MAX_TOTAL_BYTES = 64 * 1024 * 1024
 
 INCLUDED_FILES = [
     "AGENTS.md",
@@ -55,21 +57,79 @@ def _sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def _validate_member_name(rel: str) -> None:
+    if (
+        not isinstance(rel, str)
+        or not rel
+        or "\x00" in rel
+        or "\\" in rel
+        or ":" in rel
+        or rel.startswith("/")
+        or rel.endswith("/")
+    ):
+        raise ValueError(f"unsafe path: {rel}")
+    parts = rel.split("/")
+    p = PurePosixPath(rel)
+    if p.is_absolute() or any(part in ("", ".", "..") for part in parts) or ".." in p.parts:
+        raise ValueError(f"unsafe path: {rel}")
+
+
+def _read_bounded(zf: zipfile.ZipFile, info: zipfile.ZipInfo, max_bytes: int) -> bytes:
+    if info.file_size > max_bytes:
+        raise ValueError(f"archive member exceeds size limit: {info.filename}")
+    chunks: list[bytes] = []
+    total = 0
+    with zf.open(info, "r") as stream:
+        while True:
+            chunk = stream.read(min(65536, max_bytes - total + 1))
+            if not chunk:
+                break
+            total += len(chunk)
+            if total > max_bytes:
+                raise ValueError(f"archive member exceeds size limit: {info.filename}")
+            chunks.append(chunk)
+    return b"".join(chunks)
+
+
 def verify_bundle(raw_zip: bytes) -> int:
     with zipfile.ZipFile(io.BytesIO(raw_zip), "r") as zf:
-        names = zf.namelist()
-        if "MANIFEST.json" not in names:
+        infos = zf.infolist()
+        names = [info.filename for info in infos]
+        if len(names) != len(set(names)):
+            raise ValueError("duplicate archive member")
+        for name in names:
+            _validate_member_name(name)
+        info_by_name = {info.filename: info for info in infos}
+        if "MANIFEST.json" not in info_by_name:
             raise ValueError("MANIFEST.json missing")
-        manifest = json.loads(zf.read("MANIFEST.json").decode("utf-8"))
-        expected_files = manifest["files"]
+        manifest_raw = _read_bounded(zf, info_by_name["MANIFEST.json"], MAX_MEMBER_BYTES)
+        manifest = json.loads(manifest_raw.decode("utf-8"))
+        if not isinstance(manifest, dict):
+            raise ValueError("invalid manifest object")
+        if type(manifest.get("schema_version")) is not int or manifest.get("schema_version") != 1:
+            raise ValueError("unsupported manifest schema_version")
+        expected_files = manifest.get("files")
+        if not isinstance(expected_files, dict):
+            raise ValueError("invalid manifest files map")
         actual_set = set(names)
         expected_set = set(expected_files.keys()) | {"MANIFEST.json"}
-        if len(names) != len(actual_set) or actual_set != expected_set:
+        if actual_set != expected_set:
             raise ValueError("archive member set mismatch")
+        total_bytes = len(manifest_raw)
         for rel, meta in expected_files.items():
-            if rel.startswith("/") or ".." in Path(rel).parts:
-                raise ValueError(f"unsafe path: {rel}")
-            data = zf.read(rel)
+            _validate_member_name(rel)
+            if (
+                not isinstance(meta, dict)
+                or type(meta.get("bytes")) is not int
+                or meta["bytes"] < 0
+                or meta["bytes"] > MAX_MEMBER_BYTES
+                or not isinstance(meta.get("sha256"), str)
+            ):
+                raise ValueError(f"invalid manifest entry for {rel}")
+            data = _read_bounded(zf, info_by_name[rel], MAX_MEMBER_BYTES)
+            total_bytes += len(data)
+            if total_bytes > MAX_TOTAL_BYTES:
+                raise ValueError("archive exceeds total uncompressed size limit")
             if len(data) != meta["bytes"] or _sha(data) != meta["sha256"]:
                 raise ValueError(f"digest mismatch for {rel}")
         return len(expected_files)

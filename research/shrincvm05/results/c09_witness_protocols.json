@@ -55,7 +55,7 @@
       {
         "name": "DISPROVE_EXEC_STEP_1_MUL_2",
         "peak_stack": 75,
-        "script_bytes": 6251
+        "script_bytes": 6312
       },
       {
         "name": "DISPROVE_EQUIVOCATION_WOTS_F_c00_j07:node_out",
@@ -77,7 +77,7 @@
         "output_bit": 1,
         "status": "HONEST_MATCH",
         "table_bytes": 5056,
-        "tables_sha256": "e1a41ef523347e5bd80664a33223d4991f07d9c5ff79839e09b310fc40902c7c"
+        "tables_sha256": "40d5408c05ef76a5be504a9871107d0dfb8a96fe6d970426763b4bc89a3f0587"
       },
       {
         "bad_output_indices": [
@@ -86,7 +86,7 @@
         "circuit": "wots_c_sum240_check",
         "id": "gc_wots_c_sum240_malformed_garbler",
         "status": "MALFORMED_TABLE_OR_COMMIT",
-        "tables_sha256": "acc1a35143245b9535a008ed3e7202da35115350a0c77cc58b3433e8f680beab"
+        "tables_sha256": "901ca5cbe7e5ef6f96d0555733a3b2991e646dbedb1d9330e0521cd61626a5c9"
       },
       {
         "circuit": "wots_c_sum240_check",
@@ -101,7 +101,7 @@
         "output_hex": "eb866ca32c9d4b05526f66a152c36880",
         "status": "HONEST_MATCH",
         "table_bytes": 730496,
-        "tables_sha256": "8851e77c49a3b2b9996c110df941a324a83aaaff58435ca952a03b239ed9a438"
+        "tables_sha256": "7700250a2d394ad86307beb0a6397a2ded0e9fc88721ca7891cf23cd952ab327"
       },
       {
         "and_gates": 22952,
@@ -110,7 +110,7 @@
         "output_hex": "898e0252364256ed189b197f5ca539dd",
         "status": "HONEST_MATCH",
         "table_bytes": 734464,
-        "tables_sha256": "6cdce4f8ff125d814c0058116f2284cf5ab3a24beda999071de9575f255005fc"
+        "tables_sha256": "6bd97aed6f758bdff65e71fcc96b302cb3eeba425469aec5c1929dcd0504d37b"
       },
       {
         "and_gates": 62,

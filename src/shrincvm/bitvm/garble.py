@@ -38,7 +38,12 @@ def _hg_hash(label: bytes, tweak: int) -> bytes:
 
 def commit_label(role: str, wire_index: int, bit_value: int, label: bytes) -> str:
     """SHA-256 commitment to a 16-byte wire label (directly verifiable in Bitcoin Script)."""
-    assert bit_value in (0, 1) and len(label) == 16
+    if type(bit_value) is not int or bit_value not in (0, 1):
+        raise ValueError("bit_value must be strict 0 or 1")
+    if not isinstance(label, bytes) or len(label) != 16:
+        raise ValueError("label must be 16 bytes")
+    if type(wire_index) is not int or not (0 <= wire_index <= 0xFFFFFFFF):
+        raise ValueError("wire_index out of range")
     return hashlib.sha256(
         b"SHRINCVM/GC-COMMIT/v1\x00"
         + role.encode("ascii")
@@ -77,19 +82,28 @@ class Garbler:
     """Isolated BitVM3 garbler actor owning private `delta` and wire labels."""
 
     def __init__(self, netlist: Netlist, seed: bytes) -> None:
-        if len(seed) < 16:
+        if not isinstance(seed, bytes) or len(seed) < 16:
             raise ValueError("garbler seed must be >= 16 bytes")
         self._netlist = netlist
-        self._seed = seed
+        # Domain-separate garbler seed by circuit digest so cross-circuit seed
+        # reuse cannot reuse Free-XOR delta or input wire labels.
+        self._seed = hashlib.sha256(
+            b"SHRINCVM/GC-CIRCUIT-SEED/v1\x00"
+            + bytes.fromhex(netlist.digest())
+            + seed
+        ).digest()
         # Free-XOR global delta with point-and-permute LSB forced to 1
-        d = bytearray(_prf16(seed, b"DELTA", 0))
+        d = bytearray(_prf16(self._seed, b"DELTA", 0))
         d[-1] |= 1
         self._delta = bytes(d)
         self._zero_labels: list[bytes] = []
         self._package: GarbledPackage | None = None
+        self._opened_inputs: tuple[int, ...] | None = None
 
     def garble(self, corrupt_and_gate_index: int | None = None) -> GarbledPackage:
         """Garble every gate in `netlist`. Optionally corrupt one AND gate for negative controls."""
+        if self._package is not None:
+            raise RuntimeError("Garbler instance already garbled; create a new Garbler with a fresh seed")
         nl = self._netlist
         delta = self._delta
         zero: list[bytes] = [b""] * nl.num_wires
@@ -140,7 +154,8 @@ class Garbler:
             else:
                 raise ValueError(f"unknown gate op {g.op}")
 
-        assert and_idx == nl.and_count and len(tables) == nl.and_count * 32
+        if and_idx != nl.and_count or len(tables) != nl.and_count * 32:
+            raise RuntimeError("garbled table size invariant violated")
         self._zero_labels = zero
 
         in_commits = tuple(
@@ -171,17 +186,29 @@ class Garbler:
             raise RuntimeError("call garble() before open_inputs()")
         if len(input_bits) != self._netlist.num_inputs:
             raise ValueError("input bit length mismatch")
+        if any(type(b) is not int or b not in (0, 1) for b in input_bits):
+            raise ValueError("input bits must be strict 0 or 1")
+        bits_tuple = tuple(input_bits)
+        if self._opened_inputs is not None and self._opened_inputs != bits_tuple:
+            raise RuntimeError("cannot open a second distinct input vector on one garbled circuit (leaks Free-XOR delta)")
+        self._opened_inputs = bits_tuple
         return tuple(
-            _xor16(self._zero_labels[i], self._delta) if (bit & 1) else self._zero_labels[i]
-            for i, bit in enumerate(input_bits)
+            _xor16(self._zero_labels[i], self._delta) if bit else self._zero_labels[i]
+            for i, bit in enumerate(bits_tuple)
         )
 
     def leak_equivocation_pair(self, wire_index: int) -> tuple[bytes, bytes]:
         """Adversarial test helper: models a dishonest garbler revealing BOTH L0 and L1 on one input wire."""
         if not self._zero_labels:
             raise RuntimeError("call garble() first")
+        if type(wire_index) is not int or not (0 <= wire_index < self._netlist.num_inputs):
+            raise ValueError("wire_index out of range")
         l0 = self._zero_labels[wire_index]
         return l0, _xor16(l0, self._delta)
+
+
+def _is_hex64(value: object) -> bool:
+    return isinstance(value, str) and len(value) == 64 and all(c in "0123456789abcdef" for c in value)
 
 
 class Evaluator:
@@ -190,13 +217,35 @@ class Evaluator:
     def __init__(self, netlist: Netlist, package: GarbledPackage) -> None:
         if package.circuit_digest != netlist.digest():
             raise ValueError("package circuit digest mismatch")
-        if len(package.garbled_tables) != netlist.and_count * 32:
+        if package.num_inputs != netlist.num_inputs:
+            raise ValueError("package num_inputs mismatch")
+        if package.num_outputs != len(netlist.output_wires):
+            raise ValueError("package num_outputs mismatch")
+        if package.and_gates != netlist.and_count:
+            raise ValueError("package and_gates mismatch")
+        if not isinstance(package.garbled_tables, bytes) or len(package.garbled_tables) != netlist.and_count * 32:
             raise ValueError("garbled table length mismatch")
+        if hashlib.sha256(package.garbled_tables).hexdigest() != package.tables_sha256:
+            raise ValueError("garbled tables sha256 mismatch")
+        if len(package.input_commitments) != netlist.num_inputs:
+            raise ValueError("input_commitments length mismatch")
+        if len(package.output_commitments) != len(netlist.output_wires):
+            raise ValueError("output_commitments length mismatch")
+        for pair in package.input_commitments:
+            if not isinstance(pair, tuple) or len(pair) != 2 or not _is_hex64(pair[0]) or not _is_hex64(pair[1]):
+                raise ValueError("malformed input commitment")
+        for pair in package.output_commitments:
+            if not isinstance(pair, tuple) or len(pair) != 2 or not _is_hex64(pair[0]) or not _is_hex64(pair[1]):
+                raise ValueError("malformed output commitment")
         self._netlist = netlist
         self._pkg = package
 
     def check_equivocation(self, wire_index: int, label_0: bytes, label_1: bytes) -> EvaluationResult | None:
         """If two labels open BOTH commitments on `wire_index`, recover delta and return slash witness."""
+        if type(wire_index) is not int or not (0 <= wire_index < self._netlist.num_inputs):
+            raise ValueError("wire_index out of range")
+        if not isinstance(label_0, bytes) or not isinstance(label_1, bytes) or len(label_0) != 16 or len(label_1) != 16:
+            return None
         c0, c1 = self._pkg.input_commitments[wire_index]
         if (
             commit_label("IN", wire_index, 0, label_0) == c0
@@ -219,11 +268,13 @@ class Evaluator:
         pkg = self._pkg
         if len(input_bits) != nl.num_inputs or len(active_input_labels) != nl.num_inputs:
             raise ValueError("input length mismatch")
+        if any(type(b) is not int or b not in (0, 1) for b in input_bits):
+            raise ValueError("input bits must be strict 0 or 1")
 
         # 1. Verify every active input label opens its declared bit commitment
         for i, (bit, lbl) in enumerate(zip(input_bits, active_input_labels)):
-            expected_commit = pkg.input_commitments[i][bit & 1]
-            if len(lbl) != 16 or commit_label("IN", i, bit & 1, lbl) != expected_commit:
+            expected_commit = pkg.input_commitments[i][bit]
+            if not isinstance(lbl, bytes) or len(lbl) != 16 or commit_label("IN", i, bit, lbl) != expected_commit:
                 return EvaluationResult(
                     status="BAD_INPUT_COMMIT",
                     decoded_outputs=(),

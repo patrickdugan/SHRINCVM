@@ -56,23 +56,80 @@ def build_bundle(root: Path = ROOT) -> bytes:
     return output.getvalue()
 
 
+MAX_MEMBER_BYTES = 16 * 1024 * 1024
+MAX_TOTAL_BYTES = 64 * 1024 * 1024
+
+
+def _validate_member_name(name: str) -> None:
+    if (
+        not isinstance(name, str)
+        or not name
+        or "\x00" in name
+        or "\\" in name
+        or ":" in name
+        or name.startswith("/")
+        or name.endswith("/")
+    ):
+        raise ValueError("unsafe archive member")
+    path = PurePosixPath(name)
+    if path.is_absolute() or ".." in path.parts or any(part in ("", ".", "..") for part in name.split("/")):
+        raise ValueError("unsafe archive member")
+
+
+def _read_bounded(archive: zipfile.ZipFile, info: zipfile.ZipInfo, max_bytes: int) -> bytes:
+    if info.file_size > max_bytes:
+        raise ValueError(f"archive member exceeds size limit: {info.filename}")
+    chunks: list[bytes] = []
+    total = 0
+    with archive.open(info, "r") as stream:
+        while True:
+            chunk = stream.read(min(65536, max_bytes - total + 1))
+            if not chunk:
+                break
+            total += len(chunk)
+            if total > max_bytes:
+                raise ValueError(f"archive member exceeds size limit: {info.filename}")
+            chunks.append(chunk)
+    return b"".join(chunks)
+
+
 def verify_bundle(data: bytes) -> int:
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
-        names = archive.namelist()
+        infos = archive.infolist()
+        names = [info.filename for info in infos]
         if len(names) != len(set(names)):
             raise ValueError("duplicate archive member")
         for name in names:
-            path = PurePosixPath(name)
-            if path.is_absolute() or ".." in path.parts or "\\" in name:
-                raise ValueError("unsafe archive member")
-        manifest = json.loads(archive.read("MANIFEST.json"))
-        if manifest["schema_version"] != 1:
+            _validate_member_name(name)
+        info_by_name = {info.filename: info for info in infos}
+        if "MANIFEST.json" not in info_by_name:
+            raise ValueError("MANIFEST.json missing")
+        manifest_raw = _read_bounded(archive, info_by_name["MANIFEST.json"], MAX_MEMBER_BYTES)
+        manifest = json.loads(manifest_raw)
+        if not isinstance(manifest, dict):
+            raise ValueError("invalid manifest object")
+        if type(manifest.get("schema_version")) is not int or manifest.get("schema_version") != 1:
             raise ValueError("unsupported manifest version")
-        expected = manifest["files"]
+        expected = manifest.get("files")
+        if not isinstance(expected, dict):
+            raise ValueError("invalid manifest files map")
         if set(names) != set(expected) | {"MANIFEST.json"}:
             raise ValueError("archive member set differs from manifest")
+        total_bytes = len(manifest_raw)
         for name, receipt in expected.items():
-            content = archive.read(name)
+            _validate_member_name(name)
+            if (
+                not isinstance(receipt, dict)
+                or type(receipt.get("bytes")) is not int
+                or receipt["bytes"] < 0
+                or receipt["bytes"] > MAX_MEMBER_BYTES
+                or not isinstance(receipt.get("sha256"), str)
+            ):
+                raise ValueError(f"manifest mismatch: {name}")
+            content = _read_bounded(archive, info_by_name[name], MAX_MEMBER_BYTES)
+            total_bytes += len(content)
+            if total_bytes > MAX_TOTAL_BYTES:
+                raise ValueError("archive exceeds total uncompressed size limit")
             if len(content) != receipt["bytes"] or hashlib.sha256(content).hexdigest() != receipt["sha256"]:
                 raise ValueError(f"manifest mismatch: {name}")
     return len(expected)
